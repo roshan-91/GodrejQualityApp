@@ -1,0 +1,77 @@
+export const RouteName = {
+  Login:"Login",
+  Auth:"Auth",
+  App:"App",
+
+
+  modalScreen: "modalScreen",
+  errorLog:"errorLog",
+  Splash:"Splash",
+
+  QStart :"QStart",
+
+  //  PD Q hour
+  PDCheckStart: "PDCheckStart",
+  PDCheckNew: "PDCheckNew",
+  PDCheckList: "PDCheckList",
+  PDCheckNew_Step2: "PDCheckNew_Step2",
+
+     //PM
+     PMStart: "PMStart", 
+     PMCHECKNew:"PMCHECKNew",
+
+  //ch 
+
+  CHStart: "CHStart",
+  CHCheckNew: "CHCheckNew",
+  CHCheckList: "CHCheckList",
+  CHCheckNew_Step2: "CHCheckNew_Step2",
+
+  //oh
+  OHStart: "OHStart", 
+  OHCHECKNew:"OHCHECKNew",
+
+
+  
+ 
+
+    //  PD Review
+    PDProjectList: "PDProjectList",
+    PDReviewsNew: "PDReviewsNew",
+    PDReviewsList: "PDReviewsList",
+    PDReviewsNew_Step2: "PDReviewsNew_Step2",
+
+  //  RH Q hour
+  RHCheckStart: "RHCheckStart",
+  RHCheckNew: "RHCheckNew",
+  RHCheckList: "RHCheckList",
+  RHCheckNew_Step2: "RHCheckNew_Step2",
+
+  //  ZCEO Q hour
+  ZCEOCheckStart: "ZCEOCheckStart",
+  ZCEOCheckNew: "ZCEOCheckNew",
+  ZCEOCheckList: "ZCEOCheckList",
+  ZCEOCheckNew_Step2: "ZCEOCheckNew_Step2",
+
+
+  // Arch
+  ArchStart: "ArchStart",
+  ArchitectQHourNew:"ArchitectQHourNew",
+
+    //  Contractor Activity
+    ContractorActivityNew: "ContractorActivityNew",
+
+  //Map
+  MapScreen:"MapScreen",
+
+  // geo fence 
+  GeoFenceNew: "GeoFenceNew",
+  GeoFenceList: "GeoFenceList",
+
+  // 
+
+  TestRepoNew: "TestRepoNew",
+  TestRepoList: "TestRepoList",
+
+    
+};
