@@ -5,8 +5,9 @@ import BottomNavigation from '../bottom/BottomNavigation'
 
 const Main = () => {
   return (
-    <View style={{flex:1}}>
+    <View style={{flex:1 }}>
      <BottomNavigation/>
+     
    
     </View>
   )

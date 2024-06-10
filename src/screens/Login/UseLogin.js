@@ -6,7 +6,7 @@ import { useSelector } from "react-redux";
 
 import { sessionActions } from "../../store/session.store";
 import * as LocalStorage from "../../store/LocalStorage";
-import Enums from "../../constants/Enums";
+
 import { GplLogin, Login } from "../../services/authentication.service";
 import { validateEmail, validateGplEmail, validatePassword } from "../../utils/validator";
 import { handleError } from "../../utils/flashMsg";
@@ -105,7 +105,7 @@ export default function UseLogin(navigation) {
 
             return;
           }
-          console.log("user rea", loginResponse);
+         
 
           //  Artificial Delay
           //await new Promise((resolve) => setTimeout(resolve, 1000));
@@ -228,7 +228,7 @@ export default function UseLogin(navigation) {
               );
             })
             .catch((error) => {
-              handleError("Error", "Login failed")
+              Alert.alert("Error", "Login failed")
           
               // Alert.alert("Login Failed", error);
             })

@@ -76,10 +76,11 @@ const Styles = StyleSheet.create({
       marginBottom: 4,
       marginTop: 8,
       paddingTop: 4,
-      borderBottomColor: GlobalStyle.Colors.Primary,
-      borderWidth: 0,
-      flex: 2,
+    //   borderBottomColor: GlobalStyle.Colors.Primary,
+      // borderWidth: 0,
+     
       backgroundColor: GlobalStyle.Colors.Transparent,
+
     },
     label: {
       fontSize: 16,
@@ -89,8 +90,11 @@ const Styles = StyleSheet.create({
     input: {
       fontSize: 16,
       color: GlobalStyle.Colors.white,
-      borderColor: GlobalStyle.Colors.Transparent,
+      borderColor: GlobalStyle.Colors.black,
       fontFamily: neoFontFamily.semibold,
+      borderBottomWidth:0,
+      borderColor:GlobalStyle.Colors.Transparent
+
     },
   },
   passwordChangeContainer: {

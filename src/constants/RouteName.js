@@ -2,6 +2,11 @@ export const RouteName = {
   Login:"Login",
   Auth:"Auth",
   App:"App",
+  
+Profile:"Profile",
+  Menu:"Menu",
+  Submenu2:"SubMenu2",
+  Submenu:"SubMenu",
 
 
   modalScreen: "modalScreen",
@@ -72,6 +77,9 @@ export const RouteName = {
 
   TestRepoNew: "TestRepoNew",
   TestRepoList: "TestRepoList",
+
+  ViewSop:"ViewSop",
+  SOPList:'SOPList'
 
     
 };

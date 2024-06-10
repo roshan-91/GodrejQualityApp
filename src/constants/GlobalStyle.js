@@ -38,22 +38,20 @@ export const fullWidth = Dimensions.get('window').width
 export const fullHeight = Dimensions.get('window').height
 
 export const neoFontFamily = {
-    regular :'open-sans',
+    regular :'OpenSans-Regular',
 
-    semibold:'open-sans-semibold',
-    bold : 'open-sans-bold'
+    semibold:'OpenSans-Semibold',
+    bold : 'OpenSans-Bold'
 }
 export const size = {
-    xsm: 12,
-    sm: 14,
-    md: 16,
-    icon: 18,
-    title: 20,
-    lg: 24,
-    mlg: 28,
-    xlg: 36,
-    xxlg: 48,
-    xxxlg: 64,
+    size_12: 12,
+    size_14 : 14,
+    size_16: 16,
+    size_18: 18,
+    size_20: 20,
+    size_24: 24,
+    size_28: 28,
+    
   };
 
 

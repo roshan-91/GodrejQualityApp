@@ -23,17 +23,18 @@ const Splash = ({ navigation }) => {
   useEffect(() => {
     const getSessionData = async () => {
       const sessionData = await LocalStorage.GetData('session');
-      console.log(sessionData);
+
 
       setTimeout(() => {
         if (sessionData?.IsLoggedIn === true) {
           dispatch(sessionActions.Login(sessionData));
           navigation.replace(RouteName.App);
+          // navigation.replace(RouteName.Auth);
         } else {
           // navigation.replace(RouteName.App);
           navigation.replace(RouteName.Auth);
         }
-      }, 3000);
+      }, 500);
     };
 
     getSessionData();

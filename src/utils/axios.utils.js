@@ -26,7 +26,7 @@ const AxiosRequest = async ({ ...options }) => {
     };
 
     const onError = (error) => {
-        handleError("Error Axios" , "Unble to enter data in db.")
+        handleError("Error Axios" , "Unable to call API's.")
       
         console.log("ERROR at axios : "+ JSON.stringify(error));
         throw error;

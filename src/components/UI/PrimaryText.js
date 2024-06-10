@@ -1,7 +1,7 @@
 import { StyleSheet, Text } from "react-native";
 import React from "react";
-
 import GlobalStyle, { neoFontFamily, size } from "../../constants/GlobalStyle";
+import { colors } from "../../utils/theme";
 
 const PrimaryText = ({
   children,
@@ -12,13 +12,13 @@ const PrimaryText = ({
   isRegular,
   isSemiBold,
   isExtraBold,
-  isSizeExtraSmall,
-  isSizeSmall,
-  isSizeMedium,
-  isSizeTitle, 
-  isSizeLarge,
-  isSizeMedimLarge,
-  isSizeExtraLarge,
+  size_12,
+  size_14,
+  size_16,
+  size_18,
+  size_20,
+  size_24,
+  size_28,
   paddingTop,
   paddingBottom,
   paddingLeft,
@@ -30,12 +30,13 @@ const PrimaryText = ({
   onPress,
   ...rest
 }) => {
+  
   let textalign = isCenter ? "center" : isRight ? "right" : "left";
   let color = isWhite
     ? GlobalStyle.Colors.white
     : isDanger
     ? GlobalStyle.Colors.Error
-    : GlobalStyle.Colors.Primary;
+    : colors.priText;
 
   let fontFamilys = isRegular
     ? neoFontFamily.regular
@@ -45,23 +46,24 @@ const PrimaryText = ({
     ? neoFontFamily.bold
     : neoFontFamily.regular;
 
-  let fontSize = isSizeExtraSmall
-    ? size.xsm
-    : isSizeMedium
-    ? size.md
-    : isSizeTitle
-    ? size.title
-    : isSizeLarge
-    ? size.lg
-    : isSizeMedimLarge
-    ? size.mlg
-    : isSizeExtraLarge
-    ? size.xlg
-    : size.sm;
+  let fontSize =
+    size_12
+      ? size.size_12
+      : size_16
+      ? size.size_16
+      : size_24
+      ? size.size_24
+      : size_18
+      ? size.size_18
+      : size_20
+      ? size.size_20
+      : size_28
+      ? size.size_28
+      : size.size_14;
 
   return (
     <Text
-    onPress={onPress}
+      onPress={onPress}
       style={[
         {
           color: isColor ? isColor : color,

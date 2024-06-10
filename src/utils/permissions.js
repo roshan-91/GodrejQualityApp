@@ -1,0 +1,129 @@
+import {PermissionsAndroid, Alert} from 'react-native'
+import {handleError} from './flashMsg'
+
+export const requestCameraPermission = async () => {
+  try {
+    let granted = await PermissionsAndroid.request(
+      PermissionsAndroid.PERMISSIONS.CAMERA,
+      {
+        title: 'Godrej Quality App Camera Permission',
+        message:
+          'Godrej Quality App needs access to your camera so you can take awesome pictures.',
+        buttonNeutral: 'Ask Me Later',
+        buttonNegative: 'Cancel',
+        buttonPositive: 'OK',
+      },
+    )
+
+    while (granted !== PermissionsAndroid.RESULTS.GRANTED) {
+      if (granted === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN) {
+        handleError(
+          'Error',
+          'Camera permission is required. Please enable it from settings.',
+        )
+        return false
+      }
+
+      granted = await PermissionsAndroid.request(
+        PermissionsAndroid.PERMISSIONS.CAMERA,
+        {
+          title: 'Godrej Quality App Camera Permission',
+          message:
+            'Godrej Quality App needs access to your camera so you can take awesome pictures.',
+          buttonNeutral: 'Ask Me Later',
+          buttonNegative: 'Cancel',
+          buttonPositive: 'OK',
+        },
+      )
+
+      if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
+        Alert.alert(
+          'Permission Denied',
+          'Camera permission is required to use this feature',
+        )
+      }
+    }
+    return true
+  } catch (err) {
+    handleError('Error', err.toString())
+
+    return false
+  }
+}
+
+export const requestLocationPermission = async () => {
+  // Check if the platform is Android
+  if (Platform.OS !== 'android') {
+    return true // iOS does not need this permission request, assume permission is granted
+  }
+
+  try {
+    let granted = await PermissionsAndroid.request(
+      PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+      {
+        title: 'App Location Permission',
+        message:
+          'The app needs access to your location to provide location-based services.',
+        buttonNeutral: 'Ask Me Later',
+        buttonNegative: 'Cancel',
+        buttonPositive: 'OK',
+      },
+    )
+
+    while (granted !== PermissionsAndroid.RESULTS.GRANTED) {
+      if (granted === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN) {
+        handleError(
+          'Error',
+          'Location permission is required. Please enable it from settings.',
+        )
+        return false
+      }
+
+      granted = await PermissionsAndroid.request(
+        PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+        {
+          title: 'App Location Permission',
+          message:
+            'The app needs access to your location to provide location-based services.',
+          buttonNeutral: 'Ask Me Later',
+          buttonNegative: 'Cancel',
+          buttonPositive: 'OK',
+        },
+      )
+
+      if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
+        Alert.alert(
+          'Permission Denied',
+          'Location permission is required to use this feature',
+        )
+      }
+    }
+    return true
+  } catch (err) {
+    handleError('Error', err.toString())
+    return false
+  }
+}
+
+
+
+
+
+export const requestStoragePermission = async () => {
+  try {
+    const granted = await PermissionsAndroid.request(
+      PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
+      {
+        title: 'File Download Permission',
+        message: 'Your permission is required to save Files to your device',
+        buttonNegative: 'Cancel',
+        buttonPositive: 'OK',
+      },
+    );
+    console.log(granted)
+    if (granted === PermissionsAndroid.RESULTS.GRANTED) return true;
+  } catch (err) {
+    console.log('err', err);
+  }
+};
+
