@@ -6,9 +6,11 @@ import {
   TouchableWithoutFeedback,
   TouchableOpacity,
 } from "react-native";
-import GlobalStyle, { size } from "./../../constants/GlobalStyle.js";
+import GlobalStyle, { neoFontFamily, size } from "./../../constants/GlobalStyle.js";
 // import { Ionicons } from "@expo/vector-icons";
 import { useState } from "react";
+import { colors } from "../../utils/theme.js";
+import Ionicons from 'react-native-vector-icons/Ionicons.js'
 
 function PrimaryInput({
   label,
@@ -35,49 +37,49 @@ function PrimaryInput({
 
   return (
     <View style={[styles.inputContainer, customStyle?.container]}>
-      {hideLabel === false && (
-        <Text
-          style={[
-            styles.label,
-            invalid && styles.invalidLabel,
-            customStyle?.label,
-          ]}
+    {hideLabel === false && (
+      <Text
+        style={[
+          styles.label,
+          invalid && styles.invalidLabel,
+          customStyle?.label,
+        ]}
+      >
+        {label}
+      </Text>
+    )}
+    <View style={{ flexDirection: "row" }}>
+      <TextInput
+        selectionColor="#428AF8"
+        editable={!disabled}
+        style={[
+          inputStyles,
+          customStyle?.input,
+          multiline && { maxHeight: 80 },
+        ]}
+        placeholderTextColor={
+          placeholderTextColor
+            ? placeholderTextColor
+            : colors.placeholder
+        }
+        multiline={multiline}
+        secureTextEntry={password ? (showPassword ? false : true) : false}
+        {...textInputConfig}
+      />
+      {password && (
+        <TouchableOpacity
+          style={{ position: "absolute", bottom: 8, right: 0 }}
+          onPress={() => setShowPassword(!showPassword)}
         >
-          {label}
-        </Text>
+          <Ionicons
+            name={showPassword ? "eye" : "eye-off"}
+            size={24}
+            color={colors.black}
+          />
+        </TouchableOpacity>
       )}
-      <View style={{ flexDirection: "row" }}>
-        <TextInput
-          selectionColor="#428AF8"
-          editable={!disabled}
-          style={[
-            inputStyles,
-            customStyle?.input,
-            multiline && { maxHeight: 80 },
-          ]}
-          placeholderTextColor={
-            placeholderTextColor
-              ? placeholderTextColor
-              : GlobalStyle.Colors.Accent
-          }
-          multiline={multiline}
-          secureTextEntry={password ? (showPassword ? false : true) : false}
-          {...textInputConfig}
-        />
-        {password && (
-          <TouchableOpacity
-            style={{ position: "absolute", bottom: 8, right: 0 }}
-            onPress={() => setShowPassword(!showPassword)}
-          >
-            {/* <Ionicons
-              name={showPassword ? "eye" : "eye-off"}
-              size={24}
-              color={GlobalStyle.Colors.white}
-            /> */}
-          </TouchableOpacity>
-        )}
-      </View>
     </View>
+  </View>
   );
 }
 
@@ -86,32 +88,39 @@ export default PrimaryInput;
 const styles = StyleSheet.create({
   inputContainer: {
     paddingHorizontal: 5,
-    paddingVertical: 6,
-    borderRadius: 5,
-    backgroundColor: "white",
-    borderColor: "#bdc3c7",
+    // paddingVertical: 6,
+    borderRadius: 8,
+
+  
+   
+
     marginTop:12,
-    shadowColor: GlobalStyle.Colors.Shadow,
-    shadowOffset: { width: 0, height: 2 }, 
-    shadowOpacity: 0.5,
-    shadowRadius: 4, 
-    borderWidth:1.2,
-    elevation:4
+  
   },
   label: {
-    fontSize: size.sm,
-    color: GlobalStyle.Colors.DarkGrey,
-    marginBottom: 0,
-    fontFamily: "open-sans-bold",
+    fontSize: size.size_16,
+    color: colors.priText,
+    paddingLeft:4,
+    fontFamily:neoFontFamily.semibold,
+    paddingBottom:8
   },
   input: {
-    borderColor: GlobalStyle.Colors.LightGrey,
-    borderBottomWidth: 1.6,
-    color: GlobalStyle.Colors.Primary,
-    fontFamily: "open-sans-bold",
-    padding: 5,
-    fontSize: 16,
-    width:"100%"
+  
+    color: colors.textGrey,
+    fontFamily: neoFontFamily.semibold,
+    padding: 4,
+    fontSize: 14,
+    width:"100%",
+    height:48,
+    backgroundColor:colors.white,
+    borderRadius:8,
+    paddingHorizontal:8,
+    shadowColor: GlobalStyle.Colors.Shadow,
+    shadowOffset: { width: 0, height: 2 }, 
+    shadowOpacity: 0.2,
+    shadowRadius: 4, 
+  
+    elevation:4
     
   },
   inputMultiline: {

@@ -5,18 +5,18 @@ export const handleError = (title, message) => {
     Toast.show({
       type: 'error',
 
-      description: message,
+      text2: message,
       duration: 3000,
-      message: title,
+      text1: title,
      
      
     });
   } else {
     Toast.show({
       type: 'error',
-      description: "",
+      text2: "",
       duration: 3000,
-      message: title, 
+      text1: title, 
       
     });
   }
@@ -25,16 +25,16 @@ export const handleError = (title, message) => {
 export const handleSuccess = (title, message) => {
   if (message) {
     Toast.show({
-      description: message,
+      text2: message,
       duration: 3000,
-      message: title,
+      text1: title,
       
     });
   } else {
     Toast.show({
-      description: "",
+      text2: "",
       duration: 3000,
-      message: title,
+      text1: title,
      
     });
   }

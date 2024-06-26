@@ -9,24 +9,21 @@ const opProgress = (progressEvent) => {
 
 const client = axios.create({
     baseURL: Environment.Backend_URL,
-    onUploadProgress: opProgress,
+    // onUploadProgress: opProgress,
 });
 
 const AxiosRequest = async ({ ...options }) => {
-    const sessionData = await GetData('session');
-    
-    if(sessionData?.AccessToken !== undefined)
-    {
-        client.defaults.headers.common.Authorization = `Bearer ${sessionData?.AccessToken}`;
-    }
+  
+   
 
     const onSuccess = (response) => {
-        //console.log(response);
+       
+      
         return response;
     };
 
     const onError = (error) => {
-        handleError("Error Axios" , "Unble to enter data in db.")
+        handleError("Error Axios" , error.message)
       
         console.log("ERROR at axios : "+ JSON.stringify(error));
         throw error;

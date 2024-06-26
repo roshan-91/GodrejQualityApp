@@ -1,24 +1,25 @@
 /* eslint-disable no-undef */
-import { StyleSheet, Dimensions , Platform } from 'react-native';
-import MaterialColors from '../utils/material-colors.json';
-let windowSize = ({ height, width } = Dimensions.get('window'));
+import {StyleSheet, Dimensions, Platform} from 'react-native'
+import MaterialColors from '../utils/material-colors.json'
+let windowSize = ({height, width} = Dimensions.get('window'))
 
 //400 equals one point
-const baseRatioDefine = 400;
+const baseRatioDefine = 400
 
 //size ratio value
-export const sizeRatio = windowSize.width / baseRatioDefine;
-export const platformIos = Platform.OS == "ios"
+export const sizeRatio = windowSize.width / baseRatioDefine
+export const platformIos = Platform.OS == 'ios'
 export const platformAndroid = Platform.OS == 'android'
 export const fullHeight = windowSize.height
 export const fullWidth = windowSize.width
 
 //color
 export const colors = {
+  transparent: 'transparent',
 
   material: MaterialColors,
 
-  pri: '#E31837',
+  pri: '#BB1160',
   priLight: '#67CFBF',
   priDark: '#00766c',
 
@@ -31,7 +32,10 @@ export const colors = {
 
   warning: '#FFB512',
   error: '#ef5350',
-  info: '#1D72AA',
+  info: '#57A8E0',
+
+  cadmiumRed: '#D22B2B',
+  Persimmon: '#EC5800',
 
   gray: '#B5B5B5',
   grayLight: '#F5F5F5',
@@ -39,8 +43,11 @@ export const colors = {
 
   lightGray: '#cfd8dc',
 
+  priText: '#1F1F1F',
   textSec: '#707070',
   placeholder: '#6E6E6E',
+
+  lightPink: '#F7D0D0',
 
   activeItem: '#1C00ff00',
   inactive_item: '#737373',
@@ -70,7 +77,7 @@ export const colors = {
 
   grey_800: '#424242',
 
-  green: '#AAD5AC',
+  green: '#77BC3B',
   green_50: '#e8f5e9',
   green_300: '#81c784',
   green_500: '#4caf50',
@@ -90,21 +97,21 @@ export const colors = {
 
   amber_400: '#ffca28',
 
-  app_bg: '#e1f5fe',
+  app_bg: '#FFFBFD',
 
   approvedBubble: '#e8f5e9',
   rejectedBubble: '#ffebee',
 
-  draft: '#e3f2fd',//'#12A8C4',
-  pending: '#fff9c4',//'#ffdd57',
-  approved: '#e8f5e9',//'#8bc34a',
-  rejected: '#ffebee',//'#ff3860', //#e9504b
-
-};
+  draft: '#e3f2fd', //'#12A8C4',
+  pending: '#fff9c4', //'#ffdd57',
+  approved: '#8bc34a', // '#e8f5e9', 
+  rejected:   '#ff3860' ,  //'#ffebee', //'#ff3860', //#e9504b
+  btn:'#57A8E0',
+  historyBtn:"#847BC9"
+}
 
 //pre-define sizes
 export const sizes = {
-
   spaceMd: 20 * sizeRatio,
   spaceLg: 30 * sizeRatio,
   spaceSuperLg: 40 * sizeRatio,
@@ -133,10 +140,9 @@ export const sizes = {
 
   wW: windowSize.width,
   wH: windowSize.height,
-};
+}
 
 export const customFont = {
-
   black: 'Poppins-Black',
   blackItalic: 'Poppins-BlackItalic',
   bold: 'Poppins-Bold',
@@ -149,15 +155,13 @@ export const customFont = {
   regular: 'Poppins-Regular',
   thin: 'Poppins-Thin',
   thinItalic: 'Poppins-ThinItalic',
-
 }
 
 //general stylesheet rules
 export const commonStyles = StyleSheet.create({
-
   shadowElevation_2: {
     shadowColor: 'black', //Shadow related are only for iOS
-    shadowOffset: { width: 0, height: 2 },
+    shadowOffset: {width: 0, height: 2},
     shadowRadius: 2,
     shadowOpacity: 0.26,
     elevation: 2, //Only for Android
@@ -165,7 +169,7 @@ export const commonStyles = StyleSheet.create({
 
   shadowElevation_5: {
     shadowColor: 'black', //Shadow related are only for iOS
-    shadowOffset: { width: 0, height: 2 },
+    shadowOffset: {width: 0, height: 2},
     shadowRadius: 5,
     shadowOpacity: 0.26,
     elevation: 5, //Only for Android
@@ -182,10 +186,10 @@ export const commonStyles = StyleSheet.create({
       ios: {
         paddingTop: 12,
         paddingBottom: 12,
-      }
+      },
     }),
     shadowColor: 'black', //Shadow related are only for iOS
-    shadowOffset: { width: 0, height: 2 },
+    shadowOffset: {width: 0, height: 2},
     shadowRadius: 6,
     shadowOpacity: 0.26,
     elevation: 5, //Only for Android
@@ -205,7 +209,7 @@ export const commonStyles = StyleSheet.create({
     paddingStart: 10,
     paddingEnd: 10,
     paddingBottom: 25,
-    paddingTop: 20
+    paddingTop: 20,
   },
 
   authTitle: {
@@ -216,18 +220,29 @@ export const commonStyles = StyleSheet.create({
   },
 
   inputContainerStyle: {
-    borderBottomWidth: 1.2, borderBottomColor: colors.pri, marginStart: 0, marginEnd: 0
+    borderBottomWidth: 1.2,
+    borderBottomColor: colors.pri,
+    marginStart: 0,
+    marginEnd: 0,
   },
 
   inputStyle: {
-    fontSize: sizes.font_14, paddingStart: 0, paddingEnd: 0, paddingTop: 0, paddingBottom: 0, fontFamily: customFont.regular
+    fontSize: sizes.font_14,
+    paddingStart: 0,
+    paddingEnd: 0,
+    paddingTop: 0,
+    paddingBottom: 0,
+    fontFamily: customFont.regular,
   },
 
   inputLabelStyle: {
-    color: colors.sec, fontSize: sizes.font_14, fontFamily: customFont.bold
+    color: colors.sec,
+    fontSize: sizes.font_14,
+    fontFamily: customFont.bold,
   },
 
   inputErrorStyle: {
-    color: colors.material.red[500], fontFamily: customFont.regular
-  }
-});
+    color: colors.material.red[500],
+    fontFamily: customFont.regular,
+  },
+})

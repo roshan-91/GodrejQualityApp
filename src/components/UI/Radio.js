@@ -14,13 +14,13 @@ const Radio = ({ gpl, setGpl }) => {
           style={[
             styles.touchableOpacity,
             {
-              borderBottomColor: gpl ? GlobalStyle.Colors.white : GlobalStyle.Colors.DarkGrey,
+              borderBottomColor: gpl ? GlobalStyle.Colors.black : GlobalStyle.Colors.DarkGrey,
               borderBottomWidth: gpl ? 2.6 :1.6,
             },
           ]}
         >
           <PrimaryText
-             isColor={ gpl ? GlobalStyle.Colors.white  : GlobalStyle.Colors.LightGrey}
+             isColor={ gpl ? GlobalStyle.Colors.black  : GlobalStyle.Colors.LightGrey}
             isBold
             onPress={() => setGpl(true)}
             isCenter
@@ -36,13 +36,13 @@ const Radio = ({ gpl, setGpl }) => {
           style={[
             styles.touchableOpacity,
             {
-              borderBottomColor: !gpl ? GlobalStyle.Colors.white : GlobalStyle.Colors.DarkGrey,
+              borderBottomColor: !gpl ? GlobalStyle.Colors.black : GlobalStyle.Colors.DarkGrey,
               borderBottomWidth: !gpl ? 2.6 :1.6,
             },
           ]}
         >
           <PrimaryText
-            isColor={ !gpl ? GlobalStyle.Colors.white  : GlobalStyle.Colors.LightGrey}
+            isColor={ !gpl ? GlobalStyle.Colors.black  : GlobalStyle.Colors.LightGrey}
             isBold
             onPress={() => setGpl(false)}
             isCenter

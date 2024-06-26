@@ -1,148 +1,103 @@
-import {View, Text, SafeAreaView, FlatList} from 'react-native';
-import React from 'react';
-import CommonCard from '../../screens/common/CommonCard';
-const data = [
-  {
-    title: 'Starred',
-    icon: require('../../assets/star.png'),
-    isNew: false,
-    count: 2,
-  },
-  {
-    title: 'Snoozed',
-    icon:  require('../../assets/star.png'),
-    isNew: false,
-    count: 2,
-  },
-  {
-    title: 'Important',
-    icon: require('../../assets/star.png'),
-    isNew: false,
-    count: 2,
-  },
-  {
-    title: 'Sent',
-    icon:  require('../../assets/star.png'),
-    isNew: false,
-    count: 2,
-  },
-  {
-    title: 'Scheduled',
-    icon: require('../../assets/star.png'),
-    isNew: false,
-    count: 2,
-  },
-  {
-    title: 'Outbox',
-    icon: require('../../assets/star.png'),
-    isNew: false,
-    count: 2,
-  },
-  {
-    title: 'Drafts',
-    icon: require('../../assets/star.png'),
-    isNew: false,
-    count: 2,
-  },
-  {
-    title: 'Archieved',
-    icon: require('../../assets/star.png'),
-    isNew: false,
-    count: 2,
-  },
-];
+import {
+  View,
+  Text,
+  SafeAreaView,
+  FlatList,
+  Image,
+  StyleSheet,
+} from 'react-native'
+import React from 'react'
+import CommonCard from '../../screens/common/CommonCard'
+import {colors} from '../../utils/theme'
+import PrimaryText from '../../components/UI/PrimaryText'
+import {RouteName} from '../../constants/RouteName'
+import * as LocalStorage from '../../store/LocalStorage'
+import {useDispatch, useSelector} from 'react-redux'
+import {StackActions} from '@react-navigation/native'
+import * as SqliteHelper from '../../utils/sqlite.utils'
+import {sessionActions} from '../../store/session.store'
+
 const CustomDrawer = ({navigation}) => {
+  const dispatch = useDispatch()
+  const SessionData = useSelector((state) => state.Session);
+  console.log(SessionData)
+
+  const handleLogout = async () => {
+    dispatch(sessionActions.Logout())
+
+    //  Remove From Local Storage
+    const result = await LocalStorage.RemoveData('session')
+
+    //  Clear Sqlite Database
+    await SqliteHelper.clearEntireDatabase()
+    console.log('Sqlite Database Clear')
+
+    //  Navigate Back To Login
+    navigation.dispatch(StackActions.replace(RouteName.Auth))
+  }
   return (
     <SafeAreaView style={{flex: 1}}>
-      <View style={{backgroundColor: 'white', flex: 1}}>
-        <Text
-          style={{
-            color: 'red',
-            fontSize: 27,
-            fontWeight: '700',
-            marginLeft: 20,
-          }}>
-          Gmail
-        </Text>
-        <View
-          style={{
-            width: '100%',
-            marginTop: 20,
-            height: 70,
-            borderTopWidth: 0.2,
-            borderBottomWidth: 0.2,
-            borderBottomColor: '#C7C7C7',
-            borderTopColor: '#C7C7C7',
-          }}>
+      <View style={styles.root}>
+        <View style={styles.main}>
+          <View >
+          <Image
+            source={require('../../assets/images/profile.png')}
+            style={styles.img}
+          />
+          </View>
+          <PrimaryText isBold paddingTop={8} isColor={colors.black}>
+            {SessionData.UserName}
+          </PrimaryText>
+          <PrimaryText paddingTop={4} isSemiBold isColor={colors.pri}>
+            {SessionData.LastLogOn}
+          </PrimaryText>
+        </View>
+
+        <View style={styles.home}>
           <CommonCard
-            icon={require('../../assets/star.png')}
+            icon={require('../../assets/Icons/home.png')}
             count={''}
-            title={'All Inboxes'}
+            title={'Home'}
             onClick={() => {
-              navigation.closeDrawer();
+              navigation.closeDrawer()
+              navigation.navigate(RouteName.Menu)
+            }}
+          />
+          <CommonCard
+            icon={require('../../assets/Icons/user.png')}
+            count={''}
+            title={'Logout'}
+            onClick={() => {
+              handleLogout()
             }}
           />
         </View>
-        <CommonCard
-          icon={require('../../assets/star.png')}
-          count={'10+'}
-          bgColor={'#FFE4E4'}
-          title={'Primary'}
-          onClick={() => {
-            navigation.closeDrawer();
-          }}
-        />
-        <CommonCard
-          icon={require('../../assets/star.png')}
-          count={'10+'}
-          newColor={'green'}
-          isNew={true}
-          title={'Social'}
-          onClick={() => {
-            navigation.closeDrawer();
-          }}
-        />
-        <CommonCard
-          icon={require('../../assets/star.png')}
-          count={'10+'}
-          newColor={'blue'}
-          isNew={true}
-          title={'Promotions'}
-          onClick={() => {
-            navigation.closeDrawer();
-           
-           
-          }}
-        />
-        <Text
-          style={{
-            marginTop: 20,
-            marginLeft: 20,
-            fontSize: 17,
-            fontWeight: '700',
-            color: '#8e8e8e',
-          }}>
-          ALL LABELS
-        </Text>
-        <FlatList
-          data={data}
-          renderItem={({item, index}) => {
-            return (
-              <CommonCard
-                title={item.title}
-                icon={item.icon}
-                count={item.count + '+'}
-                onClick={() => {
-                  navigation.closeDrawer();
-                  navigation.navigate("screen1")
-                }}
-              />
-            );
-          }}
-        />
       </View>
     </SafeAreaView>
-  );
-};
+  )
+}
 
-export default CustomDrawer;
+export default CustomDrawer
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+    backgroundColor: colors.bg,
+  },
+  main: {
+    paddingTop: 32,
+    paddingLeft: 24,
+  },
+  home: {
+    width: '100%',
+    marginTop: 40,
+    height: 70,
+    borderTopWidth: 0.8,
+
+    backgroundColor: colors.transparent,
+
+    borderTopColor: colors.grayDark,
+    paddingLeft: 12,
+  },
+  img: {width: 68, height: 68, borderRadius: 40 ,},
+})

@@ -3,7 +3,7 @@ const Environment = {
     //test
     
     // Backend_URL: 'http://quality.parabtechnologies.com/api/api',
-    // Backend_URL_IMAGE: 'http://quality.parabtechnologies.com/api/',
+    // Backend_URL_IMAGE: 'http://quality.parabtechnologies.com/api/', 
 
     //load balnacer
 
@@ -12,8 +12,8 @@ const Environment = {
 
     //uat
 
-    Backend_URL: 'https://qualityuat.parabtechnologies.com/api/api',
-    Backend_URL_IMAGE: 'https://qualityuat.parabtechnologies.com/api/',
+    // Backend_URL: 'https://qualityuat.parabtechnologies.com/api/api',
+    // Backend_URL_IMAGE: 'https://qualityuat.parabtechnologies.com/api/',
 
 
    // nimap stage test 
@@ -23,8 +23,8 @@ const Environment = {
 
     //live    
 
-    // Backend_URL: 'https://quality.godrejproperties.com:8092/api/api',
-    // Backend_URL_IMAGE: 'https://quality.godrejproperties.com:8092/api/',
+    Backend_URL: 'https://quality.godrejproperties.com:8092/api/api',
+    Backend_URL_IMAGE: 'https://quality.godrejproperties.com:8092/api/',
 };
 Object.freeze(Environment);
 

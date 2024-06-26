@@ -1,53 +1,77 @@
-import { StyleSheet } from "react-native";
+import {StyleSheet} from 'react-native'
 import GlobalStyle, {
   fullHeight,
   neoFontFamily,
   size,
-} from "./../../constants/GlobalStyle.js";
+} from './../../constants/GlobalStyle.js'
+import {colors, platformIos} from '../../utils/theme.js'
 
 const Styles = StyleSheet.create({
-  safeArea: {
+  root: {
     flex: 1,
+   
+    paddingTop: platformIos ? 40 : 20,
+  },
+  safeArea: {
+    
+   justifyContent:"space-between", 
+
+   height:fullHeight
+  
+  
+
   },
   background: {
     flex: 1,
-    resizeMode: "stretch",
+    resizeMode: 'stretch',
     height: fullHeight * 1.6,
   },
 
   headerContainer: {
     paddingTop: fullHeight * 0.02,
 
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   container: {
-    flex: 1,
+    // flex: 1,
     paddingHorizontal: 20,
-    justifyContent: "space-between",
+    justifyContent: 'space-between',
+    marginHorizontal: 16,
+    paddingVertical: 12,
+    borderRadius: 12,
+    
+
+    backgroundColor: colors.white,
+    shadowColor: 'black',
+    shadowOffset: {width: 0, height: 2},
+    shadowRadius: 5,
+    shadowOpacity: 0.26,
+    elevation: 8, 
   },
   headerImage: {
-    width: "60%",
-    resizeMode: "contain",
+    width: 100,
+    height: 100,
+    resizeMode: 'contain',
     backgroundColor: GlobalStyle.Colors.Transparent,
     paddingTop: fullHeight * 0.2,
+  
   },
   loginTitle: {
-    alignSelf: "center",
+    alignSelf: 'center',
     marginTop: 8,
     marginBottom: 8,
-    fontFamily: "open-sans-bold",
+    fontFamily: 'open-sans-bold',
     fontSize: 24,
   },
   loginButton: {
-    backgroundColor: GlobalStyle.Colors.white,
+    // backgroundColor: GlobalStyle.Colors.white,
     marginTop: 20,
     borderRadius: 8,
-    width: "80%",
-    alignSelf: "center",
+    width: '80%',
+    alignSelf: 'center',
     paddingVertical: 8,
-    borderWidth: 1.2,
-    borderColor: GlobalStyle.Colors.black,
+
     opacity: 4,
   },
   inputStyles: {
@@ -73,13 +97,13 @@ const Styles = StyleSheet.create({
   },
   inputStyles1: {
     container: {
-      marginBottom: 4,
-      marginTop: 8,
-      paddingTop: 4,
-      borderBottomColor: GlobalStyle.Colors.Primary,
-      borderWidth: 0,
+      // marginBottom: 4,
+      // marginTop: 8,
+      paddingTop: 0,
+      //   borderBottomColor: GlobalStyle.Colors.Primary,
+
       flex: 2,
-      backgroundColor: GlobalStyle.Colors.Transparent,
+      // backgroundColor: GlobalStyle.Colors.Transparent,
     },
     label: {
       fontSize: 16,
@@ -88,19 +112,29 @@ const Styles = StyleSheet.create({
     },
     input: {
       fontSize: 16,
-      color: GlobalStyle.Colors.white,
-      borderColor: GlobalStyle.Colors.Transparent,
+      color: colors.black,
+      height: 40,
+
       fontFamily: neoFontFamily.semibold,
+      borderBottomWidth: 1.4,
+      borderColor: GlobalStyle.Colors.Transparent,
+      backgroundColor: colors.transparent,
+      shadowColor: colors.transparent,
+      shadowOffset: {width: 0, height: 0},
+      shadowOpacity: 0.0,
+      shadowRadius: 0,
+
+      elevation: 0,
     },
   },
   passwordChangeContainer: {
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-around",
-    width: "100%",
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    width: '100%',
   },
   forgotPassword: {
-    color: GlobalStyle.Colors.white,
+    // color: GlobalStyle.Colors.white,
     margin: 4,
     marginTop: 20,
     borderBottomColor: GlobalStyle.Colors.Accent,
@@ -111,30 +145,30 @@ const Styles = StyleSheet.create({
   card: {
     borderWidth: 1,
     padding: 4,
-    width: "86%",
-    alignSelf: "center",
+    width: '86%',
+    alignSelf: 'center',
     borderRadius: 8,
     paddingLeft: 16,
     paddingVertical: 8,
     marginTop: 20,
-    flexDirection: "row",
+    flexDirection: 'row',
   },
   text: {
-    alignSelf: "center",
-    justifyContent: "flex-end",
-    alignSelf: "flex-end",
+    alignSelf: 'center',
+    justifyContent: 'flex-end',
+    alignSelf: 'flex-end',
     paddingBottom: 12,
   },
   gplLogin: {
-    flexDirection: "row",
-    borderBottomColor: GlobalStyle.Colors.white,
+    flexDirection: 'row',
+    borderBottomColor: colors.black,
     borderBottomWidth: 2,
     backgroundColor: GlobalStyle.Colors.Transparent,
-    paddingTop: 4,
+    // paddingTop: 4,
   },
   gplLogin1: {
-    flexDirection: "row",
-    borderBottomColor: GlobalStyle.Colors.white,
+    flexDirection: 'row',
+    borderBottomColor: colors.black,
     borderBottomWidth: 2,
     backgroundColor: GlobalStyle.Colors.Transparent,
   },
@@ -142,6 +176,6 @@ const Styles = StyleSheet.create({
   //   paddingTop:40
 
   // }
-});
+})
 
-export default Styles;
+export default Styles

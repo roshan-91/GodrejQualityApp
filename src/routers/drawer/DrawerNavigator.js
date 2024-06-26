@@ -1,15 +1,23 @@
-import { StyleSheet, Text, View } from 'react-native'
+import {StyleSheet, Text, View} from 'react-native'
 import React from 'react'
-import { createDrawerNavigator } from '@react-navigation/drawer'
+import {createDrawerNavigator} from '@react-navigation/drawer'
 import Main from './Main'
 import CustomDrawer from './CustomDrawer'
+import { RouteName } from '../../constants/RouteName'
+import SubMenu from '../../screens/SubMenu/SubMenu'
+import Menu from '../../screens/Menu/Menu'
 
 const Drawer = createDrawerNavigator()
 const DrawerNavigator = () => {
   return (
-    <Drawer.Navigator drawerContent={props => <CustomDrawer {...props}/>} screenOptions={{headerShown:false}}>
-        <Drawer.Screen name='main' component={Main}/>
-     
+    <Drawer.Navigator
+    screenOptions={{headerShown:false}}
+      drawerContent={props => <CustomDrawer {...props}/>}
+      >
+        <Drawer.Screen name={RouteName.Menu} component={Menu} options={{headerShown:false }} />
+       
+   
+
     </Drawer.Navigator>
   )
 }
