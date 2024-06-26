@@ -16,6 +16,10 @@ import PrimaryTimePicker from "../../../components/UI/PrimaryTimePicker";
 import PrimaryButton from "../../../components/UI/PrimaryButton";
 import * as UIHelper from "../../../utils/uiHelper.utils";
 import Checkbox from "../../../components/UI/Checkbox";
+import SafeView from "../../../components/UI/SafeView";
+import Header from "../../../components/UI/Header";
+import { colors } from "../../../utils/theme";
+
 
 const PDReviewsNew = ({ route, navigation }) => {
   const [
@@ -57,20 +61,25 @@ const PDReviewsNew = ({ route, navigation }) => {
   }
 
   return (
-    <View style={styles.root}>
+    <SafeView style={styles.root}>
+    <Header title={"PD Review New"}/>
       <ScrollView style={styles.container} nestedScrollEnabled={true}>
+        <PrimaryText paddingTop={12} size_12 paddingLeft={4}>PD Name      : <PrimaryText isSemiBold isColor={colors.pri}>{pdName}</PrimaryText></PrimaryText>
+        <PrimaryText  size_12  paddingLeft={4}>Previous QSI : <PrimaryText isSemiBold isColor={colors.pri}>{'0.00'}</PrimaryText></PrimaryText>
         <PrimaryDropdown
           label="Project"
           
           disabled={ true}
           selectedText={formValues.Project.value.Name}
+          selectedItem={UIHelper.convertToDropdownValue(formValues.Project.value)}
         />
 
-        <PrimaryDropdown
+        {/* <PrimaryDropdown
           label="PD Name"
           selectedText={pdName}
           disabled={true}
-        />
+
+        /> */}
 
         <PrimaryDropdown
           label="Was the PD on leave for entire week?"
@@ -104,17 +113,18 @@ const PDReviewsNew = ({ route, navigation }) => {
             Enter Valid Date
           </PrimaryText>
         )}
-
+ 
         <PrimaryDropdown
           label="Review Number"
           selectedText={formValues.reviewId}
           disabled={true}
+          selectedItem={UIHelper.convertToDropdownValue({Id:0 ,Name:formValues.reviewId+'' })}
         />
-          <PrimaryDropdown
+          {/* <PrimaryDropdown
               label="Previous QSI"
               selectedText={"0.000"}
               disabled={true}
-            />
+            /> */}
         {formValues.reviewId < 2 && (
           <View>
            
@@ -164,7 +174,7 @@ const PDReviewsNew = ({ route, navigation }) => {
               dateMode={"time"}
               label={"From"}
               timePicked={formValues?.StartTime?.time}
-              invalid={!formValues?.StartTime?.isValid}
+              invalid={!formValues?.StartTime?.isValid} 
             />
 
             <PrimaryTimePicker
@@ -272,7 +282,7 @@ const PDReviewsNew = ({ route, navigation }) => {
           onPress={onUploadPress}
         />
       </ScrollView>
-    </View>
+    </SafeView>
   );
 };
 
@@ -287,9 +297,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   button: {
-    backgroundColor: GlobalStyle.Colors.Accent,
+
     marginTop: 10,
-    borderRadius: 3,
+    borderRadius: 4,
     width: "45%",
     alignSelf: "center",
   },

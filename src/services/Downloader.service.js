@@ -460,6 +460,7 @@ export async function DownloadSnaggingData() {
     /* DOWNLOAD Fresh Snagging Details For Contractor */
     let snaggingRequestResult =
       await SnaggingDownloader.downloadSnaggingDetailsForContractor();
+
     if (snaggingRequestResult.success === false) {
       Alert.alert(
         "Snagging Download Failed",
@@ -1017,7 +1018,7 @@ export async function DownloadPMCheckFailedData() {
 
       console.log(
         "PMCheck_Failed Saved For Contractor (Fresh Entry) ",
-        singleData
+        singleData.OnlineId
       );
 
       await SqliteHelper.saveOnlinePmcheckFailedDataForContractor(singleData)

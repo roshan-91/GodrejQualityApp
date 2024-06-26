@@ -101,6 +101,8 @@ export const downloadHistoricalSnagData = async (activityId) => {
 };
 
 export const downloadSnaggingDetailsForContractor = async () => {
+    console.log('ldskjfl;jk')
+
     const sessionData = await GetData('session');
     return AxiosRequest({
         url: '/Snag/List',
@@ -108,7 +110,7 @@ export const downloadSnaggingDetailsForContractor = async () => {
         headers: { 'Content-Type': 'application/json' },
         data: {
             pageNumber: 0,
-            pageSize: 3000,
+            pageSize: 500,
             type: 1,
             userId: sessionData.UserId,
         },
@@ -119,6 +121,7 @@ export const downloadSnaggingDetailsForContractor = async () => {
                 errorMessage: '',
                 snaggingData: {},
             };
+
 
             if (response.status !== 200) {
                 //Alert.alert('Error', 'Something Went Wrong At Server Side.');
@@ -133,6 +136,7 @@ export const downloadSnaggingDetailsForContractor = async () => {
             }
 
             returnData.snaggingData = response.data.data;
+      
 
             return returnData;
         })
@@ -153,7 +157,7 @@ export const downloadSnaggingDetailsForPMC = async () => {
         headers: { 'Content-Type': 'application/json' },
         data: {
             pageNumber: 0,
-            pageSize: 3000,
+            pageSize: 500,
             type: 2,
             userId: sessionData.UserId,
         },
@@ -197,7 +201,7 @@ export const downloadRejectedSnaggingForContractor = async () => {
         headers: { 'Content-Type': 'application/json' },
         data: {
             pageNumber: 0,
-            pageSize: 3000,
+            pageSize: 500,
             type: 3,
             userId: sessionData.UserId,
         },
@@ -208,6 +212,8 @@ export const downloadRejectedSnaggingForContractor = async () => {
                 errorMessage: '',
                 snaggingData: {},
             };
+
+
 
             if (response.status !== 200) {
                 //Alert.alert('Error', 'Something Went Wrong At Server Side.');

@@ -41,7 +41,7 @@ export default function PDReviewProjectList_Item({
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: "white",
+
     borderColor: "#2e3131",
     borderWidth: 1,
     borderRadius: 8,
@@ -92,12 +92,11 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   button: {
-    backgroundColor: GlobalStyle.Colors.Accent,
+
     borderRadius: 8,
     width: "48%",
     alignSelf: "center",
-    borderColor: GlobalStyle.Colors.Accent,
-    borderWidth: 1.2,
+  
     paddingVertical: 8,
     marginVertical: 8,
   },

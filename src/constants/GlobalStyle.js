@@ -40,7 +40,7 @@ export const fullHeight = Dimensions.get('window').height
 export const neoFontFamily = {
     regular :'OpenSans-Regular',
 
-    semibold:'OpenSans-Semibold',
+    semibold:'OpenSans-SemiBold',
     bold : 'OpenSans-Bold'
 }
 export const size = {

@@ -6,6 +6,8 @@ import PrimaryButton from '../../../components/UI/PrimaryButton';
 import PrimaryInput from '../../../components/UI/PrimaryInput';
 import usePMCheckFailedNew from './usePMCheckFailedNew';
 import PrimaryDropdown from '../../../components/UI/PrimaryDropdown';
+import Header from '../../../components/UI/Header';
+import SafeView from '../../../components/UI/SafeView';
 
 export default function PMCheckFailedNew({ route, navigation }) {
     const [
@@ -45,7 +47,8 @@ export default function PMCheckFailedNew({ route, navigation }) {
     }
 
     return (
-        <View style={styles.root}>
+        <SafeView style={styles.root}>
+            <Header title={'Q hour Failed Details'}/>
             <ScrollView style={styles.container}>
                 <PrimaryDropdown
                     label="Project"
@@ -177,7 +180,7 @@ export default function PMCheckFailedNew({ route, navigation }) {
                     onPress={onNextPress}
                 />
             </ScrollView>
-        </View>
+        </SafeView>
     );
 }
 
@@ -190,7 +193,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 20,
     },
     button: {
-        backgroundColor: GlobalStyle.Colors.Accent,
+    
         marginTop: 10,
         borderRadius: 3,
         width: '50%',

@@ -36,7 +36,7 @@ const PrimaryText = ({
     ? GlobalStyle.Colors.white
     : isDanger
     ? GlobalStyle.Colors.Error
-    : colors.priText;
+    : colors.black;
 
   let fontFamilys = isRegular
     ? neoFontFamily.regular

@@ -6,6 +6,8 @@ import PrimaryInput from '../../../../components/UI/PrimaryInput';
 import PrimaryButton from '../../../../components/UI/PrimaryButton';
 import CameraModel from '../../../../components/UI/CameraModel';
 import Enums from '../../../../constants/Enums';
+import SafeView from '../../../../components/UI/SafeView';
+import Header from '../../../../components/UI/Header';
 
 export default function SnaggingRemarks({ route, navigation }) {
     const [
@@ -88,7 +90,8 @@ export default function SnaggingRemarks({ route, navigation }) {
     }
 
     return (
-        <View style={styles.root}>
+        <SafeView style={styles.root}>
+            <Header title={"Snagging Details"}/>
             <ScrollView style={styles.container}>
                 <PrimaryInput
                     label="Rectifications Comments"
@@ -161,7 +164,7 @@ export default function SnaggingRemarks({ route, navigation }) {
 
                 {buttonGroup}
             </ScrollView>
-        </View>
+        </SafeView>
     );
 }
 
@@ -172,6 +175,7 @@ const styles = StyleSheet.create({
     },
     container: {
         paddingHorizontal: 20,
+        paddingTop:12
     },
     inputStyles: {
         container: {
@@ -185,14 +189,13 @@ const styles = StyleSheet.create({
         },
     },
     button: {
-        backgroundColor: GlobalStyle.Colors.Accent,
+      
         marginTop: 10,
         marginBottom: 20,
-        borderRadius: 3,
+        borderRadius: 4,
         width: '48%',
         alignSelf: 'center',
-        borderColor: GlobalStyle.Colors.Accent,
-        borderWidth: 2,
+  
     },
     buttonSecondary: {
         backgroundColor: 'transparent',

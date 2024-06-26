@@ -38,10 +38,8 @@ export default function PDPendingProject_Item({ itemData, handleAddPending }) {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: "white",
-    borderColor: "#2e3131",
-    borderWidth: 1,
-    borderRadius: 8,
+
+   
   },
   header: {
     backgroundColor: "#2e3131",

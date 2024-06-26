@@ -2,8 +2,11 @@ import {PermissionsAndroid, Alert} from 'react-native'
 import {handleError} from './flashMsg'
 
 export const requestCameraPermission = async () => {
+  if (Platform.OS !== 'android') {
+    return true // iOS does not need this permission request, assume permission is granted
+  }
   try {
-    let granted = await PermissionsAndroid.request(
+    let granted = await PermissionsAndroid.request( 
       PermissionsAndroid.PERMISSIONS.CAMERA,
       {
         title: 'Godrej Quality App Camera Permission',
@@ -110,6 +113,9 @@ export const requestLocationPermission = async () => {
 
 
 export const requestStoragePermission = async () => {
+  if (Platform.OS !== 'android') {
+    return true // iOS does not need this permission request, assume permission is granted
+  }
   try {
     const granted = await PermissionsAndroid.request(
       PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,

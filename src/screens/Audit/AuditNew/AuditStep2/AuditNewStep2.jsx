@@ -1,16 +1,19 @@
 import { StyleSheet, Text, View, ScrollView, SectionList, TouchableHighlight, ActivityIndicator } from 'react-native';
-import GlobalStyle from '../../../../constants/GlobalStyle';
+import GlobalStyle, { neoFontFamily, size } from '../../../../constants/GlobalStyle';
 import PrimaryButton from '../../../../components/UI/PrimaryButton';
 import useAuditNewStep2 from './useAuditNewStep2';
 import Enums from '../../../../constants/Enums';
 import Audit_Activity_Item from './../../../../components/Audit_Activity_Item/Audit_Activity_Item';
+import { colors } from '../../../../utils/theme';
+import Header from '../../../../components/UI/Header';
+import SafeView from '../../../../components/UI/SafeView';
 
 export default function AuditNewStep2({ route, navigation }) {
     const [
         formValues,
         checkListDisplayData, 
         isDataLoading,
-        error,
+        error, 
         freezeControls,
         type,
         updateCheckListData,
@@ -88,85 +91,84 @@ export default function AuditNewStep2({ route, navigation }) {
   
 
     return (
-        <View style={styles.root}>
-            <PrimaryButton
-                title="Refresh Historical Data"
-                buttonStyles={{ ...styles.button, width: '90%', marginTop: 10 }}
-                textStyles={styles.buttonText}
-                onPress={onDownloadHistoricalDataPress}
-            />
+        <SafeView style={styles.root}>
+              <Header
+        title={'Audit Details'}
+       historyBtn={true}
+        onTapHistory={onDownloadHistoricalDataPress}
+      />
+            
             <SectionList
                 sections={checkListDisplayData}
                 keyExtractor={(item, index) =>  index}
                 renderItem={({ item  , index}) => (
                     <Audit_Activity_Item
                         type={type}
-                        freezeControls={freezeControls}
+                         freezeControls={freezeControls}
                         checkListData={item}
                         historicData={historicData}
                         onDataChange={updateCheckListData}
                     />
-                    
+                     
                 )}
                 renderSectionHeader={({ section: { title } }) => <Text style={styles.title}>{title}</Text>}
             />
             <View style={styles.buttonContainer}>{buttonGroup}</View>
-        </View>
+        </SafeView>
     );
 }
 
 const styles = StyleSheet.create({
     root: {
-        backgroundColor: 'white',
-        padding: 0,
-        flex: 1,
+      flex: 1,
     },
+    sectionList: {},
     title: {
-        backgroundColor: GlobalStyle.Colors.Primary,
-        color: GlobalStyle.Colors.Secondary,
-        padding: 10,
-        fontFamily: 'open-sans',
-        fontSize: 18,
-        textAlign: 'center',
-        borderRadius: 5,
-        margin: 10,
+      backgroundColor: colors.blue_grey_300,
+      color: GlobalStyle.Colors.Secondary,
+      padding: 10,
+      fontFamily: neoFontFamily.semibold,
+      fontSize: size.size_16,
+      textAlign: 'center',
+      borderRadius: 4,
+      margin: 10,
     },
     activityContainer: {},
     buttonContainer: {
-        flexDirection: 'row',
-        justifyContent: 'space-evenly',
-        padding: 20,
+      flexDirection: 'row',
+      justifyContent: 'space-evenly',
+      padding: 12,
     },
     button: {
-        backgroundColor: GlobalStyle.Colors.Accent,
-        borderRadius: 3,
-        width: '45%',
-        alignSelf: 'center',
-        borderColor: GlobalStyle.Colors.Accent,
-        borderWidth: 2,
+      // backgroundColor: GlobalStyle.Colors.Accent,
+      borderRadius: 4,
+      width: '45%',
+      alignSelf: 'center',
+      borderColor: colors.btn,
+      borderWidth: 2,
     },
     buttonSecondary: {
-        backgroundColor: 'transparent',
+      backgroundColor: 'transparent',
     },
     buttonReject: {
-        backgroundColor: 'transparent',
-        borderColor: GlobalStyle.Colors.Error,
+      backgroundColor: 'transparent',
+      borderColor: GlobalStyle.Colors.Error,
     },
     buttonText: {
-        color: GlobalStyle.Colors.Secondary,
-        fontFamily: 'open-sans',
-        fontSize: 20,
+      color: GlobalStyle.Colors.Secondary,
+      fontFamily: 'open-sans',
+      fontSize: size.size_14,
     },
     loader: {
-        flex: 1,
-        alignContent: 'center',
-        justifyContent: 'center',
+      flex: 1,
+      alignContent: 'center',
+      justifyContent: 'center',
     },
     loaderText: {
-        alignContent: 'center',
-        textAlign: 'center',
-        fontFamily: 'open-sans',
-        fontSize: 20,
-        marginTop: 20,
+      alignContent: 'center',
+      textAlign: 'center',
+      fontFamily: 'open-sans',
+      fontSize: 20,
+      marginTop: 20,
     },
-});
+  });

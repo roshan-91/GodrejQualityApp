@@ -37,6 +37,7 @@ export default function usePDReviewNew(route, navigation) {
     status = routeParams.status;
   }
 
+
   const [formValues, setFormValues] = useState({
     reviewId: defaultValues?.reviewId,
     pdId: defaultValues?.pdId,
@@ -107,6 +108,7 @@ export default function usePDReviewNew(route, navigation) {
       Comments: false,
     },
   });
+
 
   useEffect(() => {
     if (formValues.PDLeave.value.Name === "Yes") {
@@ -179,7 +181,7 @@ export default function usePDReviewNew(route, navigation) {
     }
   }, [formValues.PDLeave]);
  
-  console.log('enteruuuu', formValues.EntryDate)
+ 
 
   const onItemSelected = async (inputIdentifier, enteredValue) => {
     setFormValues((curInputs) => {
@@ -421,7 +423,7 @@ export default function usePDReviewNew(route, navigation) {
   };
 
   const handleNames = (item) => {
-    console.log("items", item);
+
   };
 
   const getInitialComboSuggestions = async () => {

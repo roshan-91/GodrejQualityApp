@@ -7,6 +7,7 @@ import PrimaryButton from '../../../components/UI/PrimaryButton';
 import PrimaryInput from './../../../components/UI/PrimaryInput';
 import useWIRNew from './useWIRNew';
 import Header from '../../../components/UI/Header';
+import SafeView from '../../../components/UI/SafeView';
 
 export default function WIRNew({ route, navigation }) {
     const [
@@ -48,8 +49,8 @@ export default function WIRNew({ route, navigation }) {
     }
 
     return (
-        <View style={styles.root}>
-            <Header title={'WIR '}/>
+        <SafeView style={styles.root}>
+            <Header title={'WIR'}/>
             <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
                 <PrimaryDropdown
                     label="Project"
@@ -176,7 +177,7 @@ export default function WIRNew({ route, navigation }) {
                     onPress={onNextPress}
                 />
             </ScrollView>
-        </View>
+        </SafeView>
     );
 }
 
@@ -188,13 +189,13 @@ const styles = StyleSheet.create({
     },
     container: {
         paddingHorizontal: 20,
-        paddingTop:16
+        paddingVertical:16
     },
     button: {
-        backgroundColor: GlobalStyle.Colors.Accent,
+  
         marginTop: 15,
         borderRadius: 3,
-        width: '50%',
+        width: '80%',
         alignSelf: 'center',
         marginBottom:40
     },

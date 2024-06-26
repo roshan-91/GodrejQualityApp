@@ -6,6 +6,10 @@ import * as UIHelper from "../../../utils/uiHelper.utils";
 import PrimaryButton from "../../../components/UI/PrimaryButton";
 import GlobalStyle from "../../../constants/GlobalStyle";
 import PrimaryInput from "../../../components/UI/PrimaryInput";
+import SafeView from "../../../components/UI/SafeView";
+import Header from "../../../components/UI/Header";
+import YesNoModal from "../../../components/UI/YesNoModal";
+import { RouteName } from "../../../constants/RouteName";
 
 const GeoFenceNew = ({ route, navigation }) => {
   const [
@@ -20,11 +24,12 @@ const GeoFenceNew = ({ route, navigation }) => {
     onTextChanged,
 
     handleGetCoOrdinates,
-    handleSave
+    handleSave , modalOpen , setModalOpen , handleOpenSetting
   ] = useGeoFenceNew(route, navigation);
 
   return (
-    <View style={styles.root}>
+    <SafeView style={styles.root}>
+      <Header title={"Geo Fence"}/>
       <ScrollView style={styles.container}>
         <PrimaryDropdown
           label="Project"
@@ -127,7 +132,14 @@ const GeoFenceNew = ({ route, navigation }) => {
           
         )}
       </ScrollView>
-    </View>
+      <YesNoModal
+        onYesPress={handleOpenSetting}
+        isVisible={modalOpen}
+        closeModal={() => navigation.navigate(RouteName.Menu)}
+        image={require('../../../assets/images/yes.png')}
+        message={'Please turn on Location'}
+      />
+    </SafeView>
   );
 };
 
@@ -142,8 +154,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   button: {
-    backgroundColor: GlobalStyle.Colors.Accent,
-    marginTop: 8,
+
+    marginTop: 12,
     marginBottom: 8,
     borderRadius: 8,
     width: "45%",
@@ -152,6 +164,12 @@ const styles = StyleSheet.create({
   inputStyles: {
     container: {
       marginTop: 4,
+      
+      
     },
+    label:{
+      marginTop:8,
+      paddingBottom:4
+    }
   },
 });

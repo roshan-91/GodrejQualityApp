@@ -11,8 +11,7 @@ export default useViewSop = (navigation , route) => {
   const [stageComboData, setStageComboData] = useState([])
   const [subStageComboData, setSubStageComboData] = useState([])
   const [categoryComboData, setCategoryComboData] = useState([])
-  const [locationData, setLocationData] = useState('')
-  const [videoData, setVideoData] = useState([])
+
 
   let defaultValues
   const [formValues, setFormValues] = useState({
@@ -173,16 +172,12 @@ export default useViewSop = (navigation , route) => {
   }, [])
 
   return [
-    isDataLoading,
-    error,
     stageComboData,
     subStageComboData,
     categoryComboData,
-    locationData,
     formValues,
     onItemSelected,
     handleSave,
-    videoData,
 
   ]
 }

@@ -11,6 +11,9 @@ import PrimaryText from "../../../components/UI/PrimaryText";
 import PrimaryButton from "../../../components/UI/PrimaryButton";
 import GlobalStyle, { neoFontFamily, size } from "../../../constants/GlobalStyle";
 import Geo_Fens_Item from "../../../components/GeoFensList_item/Geo_Fens_Item";
+import SafeView from "../../../components/UI/SafeView";
+import Header from "../../../components/UI/Header";
+import Loader from "../../../components/UI/Loader";
 
 const GeoFenceList = ({ route, navigation }) => {
   const [geoFenceList, isDataLoading, error, handleDelete , handleEdit , handleRefresh] = useGeoFenceList(
@@ -27,6 +30,8 @@ const GeoFenceList = ({ route, navigation }) => {
       </View>
     );
   }
+
+  
   let mainContent = (
     <View style={{ marginTop: 20 }}>
       <FlatList
@@ -47,37 +52,15 @@ const GeoFenceList = ({ route, navigation }) => {
   );
 
   return (
-    <View style={styles.root}>
-      <View style={styles.buttonContainer}>
-        <PrimaryButton
-          textStyles={{
-            fontSize: size.md,
-            fontFamily: neoFontFamily.semibold,
-            color: "#333",
-          }}
-          title="Refresh"
-          buttonStyles={{ ...styles.cameraButton }}
-          onPress={() => handleRefresh()}
-        />
-      </View>
+    <SafeView style={styles.root}>
+      <Header title={'Geo Fence Draft'} refreshBtn={true} onTapFilter={() => handleRefresh()} onTapRefresh={handleRefresh}/>
+     
 
-      {isDataLoading ? (
-        <View style={styles.loader}>
-          <ActivityIndicator size={40} color={GlobalStyle.Colors.Accent} />
-          <PrimaryText isCenter paddingTop={20} isBold>
-            Loading Data...
-          </PrimaryText>
-        </View>
-      ) : geoFenceList?.length === 0 ? (
-        <View style={styles.loader}>
-          <PrimaryText isSemiBold isCenter>
-            {"No Data Found."}
-          </PrimaryText>
-        </View>
-      ) : (
+    
         <View style={styles.container}>{mainContent}</View>
-      )}
-    </View>
+        <Loader loading={isDataLoading}/>
+   
+    </SafeView>
   );
 };
 
@@ -90,7 +73,7 @@ const styles = StyleSheet.create({
   container: {
     paddingBottom: 20,
     marginBottom: 80,
-    marginTop: 20,
+    marginTop: 12,
   },
   list: {
     paddingHorizontal: 20,

@@ -15,6 +15,10 @@ import PrimaryButton from "./../../../components/UI/PrimaryButton";
 import FilterModel from "./../../../components/UI/FilterModel";
 import { useEffect, useState } from "react";
 import PrimaryText from "../../../components/UI/PrimaryText";
+import Header from "../../../components/UI/Header";
+import SafeView from "../../../components/UI/SafeView";
+import Loader from "../../../components/UI/Loader";
+import { colors } from "../../../utils/theme";
 
 export default function AuditList({ route, navigation }) {
   const [
@@ -78,48 +82,21 @@ export default function AuditList({ route, navigation }) {
     </>
   );
 
-  if (auditDataList.length === 0) {
+  if (auditDataList.length === 0 && isDataLoading==false) {
     mainContent = (
       <View style={styles.loader}>
-        <Text style={styles.loaderText}>No Details Available.</Text>
+        <PrimaryText style={styles.loaderText}>No Details Available.</PrimaryText>
       </View>
     );
   }
 
 
   return (
-    <View style={styles.root}>
-     <View
-        style={styles.buttonContainer}
-      >
-        <PrimaryButton
-          buttonStyles={{
-            ...styles.cameraButton,
-            marginRight: 8,
-
-            backgroundColor: filterParams
-              ? GlobalStyle.Colors.Error
-              : GlobalStyle.Colors.Success,
-          }}
-          textStyles={{
-            fontSize: size.md,
-            fontFamily: neoFontFamily.semibold,
-            color: "#333",
-          }}
-          title="Filter"
-          onPress={() => setIsModelOpen(true)}
-        />
-        <PrimaryButton
-          textStyles={{
-            fontSize: size.md,
-            fontFamily: neoFontFamily.semibold,
-            color: "#333",
-          }}
-          title="Refresh"
-          buttonStyles={{ ...styles.cameraButton }}
-          onPress={handleRefresh}
-        />
-      </View>
+    <SafeView style={styles.root}>
+      <Header title={'Audit List'}  refreshBtn={true}
+        onTapRefresh={handleRefresh}
+        onTapFilter={() => setIsModelOpen(true)}/>
+    
       <FilterModel
         isVisible={isModelOpen}
         onClosePressed={() => {
@@ -130,16 +107,10 @@ export default function AuditList({ route, navigation }) {
         afterSelectData={filterData}
         closeModal={closeModal}
       />
-      {isDataLoading ? (
-        <View style={styles.loader}>
-          <ActivityIndicator size={40} color={GlobalStyle.Colors.Accent} />
-          <PrimaryText isCenter paddingTop={20} isBold>Loading Data...</PrimaryText>
-          
-        </View>
-      ) : (
+     
         <View style={styles.container}>{mainContent}</View>
-      )}
-    </View>
+        <Loader loading={isDataLoading} />
+    </SafeView>
   );
 }
 
@@ -178,6 +149,7 @@ const styles = StyleSheet.create({
     fontFamily: "open-sans",
     fontSize: 20,
     marginTop: 20,
+    color:colors.black
   },
   cameraButton: {
     backgroundColor: GlobalStyle.Colors.Success,

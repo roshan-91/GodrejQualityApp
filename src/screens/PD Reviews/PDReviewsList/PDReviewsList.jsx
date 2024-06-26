@@ -16,6 +16,9 @@ import PrimaryText from "../../../components/UI/PrimaryText";
 import PDReview_Item from "../../../components/PDReview/PDReview_Item";
 import PDReviewHistoryItem from "../../../components/PDReview/PDReviewHistory_item";
 import PDPendingProject_Item from "../../../components/PDReview/PDPendingProject_Item";
+import SafeView from "../../../components/UI/SafeView";
+import Header from "../../../components/UI/Header";
+import Loader from "../../../components/UI/Loader";
 
 const PDReviewsList = ({ route, navigation }) => {
   const [
@@ -102,6 +105,7 @@ const PDReviewsList = ({ route, navigation }) => {
       <View style={{ marginTop: 20 }}>
         <FlatList
           style={styles.list}
+          showsVerticalScrollIndicator={false}
           data={pdReviewListData}
           keyExtractor={(item ,index) => index}
           renderItem={({ item, index }) => {
@@ -123,28 +127,11 @@ const PDReviewsList = ({ route, navigation }) => {
   }
 
   return (
-    <View style={styles.root}>
-      <View style={styles.buttonContainer}>
-        <PrimaryButton
-          textStyles={{
-            fontSize: size.md,
-            fontFamily: neoFontFamily.semibold,
-            color: "#333",
-          }}
-          title="Refresh"
-          buttonStyles={{ ...styles.cameraButton }}
-          onPress={() => handleRefresh()}
-        />
-      </View>
+    <SafeView style={styles.root}>
+      <Header title={'Review List'} refreshBtn={true} onTapRefresh={() => handleRefresh()}/>
+      
 
-      {isDataLoading ? (
-        <View style={styles.loader}>
-          <ActivityIndicator size={40} color={GlobalStyle.Colors.Accent} />
-          <PrimaryText isCenter paddingTop={20} isBold>
-            Loading Data...
-          </PrimaryText>
-        </View>
-      ) : pdReviewListData?.length === 0 ? (
+      { pdReviewListData?.length === 0 ? (
         <View style={styles.loader}>
           <PrimaryText isSemiBold isCenter>
             {noDataFoundMessage}
@@ -153,7 +140,8 @@ const PDReviewsList = ({ route, navigation }) => {
       ) : (
         <View style={styles.container}>{mainContent}</View>
       )}
-    </View>
+      <Loader loading={isDataLoading}/>
+    </SafeView>
   );
 };
 

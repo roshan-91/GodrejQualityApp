@@ -10,6 +10,8 @@ import {
 import usePDReviewsNewStep2 from './usePDReviewsNewStep2'
 import PDReviewHistorySubItem from '../../../../components/PDReview/PDReviewHistory_subItem';
 import GlobalStyle from '../../../../constants/GlobalStyle';
+import SafeView from "../../../../components/UI/SafeView";
+import Header from "../../../../components/UI/Header";
 
 const PDReviewsNewStep2 = ({ route, navigation }) => {
   const [isDataLoading, error , displayData] = usePDReviewsNewStep2(route, navigation)
@@ -34,7 +36,8 @@ const PDReviewsNewStep2 = ({ route, navigation }) => {
     );
   }
   return (
-    <View style={styles.root}>
+    <SafeView style={styles.root}>
+      <Header title={"PD Review New"}/>
     <View>
       <FlatList
         style={styles.list}
@@ -51,7 +54,7 @@ const PDReviewsNewStep2 = ({ route, navigation }) => {
         }}
       />
     </View>
-  </View>
+  </SafeView>
   )
 }
 

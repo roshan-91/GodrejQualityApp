@@ -8,6 +8,9 @@ import CameraModel from '../../../../components/UI/CameraModel';
 import Enums from '../../../../constants/Enums';
 import MultipleImageModel from './../../../../components/UI/MultipleImageModel';
 import NCHistoryModel from './../../../../components/NCHistory/NCHistoryModel';
+import SafeView from '../../../../components/UI/SafeView';
+import Header from '../../../../components/UI/Header';
+import YesNoModal from '../../../../components/UI/YesNoModal';
 
 export default function NCRemarks({ route, navigation }) {
     const [
@@ -31,6 +34,7 @@ export default function NCRemarks({ route, navigation }) {
         ncData,
         onHistoryPress,
         historicalData,
+        yesNoModal , setYesNoModal , noModal , setNoModal , setIsDataLoading
     ] = useNCRemarks(route, navigation);
 
     let uploadButtonText = '';
@@ -108,13 +112,13 @@ export default function NCRemarks({ route, navigation }) {
                                 title="Reject"
                                 buttonStyles={styles.buttonDelete}
                                 textStyles={styles.buttonTextDelete}
-                                onPress={onApproveRejectPress.bind(this, 'REJECT')}
+                                onPress={() => setNoModal(true)}
                             />
                             <PrimaryButton
                                 title="Approve"
                                 buttonStyles={styles.button}
                                 textStyles={styles.buttonText}
-                                onPress={onApproveRejectPress.bind(this, 'APPROVE')}
+                                onPress={()=>setYesNoModal(true)}
                             />
                         </View>
                     </>
@@ -124,7 +128,8 @@ export default function NCRemarks({ route, navigation }) {
     }
 
     return (
-        <View style={styles.root}>
+        <SafeView style={styles.root}>
+            <Header title={'NC Details'}/>
             <ScrollView style={styles.container}>
                 <PrimaryInput
                     label="Root Cause"
@@ -225,7 +230,21 @@ export default function NCRemarks({ route, navigation }) {
 
                 {buttonGroup}
             </ScrollView>
-        </View>
+            <YesNoModal
+        onYesPress={onApproveRejectPress.bind(this, 'REJECT')}
+        isVisible={noModal}
+        closeModal={() => setNoModal(false)}
+        image={require('../../../../assets/images/no.png')}
+        message={'Are you sure you want to Reject this Data?'}
+      />
+      <YesNoModal
+        onYesPress={onApproveRejectPress.bind(this, 'APPROVE')}
+        isVisible={yesNoModal}
+        closeModal={() => setYesNoModal(false)}
+        image={require('../../../../assets/images/yes.png')}
+        message={'Are you sure you want to Approve this Data?'}
+      />
+        </SafeView>
     );
 }
 
@@ -233,9 +252,11 @@ const styles = StyleSheet.create({
     root: {
         flex: 1,
         paddingVertical: 20,
+      
     },
     container: {
         paddingHorizontal: 20,
+        paddingTop:16
     },
     inputStyles: {
         container: {
@@ -249,14 +270,13 @@ const styles = StyleSheet.create({
         },
     },
     button: {
-        backgroundColor: GlobalStyle.Colors.Accent,
+        // backgroundColor: GlobalStyle.Colors.Accent,
         marginTop: 10,
         marginBottom: 20,
         borderRadius: 3,
         width: '48%',
         alignSelf: 'center',
-        borderColor: GlobalStyle.Colors.Accent,
-        borderWidth: 2,
+     
     },
     buttonSecondary: {
         backgroundColor: 'transparent',
@@ -267,9 +287,9 @@ const styles = StyleSheet.create({
         fontSize: 20,
     },
     buttonCamera: {
-        backgroundColor: GlobalStyle.Colors.Accent,
-        marginTop: 5,
-        borderRadius: 3,
+     
+        marginTop: 6,
+        borderRadius: 4,
         width: '30%',
         alignSelf: 'flex-start',
     },

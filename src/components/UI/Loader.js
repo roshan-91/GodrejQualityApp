@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { sizes, colors, customFont } from '../../utils/theme';
 
-const Loader = props => {
+const Loader = props => { 
     const {
         loading,
         loadingText,
@@ -18,29 +18,8 @@ const Loader = props => {
         ...attributes
     } = props;
 
-    useEffect(() => {
-        const backAction = () => {
-            if (loading) {
-                Alert.alert('Hold on!', 'Are you sure you want to close the loader?', [
-                    {
-                        text: 'Cancel',
-                        onPress: () => null,
-                        style: 'cancel',
-                    },
-                    { text: 'YES', onPress: () => onClose() },
-                ]);
-                return true;
-            }
-            return false;
-        };
 
-        const backHandler = BackHandler.addEventListener(
-            'hardwareBackPress',
-            backAction
-        );
-
-        return () => backHandler.remove();
-    }, [loading]);
+  
 
     return (
         <Modal
@@ -52,7 +31,7 @@ const Loader = props => {
             <View style={{ flex: 1, backgroundColor: '#00000040', alignItems: 'center', justifyContent: 'center' }}>
                 <View style={styles.container}>
                     <ActivityIndicator size="large" color={colors.pri} />
-                    <Text style={styles.loadingTitle}>{loadingText}</Text>
+                   {loadingText &&  <Text style={styles.loadingTitle}>{loadingText}</Text>}
                 </View>
             </View>
         </Modal>

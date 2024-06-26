@@ -1,9 +1,12 @@
 import { StyleSheet, Text, View, ScrollView, SectionList, TouchableHighlight, ActivityIndicator } from 'react-native';
-import GlobalStyle from '../../../../constants/GlobalStyle';
+import GlobalStyle, { size } from '../../../../constants/GlobalStyle';
 import PrimaryButton from '../../../../components/UI/PrimaryButton';
 import useSnaggingNewStep2 from './useSnaggingNewStep2';
 import Enums from '../../../../constants/Enums';
 import Audit_Activity_Item from './../../../../components/Audit_Activity_Item/Audit_Activity_Item';
+import SafeView from '../../../../components/UI/SafeView';
+import Header from '../../../../components/UI/Header';
+import Loader from '../../../../components/UI/Loader';
 
 export default function SnaggingNewStep2({ route, navigation }) {
     const [
@@ -21,16 +24,7 @@ export default function SnaggingNewStep2({ route, navigation }) {
         sessionData,
     ] = useSnaggingNewStep2(route, navigation);
 
-    if (isDataLoading) {
-        if (isDataLoading) {
-            return (
-                <View style={styles.loader}>
-                    <ActivityIndicator size={80} color={GlobalStyle.Colors.Accent} />
-                    <Text style={styles.loaderText}>Loading Data...</Text>
-                </View>
-            );
-        }
-    }
+   
 
     if (error) {
         return (
@@ -87,13 +81,9 @@ export default function SnaggingNewStep2({ route, navigation }) {
     }
 
     return (
-        <View style={styles.root}>
-            <PrimaryButton
-                title="Refresh Historical Data"
-                buttonStyles={{ ...styles.button, width: '90%', marginTop: 10 }}
-                textStyles={styles.buttonText}
-                onPress={onDownloadHistoricalDataPress}
-            />
+        <SafeView style={styles.root}>
+            <Header title={"Snag Details"} historyBtn={true} onTapHistory={onDownloadHistoricalDataPress}/>
+           
             <SectionList
                 sections={checkListDisplayData}
                 keyExtractor={(item, index) => item.ItemId + index}
@@ -111,7 +101,8 @@ export default function SnaggingNewStep2({ route, navigation }) {
                 renderSectionHeader={({ section: { title } }) => <Text style={styles.title}>{title}</Text>}
             />
             <View style={styles.buttonContainer}>{buttonGroup}</View>
-        </View>
+            <Loader loading={isDataLoading}/>
+        </SafeView>
     );
 }
 
@@ -138,12 +129,11 @@ const styles = StyleSheet.create({
         padding: 20,
     },
     button: {
-        backgroundColor: GlobalStyle.Colors.Accent,
-        borderRadius: 3,
+ 
+        borderRadius: 4,
         width: '45%',
         alignSelf: 'center',
-        borderColor: GlobalStyle.Colors.Accent,
-        borderWidth: 2,
+       
     },
     buttonSecondary: {
         backgroundColor: 'transparent',
@@ -155,7 +145,7 @@ const styles = StyleSheet.create({
     buttonText: {
         color: GlobalStyle.Colors.Secondary,
         fontFamily: 'open-sans',
-        fontSize: 20,
+        fontSize: size.size_14,
     },
     loader: {
         flex: 1,

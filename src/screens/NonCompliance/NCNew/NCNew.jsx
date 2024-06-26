@@ -65,6 +65,7 @@ export default function NCNew({ route, navigation }) {
 
   return (
     <SafeView style={styles.root}>
+      <Header title={"NC New"} />
    
       <ScrollView style={styles.container}>
         <PrimaryDropdown
@@ -231,7 +232,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   button1: {
-    backgroundColor: GlobalStyle.Colors.Accent,
+
     marginTop: 16,
     borderRadius: 3,
     width: "50%",

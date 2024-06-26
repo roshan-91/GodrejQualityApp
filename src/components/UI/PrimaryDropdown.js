@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
     borderBottomColor: "#C5C5C5",
     justifyContent: "center",
     alignContent: "center",
-    paddingTop:platformIos && 8
+    paddingTop:platformIos && 12
   },
   dropdown_RowTextStyle: {
     color: GlobalStyle.Colors.Primary,

@@ -6,10 +6,13 @@ import * as SqliteHelper from "./../../../../utils/sqlite.utils";
 import * as SuggestionService from "./../../../../services/Suggestion.service";
 import Enums from "./../../../../constants/Enums";
 import * as WirDownloader from "./../../../../services/WirDownload.service";
+import { I } from "@reduxjs/toolkit";
 
 export default function useWIRNewStep2(route, navigation) {
   const [isDataLoading, setIsDataLoading] = useState(false);
   const [error, setError] = useState("");
+  const [yesNoModal , setYesNoModal] = useState(false)
+  const [noModal , setNoModal]= useState(false)
 
   //  To Store All The Combo Suggestion Data
   const [checkListDisplayData, setCheckListDisplayData] = useState([]);
@@ -19,6 +22,7 @@ export default function useWIRNewStep2(route, navigation) {
   const [historicData, setHistoricData] = useState([]);
 
   const { formDataStep1, type } = route.params;
+
 
 
   let freezeControls = true;
@@ -240,6 +244,7 @@ export default function useWIRNewStep2(route, navigation) {
     if (formValues.OnlineDataId > 0) {
       setIsDataLoading(true);
       const wirRequestResult = await getHistoricData(formValues.OnlineDataId);
+   
       setIsDataLoading(false);
       if (wirRequestResult.success === false) {
         Alert.alert(
@@ -251,120 +256,121 @@ export default function useWIRNewStep2(route, navigation) {
       }
       formValues.historicData = wirRequestResult.wirData;
       setHistoricData(wirRequestResult.wirData);
+ 
       console.log("Downloaded Historic Data");
     }
   };
 
+
+
   const onVerificationPress = async (IsRejected) => {
-    Alert.alert("Confirm?", "Are you sure ?", [
-      {
-        text: "Yes",
-        onPress: async () => {
-          //  Saving Data To Sqlite Database
-          for (const singleItem of checkListData) {
-            if (
-              singleItem.Answer === "" ||
-              singleItem.Answer === undefined ||
-              singleItem.Answer === null
-            ) {
-              Alert.alert(
-                "Missing Details",
-                `Please Select Data At Question Number ${singleItem.SerialNo}`
-              );
-              return;
-            }
+    setNoModal(false)
 
-            if (
-              (singleItem.Answer === "FAIL" || singleItem.Answer === "NO") &&
-              (singleItem.PMCDescription === "" ||
-                singleItem.PMCDescription === null ||
-                singleItem.PMCDescription === undefined)
-            ) {
-              Alert.alert(
-                "Missing Details",
-                `Enter Rejection Details At Question Number ${singleItem.SerialNo}`
-              );
-              return;
-            }
-          }
 
-          setFormValues((curInputs) => {
-            return {
-              ...curInputs,
-              checkListData: { ...checkListData },
-            };
-          });
+    for (const singleItem of checkListData) {
+      if (
+        singleItem.Answer === "" ||
+        singleItem.Answer === undefined ||
+        singleItem.Answer === null
+      ) {
+        Alert.alert(
+          "Missing Details",
+          `Please Select Data At Question Number ${singleItem.SerialNo}`
+        );
+        return;
+      }
 
-          const wirData = {
-            Id: formValues.Id,
-            ProjectID: formValues.Project.value.Id,
-            ProjectName: formValues.Project.value.Name,
-            PhaseId: formValues.Phase.value.Id,
-            PhaseName: formValues.Phase.value.Name,
-            TowerId: formValues.Tower.value.Id,
-            TowerName: formValues.Tower.value.Name,
-            FloorId: formValues.Floor.value.Id,
-            FloorName: formValues.Floor.value.Name,
-            FlatId: formValues.Flat.value.Id,
-            FlatNo: formValues.Flat.value.Name,
-            //MasterLocationId: formValues.MasterLocation.value.Id,
-            MasterLocation: formValues.MasterLocation.value.trim(),
-            ContractorId: formValues.Contractor.value.Id,
-            ContractorName: formValues.Contractor.value.Name,
-            ActivityId: formValues.Activity.value.Id,
-            ActivityName: formValues.Activity.value.Name,
-            TowerInchargeId: formValues.TowerIncharge.value.Id,
-            TowerInchargeName: formValues.TowerIncharge.value.Name,
-            CheckListData: checkListData,
-          };
+      if (
+        (singleItem.Answer === "FAIL" || singleItem.Answer === "NO") &&
+        (singleItem.PMCDescription === "" ||
+          singleItem.PMCDescription === null ||
+          singleItem.PMCDescription === undefined)
+      ) {
+        Alert.alert(
+          "Missing Details",
+          `Enter Rejection Details At Question Number ${singleItem.SerialNo}`
+        );
+        return;
+      }
+    }
 
-          //  Saving Data To Sqlite Database
-          setIsDataLoading(true);
-          await SqliteHelper.saveWIR_Master(wirData)
-            .then(async (result) => {
-              let masterId = result.insertId;
-              if (formValues.Id > 0) {
-                masterId = formValues.Id;
-              }
+    setFormValues((curInputs) => {
+      return {
+        ...curInputs,
+        checkListData: { ...checkListData },
+      };
+    });
 
-              for (let i = 0; i < wirData.CheckListData.length; i++) {
-                await SqliteHelper.saveWIR_Child(
-                  wirData.CheckListData[i],
-                  masterId
-                )
-                  .then(async (result) => {})
-                  .catch((error) => {
-                    console.log("ERROR : ", error);
-                    setError(error);
-                  });
-              }
-            })
-            .catch((error) => {
-              console.log(error);
-              setError(error);
-            });
+    const wirData = {
+      Id: formValues.Id,
+      ProjectID: formValues.Project.value.Id,
+      ProjectName: formValues.Project.value.Name,
+      PhaseId: formValues.Phase.value.Id,
+      PhaseName: formValues.Phase.value.Name,
+      TowerId: formValues.Tower.value.Id,
+      TowerName: formValues.Tower.value.Name,
+      FloorId: formValues.Floor.value.Id,
+      FloorName: formValues.Floor.value.Name,
+      FlatId: formValues.Flat.value.Id,
+      FlatNo: formValues.Flat.value.Name,
+      //MasterLocationId: formValues.MasterLocation.value.Id,
+      MasterLocation: formValues.MasterLocation.value.trim(),
+      ContractorId: formValues.Contractor.value.Id,
+      ContractorName: formValues.Contractor.value.Name,
+      ActivityId: formValues.Activity.value.Id,
+      ActivityName: formValues.Activity.value.Name,
+      TowerInchargeId: formValues.TowerIncharge.value.Id,
+      TowerInchargeName: formValues.TowerIncharge.value.Name,
+      CheckListData: checkListData,
+    };
+     
+    //  Saving Data To Sqlite Database
+    setIsDataLoading(true);
+    await SqliteHelper.saveWIR_Master(wirData)
+      .then(async (result) => {
+        let masterId = result.insertId;
+        if (formValues.Id > 0) {
+          masterId = formValues.Id;
+        }
 
-          await SqliteHelper.updateWIRRejectionData(IsRejected, formValues.Id)
+        for (let i = 0; i < wirData.CheckListData.length; i++) {
+          await SqliteHelper.saveWIR_Child(
+            wirData.CheckListData[i],
+            masterId
+          )
             .then(async (result) => {})
             .catch((error) => {
-              console.log(error);
+              console.log("ERROR : ", error);
               setError(error);
-            })
-            .finally((data) => {
-              setIsDataLoading(false);
-              console.log("Approval Data Updated");
             });
-          // const popAction = StackActions.pop(3);
-          // navigation.dispatch(popAction);
-          navigation.navigate("WIRList", {
-            type: Enums.WIR_LIST_TYPE.PENDING_VERIFICATION_PMC,
-          });
-        },
-      },
-      {
-        text: "No",
-      },
-    ]);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+        setError(error);
+      });
+
+    await SqliteHelper.updateWIRRejectionData(IsRejected, formValues.Id)
+      .then(async (result) => {})
+      .catch((error) => {
+        console.log(error);
+        setError(error);
+      })
+      .finally((data) => {
+        setIsDataLoading(false);
+        console.log("Approval Data Updated");
+      });
+
+  
+    const popAction = StackActions.pop(3);
+    navigation.dispatch(popAction);
+    navigation.navigate("WIRList", {
+      type: Enums.WIR_LIST_TYPE.PENDING_VERIFICATION_PMC,
+    });
+  
+
+  
+   
   };
 
   const getCheckListSuggestion = async () => {
@@ -466,6 +472,7 @@ export default function useWIRNewStep2(route, navigation) {
     onVerificationPress,
     onDownloadHistoricalDataPress,
     historicData,
-    onApproveRejectPress
+    onApproveRejectPress,
+    yesNoModal , setYesNoModal , noModal , setNoModal , setIsDataLoading
   ];
 }

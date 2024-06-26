@@ -4,15 +4,16 @@ import { StackActions, NavigationActions } from "@react-navigation/native";
 import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
 
-import { sessionActions } from "../../store/session.store";
-import * as LocalStorage from "../../store/LocalStorage";
-
-import { GplLogin, Login } from "../../services/authentication.service";
+import { sessionActions } from "./../../store/session.store";
+import * as LocalStorage from "./../../store/LocalStorage";
+import Enums from "../../constants/Enums";
+import { GPLLogin, Login } from "./../../services/authentication.service";
 import { validateEmail, validateGplEmail, validatePassword } from "../../utils/validator";
 import { handleError } from "../../utils/flashMsg";
 import { RouteName } from "../../constants/RouteName";
 
-export default function UseLogin(navigation) {
+
+export default function useLogin(navigation) {
   const [gpl, setGpl] = useState(true);
   const [formValues, setFormValues] = useState({
     emailAddress: {
@@ -101,11 +102,11 @@ export default function UseLogin(navigation) {
       Login(formValues.emailAddress.value, formValues.password.value)
         .then(async (loginResponse) => {
           if (loginResponse.success === false) {
-            Alert.alert("Login Failed", loginResponse.errorMessage);
+           handleError("Login Failed", loginResponse.errorMessage);
 
             return;
           }
-         
+          console.log("user rea", loginResponse);
 
           //  Artificial Delay
           //await new Promise((resolve) => setTimeout(resolve, 1000));
@@ -132,12 +133,12 @@ export default function UseLogin(navigation) {
           });
 
           navigation.dispatch(
-            StackActions.replace(RouteName.App, { alreadyLoggedIn: false })
+            StackActions.replace(RouteName.App)
           );
         })
         .catch((error) => {
           console.log(error);
-          Alert.alert("Login Failed", error);
+          handleError("Login Failed", error);
         })
         .finally(() => {
           setIsLogging(false);
@@ -161,7 +162,7 @@ export default function UseLogin(navigation) {
           emailAddress: {
             value: emailAddressIsValid,
             isValid: true,
-          },
+          }, 
           password: {
             value: passwordIsValid,
             isValid: true,
@@ -171,87 +172,73 @@ export default function UseLogin(navigation) {
     }
   };
 
-  const onGplLoginPress  = async ()=>{
+  const onGplLoginPress = async () => {
     const emailAddressIsValid = validateGplEmail(
       formValues?.gplemailAddress?.value.trim()
     );
 
     const passwordIsValid = validatePassword(formValues?.gplpassword?.value.trim());
 
+
+
     if (emailAddressIsValid === null && passwordIsValid === null) {
+  
       setIsLogging(true);
-      console.log(formValues.gplemailAddress.value , formValues.gplpassword.value)
 
-      
-      const res =  await GplLogin(formValues?.gplemailAddress?.value , formValues?.gplpassword?.value)
-      if(res){
-  
-          setIsLogging(true);
-          let email = `${formValues?.gplemailAddress?.value}@godrejproperties.com`;
-    
-          //  API Call For Authentication
-          Login(email ,'')
-            .then(async (loginResponse) => {
-              if (loginResponse.success === false) {
-                Alert.alert("Login Failed", loginResponse.errorMessage);
-    
-                return;
-              }
-              console.log("user rea", loginResponse);
-    
-              //  Artificial Delay
-              //await new Promise((resolve) => setTimeout(resolve, 1000));
-    
-              //  Logging User In
-              let sessionData = {
-                EmailAddress: loginResponse.userData.EmailId,
-                UserName: loginResponse.userData.UserName,
-                Category: loginResponse.userData.UserCategory,
-                AccessToken: loginResponse.userData.AccessToken,
-                UserId: loginResponse.userData.UserId,
-                LastLogOn: loginResponse.userData.LastLogOn,
-                UserRole: loginResponse.userData.UserRole,
-              };
-              if (SessionData.Category === 3) {
-                SessionData.Category = 2;
-              }
-              setSessionDataToRedux(sessionData);
-    
-              //  Store In Local Storage
-              const storageResult = await LocalStorage.StoreData("session", {
-                ...sessionData,
-                IsLoggedIn: true,
-              });
-    
-              navigation.dispatch(
-                StackActions.replace("Menu", { alreadyLoggedIn: false })
-              );
-            })
-            .catch((error) => {
-              Alert.alert("Error", "Login failed")
-          
-              // Alert.alert("Login Failed", error);
-            })
-            .finally(() => {
-              setIsLogging(false);
-            });
-            return
-        }
-        setIsLogging(false)
+      //  API Call For Authentication
+      GPLLogin(formValues.gplemailAddress.value, formValues.gplpassword.value)
+        .then(async (loginResponse) => {
+          // console.log('log in ress------', loginResponse)
+          if (loginResponse.success === false) {
+           handleError("Login Failed", loginResponse.errorMessage);
 
-       
-      
-   
-     
+            return;
+          }
+    
+
+          //  Artificial Delay
+          //await new Promise((resolve) => setTimeout(resolve, 1000));
+
+          //  Logging User In
+          let sessionData = {
+            EmailAddress: loginResponse.userData.EmailId,
+            UserName: loginResponse.userData.UserName,
+            Category: loginResponse.userData.UserCategory,
+            AccessToken: loginResponse.userData.AccessToken,
+            UserId: loginResponse.userData.UserId,
+            LastLogOn: loginResponse.userData.LastLogOn,
+            UserRole: loginResponse.userData.UserRole,
+          };
+          if (SessionData.Category === 3) {
+            SessionData.Category = 2;
+          }
+          setSessionDataToRedux(sessionData);
+
+          //  Store In Local Storage
+          const storageResult = await LocalStorage.StoreData("session", {
+            ...sessionData,
+            IsLoggedIn: true,
+          });
+
+          navigation.dispatch(
+            StackActions.replace(RouteName.App)
+          );
+        })
+        .catch((error) => {
+          console.log(error);
+          handleError("Login Failed", error);
+        })
+        .finally(() => {
+          setIsLogging(false);
+        });
     } else {
-  
       setFormValues((curInputs) => {
         return {
-          gplemailAddress: {
+          emailAddress: {
             value: curInputs.gplemailAddress.value.trim(),
             isValid: emailAddressIsValid,
           },
-          gplpassword: {
+          password: {
             value: curInputs.gplpassword.value.trim(),
             isValid: passwordIsValid,
           },
@@ -260,20 +247,19 @@ export default function UseLogin(navigation) {
 
       setErrorValues(() => {
         return {
-          emailAddress: {
+          gplemailAddress: {
             value: emailAddressIsValid,
             isValid: true,
-          },
-          password: {
+          }, 
+          gplpassword: {
             value: passwordIsValid,
             isValid: true,
           },
         };
       });
     }
-   
-  
-  }
+  };
+
 
   const onGplForgotPasswordPress = ()=>{
     Linking.openURL(
@@ -284,6 +270,7 @@ export default function UseLogin(navigation) {
 
   const setSessionDataToRedux = (sessionData) => {
     dispatch(sessionActions.Login(sessionData));
+   
   };
 
   const onForgotPasswordPress = () => {
@@ -299,8 +286,8 @@ export default function UseLogin(navigation) {
   };
 
   const handleBackButton = () => {
-    const stackLength = navigation.getState().routes.length;
-    if (stackLength > 1) {
+    const stackLenght = navigation.getState().routes.length;
+    if (stackLenght > 1) {
       return false;
     }
     Alert.alert(
@@ -328,7 +315,17 @@ export default function UseLogin(navigation) {
     BackHandler.addEventListener("hardwareBackPress", handleBackButton);
 
     
-  
+    async function getLocalStorageSession() {
+      const sessionData = await LocalStorage.GetData("session");
+
+      if (sessionData?.IsLoggedIn === true) {
+        setSessionDataToRedux(sessionData);
+        navigation.dispatch(
+          StackActions.replace("Menu", { alreadyLoggedIn: true })
+        );
+      }
+    }
+    getLocalStorageSession();
 
     return () => {
       BackHandler.removeEventListener("hardwareBackPress", handleBackButton);

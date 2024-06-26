@@ -1,11 +1,4 @@
-import {
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-  PermissionsAndroid,
-  Alert,
-} from 'react-native';
+import {Dimensions, ScrollView, StyleSheet} from 'react-native';
 import React, {useEffect} from 'react';
 import HomeProfile from '../../components/UI/HomeProfile';
 import SafeView from '../../components/UI/SafeView';
@@ -15,14 +8,8 @@ import useMenu from './UseMenu';
 
 import * as SqliteHelper from '../../utils/sqlite.utils';
 import Loader from '../../components/UI/Loader';
-import PrimaryButton from '../../components/UI/PrimaryButton';
-import {
-  requestCameraPermission,
-  requestLocationPermission,
-  requestStoragePermission,
-} from '../../utils/permissions';
-import ReactNativeBlobUtil from 'react-native-blob-util'
-import Share from 'react-native-share';
+import { colors } from '../../utils/theme';
+
 
 const Menu = ({route, navigation}) => {
   const [
@@ -30,12 +17,9 @@ const Menu = ({route, navigation}) => {
     SessionData,
     isDataLoading,
     onDownloadDataPress,
-    onUploadDataPress,
-    loadingDataText,
-    onResetPasswordPress,
     onFolderMenuPress,
   ] = useMenu(route, navigation);
-
+ 
   useEffect(() => {
     const prepare = async () => {
       await SqliteHelper.InitializeDatabase();
@@ -47,47 +31,14 @@ const Menu = ({route, navigation}) => {
     prepare();
   });
 
-  const fileUrl = 'https://api.printnode.com/static/test/pdf/multipage.pdf';
-  const fileName= 'san'
-   
-    const downloadFile = () => {
-      const source = "https://www.africau.edu/images/default/sample.pdf";
-      let dirs = ReactNativeBlobUtil.fs.dirs;
-      ReactNativeBlobUtil.config({
-        fileCache: true,
-        appendExt: 'pdf',
-        path: `${dirs.DocumentDir}/${fileName}`,
-        addAndroidDownloads: {
-          useDownloadManager: true,
-          notification: true,
-          title: fileName,
-          description: 'File downloaded by download manager.',
-          mime: 'application/pdf',
-        },
-      })
-        .fetch('GET', fileUrl)
-        .then((res) => {
-          // in iOS, we want to save our files by opening up the saveToFiles bottom sheet action.
-          // whereas in android, the download manager is handling the download for us.
-          if (Platform.OS === 'ios') {
-            const filePath = res.path();
-            let options = {
-              type: 'application/pdf',
-              url: filePath,
-              saveToFiles: true,
-            };
-            Share.open(options)
-              .then((resp) => console.log(resp))
-              .catch((err) => console.log(err));
-          }
-        })
-        .catch((err) => console.log('BLOB ERROR -> ', err));
-    };
 
   return (
     <SafeView style={styles.root}>
       <HomeProfile navigation={navigation} SessionData={SessionData} />
-      <ScrollView>
+      <ScrollView showsVerticalScrollIndicator={false} style={{marginBottom:48}}>
+    
+
+
         {MenuItems.map((menuItem, index) => {
           if (menuItem.Folder) {
             const jsxData = (
@@ -136,14 +87,15 @@ const Menu = ({route, navigation}) => {
 
         <MenuItem
           navigation={navigation}
-          menuData={{Title: 'Refresh Latest Data'}}
+          menuData={{Title: 'Refresh Latest Data'  ,  Icon: require('../../assets/Icons/audit.png'),
+          Module:"nc",}}
           onPressHandler={onDownloadDataPress}
         />
         <Loader
           loading={isDataLoading}
           loadingText={'Please wait your data is loading..'}
         />
-        <PrimaryButton title="igm" onPress={downloadFile} />
+      
       </ScrollView>
     </SafeView>
   );
@@ -154,5 +106,21 @@ export default Menu;
 const styles = StyleSheet.create({
   root: {
     flex: 1,
+    backgroundColor:colors.black,
+
+    
+
+
   },
+  container: {
+    flex: 1,
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    marginTop: 25,
+},
+pdf: {
+    flex:1,
+    width:Dimensions.get('window').width,
+    height:Dimensions.get('window').height,
+}
 });

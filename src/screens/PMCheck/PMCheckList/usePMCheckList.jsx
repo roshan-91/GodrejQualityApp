@@ -12,6 +12,9 @@ import { useState } from "react";
 import FilterModel from "./../../../components/UI/FilterModel";
 import PrimaryButton from "../../../components/UI/PrimaryButton";
 import PrimaryText from "../../../components/UI/PrimaryText";
+import SafeView from "../../../components/UI/SafeView";
+import Header from "../../../components/UI/Header";
+import Loader from "../../../components/UI/Loader";
 
 export default function PMCheckList({ route, navigation }) {
   const [
@@ -71,7 +74,7 @@ export default function PMCheckList({ route, navigation }) {
     </>
   );
 
-  if (pmcheckDataList.length === 0) {
+  if (pmcheckDataList.length === 0 && isDataLoading == false) {
     mainContent = (
       <View style={styles.loader}>
         <Text style={styles.loaderText}>No Details Available.</Text>
@@ -80,38 +83,9 @@ export default function PMCheckList({ route, navigation }) {
   }
 
   return (
-    <View style={styles.root}>
-      <View
-        style={styles.buttonContainer}
-      >
-        <PrimaryButton
-          buttonStyles={{
-            ...styles.cameraButton,
-            marginRight: 8,
-
-            backgroundColor: filterParams
-              ? GlobalStyle.Colors.Error
-              : GlobalStyle.Colors.Success,
-          }}
-          textStyles={{
-            fontSize: size.md,
-            fontFamily: neoFontFamily.semibold,
-            color: "#333",
-          }}
-          title="Filter"
-          onPress={() => setIsModelOpen(true)}
-        />
-        <PrimaryButton
-          textStyles={{
-            fontSize: size.md,
-            fontFamily: neoFontFamily.semibold,
-            color: "#333",
-          }}
-          title="Refresh"
-          buttonStyles={{ ...styles.cameraButton }}
-          onPress={handleRefresh}
-        />
-      </View>
+    <SafeView style={styles.root}>
+      <Header title={'PM Check List'} refreshBtn={true} onTapFilter={() => setIsModelOpen(true)} onTapRefresh={handleRefresh}/>
+    
       <FilterModel
         isVisible={isModelOpen}
         onClosePressed={() => {
@@ -122,16 +96,11 @@ export default function PMCheckList({ route, navigation }) {
         afterSelectData={filterData}
         closeModal={closeModal} 
       />
-     {isDataLoading ? (
-        <View style={styles.loader}>
-          <ActivityIndicator size={40} color={GlobalStyle.Colors.Accent} />
-          <PrimaryText isCenter paddingTop={20} isBold>Loading Data...</PrimaryText>
-          
-        </View>
-      ) : (
+    
         <View style={styles.container}>{mainContent}</View>
-      )}
-    </View>
+
+      <Loader loading={isDataLoading}/>
+    </SafeView>
   );
 }
 

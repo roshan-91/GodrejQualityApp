@@ -6,6 +6,9 @@ import GlobalStyle from '../../../constants/GlobalStyle';
 import PrimaryButton from '../../../components/UI/PrimaryButton';
 import PrimaryInput from '../../../components/UI/PrimaryInput';
 import usePDCheckNew from './usePDCheckNew';
+import SafeView from '../../../components/UI/SafeView';
+import Header from '../../../components/UI/Header';
+import Loader from '../../../components/UI/Loader';
 
 
 export default function PDCheckNew({ route, navigation }) {
@@ -48,7 +51,8 @@ export default function PDCheckNew({ route, navigation }) {
    
 
     return (
-        <View style={styles.root}>
+        <SafeView style={styles.root}>
+            <Header title={'PD New'}/>
             <ScrollView style={styles.container}>
                 <PrimaryDropdown
                     label="Project"
@@ -164,7 +168,8 @@ export default function PDCheckNew({ route, navigation }) {
                     onPress={onNextPress}
                 />
             </ScrollView>
-        </View>
+            <Loader loading={isDataLoading}/>
+        </SafeView>
     );
 }
 
@@ -177,9 +182,9 @@ const styles = StyleSheet.create({
         paddingHorizontal: 20,
     },
     button: {
-        backgroundColor: GlobalStyle.Colors.Accent,
+
         marginTop: 10,
-        borderRadius: 3,
+        borderRadius: 4,
         width: '45%',
         alignSelf: 'center',
     },

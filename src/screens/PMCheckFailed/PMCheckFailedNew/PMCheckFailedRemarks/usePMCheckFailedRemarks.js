@@ -16,6 +16,8 @@ export default function usePMCheckFailedRemarks(route, navigation) {
   const [isDataLoading, setIsDataLoading] = useState(false);
   const [error, setError] = useState("");
   const [historicalData, setHistoricalData] = useState(undefined);
+  const [yesNoModal , setYesNoModal] = useState(false)
+  const [noModal , setNoModal]= useState(false)
 
   let freezeControls = true;
   let freezeControlsApproval = true;
@@ -193,10 +195,7 @@ export default function usePMCheckFailedRemarks(route, navigation) {
       return;
     }
 
-    Alert.alert("Are your sure?", `Are you sure you want to ${status} ?`, [
-      {
-        text: "Yes",
-        onPress: async () => {
+  
           setIsDataLoading(true);
           await SqliteHelper.updatePmcheckFailedFinalStatus(
             status,
@@ -217,12 +216,8 @@ export default function usePMCheckFailedRemarks(route, navigation) {
               // navigation.dispatch(popAction);
               navigation.navigate("PMCheckFailedList", { type: type });
             });
-        },
-      },
-      {
-        text: "No",
-      },
-    ]);
+        
+      
   };
 
   const onSavePress = async () => {
@@ -319,5 +314,6 @@ export default function usePMCheckFailedRemarks(route, navigation) {
     ncData,
     onHistoryPress,
     historicalData,
+    yesNoModal , setYesNoModal , noModal , setNoModal , setIsDataLoading
   ];
 }

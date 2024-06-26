@@ -1,10 +1,11 @@
-import React, { useState } from "react";
-import { StyleSheet, Text, View, TouchableHighlight } from "react-native";
-import GlobalStyle, { neoFontFamily } from "../../constants/GlobalStyle";
-import PrimaryButton from "../UI/PrimaryButton";
-import Enums from "../../constants/Enums";
-import * as StringHelper from "./../../utils/string.utils";
-import PrimaryText from "../UI/PrimaryText";
+import React, {useState} from 'react';
+import {StyleSheet, Text, View, TouchableHighlight} from 'react-native';
+import GlobalStyle, {neoFontFamily} from '../../constants/GlobalStyle';
+import PrimaryButton from '../UI/PrimaryButton';
+import Enums from '../../constants/Enums';
+import * as StringHelper from './../../utils/string.utils';
+import PrimaryText from '../UI/PrimaryText';
+import {colors, commonStyles} from '../../utils/theme';
 
 export default function AuditList_Item({
   itemData,
@@ -16,52 +17,51 @@ export default function AuditList_Item({
 }) {
   itemData = itemData.item;
 
-
   const [detailsVisibility, setDetailsVisibility] = useState(false);
   const toggleVisibility = () => {
-    setDetailsVisibility((currData) => {
+    setDetailsVisibility(currData => {
       return !currData;
     });
   };
 
-  let recordStatus = "Pending";
-  let headerBorderColor = GlobalStyle.Colors.Yellow;
+  let recordStatus = 'Pending';
+  let headerBorderColor = colors.draft;
   if (itemData.ENTRY_TYPE === Enums.AUDIT_ENTRY_TYPE.OFFLINE_ENTRY) {
-    headerBorderColor = GlobalStyle.Colors.Success;
+    headerBorderColor = colors.draft;
   }
   if (
     itemData.ENTRY_TYPE === Enums.AUDIT_ENTRY_TYPE.DOWNLOADED_PMC &&
     itemData.IsRejected === 0
   ) {
-    recordStatus = "Approved";
-    headerBorderColor = GlobalStyle.Colors.Success;
+    recordStatus = 'Approved';
+    headerBorderColor = colors.approved;
   }
   if (
     itemData.ENTRY_TYPE === Enums.AUDIT_ENTRY_TYPE.DOWNLOADED_PMC &&
     itemData.IsRejected === 1
   ) {
-    recordStatus = "Rejected";
-    headerBorderColor = GlobalStyle.Colors.Error;
+    recordStatus = 'Rejected';
+    headerBorderColor = colors.rejected;
   }
 
   if (
     itemData.ENTRY_TYPE === Enums.AUDIT_ENTRY_TYPE.REJECTED_CONTRACTOR &&
     itemData.ReFixed === 1
   ) {
-    recordStatus = "Re-Fixed";
-    headerBorderColor = GlobalStyle.Colors.Success;
+    recordStatus = 'Re-Fixed';
+    headerBorderColor = colors.approved;
   }
 
   if (
     itemData.ENTRY_TYPE === Enums.AUDIT_ENTRY_TYPE.DOWNLOADED_CONTRACTOR &&
     itemData.ReFixed === 1
   ) {
-    recordStatus = "Fixed";
-    headerBorderColor = GlobalStyle.Colors.Success;
+    recordStatus = 'Fixed';
+    headerBorderColor = colors.approved;
   }
 
   let buttonGroup = (
-    <View style={{ ...styles.body, borderBottomWidth: 0 }}>
+    <View style={{...styles.body, borderBottomWidth: 0}}>
       <PrimaryButton
         title="Delete"
         buttonStyles={styles.buttonDelete}
@@ -82,9 +82,8 @@ export default function AuditList_Item({
         style={{
           ...styles.body,
           borderBottomWidth: 0,
-          justifyContent: "center",
-        }}
-      >
+          justifyContent: 'center',
+        }}>
         <PrimaryButton
           title="Next"
           buttonStyles={styles.button}
@@ -101,9 +100,8 @@ export default function AuditList_Item({
         style={{
           ...styles.body,
           borderBottomWidth: 0,
-          justifyContent: "center",
-        }}
-      >
+          justifyContent: 'center',
+        }}>
         <PrimaryButton
           title="Inspection"
           buttonStyles={styles.button}
@@ -123,9 +121,8 @@ export default function AuditList_Item({
         style={{
           ...styles.body,
           borderBottomWidth: 0,
-          justifyContent: "center",
-        }}
-      >
+          justifyContent: 'center',
+        }}> 
         <PrimaryButton
           title="Fix It"
           buttonStyles={styles.button}
@@ -142,9 +139,8 @@ export default function AuditList_Item({
         style={{
           ...styles.body,
           borderBottomWidth: 0,
-          justifyContent: "center",
-        }}
-      >
+          justifyContent: 'center',
+        }}>
         <PrimaryButton
           title="View Details"
           buttonStyles={styles.button}
@@ -155,63 +151,65 @@ export default function AuditList_Item({
     );
   }
 
-
   return (
     <View style={styles.root}>
       <TouchableHighlight
-        style={{ ...styles.header, borderBottomColor: headerBorderColor }}
-        onPress={toggleVisibility}
-      >
-        <>
+        style={[
+          commonStyles.shadowElevation_2,
+          {...styles.header, backgroundColor: headerBorderColor},
+        ]}
+        onPress={toggleVisibility}>
+        <View style={styles.card}>
           <View>
-            <PrimaryText isWhite isSemiBold isSizeMedium paddingBottom={4}>
+            <PrimaryText isSemiBold isSizeMedium paddingBottom={4}>
               {itemData.ProjectName}
             </PrimaryText>
 
-           {planItem ?  <PrimaryText isWhite isSemiBold paddingBottom={4}>
-              Audit Id : {itemData.OnlineDataId}
-            </PrimaryText>: <PrimaryText isWhite isSemiBold paddingBottom={4}>
-              {StringHelper.GetMinifiedString(itemData.ActivityName, 18)}
-            </PrimaryText>}
-          </View>
-          <View>
             {planItem ? (
-             
-              <PrimaryText isWhite isSemiBold isSizeMedium paddingBottom={4}>
-              Planner Id :
-              { itemData.PlannerId}
-            </PrimaryText>
+              <PrimaryText isSemiBold paddingBottom={4}>
+                Audit Id : {itemData.OnlineDataId}
+              </PrimaryText>
             ) : (
-              <PrimaryText isWhite isSemiBold isSizeMedium paddingBottom={4}>
-              ID : {itemData.Id}
-            </PrimaryText>
-              
+              <PrimaryText isSemiBold >
+                {StringHelper.GetMinifiedString(itemData.ActivityName, 18)}
+              </PrimaryText>
             )}
-            <PrimaryText isWhite isSemiBold paddingBottom={4}>
-              Date : {itemData.EntryDate}
+          </View>
+          <View style={{flexDirection:"row"}} >
+            {planItem ? (
+              <PrimaryText isSemiBold isSizeMedium paddingBottom={4}>
+                Planner Id :{itemData.PlannerId}
+              </PrimaryText>
+            ) : (
+              <PrimaryText isSemiBold isSizeMedium paddingBottom={4}>
+                ID : {itemData.Id}
+              </PrimaryText>
+            )}
+            <PrimaryText isSemiBold paddingBottom={4}>
+            {'  |  '}{itemData.EntryDate}
             </PrimaryText>
           </View>
-        </>
+        </View>
       </TouchableHighlight>
       {detailsVisibility && (
-        <TouchableHighlight>
+        <TouchableHighlight style={{backgroundColor:colors.white}}>
           <>
             <View style={styles.body}>
-              <PrimaryText isSemiBold>
-                Phase : {StringHelper.GetMinifiedString(itemData.PhaseName, 12)}
+              <PrimaryText >
+                Phase : < PrimaryText isSemiBold> {StringHelper.GetMinifiedString(itemData.PhaseName, 12)} </PrimaryText>
               </PrimaryText>
 
-              <PrimaryText isSemiBold>
-                Tower : {StringHelper.GetMinifiedString(itemData.TowerName, 12)}
+              <PrimaryText >
+                Tower :<PrimaryText isSemiBold> {StringHelper.GetMinifiedString(itemData.TowerName, 12)} </PrimaryText>
               </PrimaryText>
             </View>
             <View style={styles.body}>
-              {/* <Text style={styles.bodyText}>Close: {itemData.ClosureDate}</Text> */}
-              <PrimaryText isSemiBold>
-                Flat: {StringHelper.GetMinifiedString(itemData.FlatNo, 14)}
+            
+              <PrimaryText >
+                Flat: <PrimaryText isSemiBold> {StringHelper.GetMinifiedString(itemData.FlatNo, 14)} </PrimaryText>
               </PrimaryText>
-              <PrimaryText isSemiBold>
-                Status: {StringHelper.GetMinifiedString(recordStatus, 14)}
+              <PrimaryText >
+                Status: <PrimaryText isSemiBold> {StringHelper.GetMinifiedString(recordStatus, 14)} </PrimaryText>
               </PrimaryText>
             </View>
             <View style={styles.body}>
@@ -219,12 +217,12 @@ export default function AuditList_Item({
                 Location: {itemData.MasterLocation}
               </PrimaryText>
             </View>
-            <View style={{ ...styles.body }}>
+            <View style={{...styles.body}}>
               <PrimaryText isSemiBold>
                 Contractor : {itemData.ContractorName}
               </PrimaryText>
             </View>
-            <View style={{ ...styles.body }}>
+            <View style={{...styles.body}}>
               <PrimaryText isSemiBold>
                 Activity : {itemData.ActivityName}
               </PrimaryText>
@@ -235,8 +233,7 @@ export default function AuditList_Item({
                   style={{
                     ...styles.bodyTextBold,
                     color: GlobalStyle.Colors.Error,
-                  }}
-                >
+                  }}>
                   Reason: {itemData.RejectionReason}
                 </Text>
               </View>
@@ -252,65 +249,49 @@ export default function AuditList_Item({
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: "white",
-    borderColor: "#2e3131",
-    borderWidth: 1,
-    borderRadius: 8,
   },
   header: {
-    backgroundColor: "#2e3131",
-    //backgroundColor: '#353b48',
-    //backgroundColor: GlobalStyle.Colors.Primary,
+    backgroundColor: colors.white,
     paddingHorizontal: 10,
     paddingVertical: 8,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    borderRadius: 3,
-    borderBottomColor: GlobalStyle.Colors.Error,
-    borderBottomWidth: 5,
+    justifyContent: 'space-between',
+    borderRadius: 4,
   },
-  headerTextPrimary: {
-    color: GlobalStyle.Colors.Secondary,
-    fontFamily: "open-sans-bold",
-    fontSize: 18,
-    paddingBottom: 5,
-    borderBottomColor: "#CCCCCC",
-    borderBottomWidth: 1,
-  },
+
   headerTextSecondary: {
     color: GlobalStyle.Colors.Secondary,
-    fontFamily: "open-sans-bold",
+    fontFamily: 'open-sans-bold',
     fontSize: 16,
   },
   body: {
     paddingHorizontal: 10,
     paddingVertical: 6,
-    borderColor: "#CDCDCD",
-    borderBottomWidth: 2,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    borderColor: '#CDCDCD',
+    borderBottomWidth: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   bodyText: {
     color: GlobalStyle.Colors.Accent,
-    fontFamily: "open-sans",
+    fontFamily: 'open-sans',
     fontSize: 16,
   },
   bodyTextBold: {
     color: GlobalStyle.Colors.Accent,
-    fontFamily: "open-sans-bold",
+    fontFamily: 'open-sans-bold',
     fontSize: 16,
   },
   button: {
-    backgroundColor: GlobalStyle.Colors.Accent,
-    borderRadius: 8,
-    width: "48%",
-    alignSelf: "center",
-    borderColor: GlobalStyle.Colors.Accent,
-    borderWidth: 1.2,
+    // backgroundColor: GlobalStyle.Colors.Accent,
+    borderRadius: 4,
+    width: '48%',
+    alignSelf: 'center',
+
     paddingVertical: 8,
+
     marginVertical: 4,
+    
   },
   buttonText: {
     color: GlobalStyle.Colors.Secondary,
@@ -318,10 +299,10 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   buttonDelete: {
-    backgroundColor: "transparent",
+    backgroundColor: 'transparent',
     borderRadius: 8,
-    width: "48%",
-    alignSelf: "center",
+    width: '48%',
+    alignSelf: 'center',
     borderColor: GlobalStyle.Colors.Error,
     borderWidth: 1.2,
     paddingVertical: 8,
@@ -329,31 +310,44 @@ const styles = StyleSheet.create({
   },
   buttonTextDelete: {
     color: GlobalStyle.Colors.Error,
-    fontFamily: "open-sans",
+    fontFamily: 'open-sans',
     fontSize: 16,
   },
   buttonSecondary: {
-    backgroundColor: "transparent",
+    backgroundColor: 'transparent',
     borderRadius: 3,
-    width: "48%",
-    alignSelf: "center",
+    width: '48%',
+    alignSelf: 'center',
     borderColor: GlobalStyle.Colors.Accent,
     borderWidth: 1.5,
     padding: 3,
   },
   buttonTextSecondary: {
     color: GlobalStyle.Colors.Accent,
-    fontFamily: "open-sans",
+    fontFamily: 'open-sans',
     fontSize: 20,
   },
   onlineStatusContainer: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   onlineIndicator: {
     minHeight: 20,
     minWidth: 20,
     borderRadius: 20,
+  },
+  card: {
+    // flexDirection: 'row',
+    justifyContent:"space-between"
+  },
+  radio: {
+    height: 12,
+    width: 12,
+    borderWidth: 0.2,
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    borderRadius: 18,
   },
 });

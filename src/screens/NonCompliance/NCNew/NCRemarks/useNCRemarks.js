@@ -16,6 +16,8 @@ export default function useNCRemarks(route, navigation) {
   const [historicalData, setHistoricalData] = useState(undefined);
   const [isDataLoading, setIsDataLoading] = useState(false);
   const [error, setError] = useState("");
+  const [yesNoModal , setYesNoModal] = useState(false)
+  const [noModal , setNoModal]= useState(false)
 
   let freezeControls = true;
   let freezeControlsApproval = true;
@@ -193,10 +195,6 @@ export default function useNCRemarks(route, navigation) {
       return;
     }
 
-    Alert.alert("Are your sure?", `Are you sure you want to ${status} ?`, [
-      {
-        text: "Yes",
-        onPress: async () => {
           setIsDataLoading(true);
           await SqliteHelper.updateFinalStatus(
             status,
@@ -220,12 +218,9 @@ export default function useNCRemarks(route, navigation) {
              
               navigation.navigate("NCList", { type: type });
             });
-        },
-      },
-      {
-        text: "No",
-      },
-    ]);
+        
+      
+     
   };
 
   const onSavePress = async () => {
@@ -327,5 +322,6 @@ export default function useNCRemarks(route, navigation) {
     ncData,
     onHistoryPress,
     historicalData,
+    yesNoModal , setYesNoModal , noModal , setNoModal , setIsDataLoading
   ];
 }

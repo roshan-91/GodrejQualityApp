@@ -2,38 +2,50 @@ import {
   StyleSheet,
   Text,
   View,
-  Modal,
   Image,
   Alert,
   Animated,
   Dimensions,
   FlatList,
-} from "react-native";
-import { useEffect, useState, useRef } from "react";
-import GlobalStyle from "../../constants/GlobalStyle";
-import PrimaryButton from "../UI/PrimaryButton";
-import AuditHistory_Item from "./AuditHistory_Item";
+} from 'react-native';
+import {useEffect, useState, useRef} from 'react';
+import Modal from 'react-native-modal';
+import GlobalStyle from '../../constants/GlobalStyle';
+import PrimaryButton from '../UI/PrimaryButton';
+import AuditHistory_Item from './AuditHistory_Item';
+import { colors, fullHeight } from '../../utils/theme';
+import PrimaryText from '../UI/PrimaryText';
+import HeaderBottom from '../UI/HeaderBottom';
 
 export default function AuditHistoryModel({
   isVisible,
   onClosePressed,
   HistoricData,
-}) {
+}) { 
   const onCancelPress = () => {
-    onClosePressed();
+    onClosePressed(); 
     return;
   };
-  if (HistoricData === undefined) {
+
+  if (HistoricData.length == 0) {
     return (
       <Modal
-        animationType="slide"
-        onRequestClose={onCancelPress}
-        transparent={false}
-        visible={isVisible}
-      >
-        <View style={styles.modelContainer}>
+        isVisible={isVisible}
+        onBackdropPress={() => onCancelPress(true)}
+        backdropOpacity={0.3}
+        style={styles.modal}
+        animationIn="slideInUp"
+        animationOut="slideOutDown"
+        animationInTiming={800}
+        animationOutTiming={800}
+        useNativeDriver={true}>
+          <View style={styles.modelContainer}>
+        <PrimaryText isSemiBold size_16 paddingBottom={20} paddingLeft={24}>
+         History
+        </PrimaryText>
+        <HeaderBottom />
           <View style={styles.modalView}>
-            <Text>No Historical Data Available</Text>
+            <PrimaryText  isSemiBold paddingTop={12}>No Historical Data Available</PrimaryText>
           </View>
         </View>
       </Modal>
@@ -47,30 +59,38 @@ export default function AuditHistoryModel({
     };
   });
 
-  const renderItem = ({ item }) => (
-    <View style={{ width: "100%", flex: 2, padding: 5 }}>
+  const renderItem = ({item}) => (
+    <View style={{width: '100%', flex: 2, padding: 5}}>
       <AuditHistory_Item item={item} />
     </View>
   );
 
   return (
     <Modal
-      animationType="slide"
-      onRequestClose={onCancelPress}
-      transparent={false}
-      visible={isVisible}
-    >
+      isVisible={isVisible}
+      onBackdropPress={() => onCancelPress(true)}
+      backdropOpacity={0.3}
+      style={styles.modal}
+      animationIn="slideInUp"
+      animationOut="slideOutDown"
+      animationInTiming={800}
+      animationOutTiming={800}
+      useNativeDriver={true}>
       <View style={styles.modelContainer}>
+      <PrimaryText isSemiBold size_16 paddingBottom={20} paddingLeft={24}>
+         History
+        </PrimaryText>
+        <HeaderBottom />
         <View style={styles.modalView}>
           <FlatList
             data={HistoricData}
             renderItem={renderItem}
-            keyExtractor={(item) => item.index}
+            keyExtractor={item => item.index}
           />
           <PrimaryButton
             title="Close"
-            buttonStyles={{ ...styles.button, marginTop: 10 }}
-            textStyles={{ ...styles.buttonText }}
+            buttonStyles={{...styles.button, marginTop: 10}}
+            textStyles={{...styles.buttonText}}
             onPress={() => onCancelPress(true)}
           />
         </View>
@@ -80,88 +100,77 @@ export default function AuditHistoryModel({
 }
 
 const styles = StyleSheet.create({
-  modelContainer: {
-    flex: 1,
-    width: "100%",
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "#DDD",
-    paddingVertical: 20,
-    paddingHorizontal: 20,
-  },
-  modalView: {
-    backgroundColor: GlobalStyle.Colors.Secondary,
-    borderRadius: 10,
-    width: "100%",
-    padding: 10,
-    alignItems: "center",
-    shadowColor: "#000",
-    shadowOffset: {
-      width: 0,
-      height: 2,
+  modal: {
+      justifyContent: 'flex-end',
+      margin: 0,
     },
-    shadowOpacity: 0.9,
-    shadowRadius: 4,
-    elevation: 5,
-    flexShrink: 1,
-  },
-  imageContainer: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    width: "100%",
-    borderRadius: 10,
-    marginBottom: 10,
-  },
-  buttonContainer: {
-    flexDirection: "row",
-    width: "100%",
-    justifyContent: "space-around",
-  },
-  button: {
-    backgroundColor: GlobalStyle.Colors.Accent,
-    marginTop: 5,
-    marginBottom: 5,
-    borderRadius: 3,
-    width: "100%",
-    alignSelf: "center",
-    borderColor: GlobalStyle.Colors.Accent,
-    borderWidth: 2,
-  },
-  buttonSecondary: {
-    backgroundColor: "transparent",
-  },
-  buttonRed: {
-    backgroundColor: "transparent",
-    borderColor: GlobalStyle.Colors.Error,
-  },
-  buttonRedText: {
-    color: GlobalStyle.Colors.Error,
-  },
-  buttonText: {
-    color: GlobalStyle.Colors.Secondary,
-    fontFamily: "open-sans-bold",
-    fontSize: 20,
-  },
-  container: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    padding: 0,
-  },
-  contents: {
-    flex: 1,
-    alignSelf: "stretch",
-  },
-  box: {
-    borderWidth: 0,
-    flexShrink: 1,
-    height: Dimensions.get("window").height,
-    width: Dimensions.get("window").width - 75,
-  },
-  image: {
-    width: "100%",
-    height: "100%",
-    resizeMode: "contain",
-  },
+modelContainer: {
+  height: 'auto',
+  backgroundColor: colors.app_bg,
+  borderTopLeftRadius: 24,
+  borderTopRightRadius: 24,
+  paddingVertical: 16,
+},
+modalView: {
+  // backgroundColor: GlobalStyle.Colors.Secondary,
+  
+  width: '100%',
+  padding: 10,
+  alignItems: 'center',
+ maxHeight:fullHeight*0.8
+
+ 
+},
+imageContainer: {
+  flex: 1,
+  justifyContent: 'center',
+  alignItems: 'center',
+  width: '100%',
+  borderRadius: 10,
+  marginBottom: 10,
+},
+buttonContainer: {
+  flexDirection: 'row',
+  width: '100%',
+  justifyContent: 'space-around',
+},
+button: {
+ width:140
+},
+buttonSecondary: {
+  backgroundColor: 'transparent',
+},
+buttonRed: {
+  backgroundColor: 'transparent',
+  borderColor: GlobalStyle.Colors.Error,
+},
+buttonRedText: {
+  color: GlobalStyle.Colors.Error,
+},
+buttonText: {
+  color: GlobalStyle.Colors.Secondary,
+  fontFamily: 'open-sans-bold',
+  fontSize: 14,
+},
+container: {
+  flex: 1,
+  alignItems: 'center',
+  justifyContent: 'center',
+  padding: 0,
+},
+contents: {
+  flex: 1,
+  alignSelf: 'stretch',
+},
+box: {
+  borderWidth: 0,
+  flexShrink: 1,
+  height: Dimensions.get('window').height,
+  width: Dimensions.get('window').width - 75,
+},
+image: {
+  width: '100%',
+  height: '100%',
+  resizeMode: 'contain',
+},
 });

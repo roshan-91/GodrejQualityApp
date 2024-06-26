@@ -6,6 +6,9 @@ import GlobalStyle from '../../../constants/GlobalStyle';
 import PrimaryButton from '../../../components/UI/PrimaryButton';
 import PrimaryInput from '../../../components/UI/PrimaryInput';
 import useOHCheckNew from './useOHCheckNew';
+import SafeView from '../../../components/UI/SafeView';
+import Header from '../../../components/UI/Header';
+import Loader from '../../../components/UI/Loader';
 
 export default function OHCheckNew({ route, navigation }) {
     const [
@@ -26,17 +29,7 @@ export default function OHCheckNew({ route, navigation }) {
         onTextChanged,
     ] = useOHCheckNew(route, navigation);
 
-    if (isDataLoading) {
-        if (isDataLoading) {
-            return (
-                <View style={styles.loader}>
-                    <ActivityIndicator size={80} color={GlobalStyle.Colors.Accent} />
-                    <Text style={styles.loaderText}>Loading Data...</Text>
-                </View>
-            );
-        }
-    }
-
+   
     if (error) {
         return (
             <View style={styles.loader}>
@@ -46,7 +39,8 @@ export default function OHCheckNew({ route, navigation }) {
     }
 
     return (
-        <View style={styles.root}>
+        <SafeView style={styles.root}>
+            <Header title={'OH Check New'}/>
             <ScrollView style={styles.container}>
                 <PrimaryDropdown
                     label="Project"
@@ -161,7 +155,8 @@ export default function OHCheckNew({ route, navigation }) {
                     onPress={onNextPress}
                 />
             </ScrollView>
-        </View>
+            <Loader loading={isDataLoading}/>
+        </SafeView>
     );
 }
 

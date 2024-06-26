@@ -8,12 +8,14 @@ import {
 import * as UIHelper from "../../../utils/uiHelper.utils";
 
 import PrimaryDropdown from "../../../components/UI/PrimaryDropdown";
-import GlobalStyle from "../../../constants/GlobalStyle";
+import GlobalStyle, { neoFontFamily } from "../../../constants/GlobalStyle";
 import PrimaryButton from "../../../components/UI/PrimaryButton";
 import PrimaryInput from "../../../components/UI/PrimaryInput";
 import useAuditNew from "./useAuditNew";
 import PrimaryText from "../../../components/UI/PrimaryText";
 import SingleDropDown from "../../../components/UI/SingleDropDown";
+import SafeView from "../../../components/UI/SafeView";
+import Header from "../../../components/UI/Header";
 
 export default function AuditNew({ route, navigation }) {
   const [
@@ -56,7 +58,8 @@ export default function AuditNew({ route, navigation }) {
   }
 
   return (
-    <View style={styles.root}>
+    <SafeView style={styles.root}>
+      <Header title={'Audit New'}/>
       <ScrollView style={styles.container}>
         <PrimaryDropdown
           label="Project"
@@ -191,12 +194,12 @@ export default function AuditNew({ route, navigation }) {
           buttonStyles={styles.button}
           textStyles={{
             color: GlobalStyle.Colors.Secondary,
-            fontFamily: "open-sans",
+            fontFamily: neoFontFamily.semibold,
           }}
           onPress={onNextPress}
         />
       </ScrollView>
-    </View>
+    </SafeView>
   );
 }
 
@@ -209,7 +212,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   button: {
-    backgroundColor: GlobalStyle.Colors.Accent,
+    // backgroundColor: GlobalStyle.Colors.Accent,
     marginTop: 15,
     borderRadius: 3,
     width: "50%",

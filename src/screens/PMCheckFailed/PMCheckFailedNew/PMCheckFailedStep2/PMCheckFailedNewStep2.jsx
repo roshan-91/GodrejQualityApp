@@ -12,6 +12,8 @@ import CameraModel from '../../../../components/UI/CameraModel';
 import Enums from '../../../../constants/Enums';
 import MultipleImageModel from '../../../../components/UI/MultipleImageModel';
 import NCHistoryModel from '../../../../components/NCHistory/NCHistoryModel';
+import SafeView from '../../../../components/UI/SafeView';
+import Header from '../../../../components/UI/Header';
 
 export default function PMCheckFailedNewStep2({ route, navigation }) {
     const [
@@ -121,7 +123,8 @@ export default function PMCheckFailedNewStep2({ route, navigation }) {
     }
 
     return (
-        <View style={styles.root}>
+        <SafeView  style={styles.root}>
+            <Header title={'Q hour details'}/>
             <ScrollView style={styles.container}>
                 <PrimaryDropdown
                     label="NC"
@@ -203,7 +206,7 @@ export default function PMCheckFailedNewStep2({ route, navigation }) {
 
                 {buttonGroup}
             </ScrollView>
-        </View>
+        </SafeView>
     );
 }
 

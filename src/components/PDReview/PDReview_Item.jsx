@@ -7,6 +7,7 @@ import * as StringHelper from "./../../utils/string.utils";
 import PrimaryText from "../UI/PrimaryText";
 import { getMonthName } from "../../utils/uiHelper.utils";
 import { ConvertToUserFormat } from "../../utils/datetime.utils";
+import { colors } from "../../utils/theme";
 
 export default function PDReview_Item({
   itemData,
@@ -22,10 +23,10 @@ export default function PDReview_Item({
 
   const [detailsVisibility, setDetailsVisibility] = useState(false);
 
-  let headerBorderColor = GlobalStyle.Colors.Yellow;
+  let headerBorderColor = colors.pending;
 
   if (itemData.isFilled) {
-    headerBorderColor = GlobalStyle.Colors.Success;
+    headerBorderColor = colors.approved;
   }
   const toggleVisibility = () => {
     setDetailsVisibility((currData) => {
@@ -56,35 +57,35 @@ export default function PDReview_Item({
   return (
     <View style={styles.root}>
       <TouchableHighlight
-        style={{ ...styles.header, borderBottomColor: headerBorderColor }}
+        style={{ ...styles.header, backgroundColor: headerBorderColor }}
         onPress={toggleVisibility}
       >
         <>
           <View>
-            <PrimaryText isWhite isSemiBold isSizeMedium paddingBottom={4}>
+            <PrimaryText  isSemiBold isSizeMedium paddingBottom={4}>
               Week No : {itemData?.reviewId}
             </PrimaryText>
 
-            <PrimaryText isSemiBold isWhite>
-              Project Name :{" "}
+            <PrimaryText isSemiBold >
+              Project N. :{" "}
               {itemData.projectName
                 ? StringHelper.GetMinifiedString(itemData?.projectName, 12)
                 : "---"}{" "}
             </PrimaryText>
           </View>
           <View>
-            <PrimaryText isWhite isSemiBold paddingBottom={4}>
+            <PrimaryText  isSemiBold paddingBottom={4}>
               Filled : {itemData?.isFilled ? "Yes" : "No"}
             </PrimaryText>
 
-            <PrimaryText isWhite isSemiBold paddingBottom={4}>
+            <PrimaryText  isSemiBold paddingBottom={4}>
               PD ID : {itemData.pdId}
             </PrimaryText>
           </View>
         </>
       </TouchableHighlight>
       {detailsVisibility && (
-        <TouchableHighlight>
+        <TouchableHighlight style={{backgroundColor:colors.white}}>
           <>
             <View style={styles.body}>
               <PrimaryText isSemiBold>
@@ -167,23 +168,22 @@ export default function PDReview_Item({
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: "white",
-    borderColor: "#2e3131",
-    borderWidth: 1,
+
+  
+
     borderRadius: 8,
   },
   header: {
-    backgroundColor: "#2e3131",
-    //backgroundColor: '#353b48',
-    //backgroundColor: GlobalStyle.Colors.Primary,
+    
+    
     paddingHorizontal: 10,
     paddingVertical: 8,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    borderRadius: 3,
-    borderBottomColor: GlobalStyle.Colors.Error,
-    borderBottomWidth: 5,
+    borderRadius:4
+    
+   
   },
   headerTextPrimary: {
     color: GlobalStyle.Colors.Secondary,
@@ -218,12 +218,11 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   button: {
-    backgroundColor: GlobalStyle.Colors.Accent,
+ 
     borderRadius: 8,
     width: "48%",
     alignSelf: "center",
-    borderColor: GlobalStyle.Colors.Accent,
-    borderWidth: 1.2,
+  
     paddingVertical: 8,
     marginVertical: 8,
   },

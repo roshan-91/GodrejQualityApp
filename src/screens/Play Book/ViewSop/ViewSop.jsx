@@ -15,41 +15,30 @@ import PrimaryButton from "../../../components/UI/PrimaryButton";
 import GlobalStyle, { fullWidth } from "../../../constants/GlobalStyle";
 import PrimaryInput from "../../../components/UI/PrimaryInput";
 import PrimaryText from "../../../components/UI/PrimaryText";
+import SafeView from "../../../components/UI/SafeView";
+import Header from "../../../components/UI/Header";
 
 
 
 const ViewSop = ({navigation , route}) => {
-  const [
-    isDataLoading,
-    error,
+  const [    
     stageComboData,
     subStageComboData,
     categoryComboData,
-    locationData,
     formValues,
     onItemSelected,
     handleSave,
-    videoData,
-
-    isDownloading,
-    downloadProgress,
-    isPaused,
-
-    downloadFile,
-    pauseDownload,
-    resumeDownload,
-    resetDownload,
-    exportDownload,
-    isDownloaded,
+   
   ] = useViewSop(navigation,route);
 
   return (
-    <View style={styles.root}>
+    <SafeView style={styles.root}>
+      <Header title={'Playbook'}/>
       <FlatList
         data={[1, 1]}
         renderItem={({ item, index }) => {
           return (
-            <View style={styles.container}>
+            <View style={styles.container}> 
               {index == 0 && (
                 <View>
                   <PrimaryDropdown
@@ -109,7 +98,7 @@ const ViewSop = ({navigation , route}) => {
           );
         }}
       />
-    </View>
+    </SafeView>
   );
 };
 
@@ -124,7 +113,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   button: {
-    backgroundColor: GlobalStyle.Colors.Accent,
+
     marginTop: 8,
     marginBottom: 8,
     borderRadius: 8,

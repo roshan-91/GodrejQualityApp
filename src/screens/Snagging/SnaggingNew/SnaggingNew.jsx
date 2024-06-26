@@ -6,6 +6,8 @@ import GlobalStyle from '../../../constants/GlobalStyle';
 import PrimaryButton from '../../../components/UI/PrimaryButton';
 import PrimaryInput from '../../../components/UI/PrimaryInput';
 import useSnaggingNew from './useSnaggingNew';
+import SafeView from '../../../components/UI/SafeView';
+import Header from '../../../components/UI/Header';
 
 export default function SnaggingNew({ route, navigation }) {
     const [
@@ -46,7 +48,8 @@ export default function SnaggingNew({ route, navigation }) {
     }
 
     return (
-        <View style={styles.root}>
+        <SafeView style={styles.root}>
+            <Header title={"Snag New"} />
             <ScrollView style={styles.container}>
                 <PrimaryDropdown
                     label="Project"
@@ -164,22 +167,22 @@ export default function SnaggingNew({ route, navigation }) {
                     onPress={onNextPress}
                 />
             </ScrollView>
-        </View>
+        </SafeView>
     );
 }
 
 const styles = StyleSheet.create({
     root: {
-        flex: 1,
+        flex: 1, 
         paddingVertical: 20,
     },
     container: {
         paddingHorizontal: 20,
     },
     button: {
-        backgroundColor: GlobalStyle.Colors.Accent,
+      
         marginTop: 15,
-        borderRadius: 3,
+        borderRadius: 4,
         width: '50%',
         alignSelf: 'center',
     },

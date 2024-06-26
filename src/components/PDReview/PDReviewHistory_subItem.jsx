@@ -7,6 +7,7 @@ import * as StringHelper from "./../../utils/string.utils";
 import PrimaryText from "../UI/PrimaryText";
 import { getMonthName } from "../../utils/uiHelper.utils";
 import { ConvertToSqlFormat, ConvertToUserFormat } from "../../utils/datetime.utils";
+import { colors, commonStyles } from "../../utils/theme";
 
 const PDReviewHistorySubItem = ({ itemData  , reviewNumber , handleEditPress}) => {
   const [detailsVisibility, setDetailsVisibility] = useState(false);
@@ -20,20 +21,20 @@ const PDReviewHistorySubItem = ({ itemData  , reviewNumber , handleEditPress}) =
   return (
     <View style={styles.root}>
       <TouchableHighlight
-        style={{ ...styles.header }}
+        style={[ commonStyles.shadowElevation_2,{ ...styles.header  }]}
         onPress={toggleVisibility}
       >
         <>
           <View>
             
 
-            <PrimaryText isWhite isSemiBold paddingBottom={4}>
+            <PrimaryText  isSemiBold paddingBottom={4}>
              Review Date : {itemData.reviewDate ? ConvertToUserFormat(itemData.reviewDate) : '---' }
             </PrimaryText>
           </View>
           <View>
            
-            <PrimaryText isWhite isSemiBold paddingBottom={4}>
+            <PrimaryText  isSemiBold paddingBottom={4}>
               Review ID : {itemData.reviewId || "---"}
             </PrimaryText>
 
@@ -42,7 +43,7 @@ const PDReviewHistorySubItem = ({ itemData  , reviewNumber , handleEditPress}) =
         </>
       </TouchableHighlight>
 
-      <TouchableHighlight>
+      <TouchableHighlight style={{backgroundColor:colors.white}}>
         <>
         <View style={styles.body}>
         <PrimaryText  isSemiBold paddingBottom={4}>
@@ -115,24 +116,23 @@ export default PDReviewHistorySubItem;
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: "white",
-    borderColor: "#2e3131",
-    borderWidth: 1,
+
+  
     borderRadius: 8,
     marginHorizontal: 20,
     marginVertical: 12,
   },
   header: {
-    backgroundColor: "#2e3131",
+    backgroundColor: colors.draft,
     //backgroundColor: '#353b48',
-    //backgroundColor: GlobalStyle.Colors.Primary,
+   
     paddingHorizontal: 10,
     paddingVertical: 8,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    borderRadius: 3,
-    borderBottomColor: "#2e3131",
+    borderRadius: 4,
+
   },
   headerTextPrimary: {
     color: GlobalStyle.Colors.Secondary,

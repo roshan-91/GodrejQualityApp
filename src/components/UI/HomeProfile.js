@@ -1,73 +1,75 @@
-import {Image, StyleSheet, Text, View, TouchableOpacity} from 'react-native'
-import React from 'react'
-import PrimaryText from './PrimaryText'
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons'
-import {colors} from '../../utils/theme'
+import { Image, StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import React from 'react';
+import PrimaryText from './PrimaryText';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import { colors } from '../../utils/theme';
 import LinearGradient from 'react-native-linear-gradient';
 
-const HomeProfile = ({navigation , SessionData}) => {
-
+const HomeProfile = ({ navigation, SessionData }) => {
   return (
     <View style={styles.root}>
-      <TouchableOpacity
-        onPress={() => {
-          navigation.openDrawer()
-        }}
-        style={styles.profile}>
-        <View>
-          <Image
-            source={require('../../assets/images/profile.png')}
-            style={styles.img}
-          />
-        </View>
-        <View style={styles.nameCard}>
-          <PrimaryText isBold size_16>
-            Hello, {SessionData.UserName}
-          </PrimaryText>
-          <PrimaryText size_12 paddingTop={2}>
-            Last Log In {SessionData.LastLogOn}
-          </PrimaryText>
-        </View>
-      </TouchableOpacity>
-      <View>
-        <View style={styles.notification}>
-          <MaterialIcons
-            name='notifications-on'
-            size={22}
-            color={colors.black}
-          />
-        </View>
+      <View style={styles.profileContainer}>
+        <TouchableOpacity
+          onPress={() => {
+            navigation.openDrawer();
+          }}
+          style={styles.profile}
+        >
+          <View>
+            <Image
+              source={require('../../assets/images/profile.png')}
+              style={styles.img}
+            />
+          </View>
+          <View style={styles.nameCard}>
+            <PrimaryText isBold size_16>
+              Hello, {SessionData.UserName}
+            </PrimaryText>
+            <PrimaryText size_12 paddingTop={2}>
+              Last Log In {SessionData.LastLogOn}
+            </PrimaryText>
+          </View>
+        </TouchableOpacity>
+        {/* <View>
+          <View style={styles.notification}>
+            <MaterialIcons
+              name='notifications-on'
+              size={22}
+              color={colors.black}
+            />
+          </View>
+        </View> */}
       </View>
-      <LinearGradient
-        colors={[colors.pri, colors.green, colors.info]}
-        style={styles.gradientBorder}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 0 }}
-       
-      />
+      <View style={styles.colorBlocksContainer}>
+        <View style={styles.colorBlockBlack} />
+        <View style={styles.colorBlockWhite} />
+        <View style={styles.colorBlockGrey} />
+      </View>
     </View>
-  )
-}
+  );
+};
 
-export default HomeProfile
+export default HomeProfile;
 
 const styles = StyleSheet.create({
   root: {
-    flexDirection: 'row',
-
-    justifyContent: 'space-between',
-    // width: '90%',
-    alignSelf: 'center',
-
+    flex: 1,
     paddingTop: 16,
-    paddingBottom:16
+
+
+    minHeight: 80,
+    maxHeight:82
+  },
+  profileContainer: {
+    flex: 1,
+    justifyContent: 'space-between',
   },
   img: {
     objectFit: 'contain',
     width: 44,
     height: 44,
     borderRadius: 36,
-    marginLeft:20
+    marginLeft: 20,
   },
   notification: {
     backgroundColor: colors.lightPink,
@@ -77,24 +79,29 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     flex: 1,
-    marginRight:20
+    marginRight: 20,
   },
   profile: {
     flexDirection: 'row',
-
     alignItems: 'center',
-    flex: 1,
   },
   nameCard: {
     marginLeft: 20,
   },
-  gradientBorder: {
-    position: 'absolute',
-    left: -12,
-    right: -12,
-    bottom: 0,
+  colorBlocksContainer: {
+    flexDirection: 'row',
     height: 4,
-    marginTop:8,
-    borderColor:colors.transparent
   },
-})
+  colorBlockBlack: {
+    backgroundColor: colors.pri,
+    flex: 1,
+  },
+  colorBlockWhite: {
+    backgroundColor: colors.green,
+    flex: 1,
+  },
+  colorBlockGrey: {
+    backgroundColor: colors.info,
+    flex: 1,
+  },
+});

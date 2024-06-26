@@ -74,7 +74,7 @@ export const downloadHistoricalAuditData = async (activityId) => {
         auditData: {},
       };
 
-      console.log("Audit Historic Data Download Done...");
+    
     
 
       if (response.status !== 200) {

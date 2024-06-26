@@ -27,9 +27,7 @@ export default function useWIRNew(route, navigation) {
     defaultValues = routeParams.wirData;
     type = routeParams.type || 0;
   }
-  console.log(
-    'typeeeeeeee', type
-  )
+  
 
   let freezeControls = true;
   if (type === 0 || type === Enums.WIR_LIST_TYPE.OFFLINE_ENTRY) {

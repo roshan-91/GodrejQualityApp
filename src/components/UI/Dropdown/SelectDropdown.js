@@ -357,7 +357,7 @@ const SelectDropdown = (
           numberOfLines={1}
           allowFontScaling={false}
           style={{ ...styles.dropdownButtonText, ...buttonTextStyle }}
-        >{defaultValue.title ? defaultValue.title :"Select an option."}
+        >{defaultValue?.title ? defaultValue?.title :"Select an option."}
         </Text>
       )}
     </TouchableOpacity>

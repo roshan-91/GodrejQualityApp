@@ -104,8 +104,10 @@ export const colors = {
 
   draft: '#e3f2fd', //'#12A8C4',
   pending: '#fff9c4', //'#ffdd57',
-  approved: '#e8f5e9', //'#8bc34a',
-  rejected: '#ffebee', //'#ff3860', //#e9504b
+  approved: '#8bc34a', // '#e8f5e9', 
+  rejected:   '#ff3860' ,  //'#ffebee', //'#ff3860', //#e9504b
+  btn:'#57A8E0',
+  historyBtn:"#847BC9"
 }
 
 //pre-define sizes

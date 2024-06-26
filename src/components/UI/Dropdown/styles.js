@@ -1,7 +1,9 @@
 import {StyleSheet, Dimensions, I18nManager} from 'react-native';
+import { colors, platformIos } from '../../../utils/theme';
 const {width, height} = Dimensions.get('window');
 
 const styles = StyleSheet.create({
+ 
   dropdownButton: {
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -71,6 +73,23 @@ const styles = StyleSheet.create({
     shadowRadius: 10,
     elevation: 10,
   },
+  playBookCard:{
+
+    margin:20,
+    // height:30,
+    borderRadius:8,
+    flexDirection:"row",
+    justifyContent:"space-evenly",
+    alignItems:"center",
+    backgroundColor:colors.bg
+
+  },
+  card:{
+    marginLeft:12,
+    backgroundColor:colors.app_bg,
+    padding:8,
+    borderRadius:4
+  }
 });
 
 export default styles;

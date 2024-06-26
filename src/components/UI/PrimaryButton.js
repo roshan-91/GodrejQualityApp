@@ -1,8 +1,9 @@
-import { TouchableOpacity, View, Text, StyleSheet , ActivityIndicator } from "react-native";
+import { TouchableOpacity, View, Text, StyleSheet, ActivityIndicator } from "react-native";
 import GlobalStyle from "./../../constants/GlobalStyle.js";
-import  Ionicons  from "react-native-vector-icons/Ionicons";
+import Ionicons from "react-native-vector-icons/Ionicons";
 import { useEffect, useState } from "react";
 import PrimaryText from "./PrimaryText.js";
+import { colors, commonStyles } from "../../utils/theme.js";
 
 export default function PrimaryButton({
   title = "",
@@ -10,50 +11,48 @@ export default function PrimaryButton({
   buttonStyles,
   textStyles,
   iconName,
-  isLoading = false , 
+  isLoading = false,
   textColor,
-
-
-
+  transparent,
 }) {
-  buttonStyles = StyleSheet.create({
+  const dynamicButtonStyles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: 8,
+    borderRadius: 4,
     padding: 8,
     flexDirection: "row",
-    backgroundColor: GlobalStyle.Colors.Primary,
-   
+    backgroundColor: transparent ? 'transparent' : '#57A8E0',
+    borderWidth: transparent ? 1.4 : 0,
+    borderColor: transparent ? colors.btn : (textColor ? textColor : GlobalStyle.Colors.Secondary),
     ...buttonStyles,
   });
 
-  textStyles = StyleSheet.create({
-    color: textColor ? textColor :  GlobalStyle.Colors.Secondary,
+  const dynamicTextStyles = StyleSheet.create({
+    color: transparent ? colors.btn : (textColor ? textColor : GlobalStyle.Colors.Secondary),
     fontSize: 16,
-    marginLeft: iconName && 10,
+    marginLeft: iconName ? 10 : 0,
     ...textStyles,
   });
-
 
   return (
     <TouchableOpacity
       activeOpacity={0.4}
-      style={[buttonStyles]}
+      style={dynamicButtonStyles}
       onPress={onPress}
-      disabled={isLoading}      
+      disabled={isLoading}
     >
       {isLoading ? (
-        <ActivityIndicator size="small" color={textStyles.color} />
+        <ActivityIndicator size="small" color={dynamicTextStyles.color} />
       ) : (
         <>
           {iconName && (
             <Ionicons
               name={iconName}
-              size={textStyles.fontSize * 1.2}
-              color={textStyles.color}
+              size={dynamicTextStyles.fontSize * 1.2}
+              color={dynamicTextStyles.color}
             />
           )}
-          {title.length > 0 && <PrimaryText style={textStyles}>{title}</PrimaryText>}
+          {title.length > 0 && <PrimaryText isSemiBold style={dynamicTextStyles}>{title}</PrimaryText>}
         </>
       )}
     </TouchableOpacity>

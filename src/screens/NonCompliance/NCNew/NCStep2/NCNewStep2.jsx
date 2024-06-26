@@ -18,6 +18,8 @@ import CameraModel from "../../../../components/UI/CameraModel";
 import Enums from "./../../../../constants/Enums";
 import MultipleImageModel from "./../../../../components/UI/MultipleImageModel";
 import NCHistoryModel from "./../../../../components/NCHistory/NCHistoryModel";
+import SafeView from "../../../../components/UI/SafeView";
+import Header from "../../../../components/UI/Header";
 
 export default function NCNewStep2({ route, navigation }) {
   const [
@@ -207,7 +209,8 @@ export default function NCNewStep2({ route, navigation }) {
 
 
   return (
-    <View style={styles.root}>
+    <SafeView style={styles.root}>
+      <Header title={'NC Details'}/>
       <ScrollView style={styles.container}>
         <PrimaryDropdown
           label="NC"
@@ -299,7 +302,7 @@ export default function NCNewStep2({ route, navigation }) {
 
         {buttonGroup}
       </ScrollView>
-    </View>
+    </SafeView>
   );
 }
 
@@ -323,14 +326,13 @@ const styles = StyleSheet.create({
     },
   },
   button: {
-    backgroundColor: GlobalStyle.Colors.Accent,
+    // backgroundColor: GlobalStyle.Colors.Accent,
     marginTop: 30,
     marginBottom: 20,
     borderRadius: 3,
     width: "45%",
     alignSelf: "center",
-    borderColor: GlobalStyle.Colors.Accent,
-    borderWidth: 2,
+   
   },
   buttonSecondary: {
     backgroundColor: "transparent",
@@ -338,7 +340,7 @@ const styles = StyleSheet.create({
   buttonText: {
     color: GlobalStyle.Colors.Secondary,
     fontFamily: "open-sans-bold",
-    fontSize: 20,
+    fontSize: 16,
   },
   buttonCamera: {
     backgroundColor: GlobalStyle.Colors.Accent,

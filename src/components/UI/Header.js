@@ -1,81 +1,105 @@
 import React from 'react'
-import {
-  View,
-  TouchableOpacity,
-  StyleSheet,
-  Image,
-  Text,
-  Platform,
-} from 'react-native'
-import SimpleLineIcons from 'react-native-vector-icons/SimpleLineIcons'
+import {View, TouchableOpacity, StyleSheet, Platform} from 'react-native'
 import Ionicons from 'react-native-vector-icons/Ionicons'
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons'
-
 import {useNavigation} from '@react-navigation/native'
 
-import GlobalStyle from '../../constants/GlobalStyle'
-import {colors, commonStyles} from '../../utils/theme'
+import {colors} from '../../utils/theme'
 import PrimaryText from './PrimaryText'
-import {RouteName} from '../../constants/RouteName'
 
-const Header = ({title, refreshBtn = false , onTapRefresh}) => {
+const Header = ({title, refreshBtn = false, onTapRefresh, onTapFilter , historyBtn , onTapHistory}) => {
   const navigation = useNavigation()
+
   const handleBack = () => {
     navigation.goBack()
   }
 
   return (
-    <View style={[styles.root, commonStyles.shadowElevation_5]}>
-      <TouchableOpacity
-        onPress={() => handleBack()}
-        style={{flexDirection: 'row', alignItems: 'center'}}>
+    <View style={styles.root}>
+      <View
+        style={{
+          justifyContent: 'space-between',
+          alignItems: 'center',
+   
+          flexDirection: 'row',
+        }}>
         <TouchableOpacity
-          style={{paddingLeft: 12}}
-          onPress={() => handleBack()}>
+          onPress={handleBack}
+          style={styles.backButtonContainer}>
           <Ionicons name='chevron-back' size={20} color={colors.black} />
+          <PrimaryText isBold style={styles.titleText}>
+            {title}
+          </PrimaryText>
         </TouchableOpacity>
-        <PrimaryText
-          isBold
-          style={{
-            fontSize: 14,
-
-            marginLeft: 20,
-          }}>
-          {title}
-        </PrimaryText>
-      </TouchableOpacity>
-      {refreshBtn && (
-        <TouchableOpacity style={styles.refreshCard} onPress={onTapRefresh}>
-          <MaterialIcons name='refresh' size={22} color={colors.black} />
-        </TouchableOpacity>
-      )}
+        {refreshBtn && (
+          <View style={styles.refreshContainer}>
+            <TouchableOpacity style={styles.refreshCard} onPress={onTapFilter}>
+              <Ionicons name='filter' size={20} color={colors.black} />
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.refreshCard} onPress={onTapRefresh}>
+              <MaterialIcons name='refresh' size={22} color={colors.black} />
+            </TouchableOpacity>
+          </View>
+        )}
+        {historyBtn && <TouchableOpacity style={styles.refreshCard} onPress={onTapHistory}>
+              <MaterialIcons name='history' size={22} color={colors.black} />
+            </TouchableOpacity> }
+      </View>
+      <View style={styles.colorBlocksContainer}>
+        <View style={styles.colorBlockBlack} />
+        <View style={styles.colorBlockWhite} />
+        <View style={styles.colorBlockGrey} />
+      </View>
     </View>
   )
 }
 
-export default Header
-
 const styles = StyleSheet.create({
   root: {
-    // width: "90%",
-    backgroundColor: colors.lightPink,
-    height: Platform.OS ? 52 : 52,
-    justifyContent: 'space-between',
-    marginBottom: 2,
-    marginTop: Platform.OS ? 12 : 0,
+    backgroundColor: colors.bg,
+    height: 50,
+    paddingTop:8,
+
+    shadowColor: 'black',
+    shadowOffset: {width: 0, height: 2},
+    shadowRadius: 2,
+    shadowOpacity: 0.1,
+    elevation: 2,
+    justifyContent:"space-between"
+  },
+  backButtonContainer: {
     flexDirection: 'row',
-    borderRadius: 12,
-    marginTop: 12,
-    marginHorizontal: 12,
-  },
-  IconCont: {
-    justifyContent: 'center',
     alignItems: 'center',
-    paddingRight: 20,
+    paddingLeft:12
   },
-  refreshCard:{
-    alignItems:"center",
-    justifyContent:"center",
-    marginRight:16
-  }
+  titleText: {
+    fontSize: 14,
+    marginLeft: 20,
+  },
+  refreshContainer: {
+    flexDirection: 'row',
+  },
+  refreshCard: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 16,
+  },
+  colorBlocksContainer: {
+    flexDirection: 'row', // Arrange children in a row
+    height: 4,
+  },
+  colorBlockBlack: {
+    backgroundColor: colors.pri,
+    flex: 1,
+  },
+  colorBlockWhite: {
+    backgroundColor: colors.green,
+    flex: 1,
+  },
+  colorBlockGrey: {
+    backgroundColor: colors.info,
+    flex: 1,
+  },
 })
+
+export default Header

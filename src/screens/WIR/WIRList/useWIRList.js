@@ -13,7 +13,12 @@ export default function useWIRList(route, navigation) {
   const [filterParams, setFilterParams] = useState("");
   const [filterData, setFilterData] = useState(""); 
 
-  const listType = route.params.type;
+
+  const {type } = route.params;
+  const listType = type
+  let title = 'WIR List'
+
+
 
 
 
@@ -207,18 +212,23 @@ export default function useWIRList(route, navigation) {
 
     let filters = ` ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.OFFLINE_ENTRY}' `;
     let orderBy = "ID DESC";
+    title = 'Draft WIR'
 
     if (listType === Enums.WIR_LIST_TYPE.PENDING_VERIFICATION_PMC) {
       filters = ` ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.DOWNLOADED_PMC}' `;
       orderBy = "IsRejected";
+      title="Pending WIR List"
     }
     if (listType === Enums.WIR_LIST_TYPE.REJECTED_CONTRACTOR) {
       filters = ` ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.REJECTED_CONTRACTOR}' `;
-      orderBy = "RejectionSolved";
+      // orderBy = "RejectionSolved";
+      orderBy = "OnlineDataId DESC"
+      title= 'Rejected WIR List'
     }
     if (listType === Enums.WIR_LIST_TYPE.QA_APPROVAL_PENDING) {
       filters = ` ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.QA_APPROVAL_PENDING}' `;
       orderBy = "IsQAApproved";
+      title = 'Approved WIR List'
     }
 
     await SqliteHelper.getWirList(filters, orderBy)
@@ -257,6 +267,7 @@ export default function useWIRList(route, navigation) {
     filterList, 
     filterParams,
     filterData,
-    handleRefresh
+    handleRefresh,
+    title
   ];
 }

@@ -58,9 +58,9 @@ const Map = ({ navigation, route }) => {
   const getLocation = async () => {
    
 
-console.log('sank')
+
     const hasPermission = await requestLocationPermission();
-    Geolocation.getCurrentPosition(info => console.log(info));
+
 
     Geolocation.getCurrentPosition(
       (position) => {

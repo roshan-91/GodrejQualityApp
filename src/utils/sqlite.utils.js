@@ -978,7 +978,8 @@ function getSnaggingList_Child(masterId) {
         [],
         (_, result) => {
           const dataList = [];
-          for (const data of result.rows._array) {
+          for (let i = 0; i < result.rows.length; i++) {
+            let data = result.rows.item(i);
             dataList.push({
               Id: data.Id,
               MasterId: data.MasterId,
@@ -1023,7 +1024,8 @@ export function getSnaggingList(filters = "", orderBy = "Id DESC") {
         [],
         async (_, result) => {
           const dataList = [];
-          for (const data of result.rows._array) {
+          for (let i = 0; i < result.rows.length; i++) {
+            let data = result.rows.item(i);
             dataList.push({
               Id: data.Id,
               ProjectID: data.ProjectID,
@@ -1688,7 +1690,8 @@ export function getAuditPlannerList(filters = "", orderBy = "OnlineId DESC") {
         [],
         async (_, result) => {
           const dataList = [];
-          for (const data of result.rows._array) {
+          for (let i = 0; i < result.rows.length; i++) {
+            let data = result.rows.item(i);
             dataList.push({
               PlanId: data.Id,
               ProjectID: data.ProjectID,
@@ -5252,7 +5255,8 @@ function getArchitectQHourList_Child(masterId) {
         [],
         (_, result) => {
           const dataList = [];
-          for (const data of result.rows._array) {
+          for (let i = 0; i < result.rows.length; i++) {
+            let data = result.rows.item(i);
             dataList.push({
               Id: data.Id,
               MasterId: data.MasterId,
@@ -5297,7 +5301,8 @@ export function getArchitectQHourList(filters = "", orderBy = "Id DESC") {
         [],
         async (_, result) => {
           const dataList = [];
-          for (const data of result.rows._array) {
+          for (let i = 0; i < result.rows.length; i++) {
+            let data = result.rows.item(i);
             dataList.push({
               Id: data.Id,
               ProjectID: data.ProjectID,

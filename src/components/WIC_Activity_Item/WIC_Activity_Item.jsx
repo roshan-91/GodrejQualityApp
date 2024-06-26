@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, View, TouchableWithoutFeedback, TextInput, ScrollView } from 'react-native';
-import GlobalStyle from './../../constants/GlobalStyle';
+import GlobalStyle, { neoFontFamily, size } from './../../constants/GlobalStyle';
 import PrimaryButton from '../UI/PrimaryButton';
 import CameraModel from '../UI/CameraModel';
 
@@ -15,6 +15,8 @@ import PrimaryRadioList from '../UI/PrimaryRadioList';
 import Enums from './../../constants/Enums';
 import MultipleImageModel from './../UI/MultipleImageModel';
 import WIRHistoryModel from '../WIRHistory/WIRHistoryModel';
+import { colors } from '../../utils/theme'; 
+import YesNoModal from '../UI/YesNoModal';
 
 export default function WIC_Activity_Item({ checkListData, historicData, onDataChange, freezeControls = false, type }) {
     let initialOptions = ['PASS', 'FAIL', 'NA'];
@@ -36,6 +38,7 @@ export default function WIC_Activity_Item({ checkListData, historicData, onDataC
         historyDetails = temp;
     }
 
+
     const [
         radioValue,
         setRadioValue,
@@ -47,6 +50,8 @@ export default function WIC_Activity_Item({ checkListData, historicData, onDataC
         onRemarksChange,
         onRadioValueChange,
         onPMCDescriptionChange,
+        yesNoModal, 
+        setYesNoModal
     ] = useWIC_Activity_Item(checkListData, onDataChange);
 
     let rejectionHighlight = null;
@@ -86,7 +91,7 @@ export default function WIC_Activity_Item({ checkListData, historicData, onDataC
                 {/* <View>{rejectionHighlight}</View> */}
             </View>
 
-            <View style={{ flexDirection: 'row' }}>
+            <View style={{ flexDirection: 'row'  }}>
                 <PrimaryRadioList options={options} onRadioValueChange={onRadioValueChange} radioValue={radioValue} />
             </View>
             <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
@@ -100,10 +105,10 @@ export default function WIC_Activity_Item({ checkListData, historicData, onDataC
                     />
                 )}
                 <PrimaryButton
-                    buttonStyles={{ ...styles.cameraButton }}
+                    buttonStyles={{ ...styles.historyButton }}
                     iconName="documents-outline"
                     title="History"
-                    textStyles={{ fontSize: 14 }}
+                    textStyles={{ fontSize: 14 , color:colors.black }}
                     onPress={() => setIsHistoryModelOpen(true)}
                 />
             </View>
@@ -162,13 +167,14 @@ export default function WIC_Activity_Item({ checkListData, historicData, onDataC
                 }}
                 HistoricData={historyDetails}
             />
+           
         </View>
     );
 }
 
 const styles = StyleSheet.create({
     root: {
-        backgroundColor: GlobalStyle.Colors.Secondary,
+        // backgroundColor: GlobalStyle.Colors.Secondary,
         paddingHorizontal: 20,
         paddingVertical: 0,
         marginBottom: 15,
@@ -179,21 +185,33 @@ const styles = StyleSheet.create({
     },
     title: {
         textAlign: 'justify',
-        fontSize: 16,
+        fontSize: size.size_14,
+        fontFamily:neoFontFamily.semibold
     },
     cameraButton: {
-        backgroundColor: GlobalStyle.Colors.Accent,
+        backgroundColor: colors.black,
         height: 40,
-        borderRadius: 3,
+        borderRadius: 4,
+        width: '45%',
+    },
+    historyButton: {
+        backgroundColor: colors.transparent,
+        borderWidth:2,
+        borderColor:colors.historyBtn,
+        height: 40,
+        borderRadius: 4,
         width: '45%',
     },
     inputTextBox: {
         borderBottomColor: GlobalStyle.Colors.Primary,
-        borderBottomWidth: 1,
+        // borderBottomWidth: 1,
         color: GlobalStyle.Colors.Primary,
-        padding: 1,
+      paddingVertical:8,
+      paddingHorizontal:12,
+      borderRadius:4,
         marginTop: 10,
-        fontSize: 17,
+        fontSize: 14,
+        backgroundColor:colors.white
     },
     rejectedTag: {
         padding: 5,

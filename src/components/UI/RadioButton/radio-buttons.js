@@ -19,6 +19,8 @@ const propTypes = {
 
 class RadioButtons extends React.Component {
   constructor(){
+
+
     super();
     this.state = {
       selectedOption: null,
@@ -52,8 +54,10 @@ class RadioButtons extends React.Component {
   render() {
     const {selectedOption, selectedIndex} = this.state;
 
+
     const children = this.props.options.map(function(option, index){
-      const isSelected = selectedIndex === index || this.props.testOptionEqual(selectedOption, option);
+      // const isSelected = selectedIndex === index || this.props.testOptionEqual(selectedOption, option);
+      const isSelected = selectedOption
       const onSelection = this.selectOption.bind(this, option, index);
 
       return this.props.renderOption(option, isSelected, onSelection, index);

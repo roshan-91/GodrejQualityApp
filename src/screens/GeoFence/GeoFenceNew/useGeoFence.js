@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Alert } from "react-native";
+import { Alert, Linking } from "react-native";
 import { StackActions } from "@react-navigation/native";
 import * as SqliteHelper from "../../../utils/sqlite.utils";
 import * as SuggestionService from "../../../services/Suggestion.service";
@@ -8,10 +8,14 @@ import { RouteName } from "../../../constants/RouteName";
 import { useSelector } from "react-redux";
 import { GetData } from "../../../store/LocalStorage";
 import * as dateTimeUtils from "../../../utils/datetime.utils";
+import DeviceInfo from 'react-native-device-info';
+
+import { requestLocationPermission } from "../../../utils/permissions";
 
 export default function useGeoFenceNew(route, navigation) {
   const [isDataLoading, setIsDataLoading] = useState(false);
   const [error, setError] = useState("");
+  const [modalOpen , setModalOpen]= useState(false)
 
   //  To Store All The Combo Suggestion Data
   const [projectComboData, setProjectComboData] = useState([]);
@@ -72,7 +76,7 @@ export default function useGeoFenceNew(route, navigation) {
   }, [currentLocation]);
 
 
-
+ 
 
   async function onItemSelected(inputIdentifier, enteredValue) {
     setFormValues((curInputs) => {
@@ -182,6 +186,14 @@ export default function useGeoFenceNew(route, navigation) {
     navigation.navigate(RouteName.MapScreen);
   };
 
+  const handleOpenSetting = ()=>{
+    if (Platform.OS === 'ios') {
+      // DeviceInfo.openSettings();
+    } else if (Platform.OS === 'android') {
+      Linking.sendIntent("android.settings.SETTINGS");
+    }
+  }
+
   const handleSave = async () => {
   
     const GeoFenceData = {
@@ -207,6 +219,17 @@ export default function useGeoFenceNew(route, navigation) {
 
   const getInitialComboSuggestions = async () => {
     setIsDataLoading(true);
+    const hasPermission = await requestLocationPermission();
+
+    const isLocationEnabled = await DeviceInfo.isLocationEnabled();
+    console.log(isLocationEnabled)
+    if(!isLocationEnabled){
+      setModalOpen(true)
+      return
+    }
+    
+
+
     const sessionData = await GetData("session");
     const _projectData = [];
     let tempData = await SuggestionService.GetProjectSuggestion();
@@ -228,6 +251,10 @@ export default function useGeoFenceNew(route, navigation) {
         Time: dateTimeUtils.getCurrentTime12Hr,
       };
     });
+
+
+
+
     setIsDataLoading(false);
   };
 
@@ -276,6 +303,6 @@ export default function useGeoFenceNew(route, navigation) {
     onItemSelected,
     onTextChanged,
     handleGetCoOrdinates,
-    handleSave,
+    handleSave, modalOpen , setModalOpen , handleOpenSetting
   ];
 }

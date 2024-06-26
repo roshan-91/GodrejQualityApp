@@ -13,13 +13,15 @@ import MenuItem from "../../components/UI/MenuItem.js";
 import Header from "../../components/UI/Header.js";
 import SafeView from "../../components/UI/SafeView.js";
 import Loader from "../../components/UI/Loader.js";
+import { colors } from "../../utils/theme.js";
 
 export default function SubMenu({ route, navigation }) {
-  const [onMenuPress, menuItems, SessionData, isDataLoading, loadingDataText] =
+  const [onMenuPress, menuItems, SessionData, isDataLoading, loadingDataText , menuTitle , setIsDataLoading] =
     useSubMenu(route, navigation);
 
   return (
     <SafeView style={styles.root}>
+      <Header title={menuTitle}/>
       {/* <Modal 
         animationType="slide"
         transparent={false}
@@ -58,7 +60,7 @@ export default function SubMenu({ route, navigation }) {
           }
         })}
       </View>
-      <Loader loading={isDataLoading} loadingText={"Please wait your data is loading."}/>
+      <Loader loading={isDataLoading} loadingText={"Please wait.."} onClose={()=>setIsDataLoading(false)}/>
     </SafeView>
   );
 }
@@ -66,16 +68,17 @@ export default function SubMenu({ route, navigation }) {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    // marginTop:StatusBar.currentHeight,
+    
   },
   menuItemContainer: {
     paddingTop: 20,
+ 
   },
   centeredView: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#EEE",
+ 
   },
   modalView: {
     backgroundColor: GlobalStyle.Colors.Primary,

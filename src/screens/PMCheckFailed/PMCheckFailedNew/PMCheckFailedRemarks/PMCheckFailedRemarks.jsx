@@ -1,6 +1,6 @@
 import { View, StyleSheet, ScrollView, Text, ActivityIndicator } from 'react-native';
 import usePMCheckFailedRemarks from './usePMCheckFailedRemarks';
-import GlobalStyle from '../../../../constants/GlobalStyle';
+import GlobalStyle, { neoFontFamily, size } from '../../../../constants/GlobalStyle';
 import PrimaryInput from '../../../../components/UI/PrimaryInput';
 import PrimaryButton from '../../../../components/UI/PrimaryButton';
 import CameraModel from '../../../../components/UI/CameraModel';
@@ -8,6 +8,10 @@ import Enums from '../../../../constants/Enums';
 import MultipleImageModel from '../../../../components/UI/MultipleImageModel';
 import NCHistoryModel from '../../../../components/NCHistory/NCHistoryModel';
 import PMCheckFailedHistoryModel from './../../../../components/PMCheckFailedHistory/PMCheckFailedHistoryModel';
+import SafeView from '../../../../components/UI/SafeView';
+import Header from '../../../../components/UI/Header';
+import Loader from '../../../../components/UI/Loader';
+import YesNoModal from '../../../../components/UI/YesNoModal';
 
 export default function PMCheckFailedRemarks({ route, navigation }) {
     const [
@@ -31,6 +35,7 @@ export default function PMCheckFailedRemarks({ route, navigation }) {
         ncData,
         onHistoryPress,
         historicalData,
+        yesNoModal , setYesNoModal , noModal , setNoModal , setIsDataLoading
     ] = usePMCheckFailedRemarks(route, navigation);
 
     let uploadButtonText = '';
@@ -55,16 +60,7 @@ export default function PMCheckFailedRemarks({ route, navigation }) {
         moduleType = 'Architect Q-Hour';
     }
 
-    if (isDataLoading) {
-        if (isDataLoading) {
-            return (
-                <View style={styles.loader}>
-                    <ActivityIndicator size={80} color={GlobalStyle.Colors.Accent} />
-                    <Text style={styles.loaderText}>Loading Data...</Text>
-                </View>
-            );
-        }
-    }
+   
 
     let buttonGroup = (
         <View style={{ flexDirection: 'row', justifyContent: 'space-evenly', paddingVertical: 50 }}>
@@ -123,13 +119,13 @@ export default function PMCheckFailedRemarks({ route, navigation }) {
                                 title="Reject"
                                 buttonStyles={styles.buttonDelete}
                                 textStyles={styles.buttonTextDelete}
-                                onPress={onApproveRejectPress.bind(this, 'REJECT')}
+                                onPress={() => setNoModal(true)}
                             />
                             <PrimaryButton
                                 title="Approve"
                                 buttonStyles={styles.button}
                                 textStyles={styles.buttonText}
-                                onPress={onApproveRejectPress.bind(this, 'APPROVE')}
+                                onPress={()=>setYesNoModal(true)}
                             />
                         </View>
                     </>
@@ -139,7 +135,8 @@ export default function PMCheckFailedRemarks({ route, navigation }) {
     }
 
     return (
-        <View style={styles.root}>
+        <SafeView style={styles.root}>
+            <Header title={'Q-hour Details'}/>
             <ScrollView style={styles.container}>
                 <Text style={styles.questionLabel}>NC : {ncData.ItemName}</Text>
                 <Text style={styles.questionLabel}>Q-Hour Type : {moduleType}</Text>
@@ -201,7 +198,7 @@ export default function PMCheckFailedRemarks({ route, navigation }) {
                         <PrimaryButton
                             title={uploadButtonText}
                             buttonStyles={styles.buttonCamera}
-                            textStyles={{ ...styles.buttonText, fontFamily: 'open-sans', fontSize: 18 }}
+                            textStyles={{ ...styles.buttonText, fontFamily: neoFontFamily.semibold, fontSize: 14 }}
                             iconName={uploadButtonIcon}
                             onPress={() => {
                                 setIsImageModelOpen(true);
@@ -212,7 +209,7 @@ export default function PMCheckFailedRemarks({ route, navigation }) {
                     <PrimaryButton
                         title="History"
                         buttonStyles={{ ...styles.buttonCamera, width: '60%' }}
-                        textStyles={{ ...styles.buttonText, fontFamily: 'open-sans', fontSize: 18 }}
+                        textStyles={{ ...styles.buttonText, fontFamily: neoFontFamily.semibold, fontSize: 14 }}
                         iconName="documents-outline"
                         onPress={onHistoryPress}
                     />
@@ -242,7 +239,22 @@ export default function PMCheckFailedRemarks({ route, navigation }) {
 
                 {buttonGroup}
             </ScrollView>
-        </View>
+            <Loader loading={isDataLoading}/>
+            <YesNoModal
+        onYesPress={onApproveRejectPress.bind(this, 'REJECT')}
+        isVisible={noModal}
+        closeModal={() => setNoModal(false)}
+        image={require('../../../../assets/images/no.png')}
+        message={'Are you sure you want to Reject this Data?'}
+      />
+      <YesNoModal
+        onYesPress={onApproveRejectPress.bind(this, 'APPROVE')}
+        isVisible={yesNoModal}
+        closeModal={() => setYesNoModal(false)}
+        image={require('../../../../assets/images/yes.png')}
+        message={'Are you sure you want to Approve this Data?'}
+      />
+        </SafeView>
     );
 }
 
@@ -253,6 +265,7 @@ const styles = StyleSheet.create({
     },
     container: {
         paddingHorizontal: 20,
+        paddingTop:12
     },
     inputStyles: {
         container: {
@@ -262,7 +275,7 @@ const styles = StyleSheet.create({
             fontSize: 15,
         },
         input: {
-            fontSize: 18,
+            fontSize: 14,
         },
     },
     questionLabel: {
@@ -274,27 +287,26 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
     },
     button: {
-        backgroundColor: GlobalStyle.Colors.Accent,
+        // backgroundColor: GlobalStyle.Colors.Accent,
         marginTop: 10,
         marginBottom: 20,
-        borderRadius: 3,
+        borderRadius: 4,
         width: '48%',
         alignSelf: 'center',
-        borderColor: GlobalStyle.Colors.Accent,
-        borderWidth: 2,
+        
     },
     buttonSecondary: {
         backgroundColor: 'transparent',
     },
     buttonText: {
         color: GlobalStyle.Colors.Secondary,
-        fontFamily: 'open-sans-bold',
-        fontSize: 20,
+        fontFamily: neoFontFamily.semibold,
+        fontSize: size.size_14,
     },
     buttonCamera: {
-        backgroundColor: GlobalStyle.Colors.Accent,
+        // backgroundColor: GlobalStyle.Colors.Accent,
         marginTop: 5,
-        borderRadius: 3,
+        borderRadius: 4,
         width: '30%',
         alignSelf: 'flex-start',
     },
@@ -302,7 +314,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'transparent',
         marginTop: 10,
         marginBottom: 20,
-        borderRadius: 3,
+        borderRadius: 4,
         width: '48%',
         alignSelf: 'center',
         borderColor: GlobalStyle.Colors.Error,
@@ -310,8 +322,8 @@ const styles = StyleSheet.create({
     },
     buttonTextDelete: {
         color: GlobalStyle.Colors.Error,
-        fontFamily: 'open-sans-bold',
-        fontSize: 20,
+        fontFamily:neoFontFamily.semibold,
+        fontSize: size.size_14
     },
     loader: {
         flex: 1,

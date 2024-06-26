@@ -16,6 +16,9 @@ import FilterModel from "../../../../components/UI/FilterModel";
 import useUpcomingAuditList from "./useAuditPlanner";
 import UpcomingAudit_list_Item from "../../../../components/UpcomingAudit_list_Item/UpcomingAudit_list_Item";
 import PrimaryText from "../../../../components/UI/PrimaryText";
+import SafeView from "../../../../components/UI/SafeView";
+import Header from "../../../../components/UI/Header";
+import Loader from "../../../../components/UI/Loader";
 
 const AuditPlanner = ({ route, navigation }) => {
   const [
@@ -57,6 +60,7 @@ const AuditPlanner = ({ route, navigation }) => {
   let mainContent = (
     <>
       <FlatList
+      showsVerticalScrollIndicator={false}
         style={styles.list}
         data={auditDataList}
         keyExtractor={(auditData) => auditData.OnlineId}
@@ -85,42 +89,13 @@ const AuditPlanner = ({ route, navigation }) => {
   }
   
   return (
-    <View style={styles.root}>
-      <View
-        style={styles.buttonContainer}
-      >
-        <PrimaryButton
-          buttonStyles={{
-            ...styles.cameraButton,
-            marginRight: 8,
-
-            backgroundColor: filterParams
-              ? GlobalStyle.Colors.Error
-              : GlobalStyle.Colors.Success,
-          }}
-          textStyles={{
-            fontSize: size.md,
-            fontFamily: neoFontFamily.semibold,
-            color: "#333",
-          }}
-          title="Filter"
-          onPress={() => setIsModelOpen(true)}
-        />
-        <PrimaryButton
-          textStyles={{
-            fontSize: size.md,
-            fontFamily: neoFontFamily.semibold,
-            color: "#333",
-          }}
-          title="Refresh"
-          buttonStyles={{ ...styles.cameraButton }}
-          onPress={handleRefresh}
-        />
-      </View>
+    <SafeView style={styles.root}>
+    <Header title={'Audit Planner List' } refreshBtn={true} onTapRefresh={handleRefresh} onTapFilter={() => setIsModelOpen(true)}/>
+     
       <FilterModel
         isVisible={isModelOpen}
         onClosePressed={() => {
-          setIsModelOpen(false);
+          setIsModelOpen(false); 
         }}
         activityComboDataDefault={activityComboData}
         onSavePressed={onFilterPress}
@@ -128,16 +103,12 @@ const AuditPlanner = ({ route, navigation }) => {
         upcomingAuditModal={true}
         closeModal={closeModal}
       />
-      {isDataLoading ? (
-        <View style={styles.loader}>
-          <ActivityIndicator size={40} color={GlobalStyle.Colors.Accent} />
-          <PrimaryText isCenter paddingTop={20} isBold>Loading Data...</PrimaryText>
-          
-        </View>
-      ) : (
+  
         <View style={styles.container}>{mainContent}</View>
-      )}
-    </View>
+  
+            <Loader loading={isDataLoading} />
+
+    </SafeView>
   );
 };
 

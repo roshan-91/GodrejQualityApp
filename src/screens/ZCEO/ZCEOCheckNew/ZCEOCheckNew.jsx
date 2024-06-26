@@ -6,6 +6,9 @@ import GlobalStyle from '../../../constants/GlobalStyle';
 import PrimaryButton from '../../../components/UI/PrimaryButton';
 import PrimaryInput from '../../../components/UI/PrimaryInput';
 import useZCEOCheckNew from './useZCEOCheckNew';
+import SafeView from '../../../components/UI/SafeView';
+import Header from '../../../components/UI/Header';
+import Loader from '../../../components/UI/Loader';
 
 
 
@@ -28,16 +31,7 @@ export default function ZCEOCheckNew({ route, navigation }) {
         onTextChanged,
     ] = useZCEOCheckNew(route, navigation);
 
-    if (isDataLoading) {
-        if (isDataLoading) {
-            return (
-                <View style={styles.loader}>
-                    <ActivityIndicator size={80} color={GlobalStyle.Colors.Accent} />
-                    <Text style={styles.loaderText}>Loading Data...</Text>
-                </View>
-            );
-        }
-    }
+    
 
     if (error) {
         return (
@@ -48,7 +42,8 @@ export default function ZCEOCheckNew({ route, navigation }) {
     }
 
     return (
-        <View style={styles.root}>
+        <SafeView style={styles.root}>
+            <Header title={'ZCEO New'}/>
             <ScrollView style={styles.container}>
                 <PrimaryDropdown
                     label="Project"
@@ -164,7 +159,8 @@ export default function ZCEOCheckNew({ route, navigation }) {
                     onPress={onNextPress}
                 />
             </ScrollView>
-        </View>
+            <Loader loading={isDataLoading}/>
+        </SafeView>
     );
 }
 
@@ -177,9 +173,9 @@ const styles = StyleSheet.create({
         paddingHorizontal: 20,
     },
     button: {
-        backgroundColor: GlobalStyle.Colors.Accent,
+      
         marginTop: 10,
-        borderRadius: 3,
+        borderRadius: 4,
         width: '45%',
         alignSelf: 'center',
     },

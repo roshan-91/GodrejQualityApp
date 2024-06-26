@@ -1,4 +1,4 @@
-import {StyleSheet, Text, View} from 'react-native'
+import {StyleSheet, Text, View , } from 'react-native'
 import React from 'react'
 import {createStackNavigator} from '@react-navigation/stack'
 
@@ -64,23 +64,35 @@ import Map from '../../components/UI/Map'
 import GeoFenceList from '../../screens/GeoFence/GeoFenceList/GeoFenceList'
 import ViewSop from '../../screens/Play Book/ViewSop/ViewSop'
 import SOPList from '../../screens/Play Book/SOP List/SOPList'
+import { colors } from '../../utils/theme'
+import SubMenu2 from '../../screens/Sub Menu 2/SubMenu2'
+import PdfView from '../../components/UI/PdfView'
+import SOPCheckList from '../../screens/Play Book/ViewSop/SOPChecklist/SOPCheckList'
+
 
 const Stack = createStackNavigator()
 const AppNavigator = () => {
   return (
-    <Stack.Navigator screenOptions={{headerShown: true}}>
+    <Stack.Navigator   screenOptions={{
+      header: () => null,
+      cardStyle:{backgroundColor:colors.bg}
+    
+    }} >
+     
       <Stack.Screen
         name='parent'
         component={DrawerNavigator}
-        options={{headerShown: false}}
+
       />
       <Stack.Screen
         name={RouteName.Menu}
         component={Menu}
-        options={{headerShown: false}}
+
       />
 
       <Stack.Screen name={RouteName.Submenu} component={SubMenu} />
+      <Stack.Screen name={RouteName.Submenu2} component={SubMenu2} />
+      <Stack.Screen name={RouteName.Pdf} component={PdfView} />
 
       {/* wir */}
 
@@ -94,29 +106,29 @@ const AppNavigator = () => {
       <Stack.Screen
         name='WIRList'
         component={WIRList}
-        options={({route, navigation}) => {
-          let MenuTitle = 'WIR List'
-          switch (route.params?.type) {
-            case Enums.WIR_LIST_TYPE.OFFLINE_ENTRY:
-              MenuTitle = 'Draft WIR'
-              break
-            case Enums.WIR_LIST_TYPE.PENDING_VERIFICATION_PMC:
-              MenuTitle = 'Pending WIR Approval List'
-              break
-            case Enums.WIR_LIST_TYPE.REJECTED_CONTRACTOR:
-              MenuTitle = 'Rejected WIR List'
-              break
-            case Enums.WIR_LIST_TYPE.ONLINE_HISTORY:
-              MenuTitle = 'My Old WIR'
-              break
-            case Enums.WIR_LIST_TYPE.QA_APPROVAL_PENDING:
-              MenuTitle = 'Quality Pending WIR List'
-              break
-          }
-          return {
-            title: MenuTitle,
-          }
-        }}
+        // options={({route, navigation}) => {
+        //   let MenuTitle = 'WIR List'
+        //   switch (route.params?.type) {
+        //     case Enums.WIR_LIST_TYPE.OFFLINE_ENTRY:
+        //       MenuTitle = 'Draft WIR'
+        //       break
+        //     case Enums.WIR_LIST_TYPE.PENDING_VERIFICATION_PMC:
+        //       MenuTitle = 'Pending WIR Approval List'
+        //       break
+        //     case Enums.WIR_LIST_TYPE.REJECTED_CONTRACTOR:
+        //       MenuTitle = 'Rejected WIR List'
+        //       break
+        //     case Enums.WIR_LIST_TYPE.ONLINE_HISTORY:
+        //       MenuTitle = 'My Old WIR'
+        //       break
+        //     case Enums.WIR_LIST_TYPE.QA_APPROVAL_PENDING:
+        //       MenuTitle = 'Quality Pending WIR List'
+        //       break
+        //   }
+        //   return {
+        //     title: MenuTitle,
+        //   }
+        // }}
       />
       <Stack.Screen
         name='WIRNew_Step2'
@@ -666,6 +678,11 @@ const AppNavigator = () => {
         options={{
           title: 'CTQ List',
         }}
+      />
+      <Stack.Screen
+        name={RouteName.SOPCheckList}
+        component={SOPCheckList}
+       
       />
     </Stack.Navigator>
   )
