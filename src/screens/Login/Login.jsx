@@ -132,7 +132,7 @@ export default function Login({navigation}) {
                         <View>
                           <ActivityIndicator
                             size={30}
-                            color={GlobalStyle.Colors.white}
+                            color={colors.black}
                             paddingTop={10}
                           />
                         </View>
@@ -231,7 +231,7 @@ export default function Login({navigation}) {
                       {isLogging && (
                         <ActivityIndicator
                           size={30}
-                          color={GlobalStyle.Colors.white}
+                          color={colors.black}
                         />
                       )}
                       {!isLogging && (
