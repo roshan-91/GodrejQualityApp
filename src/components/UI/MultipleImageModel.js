@@ -16,6 +16,7 @@ import {colors, sizeRatio} from '../../utils/theme'
 import PrimaryText from './PrimaryText'
 import HeaderBottom from './HeaderBottom'
 import Environment from '../../constants/Environment'
+import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
 
 export default function MultipleImageModel ({
   isVisible,
@@ -23,6 +24,7 @@ export default function MultipleImageModel ({
   onClosePressed,
   defaultImages = [],
   disabled = false,
+mandatory= false
 }) {
   const [isImageModel1Open, setIsImageModel1Open] = useState(false)
   const [isImageModel2Open, setIsImageModel2Open] = useState(false)
@@ -82,15 +84,19 @@ export default function MultipleImageModel ({
         <View style={styles.modalView}>
           <TouchableOpacity onPress={() => setIsImageModel1Open(true)}>
             {renderImagePreview(selectedImages[0])}
+            {mandatory && <FontAwesome5  name='asterisk' style={styles.mandatoryMark} size={6} color={colors.error} />}
             <PrimaryText isCenter paddingTop={12}>
               Image 1
             </PrimaryText>
+          
+
           </TouchableOpacity>
           <TouchableOpacity onPress={() => setIsImageModel2Open(true)}>
             {renderImagePreview(selectedImages[1])}
             <PrimaryText isCenter paddingTop={12}>
               Image 2
             </PrimaryText>
+           
           </TouchableOpacity>
           <TouchableOpacity onPress={() => setIsImageModel3Open(true)}>
             {renderImagePreview(selectedImages[2])}
@@ -201,4 +207,9 @@ const styles = StyleSheet.create({
     borderWidth: 1.2,
     borderColor: colors.info,
   },
+  mandatoryMark: {
+    position:"absolute",
+   bottom:12,
+   left:14
+   },
 })

@@ -5,6 +5,7 @@ import { StackActions } from '@react-navigation/native';
 import * as SqliteHelper from '../../../../utils/sqlite.utils';
 import * as SuggestionService from '../../../../services/Suggestion.service';
 import Enums from '../../../../constants/Enums';
+import { handleError } from '../../../../utils/flashMsg';
 
 export default function useOHCheckNewStep2(route, navigation) {
     const [isDataLoading, setIsDataLoading] = useState(false);
@@ -79,6 +80,14 @@ export default function useOHCheckNewStep2(route, navigation) {
                 (type === Enums.OHCHECK_LIST_TYPE.DOWNLOADED_CONTRACTOR || type === Enums.OHCHECK_LIST_TYPE.REJECTED_CONTRACTOR)
             ) {
                 Alert.alert('Missing Details', `Can Not Select 'FAIL' At Question Number ${singleItem.SerialNo}`);
+                return;
+            }
+            if( singleItem.Answer === 'FAIL' && singleItem?.ImagePath1 ==''){
+        
+                handleError('Error', `Image 1 is mandatory at each fail question's.`)
+           
+                
+          
                 return;
             }
         }

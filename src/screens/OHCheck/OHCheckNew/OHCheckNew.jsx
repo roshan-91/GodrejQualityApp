@@ -169,7 +169,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 20,
     },
     button: {
-        backgroundColor: GlobalStyle.Colors.Accent,
+        // backgroundColor: GlobalStyle.Colors.Accent,
         marginTop: 10,
         borderRadius: 3,
         width: '45%',

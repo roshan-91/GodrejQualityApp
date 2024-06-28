@@ -194,10 +194,12 @@ const styles = StyleSheet.create({
     },
     button: {
     
-        marginTop: 10,
-        borderRadius: 3,
+        marginTop: 12,
+        borderRadius: 4,
         width: '50%',
         alignSelf: 'center',
+        marginBottom:12
+    
     },
     loader: {
         flex: 1,

@@ -9,7 +9,7 @@ const VideoPlayer = ({ path }) => {
   const [isBuffering, setIsBuffering] = useState(false);
   const videoRef = useRef(null);
   const videoUrl = Environment.Backend_URL_IMAGE + path.videoPath;
-  const thumbnailUrl = require('../../assets/images/gdlogo.png');
+  const thumbnailUrl = require('../../assets/images/cont.png');
 
   const handleBuffer = ({ isBuffering }) => {
     setIsBuffering(isBuffering);

@@ -6,6 +6,7 @@ import * as SqliteHelper from '../../../../utils/sqlite.utils';
 import * as SuggestionService from '../../../../services/Suggestion.service';
 import Enums from '../../../../constants/Enums';
 import { RouteName } from '../../../../constants/RouteName';
+import { handleError } from '../../../../utils/flashMsg';
 
 export default function useZCEOCheckNewStep2(route, navigation) {
     const [isDataLoading, setIsDataLoading] = useState(false);
@@ -83,6 +84,11 @@ export default function useZCEOCheckNewStep2(route, navigation) {
                 Alert.alert('Missing Details', `Can Not Select 'FAIL' At Question Number ${singleItem.SerialNo}`);
                 return;
             }
+            if (singleItem.Answer === 'FAIL' && singleItem?.ImagePath1 == '') {
+                handleError('Error', `Image 1 is mandatory at each fail question's.`)
+        
+                return
+              }
         }
 
         setFormValues((curInputs) => {

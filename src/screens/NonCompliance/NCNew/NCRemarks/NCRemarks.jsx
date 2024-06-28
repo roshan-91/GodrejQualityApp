@@ -187,6 +187,7 @@ export default function NCRemarks({ route, navigation }) {
                 >
                     {(type === Enums.NC_LIST_TYPE.PENDING_VERIFICATION_PMC) === false && (
                         <PrimaryButton
+                        mandatory={true}
                             title={uploadButtonText}
                             buttonStyles={styles.buttonCamera}
                             textStyles={{ ...styles.buttonText, fontFamily: 'open-sans', fontSize: 18 }}
@@ -207,6 +208,8 @@ export default function NCRemarks({ route, navigation }) {
                 </View>
 
                 <MultipleImageModel
+                mandatory={(type === Enums.NC_LIST_TYPE.PENDING_VERIFICATION_PMC) === false}
+                     
                     isVisible={isImageModelOpen}
                     disabled={freezeControls}
                     onClosePressed={() => {
@@ -266,7 +269,7 @@ const styles = StyleSheet.create({
             fontSize: 15,
         },
         input: {
-            fontSize: 18,
+            fontSize: 14,
         },
     },
     button: {

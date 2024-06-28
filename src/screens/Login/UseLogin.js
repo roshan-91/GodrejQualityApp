@@ -56,6 +56,11 @@ export default function useLogin(navigation) {
   const [isLogging, setIsLogging] = useState(false);
   const dispatch = useDispatch();
 
+  const handlePlayBook = () => {
+    // navigation.navigate(RouteName.ViewSop)
+    navigation.navigate(RouteName.App, {screen: RouteName.ViewSop});
+  };
+
   function inputChangedHandler(inputIdentifier, enteredValue) {
     setFormValues((curInputs) => {
       return {
@@ -343,6 +348,6 @@ export default function useLogin(navigation) {
     gpl,
     setGpl,
     onGplLoginPress,
-    onGplForgotPasswordPress
+    onGplForgotPasswordPress , handlePlayBook
   ];
 }

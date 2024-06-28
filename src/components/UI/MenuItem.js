@@ -37,21 +37,21 @@ export default function MenuItem ({menuData, onPressHandler, navigation, temp}) 
     qhour: '#FCE9F9', // Light pink
     snag: '#FFF6DB', // Light yellow
     pm: '#FFDEAD', // Navajo White
-    ch: '#98FB98', // Pale Green
+    ch: '#b1fcb1', // Pale Green
     oh: '#AFEEEE', // Pale Turquoise
     cc: '#FFD700', // Gold
     pd: '#FFA07A', // Light Salmon
     rh: '#E6E6FA', // Lavender
     zceo: '#D8BFD8', // Thistle
     geo: '#FFC0CB', // Pink
-    playBook: '#7FFFD4',
+    playBook: '#b1fcb1',
     new: '#DBF3FE', // Light blue
     draft: '#EAE5FC', // Light purple
     pending: '#FFECE5', // Light peach
     reject: '#FCE9F9', // Light pink
     upload: '#FFF6DB', // Light yellow
     download: '#FFDEAD',
-    old: '#98FB98',
+    old: '#b1fcb1',
   }
 
   bgColor = moduleColors[menuData?.Module] || '#DBF3FE'

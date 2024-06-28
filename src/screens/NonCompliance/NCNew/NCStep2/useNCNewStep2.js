@@ -7,6 +7,7 @@ import * as SuggestionService from "./../../../../services/Suggestion.service";
 import * as NcDownloader from "./../../../../services/NcDownload.service";
 import * as NcUploader from "./../../../../services/NcUpload.service";
 import Enums from "./../../../../constants/Enums";
+import { handleError } from "../../../../utils/flashMsg";
 
 export default function useNCNewStep2(route, navigation) {
   const [isDataLoading, setIsDataLoading] = useState(false);
@@ -117,6 +118,9 @@ export default function useNCNewStep2(route, navigation) {
       formValues.NatureOfOccurrence.value.Name.trim().length > 1;
     const commentsIsValid = formValues.Comments.value.trim().length > 1;
     const closureDateIsValid = formValues.ClosureDate.value.trim().length > 1;
+    console.log(formValues?.ImagePath.value)
+
+
 
     if (
       !ncIsValid ||
@@ -167,6 +171,11 @@ export default function useNCNewStep2(route, navigation) {
 
       return;
     }
+    if(formValues?.ImagePath?.value == ''  ){
+ 
+      handleError("Error", "Image 1 is mandatory. Kindly upload an image");
+      return
+     }
 
     const ncData = {
       Id: formValues.Id,

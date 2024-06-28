@@ -6,6 +6,7 @@ import * as SqliteHelper from "../../../../utils/sqlite.utils";
 
 import * as SuggestionService from "../../../../services/Suggestion.service";
 import Enums from "../../../../constants/Enums";
+import { handleError } from "../../../../utils/flashMsg";
 
 export default function usePMCheckNewStep2(route, navigation) {
   const [isDataLoading, setIsDataLoading] = useState(false);
@@ -118,7 +119,22 @@ export default function usePMCheckNewStep2(route, navigation) {
         );
         return;
       }
+
+
+
+      if( singleItem.Answer === 'FAIL' && singleItem?.ImagePath1 ==''){
+        
+        handleError('Error', `Image 1 is mandatory at each fail question's.`)
+        setSaveLoading(false)
+        
+  
+        return;
     }
+   
+    }
+
+   
+  
 
     setFormValues((curInputs) => {
       return {

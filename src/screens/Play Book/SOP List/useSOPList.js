@@ -15,36 +15,9 @@ export default useSOPList = (navigation, route) => {
   const fileUrl = 'https://api.printnode.com/static/test/pdf/multipage.pdf'
   const fileName = 'sopPdf'
   const handleDownloadPdf = () => {
-    // let dirs = ReactNativeBlobUtil.fs.dirs
-    // ReactNativeBlobUtil.config({
-    //   fileCache: true,
-    //   appendExt: 'pdf',
-    //   path: `${dirs.DocumentDir}/${fileName}`,
-    //   addAndroidDownloads: {
-    //     useDownloadManager: true,
-    //     notification: true,
-    //     title: fileName,
-    //     description: 'File downloaded by download manager.',
-    //     mime: 'application/pdf',
-    //   },
-    // })
-    //   .fetch('GET', fileUrl)
-    //   .then(res => {
-    //     handleSuccess("Success" , "Pdf has been downloaded.")
-    //     if (Platform.OS === 'ios') {
-    //       const filePath = res.path()
-    //       let options = {
-    //         type: 'application/pdf',
-    //         url: filePath,
-    //         saveToFiles: true,
-    //       }
-    //       Share.open(options)
-    //         .then(resp =>  handleSuccess("Success" , "Pdf has been downloaded."))
-    //         .catch(err => console.log(err))
-    //     }
-    //   })
-    //   .catch(err => console.log('BLOB ERROR -> ', err))
-    navigation.navigate(RouteName.Pdf)
+  
+ 
+    navigation.navigate(RouteName.Pdf , {pdfData:data[0]?.pdfPath})
   }
 
   const handleCTQ = item => {
@@ -72,7 +45,7 @@ export default useSOPList = (navigation, route) => {
       formValues.Category.value.Id,
     )
 
-    console.log('temp , ', tempData)
+
     if (tempData.success) {
       
       setData(tempData?.data?.items)

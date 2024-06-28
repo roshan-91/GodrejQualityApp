@@ -3,15 +3,27 @@ import { StyleSheet, Dimensions, View } from 'react-native';
 import Pdf from 'react-native-pdf';
 import Header from './Header';
 import { colors } from '../../utils/theme';
+import SafeView from './SafeView';
+import Environment from '../../constants/Environment';
+import PrimaryText from './PrimaryText';
+import { handleError } from '../../utils/flashMsg';
 
-const PdfView = () => {
-    const source = { uri: 'https://pii.or.id/uploads/dummies.pdf'};
+const PdfView = ({route}) => {
+    const {pdfData} = route.params
+ 
+    const source =Environment.Backend_URL_IMAGE+ pdfData;
+    console.log(source)
+
     return (
-        <View style={styles.container}>
+        <SafeView style={styles.container}>
             <Header title={"PDF Viewer"}/>
-            <Pdf
+            {
+                pdfData=='' || pdfData==null || pdfData == undefined  ? 
+                (<View>
+<PrimaryText isSemiBold paddingTop={30} isCenter>No Pdf Found.</PrimaryText>
+                </View>):(   <Pdf
              trustAllCerts={false}
-                source={{uri:'https://www.antennahouse.com/hubfs/xsl-fo-sample/pdf/basic-link-1.pdf'}}
+                source={{uri:source}}
                 onLoadComplete={(numberOfPages,filePath) => {
                     console.log(`Number of pages: ${numberOfPages}`);
                 }}
@@ -19,7 +31,7 @@ const PdfView = () => {
                     console.log(`Current page: ${page}`);
                 }}
                 onError={(error) => {
-                    console.log(error);
+                    handleError("Error", "Load PDF Failed")
                 }}
                 onPressLink={(uri) => {
                     console.log(`Link pressed: ${uri}`);
@@ -27,8 +39,10 @@ const PdfView = () => {
                 style={styles.pdf}
                 enablePaging={true}
                 enableDoubleTapZoom
-                progressContainerStyle={{backgroundColor:"#eee"}}/>
-        </View>
+                progressContainerStyle={{backgroundColor:"#eee"}}/>)
+            }
+         
+        </SafeView>
     )
 }
 

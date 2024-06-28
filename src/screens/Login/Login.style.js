@@ -4,22 +4,19 @@ import GlobalStyle, {
   neoFontFamily,
   size,
 } from './../../constants/GlobalStyle.js'
-import {colors, platformIos} from '../../utils/theme.js'
+import {colors, fullWidth, platformIos} from '../../utils/theme.js'
 
 const Styles = StyleSheet.create({
   root: {
     flex: 1,
-   
+
     paddingTop: platformIos ? 40 : 20,
+  
   },
   safeArea: {
-    
-   justifyContent:"space-between", 
+    justifyContent: 'space-between',
 
-   height:fullHeight
-  
-  
-
+    height: fullHeight,
   },
   background: {
     flex: 1,
@@ -40,22 +37,20 @@ const Styles = StyleSheet.create({
     marginHorizontal: 16,
     paddingVertical: 12,
     borderRadius: 12,
-    
 
     backgroundColor: colors.white,
     shadowColor: 'black',
     shadowOffset: {width: 0, height: 2},
     shadowRadius: 5,
     shadowOpacity: 0.26,
-    elevation: 8, 
+    elevation: 8,
   },
   headerImage: {
-    width: 100,
-    height: 100,
+    width: 80,
+    height: 80,
     resizeMode: 'contain',
     backgroundColor: GlobalStyle.Colors.Transparent,
     paddingTop: fullHeight * 0.2,
-  
   },
   loginTitle: {
     alignSelf: 'center',
@@ -101,9 +96,10 @@ const Styles = StyleSheet.create({
       // marginTop: 8,
       paddingTop: 0,
       //   borderBottomColor: GlobalStyle.Colors.Primary,
+      // backgroundColor:colors.black,
 
       flex: 2,
-      // backgroundColor: GlobalStyle.Colors.Transparent,
+   
     },
     label: {
       fontSize: 16,
@@ -111,9 +107,9 @@ const Styles = StyleSheet.create({
       fontFamily: neoFontFamily.bold,
     },
     input: {
-      fontSize: 16,
+      fontSize: 14,
       color: colors.black,
-      height: 40,
+      height: 32,
 
       fontFamily: neoFontFamily.semibold,
       borderBottomWidth: 1.4,
@@ -125,6 +121,7 @@ const Styles = StyleSheet.create({
       shadowRadius: 0,
 
       elevation: 0,
+   
     },
   },
   passwordChangeContainer: {
@@ -157,25 +154,45 @@ const Styles = StyleSheet.create({
     alignSelf: 'center',
     justifyContent: 'flex-end',
     alignSelf: 'flex-end',
-    paddingBottom: 12,
+    paddingBottom: 8,
   },
   gplLogin: {
     flexDirection: 'row',
     borderBottomColor: colors.black,
     borderBottomWidth: 2,
-    backgroundColor: GlobalStyle.Colors.Transparent,
-    // paddingTop: 4,
+
+    paddingBottom: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   gplLogin1: {
     flexDirection: 'row',
     borderBottomColor: colors.black,
     borderBottomWidth: 2,
+    paddingBottom: 12,
     backgroundColor: GlobalStyle.Colors.Transparent,
   },
-  // iosRoot:{
-  //   paddingTop:40
+  card1: {
+    width: fullWidth * 0.9,
+    borderRadius: 8,
 
-  // }
+    alignSelf: 'center',
+    overflow:'hidden',
+    marginTop:8
+   
+    
+  },
+  cardContent:{
+    paddingHorizontal:8,
+    paddingVertical:4,
+
+
+
+  
+  },
+  bgImg:{
+    objectFit:'cover'
+  }
 })
 
 export default Styles

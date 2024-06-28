@@ -20,6 +20,7 @@ import MultipleImageModel from "./../../../../components/UI/MultipleImageModel";
 import NCHistoryModel from "./../../../../components/NCHistory/NCHistoryModel";
 import SafeView from "../../../../components/UI/SafeView";
 import Header from "../../../../components/UI/Header";
+import { colors } from "../../../../utils/theme";
 
 export default function NCNewStep2({ route, navigation }) {
   const [
@@ -272,6 +273,7 @@ export default function NCNewStep2({ route, navigation }) {
 
         {freezeControls === false && (
           <PrimaryButton
+          mandatory={true}
             title={uploadButtonText}
             buttonStyles={styles.buttonCamera}
             textStyles={{
@@ -287,6 +289,7 @@ export default function NCNewStep2({ route, navigation }) {
         )}
 
         <MultipleImageModel
+        mandatory={true}
           isVisible={isImageModelOpen}
           disabled={freezeControls}
           onClosePressed={() => {
@@ -322,16 +325,18 @@ const styles = StyleSheet.create({
       fontSize: 14,
     },
     input: {
-      fontSize: 18,
+      fontSize: 14,
     },
   },
   button: {
     // backgroundColor: GlobalStyle.Colors.Accent,
     marginTop: 30,
     marginBottom: 20,
-    borderRadius: 3,
+    borderRadius:4 ,
     width: "45%",
     alignSelf: "center",
+    borderWidth:2,
+    borderColor:colors.btn
    
   },
   buttonSecondary: {

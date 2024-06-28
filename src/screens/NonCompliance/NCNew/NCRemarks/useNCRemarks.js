@@ -5,6 +5,7 @@ import * as SqliteHelper from "../../../../utils/sqlite.utils";
 import Enums from "../../../../constants/Enums";
 import { Alert } from "react-native";
 import * as NcDownloader from "./../../../../services/NcDownload.service";
+import { handleError } from "../../../../utils/flashMsg";
 
 export default function useNCRemarks(route, navigation) {
   const { ncData, type } = route.params;
@@ -231,6 +232,10 @@ export default function useNCRemarks(route, navigation) {
     const preventiveActionIsValid =
       formValues.PreventiveAction.value.trim().length > 1;
 
+      
+   
+       
+
     if (
       !rootCauseIsValid ||
       !correctiveActionIsValid ||
@@ -268,6 +273,17 @@ export default function useNCRemarks(route, navigation) {
       //console.log(formValues);
       return;
     }
+    console.log(formValues.ImagePathContractor.value)
+  
+    if(formValues.ImagePathContractor.value =='' ){
+      handleError("Error", "Image 1 is mandatory kindly upload Image.")
+      
+
+      return;
+    }
+ 
+  
+ 
 
     const _ncData = {
       Id: ncData.Id,

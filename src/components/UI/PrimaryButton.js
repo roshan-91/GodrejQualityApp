@@ -4,6 +4,7 @@ import Ionicons from "react-native-vector-icons/Ionicons";
 import { useEffect, useState } from "react";
 import PrimaryText from "./PrimaryText.js";
 import { colors, commonStyles } from "../../utils/theme.js";
+import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
 
 export default function PrimaryButton({
   title = "",
@@ -14,6 +15,7 @@ export default function PrimaryButton({
   isLoading = false,
   textColor,
   transparent,
+  mandatory=false
 }) {
   const dynamicButtonStyles = StyleSheet.create({
     alignItems: "center",
@@ -55,6 +57,18 @@ export default function PrimaryButton({
           {title.length > 0 && <PrimaryText isSemiBold style={dynamicTextStyles}>{title}</PrimaryText>}
         </>
       )}
+    {mandatory && <FontAwesome5  name='asterisk' style={styles.mandatoryMark} size={6} color={colors.error} />}
     </TouchableOpacity>
   );
 }
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: "row",
+    // alignItems: "center",
+  },
+  mandatoryMark: {
+   position:"absolute",
+   top:-10,
+   left:0
+  },
+});

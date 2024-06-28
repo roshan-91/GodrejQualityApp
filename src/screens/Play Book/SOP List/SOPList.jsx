@@ -33,14 +33,7 @@ const SOPList = ({navigation, route}) => {
 
   let mainContent = (
     <View>
-       <View>
-          <TextInput
-            placeholder="Search"
-            style={styles.input}
-            placeholderTextColor={colors.grayDark}
-            onChangeText={handleSearch}
-          />
-        </View>
+       
         <View>
           {filteredData?.map((item, index) => {
             let bg = colors.white;
@@ -55,7 +48,7 @@ const SOPList = ({navigation, route}) => {
             }
             return (
               <TouchableOpacity
-                onPress={() => handleCTQ(item)}
+                // onPress={() => handleCTQ(item)}
                 key={index}
                 style={[styles.card, {backgroundColor: bg}]}>
                 <PrimaryText size_14 key={'ctq' + index} isSemiBold isWhite>
@@ -117,6 +110,14 @@ const SOPList = ({navigation, route}) => {
         <PrimaryText paddingTop={16} isSemiBold isColor={colors.pri}>
           CTQ NAMES :{' '}
         </PrimaryText>
+        <View>
+          <TextInput
+            placeholder="Search"
+            style={styles.input}
+            placeholderTextColor={colors.grayDark}
+            onChangeText={handleSearch}
+          />
+        </View>
 
        <View>{mainContent}</View>
       </ScrollView>

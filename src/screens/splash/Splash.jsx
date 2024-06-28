@@ -142,7 +142,7 @@ const Splash = ({navigation}) => {
               </View>
             </View>
           </ImageBackground>
-        </TouchableOpacity>
+        </TouchableOpacity> 
 
         <TouchableOpacity onPress={handlePlayBook} style={styles.card1}>
           <ImageBackground

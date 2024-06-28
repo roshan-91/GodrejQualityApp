@@ -152,7 +152,7 @@ export const GetCheckList = async (stageId, subStageId, categoryId , severityId 
   return AxiosRequest({
     url: 'PlayBook/GetPlayBookChecklist',
     method: 'GET',
-    params: {stageId: 7, subStageId: 25, categoryId: 1 , severityId : 2 , ctqId:460},
+    params: {stageId: 4, subStageId: 46, categoryId: 3 , severityId : 1 , ctqId:265},
   })
     .then(async response => {
       const returnData = {
@@ -160,6 +160,7 @@ export const GetCheckList = async (stageId, subStageId, categoryId , severityId 
         errorMessage: '',
         data: [],
       }
+      console.log(response.data.data)
 
       if (response.status !== 200) {
         returnData.success = false

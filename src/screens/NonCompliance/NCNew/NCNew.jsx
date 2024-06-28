@@ -17,6 +17,7 @@ import useNCNew from "./useNCNew";
 import PrimaryDropdown from "../../../components/UI/PrimaryDropdown";
 import Header from "../../../components/UI/Header";
 import SafeView from "../../../components/UI/SafeView";
+import Loader from "../../../components/UI/Loader";
 
 
 export default function NCNew({ route, navigation }) {
@@ -41,16 +42,7 @@ export default function NCNew({ route, navigation }) {
     handleGetLocation,
   ] = useNCNew(route, navigation);
 
-  if (isDataLoading) {
-    if (isDataLoading) {
-      return (
-        <View style={styles.loader}>
-          <ActivityIndicator size={80} color={GlobalStyle.Colors.Accent} />
-          <Text style={styles.loaderText}>Loading Data...</Text>
-        </View>
-      );
-    }
-  }
+
 
   if (error) {
     return (
@@ -210,6 +202,7 @@ export default function NCNew({ route, navigation }) {
           onPress={onNextPress}
         />
       </ScrollView>
+      <Loader loading={isDataLoading}/>
     </SafeView> 
   );
 }
@@ -218,9 +211,11 @@ const styles = StyleSheet.create({
   root: {
     flex: 1,
     paddingVertical: 10,
+  
   },
   container: {
     paddingHorizontal: 20,
+   
   },
   button: {
     backgroundColor: GlobalStyle.Colors.Accent,
@@ -230,6 +225,7 @@ const styles = StyleSheet.create({
     width: "50%",
     // alignSelf: 'center',
     borderRadius: 8,
+   
   },
   button1: {
 
@@ -237,6 +233,7 @@ const styles = StyleSheet.create({
     borderRadius: 3,
     width: "50%",
     alignSelf: "center",
+    marginBottom:40
   },
   loader: {
     flex: 1,

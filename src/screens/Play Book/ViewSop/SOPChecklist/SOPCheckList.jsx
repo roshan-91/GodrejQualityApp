@@ -13,11 +13,12 @@ import Header from '../../../../components/UI/Header';
 import PrimaryText from '../../../../components/UI/PrimaryText';
 import {colors} from '../../../../utils/theme';
 import PrimaryRadioList from '../../../../components/UI/PrimaryRadioList';
-import GlobalStyle from '../../../../constants/GlobalStyle';
+import GlobalStyle, { neoFontFamily } from '../../../../constants/GlobalStyle';
 import PrimaryButton from '../../../../components/UI/PrimaryButton';
+import PrimaryInput from '../../../../components/UI/PrimaryInput';
 
 const SOPCheckList = ({route, navigation}) => {
-  const [isDataLoading, checkListData, itemData] = useSOPChecklist(
+  const [isDataLoading, checkListData, itemData , handleSave , onTextChanged] = useSOPChecklist(
     route,
     navigation,
   );
@@ -29,9 +30,9 @@ const SOPCheckList = ({route, navigation}) => {
       <View style={styles.itemContainer}>
         <View style={styles.titleContainer}>
           <View style={{flex: 1}}>
-            <Text style={{...styles.title}}>
+            <PrimaryText isSemiBold style={{...styles.title}}>
               {index + 1}. {item.checklist}
-            </Text>
+            </PrimaryText>
           </View>
         </View>
         <View style={{flexDirection: 'row'}}>
@@ -56,7 +57,10 @@ const SOPCheckList = ({route, navigation}) => {
   return (
     <SafeView style={styles.root}>
       <Header title={'SOP Check List'} />
-
+      <View style={styles.emailContainer}>
+        <PrimaryText paddingLeft={8} isColor={colors.pri} isSemiBold>Email : </PrimaryText>
+        <TextInput placeholder='Enter Your Email.' style={styles.placeholder} onChangeText={e =>onTextChanged("Email", e)} />
+      </View>
       <View style={styles.container}>
         <FlatList
           data={checkListData}
@@ -64,7 +68,10 @@ const SOPCheckList = ({route, navigation}) => {
           keyExtractor={(item, index) => index.toString()}
         />
       </View>
-      <PrimaryButton />
+      <View style={styles.buttonContainer}>
+      
+      <PrimaryButton title="save" onPress={handleSave} />
+      </View>
     </SafeView>
   );
 };
@@ -74,12 +81,31 @@ export default SOPCheckList;
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    paddingBottom: 80,
+    paddingBottom: 40,
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+  },
+  emailContainer:{
+    flexDirection:"row", 
+    marginHorizontal:16,
+    marginTop:12,
+    backgroundColor:colors.blue_grey_100,
+    height:40 , 
+    alignItems:'center', 
+    borderRadius:4
+
+  },
+  placeholder:{
+    paddingLeft:8 , 
+    fontFamily:neoFontFamily.semibold,
+    color:colors.black,
+    flex:1
+
   },
   container: {
     paddingHorizontal: 20,
     paddingVertical: 20,
-    paddingBottom: 120,
+    paddingBottom: 80,
   },
   itemContainer: {
     marginBottom: 12,
@@ -99,5 +125,13 @@ const styles = StyleSheet.create({
     marginTop: 10,
     fontSize: 14,
     backgroundColor: colors.white,
+  },
+  buttonContainer: {
+    // width: '80%',
+    position: 'absolute',
+    bottom: 20,
+    left: '10%',
+    right:"10%",
+    // transform: [{ translateX: -0.5 * 80 }]
   },
 });

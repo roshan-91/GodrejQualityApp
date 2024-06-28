@@ -5,6 +5,7 @@ import * as SqliteHelper from "../../../../utils/sqlite.utils";
 import * as PMCheckFailedDownload from "../../../../services/PMCheckFailedDownload.service";
 import Enums from "../../../../constants/Enums";
 import { Alert } from "react-native";
+import { handleError } from "../../../../utils/flashMsg";
 
 export default function usePMCheckFailedRemarks(route, navigation) {
   const { ncData, type } = route.params;
@@ -265,6 +266,12 @@ export default function usePMCheckFailedRemarks(route, navigation) {
       //console.log(formValues);
       return;
     }
+
+    if( formValues.ImagePathContractor.value ==''){
+      handleError('Image Required', `Image 1 is mandatory. Kindly upload Image 1.`)
+
+      return
+  }
 
     const _ncData = {
       Id: ncData.Id,

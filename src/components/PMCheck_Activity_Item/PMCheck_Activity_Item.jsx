@@ -103,6 +103,7 @@ export default function PMCheck_Activity_Item({ checkListData, historicData, onD
                 )*/}
                 {
                     <PrimaryButton
+                    mandatory ={radioValue == "FAIL" ?true : false}
                         buttonStyles={{ ...styles.cameraButton, width: '20%' }}
                         iconName="camera"
                         textStyles={{ fontSize: 14 }}
@@ -160,6 +161,7 @@ export default function PMCheck_Activity_Item({ checkListData, historicData, onD
             )}
 
             <MultipleImageModel
+                mandatory={radioValue == "FAIL" ?true : false}
                 isVisible={isImageModel1Open}
                 //disabled={freezeControls}
                 onClosePressed={() => {
