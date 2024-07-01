@@ -80,9 +80,12 @@ export default function useSnaggingList(route, navigation) {
   };
 
   function removeItemsAsPerFilter(filters, mainDataList) {
+   
     if (filters === undefined) {
-      return mainDataList;
+      return mainDataList; 
     }
+
+
 
     let returnData = [];
     for (let index = 0; index < mainDataList.length; index++) {
@@ -119,6 +122,9 @@ export default function useSnaggingList(route, navigation) {
       }
       returnData.push(_singleDataItem);
     }
+    
+setIsDataLoading(false)
+
     return returnData;
   }
 
@@ -129,6 +135,7 @@ export default function useSnaggingList(route, navigation) {
       let dataList = [];
       let snaggingRequestResult =
         await SnaggingDownloader.downloadPastSnagDetailsForDisplay();
+        
       if (snaggingRequestResult.success === false) {
         setIsDataLoading(false);
         Alert.alert(
@@ -192,12 +199,17 @@ export default function useSnaggingList(route, navigation) {
           });
         });
         dataList.push(snagData);
-      }
+      }   
 
       let filteredList = removeItemsAsPerFilter(filtersOffline, dataList);
-      setSnaggingDataList(filteredList);
-      //setSnaggingDataList(dataList);
+   
+   
       setIsDataLoading(false);
+     
+      setSnaggingDataList(filteredList);
+    
+      //setSnaggingDataList(dataList);
+
 
       return;
     }
@@ -230,6 +242,7 @@ export default function useSnaggingList(route, navigation) {
       })
       .catch((error) => {
         setError(error.toString());
+      
       })
       .finally(() => {
         setIsDataLoading(false);

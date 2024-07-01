@@ -9,12 +9,14 @@ import {
     Alert
 } from 'react-native';
 import { sizes, colors, customFont } from '../../utils/theme';
+import PrimaryText from './PrimaryText';
 
 const Loader = props => { 
     const {
-        loading,
+        loading=false,
         loadingText,
         onClose,
+        backBtn, 
         ...attributes
     } = props;
 
@@ -33,6 +35,7 @@ const Loader = props => {
                     <ActivityIndicator size="large" color={colors.pri} />
                    {loadingText &&  <Text style={styles.loadingTitle}>{loadingText}</Text>}
                 </View>
+               
             </View>
         </Modal>
     )

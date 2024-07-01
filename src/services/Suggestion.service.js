@@ -132,11 +132,9 @@ export const GetCheckListData = () => {
 
 export const GetWIRValidationData = async (flatId) => {
   let wirData = await LocalStorage.GetData(WIR_VALIDATION_DATA);
-  console.log(
-    "===ALL DATA FOR WIR VALIDATION================================="
-  );
-  console.log(wirData);
-  console.log("====================================");
+ 
+
+
   if (wirData === null || wirData?.length <= 0) {
     return [];
   }

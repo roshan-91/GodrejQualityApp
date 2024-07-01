@@ -201,6 +201,7 @@ export default function useWIRNew(route, navigation) {
   }
 
   const onNextPress = async () => {
+
     // Validation
     const projectIsValid = formValues.Project.value.Name.trim().length > 1;
     const phaseIsValid = formValues.Phase.value.Name.trim().length > 1;
@@ -332,7 +333,7 @@ export default function useWIRNew(route, navigation) {
 
     let projectData = await SuggestionService.GetProjectSuggestion();
     projectData = projectData.filter((allData) => {
-      console.log("PROJECT ID : ", allData.id);
+
       return allData.id === _projectId;
     });
 
@@ -344,7 +345,7 @@ export default function useWIRNew(route, navigation) {
       );
       return true;
     } else {
-      console.log(projectData[0]);
+
       if (
         projectData[0].checklistValidation.toString().toLowerCase().trim() !==
         "false"
@@ -440,9 +441,7 @@ export default function useWIRNew(route, navigation) {
       );
 
       if (indexOfPreviousActivity + 1 != indexOfCurrentActivity) {
-        console.log(indexOfCurrentActivity);
-        console.log(indexOfPreviousActivity);
-        console.log(validationActivitySequence[indexOfPreviousActivity + 1]);
+       
         if (validationActivitySequence[indexOfPreviousActivity + 1]) {
           Alert.alert(
             "Activity Sequence Not Correct",

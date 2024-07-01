@@ -3,14 +3,14 @@ import {
   StyleSheet,
   FlatList,
   Text,
-  ActivityIndicator,
+  BackHandler
 } from "react-native";
 import useSnaggingList from "./useSnaggingList";
 import GlobalStyle, { neoFontFamily, size } from "../../../constants/GlobalStyle";
 import AuditList_Item from "../../../components/AuditList_Item/AuditList_Item";
 import FilterModel from "./../../../components/UI/FilterModel";
 import PrimaryButton from "./../../../components/UI/PrimaryButton";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import PrimaryText from "../../../components/UI/PrimaryText";
 import Header from "../../../components/UI/Header";
 import SafeView from "../../../components/UI/SafeView";
@@ -28,8 +28,9 @@ export default function SnaggingList({ route, navigation }) {
     activityComboData,
     filterParams,
     filterData,
-    handleRefresh,
+    handleRefresh
   ] = useSnaggingList(route, navigation);
+const [loaderModal , setIsLoaderModal] = useState(isDataLoading)
 
   const [isModelOpen, setIsModelOpen] = useState(false);
 
@@ -41,6 +42,8 @@ export default function SnaggingList({ route, navigation }) {
     setIsModelOpen(false);
   };
 
+
+ console.log(loaderModal)
 
   if (error) {
     return (
@@ -98,7 +101,7 @@ export default function SnaggingList({ route, navigation }) {
  
         <View style={styles.container}>{mainContent}</View>
      
-      <Loader loading={isDataLoading}/>
+   <Loader loading={loaderModal}/>
     </SafeView>
   );
 }
