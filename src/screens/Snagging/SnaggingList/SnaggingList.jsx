@@ -43,7 +43,7 @@ const [loaderModal , setIsLoaderModal] = useState(isDataLoading)
   };
 
 
- console.log(loaderModal)
+ 
 
   if (error) {
     return (

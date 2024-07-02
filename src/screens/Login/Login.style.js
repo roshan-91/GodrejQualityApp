@@ -11,7 +11,6 @@ const Styles = StyleSheet.create({
     flex: 1,
 
     paddingTop: platformIos ? 40 : 20,
-  
   },
   safeArea: {
     justifyContent: 'space-between',
@@ -32,6 +31,7 @@ const Styles = StyleSheet.create({
   },
   container: {
     // flex: 1,
+    marginTop: 12,
     paddingHorizontal: 20,
     justifyContent: 'space-between',
     marginHorizontal: 16,
@@ -66,8 +66,6 @@ const Styles = StyleSheet.create({
     width: '80%',
     alignSelf: 'center',
     paddingVertical: 8,
-
-    opacity: 4,
   },
   inputStyles: {
     container: {
@@ -92,14 +90,7 @@ const Styles = StyleSheet.create({
   },
   inputStyles1: {
     container: {
-      // marginBottom: 4,
-      // marginTop: 8,
-      paddingTop: 0,
-      //   borderBottomColor: GlobalStyle.Colors.Primary,
-      // backgroundColor:colors.black,
-
       flex: 2,
-   
     },
     label: {
       fontSize: 16,
@@ -121,11 +112,9 @@ const Styles = StyleSheet.create({
       shadowRadius: 0,
 
       elevation: 0,
-   
     },
   },
   passwordChangeContainer: {
-    display: 'flex',
     flexDirection: 'row',
     justifyContent: 'space-around',
     width: '100%',
@@ -161,7 +150,7 @@ const Styles = StyleSheet.create({
     borderBottomColor: colors.black,
     borderBottomWidth: 2,
 
-    paddingBottom: 12,
+    // paddingBottom: 12,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -169,7 +158,7 @@ const Styles = StyleSheet.create({
     flexDirection: 'row',
     borderBottomColor: colors.black,
     borderBottomWidth: 2,
-    paddingBottom: 12,
+    // paddingBottom: 12,
     backgroundColor: GlobalStyle.Colors.Transparent,
   },
   card1: {
@@ -177,22 +166,21 @@ const Styles = StyleSheet.create({
     borderRadius: 8,
 
     alignSelf: 'center',
-    overflow:'hidden',
-    marginTop:8
-   
-    
+    overflow: 'hidden',
+    marginTop: 8,
   },
-  cardContent:{
-    paddingHorizontal:8,
-    paddingVertical:4,
-
-
-
+  cardContent: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    height: 150,
+  },
+  bgImg: {
+    objectFit: 'cover',
+  },
+  gradientOverlay: {
+    ...StyleSheet.absoluteFillObject, 
+  },
   
-  },
-  bgImg:{
-    objectFit:'cover'
-  }
 })
 
 export default Styles

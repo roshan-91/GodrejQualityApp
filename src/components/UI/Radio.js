@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     width: "96%",
     alignSelf: "center",
-    paddingTop: 28,
+    paddingTop: 12,
 
 
    

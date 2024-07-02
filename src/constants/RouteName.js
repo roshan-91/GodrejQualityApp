@@ -3,6 +3,7 @@ export const RouteName = {
   Login:"Login",
   Auth:"Auth",
   App:"App",
+  DashBoard:"Dashboard",
   
 Profile:"Profile",
   Menu:"Menu",

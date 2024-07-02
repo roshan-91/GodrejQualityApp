@@ -68,6 +68,7 @@ import { colors } from '../../utils/theme'
 import SubMenu2 from '../../screens/Sub Menu 2/SubMenu2'
 import PdfView from '../../components/UI/PdfView'
 import SOPCheckList from '../../screens/Play Book/ViewSop/SOPChecklist/SOPCheckList'
+import Dashboard from '../../screens/Dashboard/Dashboard'
 
 
 const Stack = createStackNavigator()
@@ -93,6 +94,8 @@ const AppNavigator = () => {
       <Stack.Screen name={RouteName.Submenu} component={SubMenu} />
       <Stack.Screen name={RouteName.Submenu2} component={SubMenu2} />
       <Stack.Screen name={RouteName.Pdf} component={PdfView} />
+      <Stack.Screen name={RouteName.DashBoard} component={Dashboard} />
+
 
       {/* wir */}
 

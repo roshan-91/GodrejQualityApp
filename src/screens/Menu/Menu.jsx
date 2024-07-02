@@ -1,4 +1,4 @@
-import {Dimensions, ScrollView, StyleSheet} from 'react-native';
+import {Dimensions, ScrollView, StyleSheet , View} from 'react-native';
 import React, {useEffect} from 'react';
 import HomeProfile from '../../components/UI/HomeProfile';
 import SafeView from '../../components/UI/SafeView';
@@ -8,8 +8,13 @@ import useMenu from './UseMenu';
 
 import * as SqliteHelper from '../../utils/sqlite.utils';
 import Loader from '../../components/UI/Loader';
-import { colors } from '../../utils/theme';
+import {colors} from '../../utils/theme';
 
+import PrimaryText from '../../components/UI/PrimaryText';
+import Entypo  from 'react-native-vector-icons/Entypo'
+import MaterialIcons  from 'react-native-vector-icons/MaterialIcons'
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import { RouteName } from '../../constants/RouteName';
 
 const Menu = ({route, navigation}) => {
   const [
@@ -19,7 +24,7 @@ const Menu = ({route, navigation}) => {
     onDownloadDataPress,
     onFolderMenuPress,
   ] = useMenu(route, navigation);
- 
+
   useEffect(() => {
     const prepare = async () => {
       await SqliteHelper.InitializeDatabase();
@@ -31,14 +36,12 @@ const Menu = ({route, navigation}) => {
     prepare();
   });
 
-
   return (
     <SafeView style={styles.root}>
       <HomeProfile navigation={navigation} SessionData={SessionData} />
-      <ScrollView showsVerticalScrollIndicator={false} style={{marginBottom:48}}>
-    
-
-
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        style={{marginBottom: 48}}>
         {MenuItems.map((menuItem, index) => {
           if (menuItem.Folder) {
             const jsxData = (
@@ -87,16 +90,27 @@ const Menu = ({route, navigation}) => {
 
         <MenuItem
           navigation={navigation}
-          menuData={{Title: 'Refresh Latest Data'  ,  Icon: require('../../assets/Icons/audit.png'),
-          Module:"nc",}}
+          menuData={{
+            Title: 'Refresh Latest Data',
+            Icon: require('../../assets/Icons/audit.png'),
+            Module: 'nc',
+          }}
           onPressHandler={onDownloadDataPress}
         />
         <Loader
           loading={isDataLoading}
           loadingText={'Please wait your data is loading..'}
         />
-      
+
+
       </ScrollView>
+      {/* <View style={styles.bottomCard}>
+      
+       <TouchableOpacity onPress={()=>navigation.navigate(RouteName.DashBoard)}>
+       <MaterialIcons  name='dashboard' size={28} color ="#AFEEEE"/>
+       </TouchableOpacity>
+      </View> */}
+      
     </SafeView>
   );
 };
@@ -106,21 +120,33 @@ export default Menu;
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor:colors.black,
-
-    
-
-
+    backgroundColor: colors.black,
   },
   container: {
     flex: 1,
     justifyContent: 'flex-start',
     alignItems: 'center',
     marginTop: 25,
-},
-pdf: {
-    flex:1,
-    width:Dimensions.get('window').width,
-    height:Dimensions.get('window').height,
-}
+  },
+  pdf: {
+    flex: 1,
+    width: Dimensions.get('window').width,
+    height: Dimensions.get('window').height,
+  },
+  bottomCard:{
+    position:"absolute" ,
+    // height:40,
+    backgroundColor:"#aaa",
+    bottom:80 , 
+    right:20 , 
+    flexDirection:"row",
+    justifyContent:"center",
+    alignItems:'center' , 
+    padding:8,
+    // width:72
+     borderRadius:8,
+    justifyContent:"space-between",
+    paddingHorizontal:8
+
+  }
 });

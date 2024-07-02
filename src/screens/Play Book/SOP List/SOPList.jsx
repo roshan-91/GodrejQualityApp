@@ -137,6 +137,7 @@ const styles = StyleSheet.create({
   },
   videoCard: {
     paddingTop: 12,
+    paddingBottom:28
   },
   card: {
     marginTop: 8,

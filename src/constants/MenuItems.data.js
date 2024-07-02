@@ -1103,7 +1103,7 @@ const MenuItems = [
   //   Icon: require('../assets/Icons/nc.png'),
   //   Module: 'playBook',
   //   Path: '',
-  //   Title: 'Play Book',
+  //   Title: 'Alchemy Playbook',
 
   //   Role: [Enums.USER_TYPE.PMC, Enums.USER_TYPE.Employee],
   //   EmployeeRole: allEmployeeRole,
@@ -1113,7 +1113,7 @@ const MenuItems = [
   //       Path: RouteName.ViewSop,
   //       Icon: require('../assets/Icons/new.png'),
   //       Module: 'new',
-  //       Title: 'Play Book ',
+  //       Title: 'Alchemy Playbook',
   //       Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
   //     },
   //   ],

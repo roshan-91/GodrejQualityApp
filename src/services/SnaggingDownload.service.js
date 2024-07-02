@@ -101,7 +101,7 @@ export const downloadHistoricalSnagData = async (activityId) => {
 };
 
 export const downloadSnaggingDetailsForContractor = async () => {
-    console.log('ldskjfl;jk')
+  
 
     const sessionData = await GetData('session');
     return AxiosRequest({
