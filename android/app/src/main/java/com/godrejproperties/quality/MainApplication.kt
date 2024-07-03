@@ -1,4 +1,4 @@
-package com.qualitycli
+package com.godrejproperties.quality
 
 import android.app.Application
 import com.facebook.react.PackageList

@@ -14,7 +14,7 @@ if linkage != nil
   use_frameworks! :linkage => linkage.to_sym
 end
 
-target 'qualitycli' do
+target 'GodrejQuality' do
   config = use_native_modules!
 
 
@@ -26,7 +26,7 @@ target 'qualitycli' do
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
-  target 'qualitycliTests' do
+  target 'GodrejQualityTests' do
     inherit! :complete
     # Pods for testing
   end

@@ -84,9 +84,9 @@ packagingOptions {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.qualitycli"
+    namespace "com.godrejproperties.quality"
     defaultConfig {
-        applicationId "com.qualitycli"
+        applicationId "com.godrejproperties.quality"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 56

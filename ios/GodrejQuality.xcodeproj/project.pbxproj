@@ -7,18 +7,18 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		00E356F31AD99517003FC87E /* qualitycliTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* qualitycliTests.m */; };
+		00E356F31AD99517003FC87E /* GodrejQualityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* GodrejQualityTests.m */; };
 		13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
-		18B5E1FDAE96504BC3DD9AD6 /* libPods-qualitycli.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 11BD04CA46F160ACA7CEC248 /* libPods-qualitycli.a */; };
+		18B5E1FDAE96504BC3DD9AD6 /* libPods-GodrejQuality.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 11BD04CA46F160ACA7CEC248 /* libPods-GodrejQuality.a */; };
 		1A63ABF65E07473F92D1289F /* OpenSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5FEEDD848FFC498CA67EF05A /* OpenSans-Regular.ttf */; };
 		30BC06B863194E01AC3899BD /* OpenSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7D8FE551112B409B837AF3D2 /* OpenSans-SemiBold.ttf */; };
 		4503E3682C00B19B00681F9F /* Fonts in Resources */ = {isa = PBXBuildFile; fileRef = 4503E3672C00B19B00681F9F /* Fonts */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		94025F59874A4EF489D83385 /* OpenSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 348D0F50F6AF4611A39898D2 /* OpenSans-Bold.ttf */; };
 		B2A8BB50CCCF620CB4032B00 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 65A36CE9DE614EB6B11B5A8B /* PrivacyInfo.xcprivacy */; };
-		B4F73478D71075E37FE2E13B /* libPods-qualitycli-qualitycliTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = D15E682BE8A7951FC00829F0 /* libPods-qualitycli-qualitycliTests.a */; };
+		B4F73478D71075E37FE2E13B /* libPods-GodrejQuality-GodrejQualityTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = D15E682BE8A7951FC00829F0 /* libPods-GodrejQuality-GodrejQualityTests.a */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -27,33 +27,33 @@
 			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 13B07F861A680F5B00A75B9A;
-			remoteInfo = qualitycli;
+			remoteInfo = GodrejQuality;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		00E356EE1AD99517003FC87E /* qualitycliTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = qualitycliTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		00E356EE1AD99517003FC87E /* GodrejQualityTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GodrejQualityTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		00E356F21AD99517003FC87E /* qualitycliTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = qualitycliTests.m; sourceTree = "<group>"; };
-		11BD04CA46F160ACA7CEC248 /* libPods-qualitycli.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-qualitycli.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		13B07F961A680F5B00A75B9A /* qualitycli.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = qualitycli.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = qualitycli/AppDelegate.h; sourceTree = "<group>"; };
-		13B07FB01A68108700A75B9A /* AppDelegate.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AppDelegate.mm; path = qualitycli/AppDelegate.mm; sourceTree = "<group>"; };
-		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = qualitycli/Images.xcassets; sourceTree = "<group>"; };
-		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = qualitycli/Info.plist; sourceTree = "<group>"; };
-		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = qualitycli/main.m; sourceTree = "<group>"; };
-		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = qualitycli/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		00E356F21AD99517003FC87E /* GodrejQualityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GodrejQualityTests.m; sourceTree = "<group>"; };
+		11BD04CA46F160ACA7CEC248 /* libPods-GodrejQuality.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-GodrejQuality.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		13B07F961A680F5B00A75B9A /* GodrejQuality.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GodrejQuality.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = GodrejQuality/AppDelegate.h; sourceTree = "<group>"; };
+		13B07FB01A68108700A75B9A /* AppDelegate.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AppDelegate.mm; path = GodrejQuality/AppDelegate.mm; sourceTree = "<group>"; };
+		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = GodrejQuality/Images.xcassets; sourceTree = "<group>"; };
+		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = GodrejQuality/Info.plist; sourceTree = "<group>"; };
+		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = GodrejQuality/main.m; sourceTree = "<group>"; };
+		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = GodrejQuality/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		348D0F50F6AF4611A39898D2 /* OpenSans-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "OpenSans-Bold.ttf"; path = "../src/assets/fonts/OpenSans-Bold.ttf"; sourceTree = "<group>"; };
-		39698E03DB82E147AC6AA942 /* Pods-qualitycli.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-qualitycli.debug.xcconfig"; path = "Target Support Files/Pods-qualitycli/Pods-qualitycli.debug.xcconfig"; sourceTree = "<group>"; };
-		3D041C31D6C56FA2DDB69DE9 /* Pods-qualitycli-qualitycliTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-qualitycli-qualitycliTests.debug.xcconfig"; path = "Target Support Files/Pods-qualitycli-qualitycliTests/Pods-qualitycli-qualitycliTests.debug.xcconfig"; sourceTree = "<group>"; };
+		39698E03DB82E147AC6AA942 /* Pods-GodrejQuality.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GodrejQuality.debug.xcconfig"; path = "Target Support Files/Pods-GodrejQuality/Pods-GodrejQuality.debug.xcconfig"; sourceTree = "<group>"; };
+		3D041C31D6C56FA2DDB69DE9 /* Pods-GodrejQuality-GodrejQualityTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GodrejQuality-GodrejQualityTests.debug.xcconfig"; path = "Target Support Files/Pods-GodrejQuality-GodrejQualityTests/Pods-GodrejQuality-GodrejQualityTests.debug.xcconfig"; sourceTree = "<group>"; };
 		4503E3672C00B19B00681F9F /* Fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Fonts; path = "../node_modules/react-native-vector-icons/Fonts"; sourceTree = "<group>"; };
 		5FEEDD848FFC498CA67EF05A /* OpenSans-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "OpenSans-Regular.ttf"; path = "../src/assets/fonts/OpenSans-Regular.ttf"; sourceTree = "<group>"; };
-		65A36CE9DE614EB6B11B5A8B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = qualitycli/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		65A36CE9DE614EB6B11B5A8B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = GodrejQuality/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		7D8FE551112B409B837AF3D2 /* OpenSans-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "OpenSans-SemiBold.ttf"; path = "../src/assets/fonts/OpenSans-SemiBold.ttf"; sourceTree = "<group>"; };
-		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = qualitycli/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		8668B2FFFBE531C5E9E3E9D0 /* Pods-qualitycli-qualitycliTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-qualitycli-qualitycliTests.release.xcconfig"; path = "Target Support Files/Pods-qualitycli-qualitycliTests/Pods-qualitycli-qualitycliTests.release.xcconfig"; sourceTree = "<group>"; };
-		D15E682BE8A7951FC00829F0 /* libPods-qualitycli-qualitycliTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-qualitycli-qualitycliTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		D98DF791AC6DB8646184CE21 /* Pods-qualitycli.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-qualitycli.release.xcconfig"; path = "Target Support Files/Pods-qualitycli/Pods-qualitycli.release.xcconfig"; sourceTree = "<group>"; };
+		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = GodrejQuality/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		8668B2FFFBE531C5E9E3E9D0 /* Pods-GodrejQuality-GodrejQualityTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GodrejQuality-GodrejQualityTests.release.xcconfig"; path = "Target Support Files/Pods-GodrejQuality-GodrejQualityTests/Pods-GodrejQuality-GodrejQualityTests.release.xcconfig"; sourceTree = "<group>"; };
+		D15E682BE8A7951FC00829F0 /* libPods-GodrejQuality-GodrejQualityTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-GodrejQuality-GodrejQualityTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		D98DF791AC6DB8646184CE21 /* Pods-GodrejQuality.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GodrejQuality.release.xcconfig"; path = "Target Support Files/Pods-GodrejQuality/Pods-GodrejQuality.release.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
@@ -62,7 +62,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B4F73478D71075E37FE2E13B /* libPods-qualitycli-qualitycliTests.a in Frameworks */,
+				B4F73478D71075E37FE2E13B /* libPods-GodrejQuality-GodrejQualityTests.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -70,20 +70,20 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				18B5E1FDAE96504BC3DD9AD6 /* libPods-qualitycli.a in Frameworks */,
+				18B5E1FDAE96504BC3DD9AD6 /* libPods-GodrejQuality.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		00E356EF1AD99517003FC87E /* qualitycliTests */ = {
+		00E356EF1AD99517003FC87E /* GodrejQualityTests */ = {
 			isa = PBXGroup;
 			children = (
-				00E356F21AD99517003FC87E /* qualitycliTests.m */,
+				00E356F21AD99517003FC87E /* GodrejQualityTests.m */,
 				00E356F01AD99517003FC87E /* Supporting Files */,
 			);
-			path = qualitycliTests;
+			path = GodrejQualityTests;
 			sourceTree = "<group>";
 		};
 		00E356F01AD99517003FC87E /* Supporting Files */ = {
@@ -94,7 +94,7 @@
 			name = "Supporting Files";
 			sourceTree = "<group>";
 		};
-		13B07FAE1A68108700A75B9A /* qualitycli */ = {
+		13B07FAE1A68108700A75B9A /* GodrejQuality */ = {
 			isa = PBXGroup;
 			children = (
 				4503E3672C00B19B00681F9F /* Fonts */,
@@ -107,15 +107,15 @@
 				13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */,
 				65A36CE9DE614EB6B11B5A8B /* PrivacyInfo.xcprivacy */,
 			);
-			name = qualitycli;
+			name = GodrejQuality;
 			sourceTree = "<group>";
 		};
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				11BD04CA46F160ACA7CEC248 /* libPods-qualitycli.a */,
-				D15E682BE8A7951FC00829F0 /* libPods-qualitycli-qualitycliTests.a */,
+				11BD04CA46F160ACA7CEC248 /* libPods-GodrejQuality.a */,
+				D15E682BE8A7951FC00829F0 /* libPods-GodrejQuality-GodrejQualityTests.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -130,9 +130,9 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
-				13B07FAE1A68108700A75B9A /* qualitycli */,
+				13B07FAE1A68108700A75B9A /* GodrejQuality */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
-				00E356EF1AD99517003FC87E /* qualitycliTests */,
+				00E356EF1AD99517003FC87E /* GodrejQualityTests */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
@@ -146,8 +146,8 @@
 		83CBBA001A601CBA00E9B192 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				13B07F961A680F5B00A75B9A /* qualitycli.app */,
-				00E356EE1AD99517003FC87E /* qualitycliTests.xctest */,
+				13B07F961A680F5B00A75B9A /* GodrejQuality.app */,
+				00E356EE1AD99517003FC87E /* GodrejQualityTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -155,10 +155,10 @@
 		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				39698E03DB82E147AC6AA942 /* Pods-qualitycli.debug.xcconfig */,
-				D98DF791AC6DB8646184CE21 /* Pods-qualitycli.release.xcconfig */,
-				3D041C31D6C56FA2DDB69DE9 /* Pods-qualitycli-qualitycliTests.debug.xcconfig */,
-				8668B2FFFBE531C5E9E3E9D0 /* Pods-qualitycli-qualitycliTests.release.xcconfig */,
+				39698E03DB82E147AC6AA942 /* Pods-GodrejQuality.debug.xcconfig */,
+				D98DF791AC6DB8646184CE21 /* Pods-GodrejQuality.release.xcconfig */,
+				3D041C31D6C56FA2DDB69DE9 /* Pods-GodrejQuality-GodrejQualityTests.debug.xcconfig */,
+				8668B2FFFBE531C5E9E3E9D0 /* Pods-GodrejQuality-GodrejQualityTests.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -176,9 +176,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		00E356ED1AD99517003FC87E /* qualitycliTests */ = {
+		00E356ED1AD99517003FC87E /* GodrejQualityTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 00E357021AD99517003FC87E /* Build configuration list for PBXNativeTarget "qualitycliTests" */;
+			buildConfigurationList = 00E357021AD99517003FC87E /* Build configuration list for PBXNativeTarget "GodrejQualityTests" */;
 			buildPhases = (
 				68151ECA8A3BE791DD72E9CA /* [CP] Check Pods Manifest.lock */,
 				00E356EA1AD99517003FC87E /* Sources */,
@@ -192,14 +192,14 @@
 			dependencies = (
 				00E356F51AD99517003FC87E /* PBXTargetDependency */,
 			);
-			name = qualitycliTests;
-			productName = qualitycliTests;
-			productReference = 00E356EE1AD99517003FC87E /* qualitycliTests.xctest */;
+			name = GodrejQualityTests;
+			productName = GodrejQualityTests;
+			productReference = 00E356EE1AD99517003FC87E /* GodrejQualityTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		13B07F861A680F5B00A75B9A /* qualitycli */ = {
+		13B07F861A680F5B00A75B9A /* GodrejQuality */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "qualitycli" */;
+			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "GodrejQuality" */;
 			buildPhases = (
 				D999629FEE2B91E2426760BD /* [CP] Check Pods Manifest.lock */,
 				13B07F871A680F5B00A75B9A /* Sources */,
@@ -213,9 +213,9 @@
 			);
 			dependencies = (
 			);
-			name = qualitycli;
-			productName = qualitycli;
-			productReference = 13B07F961A680F5B00A75B9A /* qualitycli.app */;
+			name = GodrejQuality;
+			productName = GodrejQuality;
+			productReference = 13B07F961A680F5B00A75B9A /* GodrejQuality.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -235,7 +235,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "qualitycli" */;
+			buildConfigurationList = 83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "GodrejQuality" */;
 			compatibilityVersion = "Xcode 12.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -248,8 +248,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				13B07F861A680F5B00A75B9A /* qualitycli */,
-				00E356ED1AD99517003FC87E /* qualitycliTests */,
+				13B07F861A680F5B00A75B9A /* GodrejQuality */,
+				00E356ED1AD99517003FC87E /* GodrejQualityTests */,
 			);
 		};
 /* End PBXProject section */
@@ -301,15 +301,15 @@
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-qualitycli/Pods-qualitycli-resources-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-GodrejQuality/Pods-GodrejQuality-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-qualitycli/Pods-qualitycli-resources-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-GodrejQuality/Pods-GodrejQuality-resources-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-qualitycli/Pods-qualitycli-resources.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-GodrejQuality/Pods-GodrejQuality-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		5FDC29C1D8E368F6726C7896 /* [CP] Embed Pods Frameworks */ = {
@@ -318,15 +318,15 @@
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-qualitycli/Pods-qualitycli-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-GodrejQuality/Pods-GodrejQuality-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-qualitycli/Pods-qualitycli-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-GodrejQuality/Pods-GodrejQuality-frameworks-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-qualitycli/Pods-qualitycli-frameworks.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-GodrejQuality/Pods-GodrejQuality-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		68151ECA8A3BE791DD72E9CA /* [CP] Check Pods Manifest.lock */ = {
@@ -344,7 +344,7 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-qualitycli-qualitycliTests-checkManifestLockResult.txt",
+				"$(DERIVED_FILE_DIR)/Pods-GodrejQuality-GodrejQualityTests-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -357,15 +357,15 @@
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-qualitycli-qualitycliTests/Pods-qualitycli-qualitycliTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-GodrejQuality-GodrejQualityTests/Pods-GodrejQuality-GodrejQualityTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-qualitycli-qualitycliTests/Pods-qualitycli-qualitycliTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-GodrejQuality-GodrejQualityTests/Pods-GodrejQuality-GodrejQualityTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-qualitycli-qualitycliTests/Pods-qualitycli-qualitycliTests-frameworks.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-GodrejQuality-GodrejQualityTests/Pods-GodrejQuality-GodrejQualityTests-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		D999629FEE2B91E2426760BD /* [CP] Check Pods Manifest.lock */ = {
@@ -383,7 +383,7 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-qualitycli-checkManifestLockResult.txt",
+				"$(DERIVED_FILE_DIR)/Pods-GodrejQuality-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -396,15 +396,15 @@
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-qualitycli-qualitycliTests/Pods-qualitycli-qualitycliTests-resources-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-GodrejQuality-GodrejQualityTests/Pods-GodrejQuality-GodrejQualityTests-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-qualitycli-qualitycliTests/Pods-qualitycli-qualitycliTests-resources-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-GodrejQuality-GodrejQualityTests/Pods-GodrejQuality-GodrejQualityTests-resources-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-qualitycli-qualitycliTests/Pods-qualitycli-qualitycliTests-resources.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-GodrejQuality-GodrejQualityTests/Pods-GodrejQuality-GodrejQualityTests-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -414,7 +414,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				00E356F31AD99517003FC87E /* qualitycliTests.m in Sources */,
+				00E356F31AD99517003FC87E /* GodrejQualityTests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -432,7 +432,7 @@
 /* Begin PBXTargetDependency section */
 		00E356F51AD99517003FC87E /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 13B07F861A680F5B00A75B9A /* qualitycli */;
+			target = 13B07F861A680F5B00A75B9A /* GodrejQuality */;
 			targetProxy = 00E356F41AD99517003FC87E /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -440,7 +440,7 @@
 /* Begin XCBuildConfiguration section */
 		00E356F61AD99517003FC87E /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 3D041C31D6C56FA2DDB69DE9 /* Pods-qualitycli-qualitycliTests.debug.xcconfig */;
+			baseConfigurationReference = 3D041C31D6C56FA2DDB69DE9 /* Pods-GodrejQuality-GodrejQualityTests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				DEVELOPMENT_TEAM = XN5GS38QG9;
@@ -448,7 +448,7 @@
 					"DEBUG=1",
 					"$(inherited)",
 				);
-				INFOPLIST_FILE = qualitycliTests/Info.plist;
+				INFOPLIST_FILE = GodrejQualityTests/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -460,20 +460,20 @@
 					"-lc++",
 					"$(inherited)",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.godrejproperties.quality;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/qualitycli.app/qualitycli";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GodrejQuality.app/GodrejQuality";
 			};
 			name = Debug;
 		};
 		00E356F71AD99517003FC87E /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 8668B2FFFBE531C5E9E3E9D0 /* Pods-qualitycli-qualitycliTests.release.xcconfig */;
+			baseConfigurationReference = 8668B2FFFBE531C5E9E3E9D0 /* Pods-GodrejQuality-GodrejQualityTests.release.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COPY_PHASE_STRIP = NO;
 				DEVELOPMENT_TEAM = XN5GS38QG9;
-				INFOPLIST_FILE = qualitycliTests/Info.plist;
+				INFOPLIST_FILE = GodrejQualityTests/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -485,38 +485,38 @@
 					"-lc++",
 					"$(inherited)",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.godrejproperties.quality;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/qualitycli.app/qualitycli";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GodrejQuality.app/GodrejQuality";
 			};
 			name = Release;
 		};
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 39698E03DB82E147AC6AA942 /* Pods-qualitycli.debug.xcconfig */;
+			baseConfigurationReference = 39698E03DB82E147AC6AA942 /* Pods-GodrejQuality.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = XN5GS38QG9;
 				ENABLE_BITCODE = NO;
-				INFOPLIST_FILE = qualitycli/Info.plist;
+				INFOPLIST_FILE = GodrejQuality/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Godrej Quality";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 45.0.0;
+				MARKETING_VERSION = 45.0.1;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
 					"-lc++",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.godrejproperties.quality1;
-				PRODUCT_NAME = qualitycli;
+				PRODUCT_NAME = GodrejQuality;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -529,29 +529,29 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = D98DF791AC6DB8646184CE21 /* Pods-qualitycli.release.xcconfig */;
+			baseConfigurationReference = D98DF791AC6DB8646184CE21 /* Pods-GodrejQuality.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = XN5GS38QG9;
-				INFOPLIST_FILE = qualitycli/Info.plist;
+				INFOPLIST_FILE = GodrejQuality/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Godrej Quality";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 45.0.0;
+				MARKETING_VERSION = 45.0.1;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
 					"-lc++",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.godrejproperties.quality1;
-				PRODUCT_NAME = qualitycli;
+				PRODUCT_NAME = GodrejQuality;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -634,10 +634,7 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
@@ -709,10 +706,7 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
@@ -723,7 +717,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		00E357021AD99517003FC87E /* Build configuration list for PBXNativeTarget "qualitycliTests" */ = {
+		00E357021AD99517003FC87E /* Build configuration list for PBXNativeTarget "GodrejQualityTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				00E356F61AD99517003FC87E /* Debug */,
@@ -732,7 +726,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "qualitycli" */ = {
+		13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "GodrejQuality" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				13B07F941A680F5B00A75B9A /* Debug */,
@@ -741,7 +735,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "qualitycli" */ = {
+		83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "GodrejQuality" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				83CBBA201A601CBA00E9B192 /* Debug */,
