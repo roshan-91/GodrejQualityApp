@@ -44,6 +44,7 @@ export const neoFontFamily = {
     bold : 'OpenSans-Bold'
 }
 export const size = {
+    size_10: 10,
     size_12: 12,
     size_14 : 14,
     size_16: 16,

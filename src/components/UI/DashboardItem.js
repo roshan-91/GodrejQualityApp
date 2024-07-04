@@ -1,34 +1,70 @@
-import { StyleSheet, Text, View , TouchableOpacity } from 'react-native'
-import React from 'react'
-import PrimaryText from './PrimaryText'
+import { StyleSheet, View, TouchableOpacity, Image, Dimensions } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import PrimaryText from './PrimaryText';
+import { colors, commonStyles } from '../../utils/theme';
+import * as SqliteHelper from '../../utils/sqlite.utils';
 
-const DashboardItem = ({ moduleTitle , count }) => {
+const DashboardItem = ({onPress, itemData, icon, style, navigation }) => {
+  const [pendingCount, setPendingCount] = useState(0);
+// Adjusting the width to fit three items in a row with margin
+
+  useEffect(() => {
+    const unsubscribe = navigation.addListener('focus', () => {
+      getListCount();
+    });
+    getListCount();
+    return unsubscribe;
+  }, [navigation]);
+
+  const getListCount = () => {
+    if (itemData.FunctionName !== undefined) {
+      SqliteHelper.GetListCount(itemData.FunctionName).then(count => {
+        if(count== false){
+          setPendingCount(0)
+          return
+        }
+        setPendingCount(count);
+      });
+    }
+  };
+
   return (
-    <View style={styles.card}>
-  
-          <TouchableOpacity style={styles.subCard}>
-            <PrimaryText isSemiBold>{moduleTitle}</PrimaryText>
-            <PrimaryText isSemiBold paddingLeft={12}>
-              : {count}
-            </PrimaryText>
-          </TouchableOpacity>
-        </View>
-  )
-}
+    <TouchableOpacity onPress={onPress} style={[styles.card, commonStyles.shadowElevation_5, style]}>
+      <View style={styles.img}>
+        <Image source={icon} style={{ height: '100%', width: '100%' }} />
+      </View>
+      <PrimaryText isCenter size_10 paddingTop={4}>
+        {itemData.Title}
+      </PrimaryText>
+      <View style={styles.count}>
+        <PrimaryText isCenter isWhite size_10 isSemiBold>
+          {pendingCount}
+        </PrimaryText>
+      </View>
+    </TouchableOpacity>
+  );
+};
 
-export default DashboardItem
+export default DashboardItem;
 
 const styles = StyleSheet.create({
-    card: {
-        // paddingTop: 12,
-      },
-      subCard: {
-        flexDirection: 'row',
-        paddingLeft: 12,
-        //  justifyContent:"center",
-        alignItems: 'center',
-        height: 40,
-        borderWidth: 2,
-        borderRadius: 4,
-        marginTop: 8,}
-})
+  card: {
+   
+  },
+  img: {
+    height: 18,
+    width: 18,
+    justifyContent: 'center',
+    alignSelf: 'center',
+    marginVertical: 8,
+  },
+  count: {
+    position: 'absolute',
+    right: 0,
+    backgroundColor: colors.btn,
+    padding: 4,
+    borderRadius: 4,
+    top: -8,
+    width: 28,
+  },
+});

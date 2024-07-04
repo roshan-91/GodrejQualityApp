@@ -104,12 +104,12 @@ const Menu = ({route, navigation}) => {
 
 
       </ScrollView>
-      {/* <View style={styles.bottomCard}>
+      <View style={styles.bottomCard}>
       
        <TouchableOpacity onPress={()=>navigation.navigate(RouteName.DashBoard)}>
        <MaterialIcons  name='dashboard' size={28} color ="#AFEEEE"/>
        </TouchableOpacity>
-      </View> */}
+      </View>
       
     </SafeView>
   );

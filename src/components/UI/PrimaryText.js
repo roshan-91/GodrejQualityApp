@@ -12,6 +12,8 @@ const PrimaryText = ({
   isRegular,
   isSemiBold,
   isExtraBold,
+  size_8,
+  size_10,
   size_12,
   size_14,
   size_16,
@@ -47,6 +49,8 @@ const PrimaryText = ({
     : neoFontFamily.regular;
 
   let fontSize =
+  size_10
+  ? size.size_10:
     size_12
       ? size.size_12
       : size_16

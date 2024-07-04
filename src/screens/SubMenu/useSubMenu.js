@@ -8,7 +8,7 @@ import * as UploaderService from '../../services/Uploader.service'
 export default function useSubMenu (route, navigation) {
   const SessionData = useSelector(state => state.Session)
   const {menuItems, menuTitle} = route.params
-  console.log(menuTitle)
+
 
   const [isDataLoading, setIsDataLoading] = useState(false)
   const [loadingDataText, setLoadingDataText] = useState('')

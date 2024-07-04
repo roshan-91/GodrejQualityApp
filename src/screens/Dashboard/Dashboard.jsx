@@ -1,52 +1,54 @@
-import {StyleSheet, Text, View, TouchableOpacity} from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
 import React from 'react';
-import {useDashboard} from './useDashboard';
-import SafeView from '../../components/UI/SafeView';
-import Header from '../../components/UI/Header';
 import PrimaryText from '../../components/UI/PrimaryText';
-import DashboardItem from '../../components/UI/DashboardItem';
 
-const Dashboard = ({route, navigation}) => {
-  const [] = useDashboard(route, navigation);
-
-
+const Dashboard = () => {
+  const outerData = [1, 2, 3]; // Example outer data
+  const innerData = [1, 2, 3,4,4,4,4,6]; // Example inner data
 
   return (
-    <SafeView styles={styles.root}>
-      <Header title={'Dashboard'} />
-      
-      <View style={styles.container}>
-        <PrimaryText isSemiBold>All Pending task</PrimaryText>
-        <PrimaryText isSemiBold>{"WIR"}</PrimaryText>
-       <DashboardItem  moduleTitle={"Pending WIR"} count={12}/>
-       <DashboardItem  moduleTitle={"Pending WIR"} count={12}/>
-       <DashboardItem  moduleTitle={"Pending WIR"} count={12}/>
-      </View>
-    </SafeView>
+    <View style={styles.container}>
+      <FlatList
+        data={outerData}
+        keyExtractor={(item, index) => `outer-${index}`}
+        renderItem={({ item, index }) => (
+          <View style={styles.outerItem}>
+            <PrimaryText>Outer Item {item}</PrimaryText>
+            <FlatList
+            numColumns={3}
+              data={innerData}
+              keyExtractor={(item, index) => `inner-${index}`}
+              renderItem={({ item, index }) => (
+                <View style={styles.innerItem}>
+                  <PrimaryText>Inner Item {item}</PrimaryText>
+                </View>
+              )}
+            />
+          </View>
+        )}
+      />
+    </View>
   );
 };
 
 export default Dashboard;
 
 const styles = StyleSheet.create({
-  root: {
-    flex: 1,
-  },
   container: {
-    paddingHorizontal: 20,
-    paddingVertical: 20,
+    flex: 1,
+    padding: 16,
   },
-  card: {
-    paddingTop: 12,
+  outerItem: {
+    backgroundColor: '#aaa',
+    padding: 10,
+    marginVertical: 8,
+    borderRadius: 8,
   },
-  subCard: {
-    flexDirection: 'row',
-    paddingLeft: 12,
-    //  justifyContent:"center",
-    alignItems: 'center',
-    height: 40,
-    borderWidth: 2,
+  innerItem: {
+    backgroundColor: '#ccc',
+    padding: 8,
+    marginVertical: 4,
     borderRadius: 4,
-    marginTop: 8,
+    margin:3
   },
 });

@@ -286,6 +286,7 @@ export function InitializeDatabase() {
 }
 
 export async function GetListCount(functionName) {
+  console.log('funcii', functionName)
   switch (functionName) {
     case "SnaggingPendingCount":
       return await SnaggingPendingCount();
@@ -343,6 +344,7 @@ async function WIRPendingInspectionCount() {
   if (data.length === 0) {
     return false;
   }
+
   return data.length;
 }
 
