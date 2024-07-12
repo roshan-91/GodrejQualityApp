@@ -34,6 +34,14 @@ export default function useSubMenu (route, navigation) {
 
   const FunctionCallHelper = async functionName => {
     if (functionName.includes('Upload')) {
+      if (functionName.includes("UploadTestRepoData")) {
+        setIsDataLoading(true);
+  
+        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`);
+        await UploaderService.UploadTestRepo(SessionData);
+        setIsDataLoading(false);
+        Alert.alert("Upload complete", "Data Upload Process Completed.");
+      }
       if (functionName.includes('UploadNCData')) {
         setIsDataLoading(true)
         setLoadingDataText(`Uploading Required Data \n \n Please Wait...`)
@@ -173,7 +181,7 @@ export default function useSubMenu (route, navigation) {
       if (functionName.includes('DownloadWIRData')) {
         setIsDataLoading(true)
         setLoadingDataText(`Downloading Required Data \n \n Please Wait...`)
-        const res = await DownloaderService.DownloadWIRData()
+       await DownloaderService.DownloadWIRData()
 
         setIsDataLoading(false)
         Alert.alert('Download complete', 'Data Download Process Completed.')

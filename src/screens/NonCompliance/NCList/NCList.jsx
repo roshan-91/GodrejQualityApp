@@ -11,11 +11,12 @@ import useNCList from "./useNCList";
 import GlobalStyle, { neoFontFamily, size } from "../../../constants/GlobalStyle";
 import PrimaryButton from "./../../../components/UI/PrimaryButton";
 import FilterModel from "./../../../components/UI/FilterModel";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import PrimaryText from "../../../components/UI/PrimaryText";
 import Header from "../../../components/UI/Header";
 import SafeView from "../../../components/UI/SafeView";
 import Loader from "../../../components/UI/Loader";
+import { colors } from "../../../utils/theme";
 
 export default function NCList({ route, navigation }) {
   const [
@@ -35,6 +36,9 @@ export default function NCList({ route, navigation }) {
  
 
   const [isModelOpen, setIsModelOpen] = useState(false);
+ 
+
+
 
   function onFilterPress(filterData) {
     setIsModelOpen(false);
@@ -104,9 +108,13 @@ export default function NCList({ route, navigation }) {
         closeModal={closeModal}
       />
      
-        <View style={styles.container}>{mainContent}</View>
-      
-        <Loader loading={isDataLoading} />
+     {isDataLoading ? (
+          <View style={styles.loader}>
+            <ActivityIndicator size={80} color={colors.pri} />
+          </View>
+        ) : (
+          <View style={styles.container}>{mainContent}</View>
+        )}
     </SafeView>
   );
 }

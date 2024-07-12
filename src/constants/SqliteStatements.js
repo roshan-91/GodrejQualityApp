@@ -1,4 +1,45 @@
 const SqlStatements = {
+  Create_Table_TestRepo: `
+  CREATE TABLE IF NOT EXISTS TestRepo (
+    Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    ProjectId INTEGER, 
+    ProjectName TEXT,
+    SupplierName TEXT,
+    MaterialClass TEXT,
+    Grade TEXT,
+    Quantity TEXT,
+    MaterialName	TEXT,
+    MaterialId	INTEGER,
+    BrandName	TEXT,
+    BrandApprovedName	TEXT,
+    BrandApprovedId	INTEGER,
+    TestTypeName	TEXT,
+    TestTypeId	INTEGER,
+    TestName	TEXT,
+    TestValue	TEXT,
+    TestResult	TEXT,
+    ProcurmentName	TEXT,
+    ProcurmentId	INTEGER,
+    Contractor	TEXT,
+    WorkOrder	TEXT,
+    Time	TEXT,
+    Date	TEXT,
+    ImagePath1	TEXT,
+    ImagePath2	TEXT,
+    ImagePath3	TEXT  ,
+    Attachment TEXT,
+    MultipleImage TEXT,
+    Camera TEXT 
+  )`,
+  Create_Table_TestResult: `
+  CREATE TABLE IF NOT EXISTS TestResult (
+    Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    MasterId	INTEGER,
+    TestName	TEXT,
+    TestValue	TEXT,
+    TestResult	TEXT,
+    TestRemark	TEXT 
+    )`,
   Create_Table_GeoFence:`
   CREATE TABLE IF NOT EXISTS GeoFence (
     Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,

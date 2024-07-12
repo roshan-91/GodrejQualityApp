@@ -11,7 +11,7 @@ import {
     size,
   } from "../../../constants/GlobalStyle";
   import AuditList_Item from "../../../components/AuditList_Item/AuditList_Item";
-  import { useState } from "react";
+  import { useEffect, useState } from "react";
   import FilterModel from "../../../components/UI/FilterModel";
   import PrimaryButton from "../../../components/UI/PrimaryButton";
   import PrimaryText from "../../../components/UI/PrimaryText";
@@ -19,6 +19,7 @@ import useRHCheckList from "./useRHCheckLIst";
 import SafeView from "../../../components/UI/SafeView";
 import Header from "../../../components/UI/Header";
 import Loader from "../../../components/UI/Loader";
+import { colors } from "../../../utils/theme";
   
   
   export default function RHCheckList({ route, navigation }) {
@@ -37,6 +38,7 @@ import Loader from "../../../components/UI/Loader";
     ] = useRHCheckList(route, navigation);
   
     const [isModelOpen, setIsModelOpen] = useState(false);
+   
   
     function onFilterPress(filterData) {
       setIsModelOpen(false);
@@ -99,9 +101,14 @@ import Loader from "../../../components/UI/Loader";
           closeModal={closeModal}
         />
        
-          <View style={styles.container}>{mainContent}</View>
       
-        <Loader loading={isDataLoading}/>
+       {isDataLoading ? (
+          <View style={styles.loader}>
+            <ActivityIndicator size={80} color={colors.pri} />
+          </View>
+        ) : (
+          <View style={styles.container}>{mainContent}</View>
+        )}
       </SafeView>
     );
   }

@@ -23,7 +23,7 @@ const AxiosRequest = async ({ ...options }) => {
     };
 
     const onError = (error) => {
-        handleError("Error Axios" , error.message)
+        handleError("Error" , error.message)
       
         console.log("ERROR at axios : "+ JSON.stringify(error));
         throw error;

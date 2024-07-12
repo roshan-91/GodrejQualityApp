@@ -182,7 +182,7 @@ export default function AuditList_Item({
               </PrimaryText>
             ) : (
               <PrimaryText isSemiBold isSizeMedium paddingBottom={4}>
-                ID : {itemData.Id}
+                ID : {itemData.OnlineDataId?itemData.OnlineDataId:itemData.Id}
               </PrimaryText>
             )}
             <PrimaryText isSemiBold paddingBottom={4}>

@@ -5,7 +5,7 @@ import {
   Text,
   ActivityIndicator,
 } from 'react-native';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import usePDProjectList from './usePDProjectList';
 import GlobalStyle, {
   neoFontFamily,
@@ -28,6 +28,11 @@ const PDProjectList = ({route, navigation}) => {
     handleRefresh,
     handleAddPDReview,
   ] = usePDProjectList(route, navigation);
+  const [loaderModal , setLoaderModal ] = useState(false)
+  useEffect(()=>{
+    setLoaderModal(isDataLoading)    
+  
+  }, [isDataLoading])
 
   if (error) {
     return (
@@ -77,7 +82,7 @@ const PDProjectList = ({route, navigation}) => {
         <View style={styles.container}>{mainContent}</View>
       )}
 
-      <Loader loading={isDataLoading} />
+      <Loader loading={loaderModal} />
     </SafeView>
   );
 };

@@ -1098,6 +1098,45 @@ const MenuItems = [
       },
     ],
   },
+  {
+    Id: 17,
+    Icon: "",
+    Path: "",
+    Title: "Test Repository",
+    Module: 'pd',
+    Icon: require('../assets/Icons/wir.png'),
+
+    Role: [Enums.USER_TYPE.PMC ,   Enums.USER_TYPE.Employee,],
+    EmployeeRole: allEmployeeRole,
+    SubItems: [
+      {
+        Id: 1,
+        Path: RouteName.TestRepoNew,
+        Icon: require('../assets/Icons/new.png'),
+
+        Title: "Create New Test Repository",
+        Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
+      },
+      {
+        Id: 2,
+        Path: RouteName.TestRepoList,
+        Icon: require('../assets/Icons/draft.png'),
+       
+        Title: "Draft Test Repository",
+        AdditionalData: Enums.PMCHECK_LIST_TYPE.OFFLINE_ENTRY,
+        Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
+      },
+
+      {
+        Id: 3,
+        Path: "UploadTestRepoData",
+        Icon: require('../assets/Icons/upload.png'),
+    
+        Title: "Upload Test Repository",
+        IsFunction: true,
+      },
+    ],
+  },
   // {
   //   Id: 17,
   //   Icon: require('../assets/Icons/nc.png'),

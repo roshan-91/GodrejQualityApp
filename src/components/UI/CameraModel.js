@@ -54,8 +54,16 @@ export default function CameraModel ({
 
     const image = await launchCamera(options)
 
+
     if (image.didCancel !== true) {
-      setCapturedImage(image.assets[0].uri)
+      const uri = image.assets[0].uri; 
+      const fileExtension = uri.split('.').pop().toLowerCase();
+    
+      if (fileExtension === 'jpg' || fileExtension === 'jpeg' || fileExtension === 'png') {
+        setCapturedImage(uri);
+      } else {
+        Alert.alert("Error", "Only JPG, JPEG, and PNG files are accepted.");
+      }
     }
   }
 
@@ -75,7 +83,15 @@ export default function CameraModel ({
     const image = await launchImageLibrary(options)
 
     if (image.didCancel !== true) {
-      setCapturedImage(image.assets[0].uri)
+      const uri = image.assets[0].uri; 
+      const fileExtension = uri.split('.').pop().toLowerCase();
+      console.log(fileExtension)  
+      if (fileExtension === 'jpg' || fileExtension === 'jpeg' || fileExtension === 'png') {
+        setCapturedImage(uri);
+      } else {
+        Alert.alert("Error", "only .jpg .jpeg and .png are supported");
+      }
+    
     }
   }
 

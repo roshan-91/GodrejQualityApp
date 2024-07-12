@@ -5,6 +5,8 @@ import GlobalStyle from '../../../constants/GlobalStyle';
 import PrimaryButton from '../../../components/UI/PrimaryButton';
 import PrimaryInput from '../../../components/UI/PrimaryInput';
 import useNCFaitAccompli from './useNCFaitAccompli';
+import Header from '../../../components/UI/Header';
+import SafeView from '../../../components/UI/SafeView';
 
 export default function NCFaitAccompli({ route, navigation }) {
     const [onNextPress, formValues, isDataLoading, error, onTextChanged] = useNCFaitAccompli(route, navigation);
@@ -29,7 +31,8 @@ export default function NCFaitAccompli({ route, navigation }) {
     }
 
     return (
-        <View style={styles.root}>
+        <SafeView style={styles.root}>
+            <Header title={"NC Details"}/>
             <ScrollView style={styles.container}>
                 <PrimaryInput
                     label="NC Id"
@@ -57,7 +60,7 @@ export default function NCFaitAccompli({ route, navigation }) {
                     onPress={onNextPress}
                 />
             </ScrollView>
-        </View>
+        </SafeView>
     );
 }
 

@@ -8,6 +8,7 @@ import PrimaryInput from '../../../components/UI/PrimaryInput';
 import useSnaggingNew from './useSnaggingNew';
 import SafeView from '../../../components/UI/SafeView';
 import Header from '../../../components/UI/Header';
+import Loader from '../../../components/UI/Loader';
 
 export default function SnaggingNew({ route, navigation }) {
     const [
@@ -28,16 +29,6 @@ export default function SnaggingNew({ route, navigation }) {
         onTextChanged
     ] = useSnaggingNew(route, navigation);
 
-    if (isDataLoading) {
-        if (isDataLoading) {
-            return (
-                <View style={styles.loader}>
-                    <ActivityIndicator size={80} color={GlobalStyle.Colors.Accent} />
-                    <Text style={styles.loaderText}>Loading Data...</Text>
-                </View>
-            );
-        }
-    }
 
     if (error) {
         return (
@@ -167,6 +158,7 @@ export default function SnaggingNew({ route, navigation }) {
                     onPress={onNextPress}
                 />
             </ScrollView>
+            {isDataLoading && <Loader loading={isDataLoading} />}
         </SafeView>
     );
 }

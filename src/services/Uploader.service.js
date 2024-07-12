@@ -13,10 +13,19 @@ import * as ArchitectQHourUpload from "./ArchitectQHourUpload.service";
 import * as OHCheckUploadService from "./OHCheckUpload.service";
 import * as CHCheckUploadService from "./CHCheckUpload.service";
 import * as SnaggingUploadService from "./SnaggingUpload.service";
+import * as TestRepoUploadServices from './TestRepoUpload.services'
 import { Alert } from "react-native";
 import { GetData } from "./../store/LocalStorage";
 import Enums from "./../constants/Enums";
 import { DownloadWIRValidationData } from "./Downloader.service";
+
+export async function UploadTestRepo () {
+  const SessionData = await GetData("session");
+
+  /* =========  If Contractor   ========= */
+
+  await UploadGplTestRepoList(SessionData)
+}
 
 export async function UploadSnaggingData() {
   const SessionData = await GetData("session");
@@ -270,6 +279,38 @@ export async function UploadAllRequiredData(SessionData) {
   await UploadNCData();
   await UploadPMCheckFailedData();
   await UploadAuditData();
+}
+
+//  Upload test Repo
+async function UploadGplTestRepoList (SessionData) {
+  return await SqliteHelper.getTestRepoList()
+    .then(async data => {
+      for (const testRepo of data) {
+        let uploadResult = await TestRepoUploadServices.uploadTestRepoList(
+          testRepo,
+          SessionData
+        )
+        console.log('Test Approval API Result : ', uploadResult)
+        if (uploadResult.success) {
+          console.log(
+            `Test Repo ID : ${testRepo.Id} Success ( Test Repo Entry) NEW ID : ${uploadResult.geoFenceData}`
+          )
+          let deleteResult = await SqliteHelper.deleteTestRepo(testRepo.Id)
+        } else {
+          console.log(
+            'Upload Error',
+            `ID : ${testRepo.Id} Failed To Upload (Fresh Entry)`
+          )
+          Alert.alert(
+            'Upload Error',
+            `ID : ${testRepo.Id} Failed To Upload (Fresh Entry)`
+          )
+        }
+      }
+    })
+    .catch(error => {
+      Alert.alert('Upload Error', `${error.message.toString()}`)
+    })
 }
 
 //  Upload Approvals Of PMC

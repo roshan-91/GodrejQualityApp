@@ -36,6 +36,8 @@ export default function AuditList({ route, navigation }) {
   ] = useAuditList(route, navigation);
 
   const [isModelOpen, setIsModelOpen] = useState(false);
+  
+
   const closeModal = () => {
     setIsModelOpen(false);
   };
@@ -108,8 +110,14 @@ export default function AuditList({ route, navigation }) {
         closeModal={closeModal}
       />
      
-        <View style={styles.container}>{mainContent}</View>
-        <Loader loading={isDataLoading} />
+     {isDataLoading ? (
+          <View style={styles.loader}>
+            <ActivityIndicator size={80} color={colors.pri} />
+          </View>
+        ) : (
+          <View style={styles.container}>{mainContent}</View>
+        )}
+      
     </SafeView>
   );
 }

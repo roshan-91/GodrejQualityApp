@@ -1,4 +1,4 @@
-import {StyleSheet, Text, View , } from 'react-native'
+import {StyleSheet, Text, View} from 'react-native'
 import React from 'react'
 import {createStackNavigator} from '@react-navigation/stack'
 
@@ -64,38 +64,31 @@ import Map from '../../components/UI/Map'
 import GeoFenceList from '../../screens/GeoFence/GeoFenceList/GeoFenceList'
 import ViewSop from '../../screens/Play Book/ViewSop/ViewSop'
 import SOPList from '../../screens/Play Book/SOP List/SOPList'
-import { colors } from '../../utils/theme'
+import {colors} from '../../utils/theme'
 import SubMenu2 from '../../screens/Sub Menu 2/SubMenu2'
 import PdfView from '../../components/UI/PdfView'
 import SOPCheckList from '../../screens/Play Book/ViewSop/SOPChecklist/SOPCheckList'
 import Dashboard from '../../screens/Dashboard/Dashboard'
-
+import TestRepoNew from '../../screens/TestRepo/TestRepo New/TestRepoNew'
+import TestRepoList from '../../screens/TestRepo/TestRepo List/TestRepoList'
 
 const Stack = createStackNavigator()
 const AppNavigator = () => {
   return (
-    <Stack.Navigator   screenOptions={{
-      header: () => null,
-      cardStyle:{backgroundColor:colors.bg}
-    
-    }} >
-     
-      <Stack.Screen
-        name='parent'
-        component={DrawerNavigator}
-
-      />
-      <Stack.Screen
-        name={RouteName.Menu}
-        component={Menu}
-
-      />
+    <Stack.Navigator
+      screenOptions={{
+        header: () => null,
+        cardStyle: {backgroundColor: colors.bg},
+      }}>
+      <Stack.Screen name='parent' component={DrawerNavigator} />
+      <Stack.Screen name={RouteName.Menu} component={Menu} />
 
       <Stack.Screen name={RouteName.Submenu} component={SubMenu} />
       <Stack.Screen name={RouteName.Submenu2} component={SubMenu2} />
       <Stack.Screen name={RouteName.Pdf} component={PdfView} />
       <Stack.Screen name={RouteName.DashBoard} component={Dashboard} />
-
+      <Stack.Screen name={RouteName.TestRepoNew} component={TestRepoNew} />
+      <Stack.Screen name={RouteName.TestRepoList} component={TestRepoList} />
 
       {/* wir */}
 
@@ -675,18 +668,14 @@ const AppNavigator = () => {
           title: 'Play Book',
         }}
       />
-       <Stack.Screen
+      <Stack.Screen
         name={RouteName.SOPList}
         component={SOPList}
         options={{
           title: 'CTQ List',
         }}
       />
-      <Stack.Screen
-        name={RouteName.SOPCheckList}
-        component={SOPCheckList}
-       
-      />
+      <Stack.Screen name={RouteName.SOPCheckList} component={SOPCheckList} />
     </Stack.Navigator>
   )
 }

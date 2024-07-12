@@ -113,24 +113,24 @@ export default function useMenu (route, navigation) {
   //   };
   // }, []);
 
-  // useEffect(() => {
-  //   Alert.alert(
-  //     'Refresh Data',
-  //     "Please choose 'Yes' to refresh our app's data for smoother performance and up-to-date content.",
-  //     [
-  //       {
-  //         text: 'Yes',
-  //         onPress: () => {
-  //           onDownloadDataPress()
-  //         },
-  //       },
-  //       {
-  //         text: 'No',
-  //         style: 'cancel',
-  //       },
-  //     ],
-  //   )
-  // }, [])
+  useEffect(() => {
+    Alert.alert(
+      'Refresh Data',
+      "Please choose 'Yes' to refresh our app's data for smoother performance and up-to-date content.",
+      [
+        {
+          text: 'Yes',
+          onPress: () => {
+            onDownloadDataPress()
+          },
+        },
+        {
+          text: 'No',
+          style: 'cancel',
+        },
+      ],
+    )
+  }, [])
 
   return [
     onMenuPress,

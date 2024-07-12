@@ -17,6 +17,27 @@ export function InitializeDatabase() {
   const promise = new Promise((resolve, reject) => {
     database.transaction((transaction) => {
       transaction.executeSql(
+        SqlStatements.Create_Table_TestResult,
+        [],
+        (_, result) => {
+          //resolve(result);
+        },
+        (_, error) => {
+          reject(error)
+        }
+      )
+
+      transaction.executeSql(
+        SqlStatements.Create_Table_TestRepo,
+        [],
+        (_, result) => {
+          //resolve(result);
+        },
+        (_, error) => {
+          reject(error)
+        }
+      )      
+      transaction.executeSql(
         SqlStatements.Create_Table_GeoFence,
         [], 
         (_, result) => {
@@ -486,6 +507,292 @@ async function SnaggingPendingInspectionCount() {
     return false;
   }
   return data.length;
+}
+
+
+// Test repo
+export const saveTestRepo = async testRepo => {
+  // Check if already exists
+
+
+
+  let sqlQuery = `
+  INSERT INTO TestRepo (
+    ProjectId,
+    ProjectName,
+    SupplierName,
+    MaterialClass,
+    Grade,
+    Quantity,
+    MaterialName,
+    MaterialId,
+    BrandName,
+    BrandApprovedName,
+    BrandApprovedId,
+    TestTypeName,
+    TestTypeId,
+    TestName,
+    TestValue,
+    TestResult,
+    ProcurmentName,
+    ProcurmentId,
+    Contractor,
+    WorkOrder,
+    Time,
+    Date,
+    ImagePath1,
+    ImagePath2,
+    ImagePath3,
+    Attachment, 
+    MultipleImage,
+    Camera
+) VALUES (?,?,?,?,?,?, ?,?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)  `
+
+  if (testRepo.Id > 0) {
+    sqlQuery = `UPDATE TestRepo SET   ProjectId =?,
+    ProjectName =?,  SupplierName =?,
+    MaterialClass =?,
+    Grade =?,
+    Quantity =?,   MaterialName =?,
+    MaterialId =?,
+    BrandName =?,
+    BrandApprovedName =?,
+    BrandApprovedId =?,
+    TestTypeName =?,
+    TestTypeId =?,
+    TestName =?,
+    TestValue =?,
+    TestResult =?,
+    ProcurmentName =?,
+    ProcurmentId =?,
+    Contractor =?,
+    WorkOrder =?,
+    Time =?,
+    Date =?,
+    ImagePath1 =?,
+    ImagePath2 =?,
+    ImagePath3  =? ,
+    Attachment =?,  
+    MultipleImage =?,
+    Camera =?      
+    WHERE Id=${testRepo.Id}`
+  }
+
+  const promise = new Promise((resolve, reject) => {
+    database.transaction(tx => {
+      tx.executeSql(
+        sqlQuery,
+        [
+          testRepo.ProjectID,
+          testRepo.ProjectName,
+          testRepo.SupplierName,
+          testRepo.MaterialClass,
+          testRepo.Grade,
+          testRepo.Quantity,
+          testRepo.MaterialName,
+          testRepo.MaterialId,
+          testRepo.BrandName,
+          testRepo.BrandApprovedName,
+          testRepo.BrandApprovedId,
+          testRepo.TestTypeName,
+          testRepo.TestTypeId,
+          testRepo.TestName,
+          testRepo.TestValue,
+          testRepo.TestResult,
+          testRepo.ProcurmentName,
+          testRepo.ProcurmentId,
+          testRepo.Contractor,
+          testRepo.WorkOrder,
+          testRepo.Time,
+          testRepo.Date,
+          testRepo.ImagePath1,
+          testRepo.ImagePath2,
+          testRepo.ImagePath3,
+          testRepo.Attachment,
+          testRepo.MultipleImage,
+          testRepo.Camera
+        ],
+        (_, result) => {
+          resolve(result)
+        },
+        (_, error) => {
+          console.error('SQL Error:', error)
+          reject(error)
+        }
+      )
+    })
+  })
+
+  return promise
+}
+
+export function deleteTestRepo (Id) {
+  let sqlQuery = `DELETE FROM TestRepo WHERE Id=${Id}`
+
+  const promise = new Promise((resolve, reject) => {
+    database.transaction(tx => {
+      tx.executeSql(
+        sqlQuery,
+        [],
+        (_, result) => {
+          resolve(result)
+        },
+        (_, error) => {
+          reject(error)
+        }
+      )
+    })
+  })
+
+  return promise
+}
+
+export const saveTestResult = async (testResult, masterId) => {
+  // Check if already exists
+
+  let sqlQuery = `
+  INSERT INTO TestResult (
+    MasterId,
+    TestName,
+    TestValue,
+    TestResult,
+    TestRemark
+) VALUES (? , ?,?,?,?)  `
+
+  if (testResult.Id > 0) {
+    sqlQuery = `UPDATE TestResult SET MasterId=?,
+    TestName =?,
+    TestValue =?,
+    TestResult =?,
+    TestRemark =?   
+    WHERE Id=${testResult.Id}`
+  }
+
+  const promise = new Promise((resolve, reject) => {
+    database.transaction(tx => {
+      tx.executeSql(
+        sqlQuery,
+        [
+          masterId,
+          testResult.TestName,
+          testResult.TestValue,
+          testResult.TestResult,
+          testResult.TestRemark
+        ],
+        (_, result) => {
+          resolve(result)
+        },
+        (_, error) => {
+          console.error('SQL Error:', error)
+          reject(error)
+        }
+      )
+    })
+  })
+
+  return promise
+}
+
+function getTestResult (masterId) {
+  let sqlQuery = ` SELECT * FROM TestResult WHERE MasterId=${masterId} `
+
+  const promise = new Promise((resolve, reject) => {
+    database.transaction(tx => {
+      tx.executeSql(
+        sqlQuery,
+        [],
+        (_, result) => {
+          const dataList = []
+          for (let i = 0; i < result.rows.length; i++) {
+            let data = result.rows.item(i);
+            dataList.push({
+              Id: data.Id,
+              MasterId: data.MasterId,
+              TestName: data.TestName,
+              TestValue: data.TestValue,
+              TestResult: data.TestResult,
+              TestRemark: data.TestRemark
+            })
+          }
+          resolve(dataList)
+        },
+        (_, error) => {
+          reject(error)
+        }
+      )
+    })
+  })
+
+  return promise
+}
+
+export function getTestRepoList (filters = '', orderBy = 'Id DESC') {
+  let sqlQuery = ` SELECT * FROM TestRepo `
+  if (filters.length > 0) {
+    sqlQuery += ` WHERE ${filters} `
+  }
+  if (orderBy.length > 0) {
+    sqlQuery += ` ORDER BY Id DESC `
+  }
+
+  const promise = new Promise((resolve, reject) => {
+    database.transaction(tx => {
+      tx.executeSql(
+        sqlQuery,
+        [],
+        async (_, result) => {
+          const dataList = []
+          for (let i = 0; i < result.rows.length; i++) {
+            let data = result.rows.item(i);
+            dataList.push({
+              Id: data.Id,
+              ProjectId: data.ProjectId,
+              ProjectName: data.ProjectName,
+              SupplierName: data.SupplierName,
+              MaterialClass: data.MaterialClass,
+              Grade: data.Grade,
+              Quantity: data.Quantity,
+              MaterialName: data.MaterialName,
+              MaterialId: data.MaterialId,
+              BrandName: data.BrandName,
+              BrandApprovedName: data.BrandApprovedName,
+              BrandApprovedId: data.BrandApprovedId,
+              TestTypeName: data.TestTypeName,
+              TestTypeId: data.TestTypeId,
+              TestName: data.TestName,
+              TestValue: data.TestValue,
+              TestResult: data.TestResult,
+              ProcurmentName: data.ProcurmentName,
+              ProcurmentId: data.ProcurmentId,
+              Contractor: data.Contractor,
+              WorkOrder: data.WorkOrder,
+              Time: data.Time,
+              Date: data.Date,
+              ImagePath1: data.ImagePath1,
+              ImagePath2: data.ImagePath2,
+              ImagePath3: data.ImagePath3,
+              Attachment: data.Attachment,
+              MultipleImage: data.MultipleImage,
+              Camera: data.Camera,
+              TestResult: []
+            })
+          }
+          for (let i = 0; i < dataList.length; i++) {
+            let data = await getTestResult(dataList[i].Id)
+
+            dataList[i].TestResult.push(...data)
+          }
+
+          resolve(dataList)
+        },
+        (_, error) => {
+          reject(error)
+        }
+      )
+    })
+  })
+
+  return promise
 }
 
 /* SNAGGING RELATED FUNCTIONS */

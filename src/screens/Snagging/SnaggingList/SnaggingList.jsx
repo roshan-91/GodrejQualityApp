@@ -3,7 +3,8 @@ import {
   StyleSheet,
   FlatList,
   Text,
-  BackHandler
+  BackHandler,
+  ActivityIndicator
 } from "react-native";
 import useSnaggingList from "./useSnaggingList";
 import GlobalStyle, { neoFontFamily, size } from "../../../constants/GlobalStyle";
@@ -15,6 +16,7 @@ import PrimaryText from "../../../components/UI/PrimaryText";
 import Header from "../../../components/UI/Header";
 import SafeView from "../../../components/UI/SafeView";
 import Loader from "../../../components/UI/Loader";
+import { colors } from "../../../utils/theme";
 
 export default function SnaggingList({ route, navigation }) {
   const [
@@ -30,7 +32,7 @@ export default function SnaggingList({ route, navigation }) {
     filterData,
     handleRefresh
   ] = useSnaggingList(route, navigation);
-const [loaderModal , setIsLoaderModal] = useState(isDataLoading)
+ 
 
   const [isModelOpen, setIsModelOpen] = useState(false);
 
@@ -99,9 +101,14 @@ const [loaderModal , setIsLoaderModal] = useState(isDataLoading)
         closeModal={closeModal}
       />
  
-        <View style={styles.container}>{mainContent}</View>
-     
-   <Loader loading={loaderModal}/>
+
+ {isDataLoading ? (
+          <View style={styles.loader}>
+            <ActivityIndicator size={80} color={colors.pri} />
+          </View>
+        ) : (
+          <View style={styles.container}>{mainContent}</View>
+        )}
     </SafeView>
   );
 }

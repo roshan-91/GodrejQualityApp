@@ -9,6 +9,7 @@ import * as AuditDownloader from "./AuditDownload.service";
 import * as SnaggingDownloader from "./SnaggingDownload.service";
 import * as SqliteHelper from "./../utils/sqlite.utils";
 import * as DateHelper from "./../utils/datetime.utils";
+import * as TestRepoMaterial from '../services/TestRepoDownload.services'
 
 export async function DownloadNCData() {
   const sessionData = await GetData("session");
@@ -893,6 +894,7 @@ export async function DownloadSuggestionData() {
   await SuggestionService.LoadCheckListSuggestion(dataCheckList.data);
 
   await SuggestionService.LoadEmployeeSuggestion(sessionData.UserId);
+  await TestRepoMaterial.downloadMaterialList()
 
   //  WIR Validation Data
   const wirValidationData = await SuggestionService.FetchWIRValidationData(

@@ -21,6 +21,7 @@ import PrimaryText from './PrimaryText'
 import DismissKeyBoard from './DismissKeyboared'
 import {requestLocationPermission} from '../../utils/permissions'
 import Header from './Header'
+import SafeView from './SafeView'
 const formatAddressToString = address => {
   if (!address) {
     return ''
@@ -102,7 +103,7 @@ const Map = ({navigation, route}) => {
 
   return (
     <DismissKeyBoard>
-      <View style={styles.container}>
+      <SafeView style={styles.container}>
         <Header title={'Map Screen'} />
         {latitude && longitude && (
           <MapView
@@ -161,7 +162,7 @@ const Map = ({navigation, route}) => {
             size={40}
           />
         </TouchableOpacity>
-      </View>
+      </SafeView>
     </DismissKeyBoard>
   )
 }

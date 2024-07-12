@@ -39,6 +39,7 @@ export default function NCHistoryModel({
         };
       });
       setHistoricData_final(tempData);
+      console.log(tempData)
     }
   }, [HistoricData]);
 

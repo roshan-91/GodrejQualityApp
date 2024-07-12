@@ -181,7 +181,8 @@ export const downloadPastWIRDetailsForDisplay = async () => {
            
 
             returnData.wirData = response.data.data;
-            
+
+       
        
            
 

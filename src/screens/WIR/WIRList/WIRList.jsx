@@ -1,12 +1,13 @@
-import {View, StyleSheet, FlatList, Text} from 'react-native';
+import {View, StyleSheet, FlatList, Text, ActivityIndicator} from 'react-native';
 import useWIRList from './useWIRList';
 import WIRList_Item from './../../../components/WIRList_Item/WIRList_Item';
 import FilterModel from './../../../components/UI/FilterModel';
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import Header from '../../../components/UI/Header';
 import SafeView from '../../../components/UI/SafeView';
 import Loader from '../../../components/UI/Loader';
 import GlobalStyle from '../../../constants/GlobalStyle';
+import { colors } from '../../../utils/theme';
 
 export default function WIRList({route, navigation}) {
   const [
@@ -23,6 +24,8 @@ export default function WIRList({route, navigation}) {
     title,
   ] = useWIRList(route, navigation);
   const [isModelOpen, setIsModelOpen] = useState(false);
+ 
+
 
   function onFilterPress(filterData) {
     filterList(filterData);
@@ -89,9 +92,14 @@ export default function WIRList({route, navigation}) {
         closeModal={closeModal}
       />
 
-      <View style={styles.container}>{mainContent}</View>
 
-      <Loader loading={isDataLoading} />
+{isDataLoading ? (
+          <View style={styles.loader}>
+            <ActivityIndicator size={80} color={colors.pri} />
+          </View>
+        ) : (
+          <View style={styles.container}>{mainContent}</View>
+        )}
     </SafeView>
   );
 }

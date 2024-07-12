@@ -34,7 +34,7 @@ const DashboardItem = ({onPress, itemData, icon, style, navigation }) => {
         <Image source={icon} style={{ height: '100%', width: '100%' }} />
       </View>
       <PrimaryText isCenter size_10 paddingTop={4}>
-        {itemData.Title}
+        {itemData?.Title}
       </PrimaryText>
       <View style={styles.count}>
         <PrimaryText isCenter isWhite size_10 isSemiBold>
@@ -60,11 +60,12 @@ const styles = StyleSheet.create({
   },
   count: {
     position: 'absolute',
-    right: 0,
+   
     backgroundColor: colors.btn,
     padding: 4,
     borderRadius: 4,
     top: -8,
+    right:-8,
     width: 28,
   },
 });

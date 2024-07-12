@@ -4,6 +4,7 @@ export const RouteName = {
   Auth:"Auth",
   App:"App",
   DashBoard:"Dashboard",
+  OTP :"OTP",
   
 Profile:"Profile",
   Menu:"Menu",

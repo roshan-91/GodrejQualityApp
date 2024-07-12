@@ -119,9 +119,18 @@ const SOPList = ({navigation, route}) => {
           />
         </View>
 
-       <View>{mainContent}</View>
+
+        {loading ? (
+          <View style={styles.loader}>
+            <ActivityIndicator size={80} color={colors.pri} />
+          </View>
+        ) : (
+          <View>{mainContent}</View>
+        )}
+
+     
       </ScrollView>
-      <Loader loading={loading} />
+    
     </SafeView>
   );
 };

@@ -11,7 +11,7 @@ import GlobalStyle, {
   size,
 } from "../../../constants/GlobalStyle";
 import AuditList_Item from "../../../components/AuditList_Item/AuditList_Item";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import FilterModel from "../../../components/UI/FilterModel";
 import PrimaryButton from "../../../components/UI/PrimaryButton";
 import PrimaryText from "../../../components/UI/PrimaryText";
@@ -19,6 +19,7 @@ import useZCEOCheckList from "./useZCEOCheckLIst";
 import SafeView from "../../../components/UI/SafeView";
 import Header from "../../../components/UI/Header";
 import Loader from "../../../components/UI/Loader";
+import { colors } from "../../../utils/theme";
 
 
 export default function ZCEOCheckList({ route, navigation }) {
@@ -35,6 +36,7 @@ export default function ZCEOCheckList({ route, navigation }) {
     filterData,
     handleRefresh,
   ] = useZCEOCheckList(route, navigation);
+
 
   const [isModelOpen, setIsModelOpen] = useState(false);
 
@@ -86,7 +88,7 @@ export default function ZCEOCheckList({ route, navigation }) {
 
   return (
     <SafeView style={styles.root}>
-      <Header title={'ZCEO New'} refreshBtn={true} onTapRefresh={handleRefresh} onTapFilter={() => setIsModelOpen(true)}/>
+      <Header title={'ZCEO List'} refreshBtn={true} onTapRefresh={handleRefresh} onTapFilter={() => setIsModelOpen(true)}/>
      
       <FilterModel
         isVisible={isModelOpen}
@@ -99,10 +101,18 @@ export default function ZCEOCheckList({ route, navigation }) {
         closeModal={closeModal}
       />
       
-        <View style={styles.container}>{mainContent}</View>
+  
+
+        {isDataLoading ? (
+          <View style={styles.loader}>
+            <ActivityIndicator size={80} color={colors.pri} />
+          </View>
+        ) : (
+          <View style={styles.container}>{mainContent}</View>
+        )}
 
 
-      <Loader loading={isDataLoading}/>
+     
     </SafeView>
   );
 }

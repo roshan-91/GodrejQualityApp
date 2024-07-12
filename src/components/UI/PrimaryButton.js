@@ -15,7 +15,8 @@ export default function PrimaryButton({
   isLoading = false,
   textColor,
   transparent,
-  mandatory=false
+  mandatory=false ,
+  
 }) {
   const dynamicButtonStyles = StyleSheet.create({
     alignItems: "center",

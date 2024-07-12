@@ -5,7 +5,7 @@ import {
   Text,
   ActivityIndicator,
 } from "react-native";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import useGeoFenceList from "./useGeoFenceList";
 import PrimaryText from "../../../components/UI/PrimaryText";
 import PrimaryButton from "../../../components/UI/PrimaryButton";
@@ -14,12 +14,14 @@ import Geo_Fens_Item from "../../../components/GeoFensList_item/Geo_Fens_Item";
 import SafeView from "../../../components/UI/SafeView";
 import Header from "../../../components/UI/Header";
 import Loader from "../../../components/UI/Loader";
+import { colors } from "../../../utils/theme";
 
 const GeoFenceList = ({ route, navigation }) => {
   const [geoFenceList, isDataLoading, error, handleDelete , handleEdit , handleRefresh] = useGeoFenceList(
     route,
     navigation
   );
+
 
   if (error) {
     return (
@@ -57,8 +59,13 @@ const GeoFenceList = ({ route, navigation }) => {
      
 
     
-        <View style={styles.container}>{mainContent}</View>
-        <Loader loading={isDataLoading}/>
+      {isDataLoading ? (
+          <View style={styles.loader}>
+            <ActivityIndicator size={80} color={colors.pri} />
+          </View>
+        ) : (
+          <View style={styles.container}>{mainContent}</View>
+        )}
    
     </SafeView>
   );

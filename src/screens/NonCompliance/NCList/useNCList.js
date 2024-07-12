@@ -203,6 +203,7 @@ export default function useNCList(route, navigation) {
 
       let filteredList = removeItemsAsPerFilter(filtersOffline, dataList);
       setNcDataList(filteredList);
+    
       //setNcDataList(dataList);
       setIsDataLoading(false);
 
@@ -240,6 +241,7 @@ export default function useNCList(route, navigation) {
       })
       .catch((error) => {
         setError(error.toString());
+        setIsDataLoading(false)
       })
       .finally(() => {
         setIsDataLoading(false);

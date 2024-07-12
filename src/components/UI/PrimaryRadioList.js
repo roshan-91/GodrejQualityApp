@@ -46,10 +46,15 @@ function renderOption (option, selected, onSelect, index) {
         borderColor = colors.green
         textColor = colors.white
         break
-      case 'FAIL':
-        borderColor = colors.error
-        textColor = colors.white
-        break
+     
+        case 'False':
+          borderColor = colors.error
+          textColor = colors.white
+          break
+          case 'FAIL':
+          borderColor = colors.error
+          textColor = colors.white
+          break
       case 'NA':
         borderColor = colors.info
         textColor = colors.white

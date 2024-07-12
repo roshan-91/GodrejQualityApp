@@ -1,4 +1,4 @@
-import {Dimensions, ScrollView, StyleSheet , View} from 'react-native';
+import {Dimensions, Image, ScrollView, StyleSheet, View} from 'react-native';
 import React, {useEffect} from 'react';
 import HomeProfile from '../../components/UI/HomeProfile';
 import SafeView from '../../components/UI/SafeView';
@@ -11,10 +11,10 @@ import Loader from '../../components/UI/Loader';
 import {colors} from '../../utils/theme';
 
 import PrimaryText from '../../components/UI/PrimaryText';
-import Entypo  from 'react-native-vector-icons/Entypo'
-import MaterialIcons  from 'react-native-vector-icons/MaterialIcons'
-import { TouchableOpacity } from 'react-native-gesture-handler';
-import { RouteName } from '../../constants/RouteName';
+import Entypo from 'react-native-vector-icons/Entypo';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import {TouchableOpacity} from 'react-native-gesture-handler';
+import {RouteName} from '../../constants/RouteName';
 
 const Menu = ({route, navigation}) => {
   const [
@@ -101,15 +101,14 @@ const Menu = ({route, navigation}) => {
           loading={isDataLoading}
           loadingText={'Please wait your data is loading..'}
         />
-
-
       </ScrollView>
-      <View style={styles.bottomCard}>
+      {/* <View style={styles.bottomCard}>
       
        <TouchableOpacity onPress={()=>navigation.navigate(RouteName.DashBoard)}>
        <MaterialIcons  name='dashboard' size={28} color ="#AFEEEE"/>
        </TouchableOpacity>
-      </View>
+      </View> */}
+
       
     </SafeView>
   );
@@ -133,20 +132,19 @@ const styles = StyleSheet.create({
     width: Dimensions.get('window').width,
     height: Dimensions.get('window').height,
   },
-  bottomCard:{
-    position:"absolute" ,
+  bottomCard: {
+    position: 'absolute',
     // height:40,
-    backgroundColor:"#aaa",
-    bottom:80 , 
-    right:20 , 
-    flexDirection:"row",
-    justifyContent:"center",
-    alignItems:'center' , 
-    padding:8,
+    backgroundColor: '#aaa',
+    bottom: 80,
+    right: 20,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 8,
     // width:72
-     borderRadius:8,
-    justifyContent:"space-between",
-    paddingHorizontal:8
-
-  }
+    borderRadius: 8,
+    justifyContent: 'space-between',
+    paddingHorizontal: 8,
+  },
 });

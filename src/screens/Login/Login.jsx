@@ -32,6 +32,7 @@ import {LinearGradient} from 'react-native-linear-gradient';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import SafeView from '../../components/UI/SafeView.js';
 import { useEffect, useRef } from 'react';
+import { RouteName } from '../../constants/RouteName.js';
 
 export default function Login({navigation}) {
   const [
@@ -272,11 +273,17 @@ export default function Login({navigation}) {
                             style={Styles.forgotPassword}>
                             Forgot Password ?
                           </PrimaryText>
+                          {/* <PrimaryText
+                            isSemiBold
+                            onPress={()=>navigation.navigate(RouteName.OTP)}
+                            style={Styles.forgotPassword}>
+                            OTP Login 
+                          </PrimaryText> */}
                         </View>
                       </View>
                     )}
                     <PrimaryText isColor={colors.black} isBold isCenter>
-                      v2.0.1
+                      v2.0.3
                     </PrimaryText>
                   </View>
                 </View>

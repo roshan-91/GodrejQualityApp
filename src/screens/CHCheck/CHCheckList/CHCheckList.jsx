@@ -11,13 +11,14 @@ import GlobalStyle, {
   size,
 } from "../../../constants/GlobalStyle";
 import AuditList_Item from "../../../components/AuditList_Item/AuditList_Item";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import PrimaryButton from "./../../../components/UI/PrimaryButton";
 import FilterModel from "./../../../components/UI/FilterModel";
 import PrimaryText from "../../../components/UI/PrimaryText";
 import SafeView from "../../../components/UI/SafeView";
 import Header from "../../../components/UI/Header";
 import Loader from "../../../components/UI/Loader";
+import { colors } from "../../../utils/theme";
 
 export default function CHCheckList({ route, navigation }) {
   const [
@@ -35,6 +36,7 @@ export default function CHCheckList({ route, navigation }) {
   ] = useCHCheckList(route, navigation);
 
   const [isModelOpen, setIsModelOpen] = useState(false);
+  
 
   function onFilterPress(filterData) {
     setIsModelOpen(false);
@@ -98,9 +100,15 @@ export default function CHCheckList({ route, navigation }) {
         closeModal={closeModal}
       />
        
-        <View style={styles.container}>{mainContent}</View>
+       {isDataLoading ? (
+          <View style={styles.loader}>
+            <ActivityIndicator size={80} color={colors.pri} />
+          </View>
+        ) : (
+          <View style={styles.container}>{mainContent}</View>
+        )}
 
-      <Loader loading={isDataLoading}/>
+
     </SafeView>
   );
 }

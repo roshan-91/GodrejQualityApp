@@ -5,7 +5,7 @@ import {
   Text,
   ActivityIndicator,
 } from "react-native";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import usePDReviewsList from "./usePDReviewsList";
 import GlobalStyle, {
   neoFontFamily,
@@ -19,6 +19,7 @@ import PDPendingProject_Item from "../../../components/PDReview/PDPendingProject
 import SafeView from "../../../components/UI/SafeView";
 import Header from "../../../components/UI/Header";
 import Loader from "../../../components/UI/Loader";
+import { colors } from "../../../utils/theme";
 
 const PDReviewsList = ({ route, navigation }) => {
   const [
@@ -34,6 +35,7 @@ const PDReviewsList = ({ route, navigation }) => {
     handleHistory,
     handleAddPending,
   ] = usePDReviewsList(route, navigation);
+  
 
   if (error) {
     return (
@@ -138,9 +140,15 @@ const PDReviewsList = ({ route, navigation }) => {
           </PrimaryText>
         </View>
       ) : (
-        <View style={styles.container}>{mainContent}</View>
+        isDataLoading ? (
+          <View style={styles.loader}>
+            <ActivityIndicator size={80} color={colors.pri} />
+          </View>
+        ) : (
+          <View style={styles.container}>{mainContent}</View>
+        )
       )}
-      <Loader loading={isDataLoading}/>
+      
     </SafeView>
   );
 };

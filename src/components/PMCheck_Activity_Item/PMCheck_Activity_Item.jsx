@@ -21,6 +21,8 @@ export default function PMCheck_Activity_Item({ checkListData, historicData, onD
     if (type === Enums.WIR_LIST_TYPE.PENDING_VERIFICATION_PMC) {
         //initialOptions = ['PASS', 'FAIL', 'NA'];
     }
+
+  
     const [options, setOptions] = useState(initialOptions);
 
     const historyDetails = [];
@@ -75,7 +77,12 @@ export default function PMCheck_Activity_Item({ checkListData, historicData, onD
 
     if (radioValue === true) {
         setRadioValue('PASS');
+    }else if (radioValue === false){
+        setRadioValue('FAIL');
+
+
     }
+
 
     return (
         <View style={styles.root}>

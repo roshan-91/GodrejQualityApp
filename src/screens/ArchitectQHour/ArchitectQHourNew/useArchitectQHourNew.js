@@ -285,6 +285,7 @@ export default function useArchitectQHourNew(route, navigation) {
     let phaseFilter = await SuggestionService?.GetPhaseSuggestion(
       formValues?.Project?.value?.Id
     );
+    console.log(phaseFilter)
     phaseFilter = phaseFilter.filter((data) => data.discipline == true);
 
     if (phaseFilter.length == 0) {

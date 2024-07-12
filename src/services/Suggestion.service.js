@@ -22,6 +22,7 @@ export const SUGGESTION_NATUREOCCURRENCE = "Suggestion_NatureOccurrence";
 export const SUGGESTION_SEVERITY = "Suggestion_Severity";
 export const SUGGESTION_LOCATION = "Suggestion_Location";
 export const SUGGESTION_EMPLOYEE = "Suggestion_Employee";
+export const TESTREPO_MATERIAL = 'TestRepo_Material'
 
 /* =================================== */
 export const GetCheckListGroupSuggestion = async (
@@ -543,7 +544,7 @@ export const GetProjectSuggestion = async () => {
   return suggestionData;
 };
 
-export const LoadProjectSuggestion = (userId) => {
+export const LoadProjectSuggestion = async (userId) => {
   return AxiosRequest({
     url: "/Project/GetProjectData",
     method: "GET",
@@ -1146,4 +1147,18 @@ export const archGetFlatSuggestion = async (
   }
 
   return flats;
+};
+export const GetTestRepoMaterial = async () => {
+  let suggestionData = await LocalStorage.GetData(TESTREPO_MATERIAL);
+  
+  return suggestionData;
+};
+
+export const LoadTestRepoMaterial = async (data) => {
+
+  LocalStorage.StoreData(TESTREPO_MATERIAL, data);
+  return {
+    success: true,
+    errorMessage: "",
+  };
 };
