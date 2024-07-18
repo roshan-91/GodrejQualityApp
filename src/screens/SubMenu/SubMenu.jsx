@@ -5,23 +5,38 @@ import {
   SafeAreaView,
   Modal,
   ActivityIndicator,
-  
-} from "react-native";
-import GlobalStyle from "./../../constants/GlobalStyle.js";
-import useSubMenu from "./useSubMenu.js";
-import MenuItem from "../../components/UI/MenuItem.js";
-import Header from "../../components/UI/Header.js";
-import SafeView from "../../components/UI/SafeView.js";
-import Loader from "../../components/UI/Loader.js";
-import { colors } from "../../utils/theme.js";
+} from 'react-native';
+import GlobalStyle from './../../constants/GlobalStyle.js';
+import useSubMenu from './useSubMenu.js';
+import MenuItem from '../../components/UI/MenuItem.js';
+import Header from '../../components/UI/Header.js';
+import SafeView from '../../components/UI/SafeView.js';
+import Loader from '../../components/UI/Loader.js';
+import {colors} from '../../utils/theme.js';
+import DateTimePicker from 'react-native-modal-datetime-picker';
+import DatePickerModal from '../../components/UI/DatePickerModal.js';
 
-export default function SubMenu({ route, navigation }) {
-  const [onMenuPress, menuItems, SessionData, isDataLoading, loadingDataText , menuTitle , setIsDataLoading] =
-    useSubMenu(route, navigation);
+export default function SubMenu({route, navigation}) {
+  const [
+    onMenuPress,
+    menuItems,
+    SessionData,
+    isDataLoading,
+    loadingDataText,
+    menuTitle,
+    setIsDataLoading,
+    handleDate,
+    formValues,
+    handleEndDates,
+    dateValidationModal,
+    setDateValidationModal,
+    handleDownLoadSnag,
+    handleClear,
+  ] = useSubMenu(route, navigation);
 
   return (
     <SafeView style={styles.root}>
-      <Header title={menuTitle}/>
+      <Header title={menuTitle} />
       {/* <Modal 
         animationType="slide"
         transparent={false}
@@ -37,8 +52,6 @@ export default function SubMenu({ route, navigation }) {
           </View>
         </View>
       </Modal> */}
-
-
 
       <View style={styles.menuItemContainer}>
         {menuItems.map((menuItem, index) => {
@@ -60,7 +73,20 @@ export default function SubMenu({ route, navigation }) {
           }
         })}
       </View>
-      <Loader loading={isDataLoading} loadingText={"Please wait.."} onClose={()=>setIsDataLoading(false)}/>
+      <Loader
+        loading={isDataLoading}
+        loadingText={'Please wait..'}
+        onClose={() => setIsDataLoading(false)}
+      />
+      <DatePickerModal
+        handleDownLoadSnag={handleDownLoadSnag}
+        setDateValidationModal={setDateValidationModal}
+        isVisible={dateValidationModal}
+        handleDate={handleDate}
+        formValues={formValues}
+        handleEndDates={handleEndDates}
+        handleClear ={handleClear}
+      />
     </SafeView>
   );
 }
@@ -68,24 +94,21 @@ export default function SubMenu({ route, navigation }) {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    
   },
   menuItemContainer: {
     paddingTop: 20,
- 
   },
   centeredView: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
- 
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalView: {
     backgroundColor: GlobalStyle.Colors.Primary,
     borderRadius: 20,
     padding: 35,
-    alignItems: "center",
-    shadowColor: "#000",
+    alignItems: 'center',
+    shadowColor: '#000',
     shadowOffset: {
       width: 0,
       height: 2,
@@ -98,6 +121,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     marginTop: 20,
     color: GlobalStyle.Colors.Secondary,
-    textAlign: "center",
+    textAlign: 'center',
   },
 });

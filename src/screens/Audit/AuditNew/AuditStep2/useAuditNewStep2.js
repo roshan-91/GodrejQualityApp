@@ -6,6 +6,7 @@ import * as SqliteHelper from '../../../../utils/sqlite.utils'
 import * as SuggestionService from '../../../../services/Suggestion.service'
 import * as AuditDownloader from '../../../../services/AuditDownload.service'
 import Enums from '../../../../constants/Enums'
+import { handleError } from '../../../../utils/flashMsg'
 
 export default function useAuditNewStep2 (route, navigation) {
   const [isDataLoading, setIsDataLoading] = useState(false)
@@ -131,6 +132,14 @@ export default function useAuditNewStep2 (route, navigation) {
         )
         return
       }
+      if(singleItem.Answer == "FAIL" && singleItem.ImagePath1 == ''){
+       handleError( "Missing Information",
+       `Image 1 is mandatory. Please upload the required image. At Question Number ${singleItem.SerialNo}`)
+       return
+        
+      }
+
+   
     }
 
     setFormValues(curInputs => {
@@ -273,7 +282,7 @@ export default function useAuditNewStep2 (route, navigation) {
     if (formValues.CheckListData === undefined || formValues.Id === 0) {
       let counter = 1
       for (let i = 0; i < checkListGroupData.length; i++) {
-        const data = await SuggestionService.GetCheckListSuggestion(
+        const data = await SuggestionService.GetAuditCheckListSuggestion(
           checkListGroupData[i].id,
           counter,
           'auditQT',

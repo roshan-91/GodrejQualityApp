@@ -100,7 +100,7 @@ export const downloadHistoricalSnagData = async (activityId) => {
         });
 };
 
-export const downloadSnaggingDetailsForContractor = async () => {
+export const downloadSnaggingDetailsForContractor = async ( startDate , endDate) => {
   
 
     const sessionData = await GetData('session');
@@ -113,6 +113,7 @@ export const downloadSnaggingDetailsForContractor = async () => {
             pageSize: 500,
             type: 1,
             userId: sessionData.UserId,
+            
         },
     })
         .then((response) => {

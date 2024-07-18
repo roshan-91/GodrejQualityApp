@@ -5,6 +5,7 @@ export default function useAudit_Activity_Item(checkListData, onDataChange) {
     const [isImageModel1Open, setIsImageModel1Open] = useState(false);
     const [isHistoryModelOpen, setIsHistoryModelOpen] = useState(false);
 
+
     const onImageSelected = (index, imageData) => {
         console.log(index, ' - ', imageData);
         switch (index) {

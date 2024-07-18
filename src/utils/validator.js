@@ -9,6 +9,19 @@ export const validateEmail = value => {
     return null // Valid email format and domain
   }
 }
+
+export const validateOTPEmail = value => {
+ 
+
+  if (value.length <= 2) {
+    return 'Please enter a valid email / phone number.';
+  }
+
+   else {
+    return '';
+  }
+}
+
 export const validatePhone = value => {
   const reg = /^[0-9]{10}$/
 

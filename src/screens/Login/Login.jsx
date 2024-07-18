@@ -273,12 +273,12 @@ export default function Login({navigation}) {
                             style={Styles.forgotPassword}>
                             Forgot Password ?
                           </PrimaryText>
-                          {/* <PrimaryText
+                          <PrimaryText
                             isSemiBold
                             onPress={()=>navigation.navigate(RouteName.OTP)}
                             style={Styles.forgotPassword}>
                             OTP Login 
-                          </PrimaryText> */}
+                          </PrimaryText>
                         </View>
                       </View>
                     )}

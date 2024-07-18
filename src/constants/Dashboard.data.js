@@ -77,7 +77,7 @@ export const mobileDbData = [
     Path: '',
     Title: 'Audits',
     Role: [
-      Enums.USER_TYPE.CONTRACTOR,
+
       Enums.USER_TYPE.Employee,
       Enums.USER_TYPE.PMC,
       Enums.USER_TYPE.QualityTeam,
@@ -112,6 +112,7 @@ export const mobileDbData = [
           Enums.USER_TYPE.Employee,
           Enums.USER_TYPE.AuditTeam,
         ],
+        FunctionName: 'AuditPlannerCount'
       },
      
     ],

@@ -7,12 +7,16 @@ import * as UploaderService from '../../services/Uploader.service'
 
 export default function useSubMenu (route, navigation) {
   const SessionData = useSelector(state => state.Session)
-  const {menuItems, menuTitle} = route.params
 
+  const {menuItems, menuTitle} = route.params
 
   const [isDataLoading, setIsDataLoading] = useState(false)
   const [loadingDataText, setLoadingDataText] = useState('')
-
+  const [formValues, setFormValues] = useState({
+    startD: '',
+    endD: '',
+  })
+  const [dateValidationModal, setDateValidationModal] = useState(false)
   const onMenuPress = itemData => {
     if (itemData?.Path?.length > 1) {
       let typeDetails = 0
@@ -31,16 +35,51 @@ export default function useSubMenu (route, navigation) {
       })
     }
   }
+  const handleDate = e => {
+    setFormValues(curInputs => {
+      return {
+        ...curInputs,
+        startD: e,
+      }
+    })
+  }
+  const handleEndDates = e => {
+    setFormValues(curInputs => {
+      return {
+        ...curInputs,
+        endD: e,
+      }
+    })
+  }
+
+  const handleClear = () => {
+    setFormValues(curInputs => {
+      return {
+        ...curInputs,
+        endD: '',
+        startD: '',
+      }
+    })
+  }
+
+  const handleDownLoadSnag = async () => {
+    setDateValidationModal(false)
+    setIsDataLoading(true)
+    setLoadingDataText(`Downloading Required Data \n \n Please Wait...`)
+    await DownloaderService.DownloadSnaggingData(formValues?.startD , formValues?.endD)
+    setIsDataLoading(false)
+    Alert.alert('Download complete', 'Data Download Process Completed.')
+  }
 
   const FunctionCallHelper = async functionName => {
     if (functionName.includes('Upload')) {
-      if (functionName.includes("UploadTestRepoData")) {
-        setIsDataLoading(true);
-  
-        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`);
-        await UploaderService.UploadTestRepo(SessionData);
-        setIsDataLoading(false);
-        Alert.alert("Upload complete", "Data Upload Process Completed.");
+      if (functionName.includes('UploadTestRepoData')) {
+        setIsDataLoading(true)
+
+        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`)
+        await UploaderService.UploadTestRepo(SessionData)
+        setIsDataLoading(false)
+        Alert.alert('Upload complete', 'Data Upload Process Completed.')
       }
       if (functionName.includes('UploadNCData')) {
         setIsDataLoading(true)
@@ -181,7 +220,7 @@ export default function useSubMenu (route, navigation) {
       if (functionName.includes('DownloadWIRData')) {
         setIsDataLoading(true)
         setLoadingDataText(`Downloading Required Data \n \n Please Wait...`)
-       await DownloaderService.DownloadWIRData()
+        await DownloaderService.DownloadWIRData()
 
         setIsDataLoading(false)
         Alert.alert('Download complete', 'Data Download Process Completed.')
@@ -195,8 +234,11 @@ export default function useSubMenu (route, navigation) {
         Alert.alert('Download complete', 'Data Download Process Completed.')
       }
       if (functionName.includes('DownloadSnaggingData')) {
+        // setDateValidationModal(true)
+        // setDateValidationModal(false)
         setIsDataLoading(true)
         setLoadingDataText(`Downloading Required Data \n \n Please Wait...`)
+        // await DownloaderService.DownloadSnaggingData(formValues?.startD , formValues?.endD)
         await DownloaderService.DownloadSnaggingData()
         setIsDataLoading(false)
         Alert.alert('Download complete', 'Data Download Process Completed.')
@@ -218,6 +260,13 @@ export default function useSubMenu (route, navigation) {
     isDataLoading,
     loadingDataText,
     menuTitle,
-    setIsDataLoading
+    setIsDataLoading,
+    handleDate,
+    formValues,
+    handleEndDates,
+    dateValidationModal,
+    setDateValidationModal,
+    handleDownLoadSnag,
+    handleClear,
   ]
 }

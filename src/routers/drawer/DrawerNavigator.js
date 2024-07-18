@@ -6,6 +6,7 @@ import CustomDrawer from './CustomDrawer'
 import { RouteName } from '../../constants/RouteName'
 import SubMenu from '../../screens/SubMenu/SubMenu'
 import Menu from '../../screens/Menu/Menu'
+import Dashboard from '../../screens/Dashboard/Dashboard'
 
 const Drawer = createDrawerNavigator()
 const DrawerNavigator = () => {

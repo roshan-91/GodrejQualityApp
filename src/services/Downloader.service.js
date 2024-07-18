@@ -453,14 +453,14 @@ export async function DownloadWIRData() {
   console.log("Downloading WIR Data Complete.");
 }
 
-export async function DownloadSnaggingData() {
+export async function DownloadSnaggingData( ) {
   const sessionData = await GetData("session");
   console.log("Downloading Snagging Data Started");
   /* =========  Download Data If Contractor User   ========= */
   if (sessionData.Category === Enums.USER_TYPE.CONTRACTOR) {
     /* DOWNLOAD Fresh Snagging Details For Contractor */
     let snaggingRequestResult =
-      await SnaggingDownloader.downloadSnaggingDetailsForContractor();
+      await SnaggingDownloader.downloadSnaggingDetailsForContractor( );
 
     if (snaggingRequestResult.success === false) {
       Alert.alert(
@@ -517,7 +517,7 @@ export async function DownloadSnaggingData() {
 
     // DOWNLOAD Rejected Snagging Details For Contractor
     snaggingRequestResult =
-      await SnaggingDownloader.downloadRejectedSnaggingForContractor();
+      await SnaggingDownloader.downloadRejectedSnaggingForContractor( );
     if (snaggingRequestResult.success === false) {
       Alert.alert(
         "Snagging Download Failed",

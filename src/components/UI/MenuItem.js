@@ -22,7 +22,7 @@ export default function MenuItem ({menuData, onPressHandler, navigation, temp}) 
 
   function getListCount () {
     if (menuData.FunctionName != undefined) {
-      console.log(menuData.FunctionName)
+
       SqliteHelper.GetListCount(menuData.FunctionName).then(count => {
         setPendingCount(count)
       })

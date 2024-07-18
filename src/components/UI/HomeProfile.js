@@ -5,7 +5,7 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { colors } from '../../utils/theme';
 import LinearGradient from 'react-native-linear-gradient';
 
-const HomeProfile = ({ navigation, SessionData }) => {
+const HomeProfile = ({ navigation, SessionData , }) => {
   return (
     <View style={styles.root}>
       <View style={styles.profileContainer}>

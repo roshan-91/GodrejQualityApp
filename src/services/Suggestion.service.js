@@ -48,6 +48,41 @@ export const GetCheckListGroupSuggestion = async (
   return suggestionData;
 };
 
+export const GetAuditCheckListSuggestion = async (
+  groupId = 0,
+  counter,
+  moduleName
+) => {
+  let suggestionData = await LocalStorage.GetData(SUGGESTION_CHECKLIST);
+  if (suggestionData === null || suggestionData?.length <= 0) {
+    return [];
+  }
+  suggestionData = suggestionData
+    .filter((data) => {
+      return data.catergoryId === groupId && data.moduleName === moduleName;
+    })
+    .map((data) => {
+      return {
+        SerialNo: counter++,
+        ItemId: +data.checkListId,
+        ItemName: data.question.trim(),
+        ActivityId: data.checklistGroupId,
+        GroupId: data.catergoryId,
+        GroupName: data.categoryName.trim(),
+        Answer: "",
+        Remarks: "",
+        PMCDescription: "",
+        ImagePath1: "",
+        ImagePath2: "",
+        ImagePath3: "",
+      };
+    })
+    .sort((a, b) => {
+      return a.ItemId - b.ItemId;
+    });
+  return suggestionData;
+};
+
 export const GetCheckListSuggestion = async (
   groupId = 0,
   counter,

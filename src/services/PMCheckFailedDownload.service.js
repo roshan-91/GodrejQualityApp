@@ -4,8 +4,9 @@ import Enums from "../constants/Enums";
 import { Alert } from "react-native";
 
 export const downloadHistoricalPMCheckFailData = async (pmcheckFailID) => {
+
   const sessionData = await GetData("session");
-  console.log(pmcheckFailID)
+
 
   return AxiosRequest({
     url: "/PMCheck/FailedHistoryList/?ResponceId=" + pmcheckFailID,

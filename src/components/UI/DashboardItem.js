@@ -1,12 +1,26 @@
 import { StyleSheet, View, TouchableOpacity, Image, Dimensions } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import PrimaryText from './PrimaryText';
 import { colors, commonStyles } from '../../utils/theme';
 import * as SqliteHelper from '../../utils/sqlite.utils';
 
-const DashboardItem = ({onPress, itemData, icon, style, navigation }) => {
+const DashboardItem = ({onPress, itemData, icon, style, navigation , isDataLoading }) => {
   const [pendingCount, setPendingCount] = useState(0);
-// Adjusting the width to fit three items in a row with margin
+
+
+
+
+  const getListCount = useCallback(() => {
+    if (itemData.FunctionName !== undefined) {
+      SqliteHelper.GetListCount(itemData.FunctionName).then(count => {
+        if (count === false) {
+          setPendingCount(0);
+          return;
+        }
+        setPendingCount(count);
+      });
+    }
+  }, [itemData.FunctionName]);
 
   useEffect(() => {
     const unsubscribe = navigation.addListener('focus', () => {
@@ -14,19 +28,7 @@ const DashboardItem = ({onPress, itemData, icon, style, navigation }) => {
     });
     getListCount();
     return unsubscribe;
-  }, [navigation]);
-
-  const getListCount = () => {
-    if (itemData.FunctionName !== undefined) {
-      SqliteHelper.GetListCount(itemData.FunctionName).then(count => {
-        if(count== false){
-          setPendingCount(0)
-          return
-        }
-        setPendingCount(count);
-      });
-    }
-  };
+  }, [navigation, isDataLoading, getListCount]);
 
   return (
     <TouchableOpacity onPress={onPress} style={[styles.card, commonStyles.shadowElevation_5, style]}>
@@ -37,7 +39,7 @@ const DashboardItem = ({onPress, itemData, icon, style, navigation }) => {
         {itemData?.Title}
       </PrimaryText>
       <View style={styles.count}>
-        <PrimaryText isCenter isWhite size_10 isSemiBold>
+        <PrimaryText isCenter isColor={colors.error} size_12 isSemiBold>
           {pendingCount}
         </PrimaryText>
       </View>
@@ -61,8 +63,8 @@ const styles = StyleSheet.create({
   count: {
     position: 'absolute',
    
-    backgroundColor: colors.btn,
-    padding: 4,
+    backgroundColor: colors.grayLight,
+    padding: 2,
     borderRadius: 4,
     top: -8,
     right:-8,

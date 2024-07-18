@@ -48,7 +48,7 @@ export default function PMCheckFailedHistoryModel({
   }, [HistoricData]);
 
   const renderItem = ({item}) => (
-    <View style={{width: '100%', flex: 2, padding: 5}}>
+    <View style={{width: '30%', flex: 1, padding: 5}}>
       <PMCheckFailedHistory_Item item={item} />
     </View>
   );

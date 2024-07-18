@@ -81,12 +81,14 @@ const AppNavigator = () => {
         cardStyle: {backgroundColor: colors.bg},
       }}>
       <Stack.Screen name='parent' component={DrawerNavigator} />
+
       <Stack.Screen name={RouteName.Menu} component={Menu} />
+      <Stack.Screen name={RouteName.DashBoard} component={Dashboard} />
 
       <Stack.Screen name={RouteName.Submenu} component={SubMenu} />
       <Stack.Screen name={RouteName.Submenu2} component={SubMenu2} />
       <Stack.Screen name={RouteName.Pdf} component={PdfView} />
-      <Stack.Screen name={RouteName.DashBoard} component={Dashboard} />
+
       <Stack.Screen name={RouteName.TestRepoNew} component={TestRepoNew} />
       <Stack.Screen name={RouteName.TestRepoList} component={TestRepoList} />
 

@@ -122,6 +122,7 @@ export default function Audit_Activity_Item({
             <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
                 {type !== Enums.AUDIT_LIST_TYPE.ONLINE_HISTORY && (
                     <PrimaryButton
+                    mandatory ={radioValue == "FAIL" ?true : false}
                         buttonStyles={{ ...styles.cameraButton, width: '20%' }}
                         iconName="camera"
                         textStyles={{ fontSize: 14 }}
@@ -179,6 +180,7 @@ export default function Audit_Activity_Item({
             )}
 
             <MultipleImageModel
+                    mandatory ={radioValue == "FAIL" ?true : false}
                 isVisible={isImageModel1Open}
                 //disabled={freezeControls}
                 onClosePressed={() => {

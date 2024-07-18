@@ -15,7 +15,7 @@ import {neoFontFamily} from '../../../constants/GlobalStyle';
 import PrimaryButton from '../../../components/UI/PrimaryButton';
 import {useOtp} from './useOtp';
 
-const Otp = () => {
+const Otp = ({navigation , route}) => {
   const [
     phoneNumber,
     otp,
@@ -28,23 +28,27 @@ const Otp = () => {
     otpError,
     otpView,
     handleValidateOTP
-  ] = useOtp();
+  ] = useOtp(navigation , route);
 
   return (
     <SafeView style={styles.root}>
       <Header title={'OTP Screen'} />
       <View style={styles.container}>
+       
         <View>
-        <PrimaryText isSemiBold>Mobile No.</PrimaryText>
+        <PrimaryText isSemiBold>Email / Phone Number</PrimaryText>
         <View style={styles.phoneInputContainer}>
-          <Text style={styles.prefix}>+91</Text>
+     
           <TextInput
             style={styles.input}
+
+           
+            placeholder='Enter Your Email / Phone number '
             placeholderTextColor={colors.textGrey}
-            keyboardType="phone-pad"
+            keyboardType='name-phone-pad'
             value={phoneNumber}
             onChangeText={e => handleNumber(e)}
-            maxLength={10}
+   
           />
         </View>
         {error ? (
@@ -57,19 +61,21 @@ const Otp = () => {
           onPress={handleSendOtp}
           disabled={isOtpSent}>
           <PrimaryText isSemiBold isWhite>
-            Send OTP
+           {otpView ?"Resend OTP" : "Send OTP" } 
           </PrimaryText>
         </TouchableOpacity>
         {isOtpSent && (
-          <Text style={styles.timer}>Resend OTP in {timer} seconds</Text>
+          <PrimaryText isSemiBold style={styles.timer}>Resend OTP in {timer} seconds</PrimaryText>
         )}
         </View>
 
         {otpView && <View>
-        <PrimaryText isSemiBold>Enter OTP</PrimaryText>
+          <PrimaryText isSemiBold size_10>*OTP has been send to your registered mobile number.</PrimaryText>
+        <PrimaryText isSemiBold paddingTop={8}>Enter OTP</PrimaryText>
         <View style={styles.phoneInputContainer}>
       
           <TextInput
+        autoCapitalize='false'
             style={styles.input}
             placeholder='Enter OTP'
             placeholderTextColor={colors.textGrey}
@@ -87,9 +93,9 @@ const Otp = () => {
         <TouchableOpacity
           style={[styles.btn]}
           onPress={handleValidateOTP}
-          disabled={isOtpSent}>
+      >
           <PrimaryText isSemiBold isWhite>
-          validate OTP
+          Validate OTP
           </PrimaryText>
         </TouchableOpacity>
        
@@ -115,28 +121,21 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     borderColor: colors.pri,
     paddingLeft: 20,
-    marginVertical: 8,
+    paddingVertical:20,
+    marginVertical: 12,
     fontFamily: neoFontFamily.semibold,
+    color:colors.black , 
+    width:"100%"
   },
   phoneInputContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 2,
-    borderRadius: 4,
-    borderColor: colors.pri,
-    paddingLeft: 20,
-    marginVertical: 8,
+
   },
   prefix: {
     paddingRight: 8,
     fontSize: 16,
     fontFamily: neoFontFamily.semibold,
   },
-  input: {
-    flex: 1,
 
-    fontFamily: neoFontFamily.semibold,
-  },
   btn: {
     width: '80%',
     justifyContent: 'center',

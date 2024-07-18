@@ -34,7 +34,14 @@ const App = () => {
 
        
       </NavigationContainer>
-      <Toast position='top' visibilityTime={3000} autoHide={true} />
+      <Toast 
+        position='top'
+        visibilityTime={3000}
+      autoHide={true}
+      
+
+        
+      />
     </Provider>
   );
 };

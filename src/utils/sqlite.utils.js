@@ -307,8 +307,12 @@ export function InitializeDatabase() {
 }
 
 export async function GetListCount(functionName) {
-  console.log('funcii', functionName)
+  
   switch (functionName) {
+    
+    case "AuditPlannerCount":
+      return await AuditPlannerCount();
+
     case "SnaggingPendingCount":
       return await SnaggingPendingCount();
     case "SnaggingRejectedCount":
@@ -402,6 +406,16 @@ async function AuditRejectedCount() {
 async function AuditPendingInspectionCount() {
   let data = await getAuditList(
     ` ENTRY_TYPE = '${Enums.AUDIT_ENTRY_TYPE.DOWNLOADED_PMC}' AND IsRejected = -1 `
+  );
+  if (data.length === 0) {
+    return false;
+  }
+  return data.length;
+}
+
+async function AuditPlannerCount() {
+  let data = await getAuditPlannerList(
+   
   );
   if (data.length === 0) {
     return false;

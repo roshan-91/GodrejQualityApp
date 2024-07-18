@@ -8,6 +8,7 @@ import {
     BackHandler,
 } from 'react-native';
 import { sizes, colors, customFont } from '../../utils/theme';
+import PrimaryText from './PrimaryText';
 
 const Loader = ({ loading = false, loadingText, onClose }) => {
    
@@ -39,7 +40,7 @@ const Loader = ({ loading = false, loadingText, onClose }) => {
                 <View style={styles.activityIndicatorWrapper}>
                     <ActivityIndicator size="large" color={colors.pri} />
                     {loadingText && (
-                        <Text style={styles.loadingTitle}>{loadingText}</Text>
+                        <PrimaryText style={styles.loadingTitle}>{loadingText}</PrimaryText>
                     )}
                 </View>
             </View>

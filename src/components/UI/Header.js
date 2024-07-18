@@ -6,9 +6,20 @@ import {useNavigation} from '@react-navigation/native'
 
 import {colors} from '../../utils/theme'
 import PrimaryText from './PrimaryText'
+import { useSelector } from 'react-redux'
 
-const Header = ({title, refreshBtn = false, onTapRefresh, onTapFilter , historyBtn , onTapHistory}) => {
+const Header = ({
+  title,
+  refreshBtn = false,
+  onTapRefresh,
+  onTapFilter,
+  historyBtn,
+  onTapHistory,
+}) => {
   const navigation = useNavigation()
+
+  const defaultValues = useSelector((state) => state.FilterStore);
+
 
   const handleBack = () => {
     navigation.goBack()
@@ -20,7 +31,7 @@ const Header = ({title, refreshBtn = false, onTapRefresh, onTapFilter , historyB
         style={{
           justifyContent: 'space-between',
           alignItems: 'center',
-   
+
           flexDirection: 'row',
         }}>
         <TouchableOpacity
@@ -34,16 +45,18 @@ const Header = ({title, refreshBtn = false, onTapRefresh, onTapFilter , historyB
         {refreshBtn && (
           <View style={styles.refreshContainer}>
             <TouchableOpacity style={styles.refreshCard} onPress={onTapFilter}>
-              <Ionicons name='filter' size={20} color={colors.black} />
+              <Ionicons name='filter' size={20} color={ defaultValues.FilterStatus ? colors.pri : colors.black} />
             </TouchableOpacity>
             <TouchableOpacity style={styles.refreshCard} onPress={onTapRefresh}>
               <MaterialIcons name='refresh' size={22} color={colors.black} />
             </TouchableOpacity>
           </View>
         )}
-        {historyBtn && <TouchableOpacity style={styles.refreshCard} onPress={onTapHistory}>
-              <MaterialIcons name='history' size={22} color={colors.black} />
-            </TouchableOpacity> }
+        {historyBtn && (
+          <TouchableOpacity style={styles.refreshCard} onPress={onTapHistory}>
+            <MaterialIcons name='history' size={22} color={colors.black} />
+          </TouchableOpacity>
+        )}
       </View>
       <View style={styles.colorBlocksContainer}>
         <View style={styles.colorBlockBlack} />
@@ -58,19 +71,19 @@ const styles = StyleSheet.create({
   root: {
     backgroundColor: colors.bg,
     height: 50,
-    paddingTop:8,
+    paddingTop: 8,
 
     shadowColor: 'black',
     shadowOffset: {width: 0, height: 2},
     shadowRadius: 2,
     shadowOpacity: 0.1,
     elevation: 2,
-    justifyContent:"space-between"
+    justifyContent: 'space-between',
   },
   backButtonContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingLeft:12
+    paddingLeft: 12,
   },
   titleText: {
     fontSize: 14,
