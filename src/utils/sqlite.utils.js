@@ -1,21 +1,16 @@
+import SqlStatements from './../constants/SqliteStatements'
 
-import SqlStatements from "./../constants/SqliteStatements";
+import Enums from './../constants/Enums'
+import * as DateHelper from './datetime.utils'
+import {Alert} from 'react-native'
 
+import {openDatabase} from 'react-native-sqlite-storage'
 
-import Enums from "./../constants/Enums";
-import * as DateHelper from "./datetime.utils";
-import { Alert } from "react-native";
+var database = openDatabase('primary_v29.db')
 
-import { openDatabase } from 'react-native-sqlite-storage';
-
-
-
-
-var database = openDatabase("primary_v29.db");
-
-export function InitializeDatabase() {
+export function InitializeDatabase () {
   const promise = new Promise((resolve, reject) => {
-    database.transaction((transaction) => {
+    database.transaction(transaction => {
       transaction.executeSql(
         SqlStatements.Create_Table_TestResult,
         [],
@@ -24,7 +19,7 @@ export function InitializeDatabase() {
         },
         (_, error) => {
           reject(error)
-        }
+        },
       )
 
       transaction.executeSql(
@@ -35,18 +30,18 @@ export function InitializeDatabase() {
         },
         (_, error) => {
           reject(error)
-        }
-      )      
+        },
+      )
       transaction.executeSql(
         SqlStatements.Create_Table_GeoFence,
-        [], 
+        [],
         (_, result) => {
           //resolve(result);
         },
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
       transaction.executeSql(
         SqlStatements.Create_Table_NC,
         [],
@@ -54,9 +49,9 @@ export function InitializeDatabase() {
           //resolve(result);
         },
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
 
       transaction.executeSql(
         SqlStatements.Create_Table_WIR_MASTER,
@@ -65,19 +60,19 @@ export function InitializeDatabase() {
           //resolve(result);
         },
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
       transaction.executeSql(
         SqlStatements.Create_Table_WIR_CHILD,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
       transaction.executeSql(
         SqlStatements.Create_Table_AUDIT_MASTER,
         [],
@@ -85,27 +80,27 @@ export function InitializeDatabase() {
           //resolve(result);
         },
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
       transaction.executeSql(
         SqlStatements.Create_Table_AUDIT_CHILD,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
       transaction.executeSql(
         SqlStatements.Create_Table_AUDIT_PLANNER,
         [],
         (_, result) => {},
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
 
       transaction.executeSql(
         SqlStatements.Create_Table_SNAGGING_MASTER,
@@ -114,421 +109,579 @@ export function InitializeDatabase() {
           //resolve(result);
         },
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
       transaction.executeSql(
         SqlStatements.Create_Table_SNAGGING_CHILD,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
       transaction.executeSql(
         SqlStatements.Create_Table_PMCHECK_MASTER,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
       transaction.executeSql(
         SqlStatements.Create_Table_PMCHECK_CHILD,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
       transaction.executeSql(
         SqlStatements.Create_Table_CCCHECK_MASTER,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
       transaction.executeSql(
         SqlStatements.Create_Table_CCCHECK_CHILD,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
       transaction.executeSql(
         SqlStatements.Create_Table_PDCHECK_MASTER,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
       transaction.executeSql(
         SqlStatements.Create_Table_PDCHECK_CHILD,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
       // RH table
       transaction.executeSql(
         SqlStatements.Create_Table_RHCHECK_MASTER,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
       transaction.executeSql(
         SqlStatements.Create_Table_RHCHECK_CHILD,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
 
       // ZCEO table
       transaction.executeSql(
         SqlStatements.Create_Table_ZCEOCHECK_MASTER,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
       transaction.executeSql(
         SqlStatements.Create_Table_ZCEOCHECK_CHILD,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
 
       transaction.executeSql(
         SqlStatements.Create_Table_OHCHECK_MASTER,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
       transaction.executeSql(
         SqlStatements.Create_Table_OHCHECK_CHILD,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
       transaction.executeSql(
         SqlStatements.Create_Table_CHCHECK_MASTER,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
       transaction.executeSql(
         SqlStatements.Create_Table_CHCHECK_CHILD,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
       transaction.executeSql(
         SqlStatements.Create_Table_PMCHECK_Failed,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
       transaction.executeSql(
         SqlStatements.Create_Table_ARCHITECTQHOUR_MASTER,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
+          reject(error)
+        },
+      )
       transaction.executeSql(
         SqlStatements.Create_Table_ARCHITECTQHOUR_CHILD,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
-  return promise;
+          reject(error)
+        },
+      )
+    })
+  })
+  return promise
 }
 
-export async function GetListCount(functionName) {
-  
+export async function GetListCount (functionName) {
   switch (functionName) {
-    
-    case "AuditPlannerCount":
-      return await AuditPlannerCount();
+    case 'AuditPlannerCount':
+      return await AuditPlannerCount()
 
-    case "SnaggingPendingCount":
-      return await SnaggingPendingCount();
-    case "SnaggingRejectedCount":
-      return await SnaggingRejectedCount();
-    case "SnaggingPendingInspectionCount":
-      return await SnaggingPendingInspectionCount();
-    case "NCPendingInspectionCount":
-      return await NCPendingInspectionCount();
-    case "NCPendingCount":
-      return await NCPendingCount();
-    case "NCPendingQAApproveCount":
-      return await NCPendingQAApproveCount();
-    case "NCRejectedCount":
-      return await NCRejectedCount();
-    case "PmcheckFailedPendingInspectionCount":
-      return await PmcheckFailedPendingInspectionCount();
-    case "PmcheckFailedPendingCount":
-      return await PmcheckFailedPendingCount();
-    case "PmcheckFailedRejectedCount":
-      return await PmcheckFailedRejectedCount();
-    case "WIRRejectedCount":
-      return await WIRRejectedCount();
-    case "WIRPendingInspectionCount":
-      return await WIRPendingInspectionCount();
-    case "WIRPendingQAApproveCount":
-      return await WIRPendingQAApproveCount();
-    case "AuditPendingCount":
-      return await AuditPendingCount();
-    case "AuditRejectedCount":
-      return await AuditRejectedCount();
-    case "AuditPendingInspectionCount":
-      return await AuditPendingInspectionCount();
+    case 'SnaggingPendingCount':
+      return await SnaggingPendingCount()
+    case 'SnaggingRejectedCount':
+      return await SnaggingRejectedCount()
+    case 'SnaggingPendingInspectionCount':
+      return await SnaggingPendingInspectionCount()
+    case 'NCPendingInspectionCount':
+      return await NCPendingInspectionCount()
+    case 'NCPendingCount':
+      return await NCPendingCount()
+    case 'NCPendingQAApproveCount':
+      return await NCPendingQAApproveCount()
+    case 'NCRejectedCount':
+      return await NCRejectedCount()
+    case 'PmcheckFailedPendingInspectionCount':
+      return await PmcheckFailedPendingInspectionCount()
+    case 'PmcheckFailedPendingCount':
+      return await PmcheckFailedPendingCount()
+    case 'PmcheckFailedRejectedCount':
+      return await PmcheckFailedRejectedCount()
+    case 'WIRRejectedCount':
+      return await WIRRejectedCount()
+    case 'WIRPendingInspectionCount':
+      return await WIRPendingInspectionCount()
+    case 'WIRPendingQAApproveCount':
+      return await WIRPendingQAApproveCount()
+    case 'AuditPendingCount':
+      return await AuditPendingCount()
+    case 'AuditRejectedCount':
+      return await AuditRejectedCount()
+    case 'AuditPendingInspectionCount':
+      return await AuditPendingInspectionCount()
+    case 'WIRDraftCount':
+      return await WIRDraftCount()
+    case 'AuditDraftCount':
+      return await AuditDraftCount()
+    case 'NcDraftCount':
+      return await NCDraftCount()
+    case 'DesignDraftCount':
+      return await DesignDraftCount()
+    case 'SnagDraftCount':
+      return await SnaggingDraftCount()
+    case 'GeoFenceDraftCount':
+      return await GeoFenceDraftCount()
+    case 'TestRepoDraftCount': 
+      return await TestRepoDraftCount()
+      case 'PMCheckDraftCount': 
+      return await PMDraftCount() 
+      case 'CHCheckDraftCount': 
+      return await CHDraftCount()
+      case 'OHCheckDraftCount': 
+      return await OHDraftCount()
+
+
+      case 'CCCheckDraftCount': 
+      return await CCDraftCount()
+      case 'PDCheckDraftCount': 
+      return await PDDraftCount()
+      case 'RHCheckDraftCount': 
+      return await RHDraftCount()
+      case 'ZCEOCheckDraftCount': 
+      return await ZCEODraftCount()
 
     default:
-      return false;
+      return false
   }
 }
 
-async function WIRRejectedCount() {
+async function WIRDraftCount () {
   let data = await getWirList(
-    ` ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND RejectionSolved = -1 `
-  );
-  console.log("WIRRejectedCount", data.length);
+    ` ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.OFFLINE_ENTRY}' AND RejectionSolved = -1 `,
+  )
+  console.log('WIRRejectedCount', data.length)
   if (data.length === 0) {
-    return false;
+    return false
   }
-  return data.length;
+  return data.length
 }
 
-async function WIRPendingInspectionCount() {
+async function WIRRejectedCount () {
   let data = await getWirList(
-    ` ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.DOWNLOADED_PMC}' AND IsRejected = -1 `
-  );
+    ` ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND RejectionSolved = -1 `,
+  )
+  console.log('WIRRejectedCount', data.length)
   if (data.length === 0) {
-    return false;
+    return false
   }
-
-  return data.length;
+  return data.length
 }
 
-async function WIRPendingQAApproveCount() {
+async function WIRPendingInspectionCount () {
   let data = await getWirList(
-    ` ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.QA_APPROVAL_PENDING}' AND IsQAApproved  = -1 `
-  );
+    ` ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.DOWNLOADED_PMC}' AND IsRejected = -1 `,
+  )
   if (data.length === 0) {
-    return false;
+    return false
   }
-  return data.length;
+
+  return data.length
 }
 
-async function AuditPendingCount() {
+async function WIRPendingQAApproveCount () {
+  let data = await getWirList(
+    ` ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.QA_APPROVAL_PENDING}' AND IsQAApproved  = -1 `,
+  )
+  if (data.length === 0) {
+    return false
+  }
+  return data.length
+}
+async function AuditDraftCount () {
   let data = await getAuditList(
-    ` ENTRY_TYPE = '${Enums.AUDIT_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND ReFixed = -1 `
-  );
+    ` ENTRY_TYPE = '${Enums.AUDIT_ENTRY_TYPE.OFFLINE_ENTRY}' AND ReFixed = -1 `,
+  )
   if (data.length === 0) {
-    return false;
+    return false
   }
-  return data.length;
+  return data.length
 }
 
-async function AuditRejectedCount() {
+async function AuditPendingCount () {
   let data = await getAuditList(
-    ` ENTRY_TYPE = '${Enums.AUDIT_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND ReFixed = -1 `
-  );
+    ` ENTRY_TYPE = '${Enums.AUDIT_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND ReFixed = -1 `,
+  )
   if (data.length === 0) {
-    return false;
+    return false
   }
-  return data.length;
+  return data.length
 }
 
-async function AuditPendingInspectionCount() {
+async function AuditRejectedCount () {
   let data = await getAuditList(
-    ` ENTRY_TYPE = '${Enums.AUDIT_ENTRY_TYPE.DOWNLOADED_PMC}' AND IsRejected = -1 `
-  );
+    ` ENTRY_TYPE = '${Enums.AUDIT_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND ReFixed = -1 `,
+  )
   if (data.length === 0) {
-    return false;
+    return false
   }
-  return data.length;
+  return data.length
 }
 
-async function AuditPlannerCount() {
-  let data = await getAuditPlannerList(
-   
-  );
+async function AuditPendingInspectionCount () {
+  let data = await getAuditList(
+    ` ENTRY_TYPE = '${Enums.AUDIT_ENTRY_TYPE.DOWNLOADED_PMC}' AND IsRejected = -1 `,
+  )
   if (data.length === 0) {
-    return false;
+    return false
   }
-  return data.length;
+  return data.length
 }
 
-async function NCPendingInspectionCount() {
+async function AuditPlannerCount () {
+  let data = await getAuditPlannerList()
+  if (data.length === 0) {
+    return false
+  }
+  return data.length
+}
+async function NCDraftCount () {
   let data = await getNcList(
-    ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.DOWNLOADED_PMC}' AND FinalStatus = -1 `
-  );
+    ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.OFFLINE_ENTRY}' AND FinalStatus = -1 `,
+  )
   if (data.length === 0) {
-    return false;
+    return false
   }
-  return data.length;
+  return data.length
 }
 
-async function NCPendingCount() {
+async function NCPendingInspectionCount () {
   let data = await getNcList(
-    ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND RootCause = ''`
-  );
+    ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.DOWNLOADED_PMC}' AND FinalStatus = -1 `,
+  )
   if (data.length === 0) {
-    return false;
+    return false
   }
-  return data.length;
+  return data.length
 }
 
-async function NCRejectedCount() {
+async function NCPendingCount () {
   let data = await getNcList(
-    ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND ReFixed = 0 `
-  );
+    ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND RootCause = ''`,
+  )
   if (data.length === 0) {
-    return false;
+    return false
   }
-  return data.length;
+  return data.length
 }
 
-async function NCPendingQAApproveCount() {
+async function NCRejectedCount () {
   let data = await getNcList(
-    ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.QA_APPROVAL_PENDING}' AND IsQAApproved = -1 `
-  );
+    ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND ReFixed = 0 `,
+  )
   if (data.length === 0) {
-    return false;
+    return false
   }
-  return data.length;
+  return data.length
 }
 
-async function PmcheckFailedPendingInspectionCount() {
+async function NCPendingQAApproveCount () {
+  let data = await getNcList(
+    ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.QA_APPROVAL_PENDING}' AND IsQAApproved = -1 `,
+  )
+  if (data.length === 0) {
+    return false
+  }
+  return data.length
+}
+
+async function PmcheckFailedPendingInspectionCount () {
   let data = await getPmcheckFailedList(
-    ` ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.DOWNLOADED_PMC}' AND FinalStatus = -1 `
-  );
+    ` ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.DOWNLOADED_PMC}' AND FinalStatus = -1 `,
+  )
   if (data.length === 0) {
-    return false;
+    return false
   }
-  return data.length;
+  return data.length
 }
 
-async function PmcheckFailedPendingCount() {
+async function PmcheckFailedPendingCount () {
   let data = await getPmcheckFailedList(
-    ` ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND RootCause = ''`
-  );
+    ` ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND RootCause = ''`,
+  )
   if (data.length === 0) {
-    return false;
+    return false
   }
-  return data.length;
+  return data.length
 }
 
-async function PmcheckFailedRejectedCount() {
+
+async function PmcheckFailedRejectedCount () {
   let data = await getPmcheckFailedList(
-    ` ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND ReFixed = 0 `
-  );
+    ` ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND ReFixed = 0 `,
+  )
   if (data.length === 0) {
-    return false;
+    return false
   }
-  return data.length;
+  return data.length
 }
 
-async function SnaggingPendingCount() {
+async function SnaggingDraftCount () {
   let data = await getSnaggingList(
-    ` ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND ReFixed = -1 `
-  );
+    ` ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.OFFLINE_ENTRY}' AND ReFixed = -1 `,
+  )
   if (data.length === 0) {
-    return false;
+    return false
   }
-  return data.length;
+  return data.length
 }
 
-async function SnaggingRejectedCount() {
+
+async function SnaggingPendingCount () {
   let data = await getSnaggingList(
-    ` ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND ReFixed = -1 `
-  );
+    ` ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND ReFixed = -1 `,
+  )
   if (data.length === 0) {
-    return false;
+    return false
   }
-  return data.length;
+  return data.length
 }
 
-async function SnaggingPendingInspectionCount() {
+async function SnaggingRejectedCount () {
   let data = await getSnaggingList(
-    ` ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_PMC}' AND IsRejected = -1 `
-  );
+    ` ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND ReFixed = -1 `,
+  )
   if (data.length === 0) {
-    return false;
+    return false
   }
-  return data.length;
+  return data.length
 }
 
+async function SnaggingPendingInspectionCount () {
+  let data = await getSnaggingList(
+    ` ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_PMC}' AND IsRejected = -1 `,
+  )
+  if (data.length === 0) {
+    return false
+  }
+  return data.length
+}
+
+async function DesignDraftCount () {
+  let data = await getArchitectQHourList(
+    ` ENTRY_TYPE = '${Enums.PMCHECK_ENTRY_TYPE.OFFLINE_ENTRY}' AND ReFixed = -1 `,
+  )
+  if (data.length === 0) {
+    return false
+  }
+  return data.length
+}
+async function GeoFenceDraftCount () {
+  let data = await getGeoFenceList(
+    
+  )
+  if (data.length === 0) {
+    return false
+  }
+  return data.length
+}
+
+async function TestRepoDraftCount () {
+  let data = await getTestRepoList(
+    
+  )
+  if (data.length === 0) {
+    return false
+  }
+  return data.length
+}
+
+async function PMDraftCount () {
+  let data = await getPMCheckList(
+    ` ENTRY_TYPE = '${Enums.PMCHECK_ENTRY_TYPE.OFFLINE_ENTRY}' AND ReFixed = -1 `,
+  )
+  if (data.length === 0) {
+    return false
+  }
+  return data.length
+}
+async function CHDraftCount () {
+  let data = await getCHCheckList(
+    ` ENTRY_TYPE = '${Enums.PMCHECK_ENTRY_TYPE.OFFLINE_ENTRY}' AND ReFixed = -1 `,
+  )
+  if (data.length === 0) {
+    return false
+  }
+  return data.length
+}
+async function OHDraftCount () {
+  let data = await getOHCheckList(
+    ` ENTRY_TYPE = '${Enums.PMCHECK_ENTRY_TYPE.OFFLINE_ENTRY}' AND ReFixed = -1 `,
+  )
+  if (data.length === 0) {
+    return false
+  }
+  return data.length
+}
+
+async function CCDraftCount () {
+  let data = await getCCCheckList(
+    ` ENTRY_TYPE = '${Enums.PMCHECK_ENTRY_TYPE.OFFLINE_ENTRY}' AND ReFixed = -1 `,
+  )
+  if (data.length === 0) {
+    return false
+  }
+  return data.length
+}
+async function PDDraftCount () {
+  let data = await getPDCheckList(
+    ` ENTRY_TYPE = '${Enums.PMCHECK_ENTRY_TYPE.OFFLINE_ENTRY}' AND ReFixed = -1 `,
+  )
+  if (data.length === 0) {
+    return false
+  }
+  return data.length
+}
+async function RHDraftCount () {
+  let data = await getRHCheckList(
+    ` ENTRY_TYPE = '${Enums.PMCHECK_ENTRY_TYPE.OFFLINE_ENTRY}' AND ReFixed = -1 `,
+  )
+  if (data.length === 0) {
+    return false
+  }
+  return data.length
+}
+async function ZCEODraftCount () {
+  let data = await getZCEOCheckList(
+    ` ENTRY_TYPE = '${Enums.PMCHECK_ENTRY_TYPE.OFFLINE_ENTRY}' AND ReFixed = -1 `,
+  )
+  if (data.length === 0) {
+    return false
+  }
+  return data.length
+}
 
 // Test repo
 export const saveTestRepo = async testRepo => {
   // Check if already exists
-
-
 
   let sqlQuery = `
   INSERT INTO TestRepo (
@@ -624,7 +777,7 @@ export const saveTestRepo = async testRepo => {
           testRepo.ImagePath3,
           testRepo.Attachment,
           testRepo.MultipleImage,
-          testRepo.Camera
+          testRepo.Camera,
         ],
         (_, result) => {
           resolve(result)
@@ -632,7 +785,7 @@ export const saveTestRepo = async testRepo => {
         (_, error) => {
           console.error('SQL Error:', error)
           reject(error)
-        }
+        },
       )
     })
   })
@@ -653,7 +806,7 @@ export function deleteTestRepo (Id) {
         },
         (_, error) => {
           reject(error)
-        }
+        },
       )
     })
   })
@@ -691,7 +844,7 @@ export const saveTestResult = async (testResult, masterId) => {
           testResult.TestName,
           testResult.TestValue,
           testResult.TestResult,
-          testResult.TestRemark
+          testResult.TestRemark,
         ],
         (_, result) => {
           resolve(result)
@@ -699,7 +852,7 @@ export const saveTestResult = async (testResult, masterId) => {
         (_, error) => {
           console.error('SQL Error:', error)
           reject(error)
-        }
+        },
       )
     })
   })
@@ -718,21 +871,21 @@ function getTestResult (masterId) {
         (_, result) => {
           const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
               MasterId: data.MasterId,
               TestName: data.TestName,
               TestValue: data.TestValue,
               TestResult: data.TestResult,
-              TestRemark: data.TestRemark
+              TestRemark: data.TestRemark,
             })
           }
           resolve(dataList)
         },
         (_, error) => {
           reject(error)
-        }
+        },
       )
     })
   })
@@ -757,7 +910,7 @@ export function getTestRepoList (filters = '', orderBy = 'Id DESC') {
         async (_, result) => {
           const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
               ProjectId: data.ProjectId,
@@ -788,7 +941,7 @@ export function getTestRepoList (filters = '', orderBy = 'Id DESC') {
               Attachment: data.Attachment,
               MultipleImage: data.MultipleImage,
               Camera: data.Camera,
-              TestResult: []
+              TestResult: [],
             })
           }
           for (let i = 0; i < dataList.length; i++) {
@@ -801,7 +954,7 @@ export function getTestRepoList (filters = '', orderBy = 'Id DESC') {
         },
         (_, error) => {
           reject(error)
-        }
+        },
       )
     })
   })
@@ -811,11 +964,11 @@ export function getTestRepoList (filters = '', orderBy = 'Id DESC') {
 
 /* SNAGGING RELATED FUNCTIONS */
 
-export function updateSnaggingContractorRemarks(snaggingData) {
+export function updateSnaggingContractorRemarks (snaggingData) {
   let sqlQuery = `UPDATE Snagging_Master SET RootCause=?, CorrectiveAction=?, PreventiveAction=?, ImagePathContractor=?,
-                    ReFixed=1 WHERE Id=${snaggingData.Id}`;
+                    ReFixed=1 WHERE Id=${snaggingData.Id}`
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -825,72 +978,72 @@ export function updateSnaggingContractorRemarks(snaggingData) {
           snaggingData.ImagePathContractor,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          console.log(error);
-          reject(error);
-        }
-      );
-    });
-  });
+          console.log(error)
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function updateSnaggingFinalStatus(status, rejectionReason, id) {
-  let sqlQuery = `UPDATE Snagging_Master SET FinalStatus=?, RejectionReason=? WHERE Id=${id} `;
-  status = status === "APPROVE" ? 1 : 0;
+export function updateSnaggingFinalStatus (status, rejectionReason, id) {
+  let sqlQuery = `UPDATE Snagging_Master SET FinalStatus=?, RejectionReason=? WHERE Id=${id} `
+  status = status === 'APPROVE' ? 1 : 0
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [status, rejectionReason],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function updateSnaggingRejectionData(isRejected, rejectionReason, id) {
-  let sqlQuery = `UPDATE Snagging_Master SET IsRejected=${isRejected}, RejectionReason='${rejectionReason}' WHERE Id=${id} `;
+export function updateSnaggingRejectionData (isRejected, rejectionReason, id) {
+  let sqlQuery = `UPDATE Snagging_Master SET IsRejected=${isRejected}, RejectionReason='${rejectionReason}' WHERE Id=${id} `
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function saveOnlineSnaggingForContractor(snaggingData) {
+export async function saveOnlineSnaggingForContractor (snaggingData) {
   //  check if already downloaded
   const previousData = await getSnaggingList(
-    `OnlineDataId = ${snaggingData.OnlineId} `
-  );
+    `OnlineDataId = ${snaggingData.OnlineId} `,
+  )
   if (previousData.length > 0) {
-    console.log(`Duplicate ${snaggingData.OnlineId} `);
+    console.log(`Duplicate ${snaggingData.OnlineId} `)
     return new Promise((resolve, reject) => {
-      resolve(true);
-    });
+      resolve(true)
+    })
   }
 
   // if (snaggingData.ImagePathContractor != null && snaggingData.ImagePathContractor.includes('ContentFiles')) {
@@ -901,9 +1054,9 @@ export async function saveOnlineSnaggingForContractor(snaggingData) {
   let sqlQuery = ` INSERT INTO Snagging_Master (ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '${snaggingData.OnlineId}', '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}', '${snaggingData.EntryDate}', ?, ?, ?, ?, -1 ) `;
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '${snaggingData.OnlineId}', '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}', '${snaggingData.EntryDate}', ?, ?, ?, ?, -1 ) `
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -917,7 +1070,7 @@ export async function saveOnlineSnaggingForContractor(snaggingData) {
           snaggingData.FloorName,
           snaggingData.FlatId,
           snaggingData.FlatNo,
-          "0", // Snagging.MasterLocationId,
+          '0', // Snagging.MasterLocationId,
           snaggingData.MasterLocation,
           snaggingData.ContractorId,
           snaggingData.ContractorName,
@@ -929,62 +1082,62 @@ export async function saveOnlineSnaggingForContractor(snaggingData) {
           snaggingData.ImagePathContractor,
         ],
         async (_, result) => {
-          let masterId = result.insertId;
+          let masterId = result.insertId
           for (let i = 0; i < snaggingData.CheckListData.length; i++) {
-            let singleData = snaggingData.CheckListData[i];
+            let singleData = snaggingData.CheckListData[i]
             let snaggingChildData = {
               ActivityId: snaggingData.ActivityId,
               GroupId: singleData.groupId,
               GroupName: singleData.groupName,
               ItemId: singleData.checkListId,
               ItemName: singleData.itemName,
-              Answer: singleData.ans == null ? "NA" : singleData.ans,
+              Answer: singleData.ans == null ? 'NA' : singleData.ans,
               Remarks:
-                singleData.description == null ? "" : singleData.description,
+                singleData.description == null ? '' : singleData.description,
               PMCDescription:
                 singleData.pmcDescription == null
-                  ? ""
+                  ? ''
                   : singleData.pmcDescription,
               ImagePath1: singleData.attachmentFile1Path,
               ImagePath2: singleData.attachmentFile2Path,
               ImagePath3: singleData.attachmentFile3Path,
-            };
+            }
             if (
               snaggingChildData.Answer === 1 ||
               snaggingChildData.Answer === true
             ) {
-              snaggingChildData.Answer = "PASS";
+              snaggingChildData.Answer = 'PASS'
             }
             if (
               snaggingChildData.Answer === 0 ||
               snaggingChildData.Answer === false
             ) {
-              snaggingChildData.Answer = "FAIL";
+              snaggingChildData.Answer = 'FAIL'
             }
-            await saveSnagging_Child(snaggingChildData, masterId, true);
+            await saveSnagging_Child(snaggingChildData, masterId, true)
           }
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function saveRejectedSnaggingForContractor(snaggingData) {
+export async function saveRejectedSnaggingForContractor (snaggingData) {
   //  check if already downloaded
   const previousData = await getSnaggingList(
-    `OnlineDataId = ${snaggingData.OnlineId} `
-  );
+    `OnlineDataId = ${snaggingData.OnlineId} `,
+  )
   if (previousData.length > 0) {
-    console.log(`Duplicate ${snaggingData.OnlineId} `);
+    console.log(`Duplicate ${snaggingData.OnlineId} `)
     return new Promise((resolve, reject) => {
-      resolve(true);
-    });
+      resolve(true)
+    })
   }
 
   // if (snaggingData.ImagePathContractor != null && snaggingData.ImagePathContractor.includes('ContentFiles')) {
@@ -995,10 +1148,10 @@ export async function saveRejectedSnaggingForContractor(snaggingData) {
   let sqlQuery = ` INSERT INTO Snagging_Master (ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed)         
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, -1) `;
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, -1) `
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -1029,9 +1182,9 @@ export async function saveRejectedSnaggingForContractor(snaggingData) {
           snaggingData.ImagePathContractor,
         ],
         async (_, result) => {
-          let masterId = result.insertId;
+          let masterId = result.insertId
           for (let i = 0; i < snaggingData.CheckListData.length; i++) {
-            let singleData = snaggingData.CheckListData[i];
+            let singleData = snaggingData.CheckListData[i]
 
             let snaggingChildData = {
               ActivityId: snaggingData.ActivityId,
@@ -1039,53 +1192,53 @@ export async function saveRejectedSnaggingForContractor(snaggingData) {
               GroupName: singleData.groupName,
               ItemId: singleData.checkListId,
               ItemName: singleData.itemName,
-              Answer: singleData.ans == null ? "NA" : singleData.ans,
+              Answer: singleData.ans == null ? 'NA' : singleData.ans,
               Remarks:
-                singleData.description == null ? "" : singleData.description,
+                singleData.description == null ? '' : singleData.description,
               PMCDescription:
                 singleData.pmcDescription == null
-                  ? ""
+                  ? ''
                   : singleData.pmcDescription,
               ImagePath1: singleData.attachmentFile1Path,
               ImagePath2: singleData.attachmentFile2Path,
               ImagePath3: singleData.attachmentFile3Path,
-            };
+            }
             if (
               snaggingChildData.Answer === 1 ||
               snaggingChildData.Answer === true
             ) {
-              snaggingChildData.Answer = "PASS";
+              snaggingChildData.Answer = 'PASS'
             }
             if (
               snaggingChildData.Answer === 0 ||
               snaggingChildData.Answer === false
             ) {
-              snaggingChildData.Answer = "FAIL";
+              snaggingChildData.Answer = 'FAIL'
             }
-            await saveSnagging_Child(snaggingChildData, masterId, true);
+            await saveSnagging_Child(snaggingChildData, masterId, true)
           }
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function saveSnaggingForPMC(snaggingData) {
+export async function saveSnaggingForPMC (snaggingData) {
   //  check if already downloaded
   const previousData = await getSnaggingList(
-    `OnlineDataId = ${snaggingData.OnlineId} `
-  );
+    `OnlineDataId = ${snaggingData.OnlineId} `,
+  )
   if (previousData.length > 0) {
-    console.log(`Duplicate ${snaggingData.OnlineId} `);
+    console.log(`Duplicate ${snaggingData.OnlineId} `)
     return new Promise((resolve, reject) => {
-      resolve(true);
-    });
+      resolve(true)
+    })
   }
 
   // if (snaggingData.ImagePathContractor != null && snaggingData.ImagePathContractor.includes('ContentFiles')) {
@@ -1096,9 +1249,9 @@ export async function saveSnaggingForPMC(snaggingData) {
   let sqlQuery = ` INSERT INTO Snagging_Master (ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed)         
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, -1) `;
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, -1) `
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -1129,9 +1282,9 @@ export async function saveSnaggingForPMC(snaggingData) {
           snaggingData.ImagePathContractor,
         ],
         async (_, result) => {
-          let masterId = result.insertId;
+          let masterId = result.insertId
           for (let i = 0; i < snaggingData.CheckListData.length; i++) {
-            let singleData = snaggingData.CheckListData[i];
+            let singleData = snaggingData.CheckListData[i]
 
             let snaggingChildData = {
               ActivityId: snaggingData.ActivityId,
@@ -1139,58 +1292,58 @@ export async function saveSnaggingForPMC(snaggingData) {
               GroupName: singleData.groupName,
               ItemId: singleData.checkListId,
               ItemName: singleData.itemName,
-              Answer: singleData.ans == null ? "NA" : singleData.ans,
+              Answer: singleData.ans == null ? 'NA' : singleData.ans,
               Remarks:
-                singleData.description == null ? "" : singleData.description,
+                singleData.description == null ? '' : singleData.description,
               PMCDescription:
                 singleData.pmcDescription == null
-                  ? ""
+                  ? ''
                   : singleData.pmcDescription,
               ImagePath1: singleData.attachmentFile1Path,
               ImagePath2: singleData.attachmentFile2Path,
               ImagePath3: singleData.attachmentFile3Path,
-            };
+            }
             if (
               snaggingChildData.Answer === 1 ||
               snaggingChildData.Answer === true
             ) {
-              snaggingChildData.Answer = "PASS";
+              snaggingChildData.Answer = 'PASS'
             }
             if (
               snaggingChildData.Answer === 0 ||
               snaggingChildData.Answer === false
             ) {
-              snaggingChildData.Answer = "FAIL";
+              snaggingChildData.Answer = 'FAIL'
             }
-            await saveSnagging_Child(snaggingChildData, masterId, true);
+            await saveSnagging_Child(snaggingChildData, masterId, true)
           }
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function saveSnagging_Master(snaggingData) {
-  let currentDate = DateHelper.GetCurrentDate();
+export function saveSnagging_Master (snaggingData) {
+  let currentDate = DateHelper.GetCurrentDate()
 
   let sqlQuery = ` INSERT INTO Snagging_Master (ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.SNAGGING_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `;
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.SNAGGING_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
   if (snaggingData.Id > 0) {
     sqlQuery = `UPDATE Snagging_Master SET ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
         FloorId=?, FloorName=?, FlatId=?, FlatNo=?, MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, 
         ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}', RootCause=?, CorrectiveAction=?, 
-        PreventiveAction=?, ImagePathContractor=? WHERE Id=${snaggingData.Id}`;
+        PreventiveAction=?, ImagePathContractor=? WHERE Id=${snaggingData.Id}`
   }
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -1204,7 +1357,7 @@ export function saveSnagging_Master(snaggingData) {
           snaggingData.FloorName,
           snaggingData.FlatId,
           snaggingData.FlatNo,
-          "0", // snaggingData.MasterLocationId,
+          '0', // snaggingData.MasterLocationId,
           snaggingData.MasterLocation,
           snaggingData.ContractorId,
           snaggingData.ContractorName,
@@ -1216,22 +1369,22 @@ export function saveSnagging_Master(snaggingData) {
           snaggingData.ImagePathContractor,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function saveSnagging_Child(
+export async function saveSnagging_Child (
   snaggingData,
   masterId,
-  clearImages = false
+  clearImages = false,
 ) {
   // if (snaggingData.ImagePath1 != null && snaggingData.ImagePath1.includes('ContentFiles')) {
   //     snaggingData.ImagePath1 = await ImageDownloader.DownloadFileFromURL(snaggingData.ImagePath1);
@@ -1249,19 +1402,19 @@ export async function saveSnagging_Child(
   // }
 
   if (clearImages) {
-    snaggingData.ImagePath1 = "";
-    snaggingData.ImagePath2 = "";
-    snaggingData.ImagePath3 = "";
+    snaggingData.ImagePath1 = ''
+    snaggingData.ImagePath2 = ''
+    snaggingData.ImagePath3 = ''
   }
 
   let sqlQuery = ` INSERT INTO Snagging_Child (MasterId, ActivityId, GroupId, GroupName, ItemId, ItemName, Answer, Remarks,
-            ImagePath1, ImagePath2, ImagePath3, PMCDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `;
+            ImagePath1, ImagePath2, ImagePath3, PMCDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `
   if (snaggingData.Id > 0) {
     sqlQuery = `UPDATE Snagging_Child SET MasterId=?, ActivityId=?, GroupId=?, GroupName=?, ItemId=?, ItemName=?, 
-            Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, PMCDescription=? WHERE Id=${snaggingData.Id}`;
+            Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, PMCDescription=? WHERE Id=${snaggingData.Id}`
   }
   promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -1279,30 +1432,30 @@ export async function saveSnagging_Child(
           snaggingData.PMCDescription,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-function getSnaggingList_Child(masterId) {
-  let sqlQuery = ` SELECT * FROM Snagging_Child WHERE MasterId=${masterId} `;
+function getSnaggingList_Child (masterId) {
+  let sqlQuery = ` SELECT * FROM Snagging_Child WHERE MasterId=${masterId} `
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          const dataList = [];
+          const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
               MasterId: data.MasterId,
@@ -1317,38 +1470,38 @@ function getSnaggingList_Child(masterId) {
               ImagePath1: data.ImagePath1,
               ImagePath2: data.ImagePath2,
               ImagePath3: data.ImagePath3,
-            });
+            })
           }
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function getSnaggingList(filters = "", orderBy = "Id DESC") {
-  let sqlQuery = ` SELECT * FROM Snagging_Master `;
+export function getSnaggingList (filters = '', orderBy = 'Id DESC') {
+  let sqlQuery = ` SELECT * FROM Snagging_Master `
   if (filters.length > 0) {
-    sqlQuery += ` WHERE ${filters} `;
+    sqlQuery += ` WHERE ${filters} `
   }
   if (orderBy.length > 0) {
-    sqlQuery += ` ORDER BY ${orderBy} `;
+    sqlQuery += ` ORDER BY ${orderBy} `
   }
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         async (_, result) => {
-          const dataList = [];
+          const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
               ProjectID: data.ProjectID,
@@ -1379,59 +1532,59 @@ export function getSnaggingList(filters = "", orderBy = "Id DESC") {
               ENTRY_TYPE: data.ENTRY_TYPE,
               ReFixed: data.ReFixed,
               CheckListData: [],
-            });
+            })
           }
 
           for (let i = 0; i < dataList.length; i++) {
-            let data = await getSnaggingList_Child(dataList[i].Id);
-            dataList[i].CheckListData.push(...data);
+            let data = await getSnaggingList_Child(dataList[i].Id)
+            dataList[i].CheckListData.push(...data)
           }
 
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function deleteSnagging(Id) {
-  let sqlQuery = `DELETE FROM Snagging_Master WHERE Id=${Id}`;
+export function deleteSnagging (Id) {
+  let sqlQuery = `DELETE FROM Snagging_Master WHERE Id=${Id}`
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
 /* AUDIT RELATED FUNCTIONS */
-export async function saveOnlineAuditForContractor(auditData) {
+export async function saveOnlineAuditForContractor (auditData) {
   //  check if already downloaded
   const previousData = await getAuditList(
-    `OnlineDataId = ${auditData.OnlineId} `
-  );
+    `OnlineDataId = ${auditData.OnlineId} `,
+  )
 
   if (previousData.length > 0) {
-    console.log(`Duplicate ${auditData.OnlineId} `);
+    console.log(`Duplicate ${auditData.OnlineId} `)
     return new Promise((resolve, reject) => {
-      resolve(true);
-    });
+      resolve(true)
+    })
   }
 
   // if (auditData.ImagePathContractor != null && auditData.ImagePathContractor.includes('ContentFiles')) {
@@ -1442,9 +1595,9 @@ export async function saveOnlineAuditForContractor(auditData) {
   let sqlQuery = ` INSERT INTO Audit_Master (PlannerId,ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed ) 
-        VALUES (?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '${auditData.OnlineId}', '${Enums.AUDIT_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}', '${auditData.EntryDate}', ?, ?, ?, ?, -1 ) `;
+        VALUES (?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '${auditData.OnlineId}', '${Enums.AUDIT_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}', '${auditData.EntryDate}', ?, ?, ?, ?, -1 ) `
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -1459,7 +1612,7 @@ export async function saveOnlineAuditForContractor(auditData) {
           auditData.FloorName,
           auditData.FlatId,
           auditData.FlatNo,
-          "0", // auditData.MasterLocationId,
+          '0', // auditData.MasterLocationId,
           auditData.MasterLocation,
           auditData.ContractorId,
           auditData.ContractorName,
@@ -1471,59 +1624,59 @@ export async function saveOnlineAuditForContractor(auditData) {
           auditData.ImagePathContractor,
         ],
         async (_, result) => {
-          let masterId = result.insertId;
+          let masterId = result.insertId
           for (let i = 0; i < auditData.CheckListData.length; i++) {
-            let singleData = auditData.CheckListData[i];
+            let singleData = auditData.CheckListData[i]
             let auditChildData = {
               ActivityId: auditData.ActivityId,
               GroupId: singleData.groupId,
               GroupName: singleData.groupName,
               ItemId: singleData.checkListId,
               ItemName: singleData.itemName,
-              Answer: singleData.ans == null ? "NA" : singleData.ans,
+              Answer: singleData.ans == null ? 'NA' : singleData.ans,
               Remarks:
-                singleData.description == null ? "" : singleData.description,
+                singleData.description == null ? '' : singleData.description,
               PMCDescription:
                 singleData.pmcDescription == null
-                  ? ""
+                  ? ''
                   : singleData.pmcDescription,
               ImagePath1: singleData.attachmentFile1Path,
               ImagePath2: singleData.attachmentFile2Path,
               ImagePath3: singleData.attachmentFile3Path,
-            };
+            }
             if (auditChildData.Answer === 1 || auditChildData.Answer === true) {
-              auditChildData.Answer = "PASS";
+              auditChildData.Answer = 'PASS'
             }
             if (
               auditChildData.Answer === 0 ||
               auditChildData.Answer === false
             ) {
-              auditChildData.Answer = "FAIL";
+              auditChildData.Answer = 'FAIL'
             }
-            await saveAudit_Child(auditChildData, masterId, true);
+            await saveAudit_Child(auditChildData, masterId, true)
           }
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function saveRejectedAUDITForContractor(auditData) {
+export async function saveRejectedAUDITForContractor (auditData) {
   //  check if already downloaded
   const previousData = await getAuditList(
-    `OnlineDataId = ${auditData.OnlineId} `
-  );
+    `OnlineDataId = ${auditData.OnlineId} `,
+  )
   if (previousData.length > 0) {
-    console.log(`Duplicate ${auditData.OnlineId} `);
+    console.log(`Duplicate ${auditData.OnlineId} `)
     return new Promise((resolve, reject) => {
-      resolve(true);
-    });
+      resolve(true)
+    })
   }
 
   // if (auditData.ImagePathContractor != null && auditData.ImagePathContractor.includes('ContentFiles')) {
@@ -1534,10 +1687,10 @@ export async function saveRejectedAUDITForContractor(auditData) {
   let sqlQuery = ` INSERT INTO Audit_Master (PlannerId,ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed )         
-        VALUES (?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, -1) `;
+        VALUES (?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, -1) `
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -1569,9 +1722,9 @@ export async function saveRejectedAUDITForContractor(auditData) {
           auditData.ImagePathContractor,
         ],
         async (_, result) => {
-          let masterId = result.insertId;
+          let masterId = result.insertId
           for (let i = 0; i < auditData.CheckListData.length; i++) {
-            let singleData = auditData.CheckListData[i];
+            let singleData = auditData.CheckListData[i]
 
             let auditChildData = {
               ActivityId: auditData.ActivityId,
@@ -1579,51 +1732,51 @@ export async function saveRejectedAUDITForContractor(auditData) {
               GroupName: singleData.groupName,
               ItemId: singleData.checkListId,
               ItemName: singleData.itemName,
-              Answer: singleData.ans == null ? "NA" : singleData.ans,
+              Answer: singleData.ans == null ? 'NA' : singleData.ans,
               Remarks:
-                singleData.description == null ? "" : singleData.description,
+                singleData.description == null ? '' : singleData.description,
               PMCDescription:
                 singleData.pmcDescription == null
-                  ? ""
+                  ? ''
                   : singleData.pmcDescription,
               ImagePath1: singleData.attachmentFile1Path,
               ImagePath2: singleData.attachmentFile2Path,
               ImagePath3: singleData.attachmentFile3Path,
-            };
+            }
             if (auditChildData.Answer === 1 || auditChildData.Answer === true) {
-              auditChildData.Answer = "PASS";
+              auditChildData.Answer = 'PASS'
             }
             if (
               auditChildData.Answer === 0 ||
               auditChildData.Answer === false
             ) {
-              auditChildData.Answer = "FAIL";
+              auditChildData.Answer = 'FAIL'
             }
-            await saveAudit_Child(auditChildData, masterId, true);
+            await saveAudit_Child(auditChildData, masterId, true)
           }
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function saveAUDITForPMC(auditData) {
+export async function saveAUDITForPMC (auditData) {
   //  check if already downloaded
   const previousData = await getAuditList(
-    `OnlineDataId = ${auditData.OnlineId} `
-  );
+    `OnlineDataId = ${auditData.OnlineId} `,
+  )
 
   if (previousData.length > 0) {
-    console.log(`Duplicate ${auditData.OnlineId} `);
+    console.log(`Duplicate ${auditData.OnlineId} `)
     return new Promise((resolve, reject) => {
-      resolve(true);
-    });
+      resolve(true)
+    })
   }
 
   // if (auditData.ImagePathContractor != null && auditData.ImagePathContractor.includes('ContentFiles')) {
@@ -1634,9 +1787,9 @@ export async function saveAUDITForPMC(auditData) {
   let sqlQuery = ` INSERT INTO Audit_Master (PlannerId, ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed)         
-        VALUES (?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, -1) `;
+        VALUES (?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, -1) `
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -1668,9 +1821,9 @@ export async function saveAUDITForPMC(auditData) {
           auditData.ImagePathContractor,
         ],
         async (_, result) => {
-          let masterId = result.insertId;
+          let masterId = result.insertId
           for (let i = 0; i < auditData.CheckListData.length; i++) {
-            let singleData = auditData.CheckListData[i];
+            let singleData = auditData.CheckListData[i]
 
             let auditChildData = {
               ActivityId: auditData.ActivityId,
@@ -1678,52 +1831,52 @@ export async function saveAUDITForPMC(auditData) {
               GroupName: singleData.groupName,
               ItemId: singleData.checkListId,
               ItemName: singleData.itemName,
-              Answer: singleData.ans == null ? "NA" : singleData.ans,
+              Answer: singleData.ans == null ? 'NA' : singleData.ans,
               Remarks:
-                singleData.description == null ? "" : singleData.description,
+                singleData.description == null ? '' : singleData.description,
               PMCDescription:
                 singleData.pmcDescription == null
-                  ? ""
+                  ? ''
                   : singleData.pmcDescription,
               ImagePath1: singleData.attachmentFile1Path,
               ImagePath2: singleData.attachmentFile2Path,
               ImagePath3: singleData.attachmentFile3Path,
-            };
+            }
             if (auditChildData.Answer === 1 || auditChildData.Answer === true) {
-              auditChildData.Answer = "PASS";
+              auditChildData.Answer = 'PASS'
             }
             if (
               auditChildData.Answer === 0 ||
               auditChildData.Answer === false
             ) {
-              auditChildData.Answer = "FAIL";
+              auditChildData.Answer = 'FAIL'
             }
-            await saveAudit_Child(auditChildData, masterId, true);
+            await saveAudit_Child(auditChildData, masterId, true)
           }
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
 //! audit planner
-export async function saveAuditPlannerForPMC(auditPlannerData) {
+export async function saveAuditPlannerForPMC (auditPlannerData) {
   // Check if already exists
   const previousData = await getAuditPlannerList(
-    `OnlineId = ${auditPlannerData.OnlineId}`
-  );
+    `OnlineId = ${auditPlannerData.OnlineId}`,
+  )
 
   if (previousData.length > 0) {
-    console.log(`Duplicate ${auditPlannerData.OnlineId}`);
+    console.log(`Duplicate ${auditPlannerData.OnlineId}`)
     return new Promise((resolve, reject) => {
-      resolve(true);
-    });
+      resolve(true)
+    })
   }
 
   let sqlQuery = `
@@ -1739,10 +1892,10 @@ export async function saveAuditPlannerForPMC(auditPlannerData) {
       StartDate,
       EndDate
     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `;
+  `
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -1758,34 +1911,34 @@ export async function saveAuditPlannerForPMC(auditPlannerData) {
           auditPlannerData.EndDate,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          console.error("SQL Error:", error);
-          reject(error);
-        }
-      );
-    });
-  });
+          console.error('SQL Error:', error)
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function saveAudit_Master(auditData) {
-  let currentDate = DateHelper.GetCurrentDate();
+export async function saveAudit_Master (auditData) {
+  let currentDate = DateHelper.GetCurrentDate()
 
   let sqlQuery = ` INSERT INTO Audit_Master (PlannerId,ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
       FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
       ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed) 
-      VALUES (?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.AUDIT_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `;
+      VALUES (?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.AUDIT_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
   if (auditData.Id > 0) {
     sqlQuery = `UPDATE Audit_Master SET PlannerId=?, ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
         FloorId=?, FloorName=?, FlatId=?, FlatNo=?, MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, 
         ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}', RootCause=?, CorrectiveAction=?, 
-        PreventiveAction=?, ImagePathContractor=? WHERE Id=${auditData.Id}`;
+        PreventiveAction=?, ImagePathContractor=? WHERE Id=${auditData.Id}`
   }
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -1800,7 +1953,7 @@ export async function saveAudit_Master(auditData) {
           auditData.FloorName,
           auditData.FlatId,
           auditData.FlatNo,
-          "0", // auditData.MasterLocationId,
+          '0', // auditData.MasterLocationId,
           auditData.MasterLocation,
           auditData.ContractorId,
           auditData.ContractorName,
@@ -1812,23 +1965,23 @@ export async function saveAudit_Master(auditData) {
           auditData.ImagePathContractor,
         ],
         (_, result) => {
-          console.log("result", result);
-          resolve(result);
+          console.log('result', result)
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function saveAudit_Child(
+export async function saveAudit_Child (
   auditData,
   masterId,
-  clearImages = false
+  clearImages = false,
 ) {
   // if (auditData.ImagePath1 != null && auditData.ImagePath1.includes('ContentFiles')) {
   //     auditData.ImagePath1 = await ImageDownloader.DownloadFileFromURL(auditData.ImagePath1);
@@ -1846,19 +1999,19 @@ export async function saveAudit_Child(
   // }
 
   if (clearImages) {
-    auditData.ImagePath1 = "";
-    auditData.ImagePath2 = "";
-    auditData.ImagePath3 = "";
+    auditData.ImagePath1 = ''
+    auditData.ImagePath2 = ''
+    auditData.ImagePath3 = ''
   }
 
   let sqlQuery = ` INSERT INTO Audit_Child (MasterId, ActivityId, GroupId, GroupName, ItemId, ItemName, Answer, Remarks,
-          ImagePath1, ImagePath2, ImagePath3, PMCDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `;
+          ImagePath1, ImagePath2, ImagePath3, PMCDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `
   if (auditData.Id > 0) {
     sqlQuery = `UPDATE Audit_Child SET MasterId=?, ActivityId=?, GroupId=?, GroupName=?, ItemId=?, ItemName=?, 
-          Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, PMCDescription=? WHERE Id=${auditData.Id}`;
+          Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, PMCDescription=? WHERE Id=${auditData.Id}`
   }
   promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -1876,30 +2029,30 @@ export async function saveAudit_Child(
           auditData.PMCDescription,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-function getAuditList_Child(masterId) {
-  let sqlQuery = ` SELECT * FROM Audit_Child WHERE MasterId=${masterId} `;
+function getAuditList_Child (masterId) {
+  let sqlQuery = ` SELECT * FROM Audit_Child WHERE MasterId=${masterId} `
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          const dataList = [];
+          const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
               MasterId: data.MasterId,
@@ -1914,38 +2067,38 @@ function getAuditList_Child(masterId) {
               ImagePath1: data.ImagePath1,
               ImagePath2: data.ImagePath2,
               ImagePath3: data.ImagePath3,
-            });
+            })
           }
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function getAuditList(filters = "", orderBy = "Id DESC") {
-  let sqlQuery = ` SELECT * FROM Audit_Master `;
+export function getAuditList (filters = '', orderBy = 'Id DESC') {
+  let sqlQuery = ` SELECT * FROM Audit_Master `
   if (filters.length > 0) {
-    sqlQuery += ` WHERE ${filters} `;
+    sqlQuery += ` WHERE ${filters} `
   }
   if (orderBy.length > 0) {
-    sqlQuery += ` ORDER BY ${orderBy} `;
+    sqlQuery += ` ORDER BY ${orderBy} `
   }
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         async (_, result) => {
-          const dataList = [];
+          const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
               PlannerId: data.PlannerId,
@@ -1977,44 +2130,44 @@ export function getAuditList(filters = "", orderBy = "Id DESC") {
               ENTRY_TYPE: data.ENTRY_TYPE,
               ReFixed: data.ReFixed,
               CheckListData: [],
-            });
+            })
           }
 
           for (let i = 0; i < dataList.length; i++) {
-            let data = await getAuditList_Child(dataList[i].Id);
-            dataList[i].CheckListData.push(...data);
+            let data = await getAuditList_Child(dataList[i].Id)
+            dataList[i].CheckListData.push(...data)
           }
 
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 // audit planner check
-export function getAuditPlannerList(filters = "", orderBy = "OnlineId DESC") {
-  let sqlQuery = ` SELECT * FROM Audit_Planner `;
+export function getAuditPlannerList (filters = '', orderBy = 'OnlineId DESC') {
+  let sqlQuery = ` SELECT * FROM Audit_Planner `
   if (filters.length > 0) {
-    sqlQuery += ` WHERE ${filters} `;
+    sqlQuery += ` WHERE ${filters} `
   }
   if (orderBy.length > 0) {
-    sqlQuery += ` ORDER BY OnlineId DESC `;
+    sqlQuery += ` ORDER BY OnlineId DESC `
   }
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         async (_, result) => {
-          const dataList = [];
+          const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               PlanId: data.Id,
               ProjectID: data.ProjectID,
@@ -2027,48 +2180,47 @@ export function getAuditPlannerList(filters = "", orderBy = "OnlineId DESC") {
               OnlineId: data.OnlineId,
               StartDate: data.StartDate,
               EndDate: data.EndDate,
-            });
+            })
           }
 
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function deleteAudit(Id) {
-  let sqlQuery = `DELETE FROM Audit_Master WHERE Id=${Id}`;
+export function deleteAudit (Id) {
+  let sqlQuery = `DELETE FROM Audit_Master WHERE Id=${Id}`
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
 // geo fence
 
-export const saveGeoFence = async (geoFensData) => {
-
+export const saveGeoFence = async geoFensData => {
   // Check if already exists
-console.log(geoFensData)
+  console.log(geoFensData)
   let sqlQuery = `
     INSERT INTO GeoFence (
       ProjectID,
@@ -2082,7 +2234,7 @@ console.log(geoFensData)
       Radius , 
       Location      
     ) VALUES (?,?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `;
+  `
   if (geoFensData.Id > 0) {
     sqlQuery = `UPDATE GeoFence SET  ProjectID = ?,
     ProjectName = ?,
@@ -2094,21 +2246,20 @@ console.log(geoFensData)
     Longitude = ?,
     Radius = ? ,
     Location = ?       
-    WHERE Id=${geoFensData.Id}`;
- 
+    WHERE Id=${geoFensData.Id}`
   } else {
     const previousData = await getGeoFenceList(
-      `TowerId = ${geoFensData.TowerId}`
-    );
+      `TowerId = ${geoFensData.TowerId}`,
+    )
 
     if (previousData.length > 0) {
-      console.log(`Duplicate ${geoFensData.TowerId}`);
-      return true;
+      console.log(`Duplicate ${geoFensData.TowerId}`)
+      return true
     }
   }
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -2125,37 +2276,37 @@ console.log(geoFensData)
         ],
         (_, result) => {
           console.log('daaaa', result)
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          console.error("SQL Error:", error);
-          reject(error);
-        }
-      );
-    });
-  });
+          console.error('SQL Error:', error)
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
-};
+  return promise
+}
 
-export function getGeoFenceList(filters = "", orderBy = "Id DESC") {
-  let sqlQuery = ` SELECT * FROM GeoFence `;
+export function getGeoFenceList (filters = '', orderBy = 'Id DESC') {
+  let sqlQuery = ` SELECT * FROM GeoFence `
   if (filters.length > 0) {
-    sqlQuery += ` WHERE ${filters} `;
+    sqlQuery += ` WHERE ${filters} `
   }
   if (orderBy.length > 0) {
-    sqlQuery += ` ORDER BY Id DESC `;
+    sqlQuery += ` ORDER BY Id DESC `
   }
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         async (_, result) => {
-          const dataList = [];
+          const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
               ProjectID: data.ProjectID,
@@ -2168,81 +2319,81 @@ export function getGeoFenceList(filters = "", orderBy = "Id DESC") {
               Latitude: data.Latitude,
               Longitude: data.Longitude,
               Radius: data.Radius,
-              Location : data.Location
-            });
+              Location: data.Location,
+            })
           }
 
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function deleteGeoFence(Id) {
-  let sqlQuery = `DELETE FROM GeoFence WHERE Id=${Id}`;
+export function deleteGeoFence (Id) {
+  let sqlQuery = `DELETE FROM GeoFence WHERE Id=${Id}`
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
 // wir realated function
 
-export function updateWIRRejectionData(isRejected, id) {
-  let sqlQuery = `UPDATE WorkInspection_Master SET IsRejected=${isRejected}  WHERE Id=${id} `;
-  console.log(id, " Is ", isRejected);
+export function updateWIRRejectionData (isRejected, id) {
+  let sqlQuery = `UPDATE WorkInspection_Master SET IsRejected=${isRejected}  WHERE Id=${id} `
+  console.log(id, ' Is ', isRejected)
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function saveOnlineWIRForPMC(wirData) {
+export async function saveOnlineWIRForPMC (wirData) {
   //  check if already downloaded
-  const previousData = await getWirList(`OnlineDataId = ${wirData.OnlineId} `);
+  const previousData = await getWirList(`OnlineDataId = ${wirData.OnlineId} `)
   if (previousData.length > 0) {
-    console.log(`Duplicate ${wirData.OnlineId} `);
+    console.log(`Duplicate ${wirData.OnlineId} `)
     return new Promise((resolve, reject) => {
-      resolve(true);
-    });
+      resolve(true)
+    })
   }
   let sqlQuery = ` INSERT INTO WorkInspection_Master (TowerInchargeId, TowerInchargeName, ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', -1, '${wirData.OnlineId}', '${Enums.WIR_ENTRY_TYPE.DOWNLOADED_PMC}', '${wirData.EntryDate}' ) `;
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', -1, '${wirData.OnlineId}', '${Enums.WIR_ENTRY_TYPE.DOWNLOADED_PMC}', '${wirData.EntryDate}' ) `
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -2258,7 +2409,7 @@ export async function saveOnlineWIRForPMC(wirData) {
           wirData.FloorName,
           wirData.FlatId,
           wirData.FlatNo,
-          "0", // wirData.MasterLocationId,
+          '0', // wirData.MasterLocationId,
           wirData.MasterLocation,
           wirData.ContractorId,
           wirData.ContractorName,
@@ -2266,61 +2417,61 @@ export async function saveOnlineWIRForPMC(wirData) {
           wirData.ActivityName,
         ],
         async (_, result) => {
-          let masterId = result.insertId;
+          let masterId = result.insertId
           for (let i = 0; i < wirData.CheckListData.length; i++) {
-            let singleData = wirData.CheckListData[i];
+            let singleData = wirData.CheckListData[i]
             let wirChildData = {
               ActivityId: wirData.ActivityId,
               GroupId: singleData.groupId,
               GroupName: singleData.groupName,
               ItemId: singleData.checkListId,
               ItemName: singleData.itemName,
-              Answer: singleData.ans == null ? "NA" : singleData.ans,
+              Answer: singleData.ans == null ? 'NA' : singleData.ans,
               Remarks:
-                singleData.description == null ? "" : singleData.description,
+                singleData.description == null ? '' : singleData.description,
               PMCDescription:
                 singleData.pmcDescription == null
-                  ? ""
+                  ? ''
                   : singleData.pmcDescription,
               ImagePath1: singleData.attachmentFile1Path,
               ImagePath2: singleData.attachmentFile2Path,
               ImagePath3: singleData.attachmentFile3Path,
-            };
+            }
             if (wirChildData.Answer === 1 || wirChildData.Answer === true) {
-              wirChildData.Answer = "PASS";
+              wirChildData.Answer = 'PASS'
             }
             if (wirChildData.Answer === 0 || wirChildData.Answer === false) {
-              wirChildData.Answer = "FAIL";
+              wirChildData.Answer = 'FAIL'
             }
-            await saveWIR_Child(wirChildData, masterId, true);
+            await saveWIR_Child(wirChildData, masterId, true)
           }
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function saveWIRForQAApprovalPending(wirData) {
+export async function saveWIRForQAApprovalPending (wirData) {
   //  check if already downloaded
-  const previousData = await getWirList(`OnlineDataId = ${wirData.OnlineId} `);
+  const previousData = await getWirList(`OnlineDataId = ${wirData.OnlineId} `)
   if (previousData.length > 0) {
-    console.log(`Duplicate ${wirData.OnlineId} `);
+    console.log(`Duplicate ${wirData.OnlineId} `)
     return new Promise((resolve, reject) => {
-      resolve(true);
-    });
+      resolve(true)
+    })
   }
   let sqlQuery = ` INSERT INTO WorkInspection_Master (TowerInchargeId, TowerInchargeName, ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, IsQAApproved) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', -1, '${wirData.OnlineId}', '${Enums.WIR_ENTRY_TYPE.QA_APPROVAL_PENDING}', '${wirData.EntryDate}', -1) `;
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', -1, '${wirData.OnlineId}', '${Enums.WIR_ENTRY_TYPE.QA_APPROVAL_PENDING}', '${wirData.EntryDate}', -1) `
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -2336,7 +2487,7 @@ export async function saveWIRForQAApprovalPending(wirData) {
           wirData.FloorName,
           wirData.FlatId,
           wirData.FlatNo,
-          "0", // wirData.MasterLocationId,
+          '0', // wirData.MasterLocationId,
           wirData.MasterLocation,
           wirData.ContractorId,
           wirData.ContractorName,
@@ -2344,83 +2495,83 @@ export async function saveWIRForQAApprovalPending(wirData) {
           wirData.ActivityName,
         ],
         async (_, result) => {
-          let masterId = result.insertId;
+          let masterId = result.insertId
           for (let i = 0; i < wirData.CheckListData.length; i++) {
-            let singleData = wirData.CheckListData[i];
+            let singleData = wirData.CheckListData[i]
             let wirChildData = {
               ActivityId: wirData.ActivityId,
               GroupId: singleData.groupId,
               GroupName: singleData.groupName,
               ItemId: singleData.checkListId,
               ItemName: singleData.itemName,
-              Answer: singleData.ans == null ? "NA" : singleData.ans,
+              Answer: singleData.ans == null ? 'NA' : singleData.ans,
               Remarks:
-                singleData.description == null ? "" : singleData.description,
+                singleData.description == null ? '' : singleData.description,
               PMCDescription:
                 singleData.pmcDescription == null
-                  ? ""
+                  ? ''
                   : singleData.pmcDescription,
               ImagePath1: singleData.attachmentFile1Path,
               ImagePath2: singleData.attachmentFile2Path,
               ImagePath3: singleData.attachmentFile3Path,
-            };
+            }
             if (wirChildData.Answer === 1 || wirChildData.Answer === true) {
-              wirChildData.Answer = "PASS";
+              wirChildData.Answer = 'PASS'
             }
             if (wirChildData.Answer === 0 || wirChildData.Answer === false) {
-              wirChildData.Answer = "FAIL";
+              wirChildData.Answer = 'FAIL'
             }
-            await saveWIR_Child(wirChildData, masterId, true);
+            await saveWIR_Child(wirChildData, masterId, true)
           }
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function updateWIRQAApprovalStatus(wirId, isApproved) {
-  let sqlQuery = `UPDATE WorkInspection_Master SET IsQAApproved=? WHERE Id=${wirId}`;
+export function updateWIRQAApprovalStatus (wirId, isApproved) {
+  let sqlQuery = `UPDATE WorkInspection_Master SET IsQAApproved=? WHERE Id=${wirId}`
   //console.log("Saving NC Approval ", wirId + " -> ", isApproved);
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [isApproved],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function saveRejectedWIRForContractor(wirData) {
+export async function saveRejectedWIRForContractor (wirData) {
   //  check if already downloaded
-  const previousData = await getWirList(`OnlineDataId = ${wirData.OnlineId} `);
+  const previousData = await getWirList(`OnlineDataId = ${wirData.OnlineId} `)
   if (previousData.length > 0) {
-    console.log(`Duplicate ${wirData.OnlineId} `);
+    console.log(`Duplicate ${wirData.OnlineId} `)
     return new Promise((resolve, reject) => {
-      resolve(true);
-    });
+      resolve(true)
+    })
   }
 
   let sqlQuery = ` INSERT INTO WorkInspection_Master (TowerInchargeId, TowerInchargeName, ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RejectionSolved) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '1', '${wirData.OnlineId}', '${Enums.WIR_ENTRY_TYPE.REJECTED_CONTRACTOR}', '${wirData.EntryDate}', -1) `;
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '1', '${wirData.OnlineId}', '${Enums.WIR_ENTRY_TYPE.REJECTED_CONTRACTOR}', '${wirData.EntryDate}', -1) `
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -2436,7 +2587,7 @@ export async function saveRejectedWIRForContractor(wirData) {
           wirData.FloorName,
           wirData.FlatId,
           wirData.FlatNo,
-          "0", // wirData.MasterLocationId,
+          '0', // wirData.MasterLocationId,
           wirData.MasterLocation,
           wirData.ContractorId,
           wirData.ContractorName,
@@ -2444,9 +2595,9 @@ export async function saveRejectedWIRForContractor(wirData) {
           wirData.ActivityName,
         ],
         async (_, result) => {
-          let masterId = result.insertId;
+          let masterId = result.insertId
           for (let i = 0; i < wirData.CheckListData.length; i++) {
-            let singleData = wirData.CheckListData[i];
+            let singleData = wirData.CheckListData[i]
 
             let wirChildData = {
               ActivityId: wirData.ActivityId,
@@ -2454,51 +2605,51 @@ export async function saveRejectedWIRForContractor(wirData) {
               GroupName: singleData.groupName,
               ItemId: singleData.checkListId,
               ItemName: singleData.itemName,
-              Answer: singleData.ans == null ? "NA" : singleData.ans,
+              Answer: singleData.ans == null ? 'NA' : singleData.ans,
               Remarks:
-                singleData.description == null ? "" : singleData.description,
+                singleData.description == null ? '' : singleData.description,
               PMCDescription:
                 singleData.pmcDescription == null
-                  ? ""
+                  ? ''
                   : singleData.pmcDescription,
               ImagePath1: singleData.attachmentFile1Path,
               ImagePath2: singleData.attachmentFile2Path,
               ImagePath3: singleData.attachmentFile3Path,
-            };
+            }
             if (wirChildData.Answer === 1 || wirChildData.Answer === true) {
-              wirChildData.Answer = "PASS";
+              wirChildData.Answer = 'PASS'
             }
             if (wirChildData.Answer === 0 || wirChildData.Answer === false) {
-              wirChildData.Answer = "FAIL";
+              wirChildData.Answer = 'FAIL'
             }
-            await saveWIR_Child(wirChildData, masterId, true);
+            await saveWIR_Child(wirChildData, masterId, true)
           }
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function saveWIR_Master(wirData) {
-  let currentDate = DateHelper.GetCurrentDate();
+export function saveWIR_Master (wirData) {
+  let currentDate = DateHelper.GetCurrentDate()
 
   let sqlQuery = ` INSERT INTO WorkInspection_Master (TowerInchargeId, TowerInchargeName, ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.WIR_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}') `;
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.WIR_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}') `
   if (wirData.Id > 0) {
     sqlQuery = `UPDATE WorkInspection_Master SET TowerInchargeId=?, TowerInchargeName=?, ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
         FloorId=?, FloorName=?, FlatId=?, FlatNo=?, MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, 
-        ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}' WHERE Id=${wirData.Id}`;
+        ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}' WHERE Id=${wirData.Id}`
   }
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -2514,7 +2665,7 @@ export function saveWIR_Master(wirData) {
           wirData.FloorName,
           wirData.FlatId,
           wirData.FlatNo,
-          "0", // wirData.MasterLocationId,
+          '0', // wirData.MasterLocationId,
           wirData.MasterLocation,
           wirData.ContractorId,
           wirData.ContractorName,
@@ -2522,19 +2673,19 @@ export function saveWIR_Master(wirData) {
           wirData.ActivityName,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function saveWIR_Child(wirData, masterId, clearImages = false) {
+export async function saveWIR_Child (wirData, masterId, clearImages = false) {
   // if (wirData.ImagePath1 != null && wirData.ImagePath1.includes('ContentFiles')) {
   //     wirData.ImagePath1 = await ImageDownloader.DownloadFileFromURL(wirData.ImagePath1);
   //     console.log('Downloaded 1 : ', wirData.ImagePath1);
@@ -2552,19 +2703,19 @@ export async function saveWIR_Child(wirData, masterId, clearImages = false) {
 
   // ---- NOW we have history data so no need to store image path
   if (clearImages) {
-    wirData.ImagePath1 = "";
-    wirData.ImagePath2 = "";
-    wirData.ImagePath3 = "";
+    wirData.ImagePath1 = ''
+    wirData.ImagePath2 = ''
+    wirData.ImagePath3 = ''
   }
 
   let sqlQuery = ` INSERT INTO WorkInspection_Child (MasterId, ActivityId, GroupId, GroupName, ItemId, ItemName, Answer, Remarks,
-            ImagePath1, ImagePath2, ImagePath3, PMCDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `;
+            ImagePath1, ImagePath2, ImagePath3, PMCDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `
   if (wirData.Id > 0) {
     sqlQuery = `UPDATE WorkInspection_Child SET MasterId=?, ActivityId=?, GroupId=?, GroupName=?, ItemId=?, ItemName=?, 
-            Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, PMCDescription=? WHERE Id=${wirData.Id}`;
+            Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, PMCDescription=? WHERE Id=${wirData.Id}`
   }
   promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -2582,30 +2733,30 @@ export async function saveWIR_Child(wirData, masterId, clearImages = false) {
           wirData.PMCDescription,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-function getWirList_Child(masterId) {
-  let sqlQuery = ` SELECT * FROM WorkInspection_Child WHERE MasterId=${masterId} `;
+function getWirList_Child (masterId) {
+  let sqlQuery = ` SELECT * FROM WorkInspection_Child WHERE MasterId=${masterId} `
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          let dataList = [];
+          let dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
 
             dataList.push({
               Id: data.Id,
@@ -2621,43 +2772,40 @@ function getWirList_Child(masterId) {
               ImagePath1: data.ImagePath1,
               ImagePath2: data.ImagePath2,
               ImagePath3: data.ImagePath3,
-            });
+            })
           }
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function getWirList(filters = "", orderBy = "Id DESC") {
-
-  let sqlQuery = ` SELECT * FROM WorkInspection_Master `;
+export function getWirList (filters = '', orderBy = 'Id DESC') {
+  let sqlQuery = ` SELECT * FROM WorkInspection_Master `
   if (filters.length > 0) {
-    sqlQuery += ` WHERE ${filters} `;
+    sqlQuery += ` WHERE ${filters} `
   }
   if (orderBy.length > 0) {
-    sqlQuery += ` ORDER BY ${orderBy} `;
+    sqlQuery += ` ORDER BY ${orderBy} `
   }
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         async (_, result) => {
-      
-
-          const dataList = [];
+          const dataList = []
 
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
-       
+            let data = result.rows.item(i)
+
             dataList.push({
               Id: data.Id,
               TowerInchargeId: data.TowerInchargeId,
@@ -2686,56 +2834,52 @@ export function getWirList(filters = "", orderBy = "Id DESC") {
               ENTRY_TYPE: data.ENTRY_TYPE,
               IsQAApproved: data.IsQAApproved,
               CheckListData: [],
-            });
-          } 
-
-        
-     
-          for (let i = 0; i < dataList.length; i++) {
-             data = await getWirList_Child(dataList[i].Id);
-            dataList[i].CheckListData.push(...data);
+            })
           }
-       
 
-          resolve(dataList);
+          for (let i = 0; i < dataList.length; i++) {
+            data = await getWirList_Child(dataList[i].Id)
+            dataList[i].CheckListData.push(...data)
+          }
+
+          resolve(dataList)
         },
         (_, error) => {
-     
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function deleteWIR(Id) {
-  let sqlQuery = `DELETE FROM WorkInspection_Master WHERE Id=${Id}`;
+export function deleteWIR (Id) {
+  let sqlQuery = `DELETE FROM WorkInspection_Master WHERE Id=${Id}`
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function updateAuditContractorRemarks(auditData) {
+export function updateAuditContractorRemarks (auditData) {
   let sqlQuery = `UPDATE Audit_Master SET RootCause=?, CorrectiveAction=?, PreventiveAction=?, ImagePathContractor=?,
-                    ReFixed=1 WHERE Id=${auditData.Id}`;
+                    ReFixed=1 WHERE Id=${auditData.Id}`
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -2745,81 +2889,81 @@ export function updateAuditContractorRemarks(auditData) {
           auditData.ImagePathContractor,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          console.log(error);
-          reject(error);
-        }
-      );
-    });
-  });
+          console.log(error)
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function updateAuditFinalStatus(status, rejectionReason, id) {
-  let sqlQuery = `UPDATE Audit_Master SET FinalStatus=?, RejectionReason=? WHERE Id=${id} `;
-  status = status === "APPROVE" ? 1 : 0;
+export function updateAuditFinalStatus (status, rejectionReason, id) {
+  let sqlQuery = `UPDATE Audit_Master SET FinalStatus=?, RejectionReason=? WHERE Id=${id} `
+  status = status === 'APPROVE' ? 1 : 0
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [status, rejectionReason],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function updateAuditRejectionData(isRejected, rejectionReason, id) {
-  let sqlQuery = `UPDATE Audit_Master SET IsRejected=${isRejected}, RejectionReason='${rejectionReason}' WHERE Id=${id} `;
+export function updateAuditRejectionData (isRejected, rejectionReason, id) {
+  let sqlQuery = `UPDATE Audit_Master SET IsRejected=${isRejected}, RejectionReason='${rejectionReason}' WHERE Id=${id} `
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
 // =====>    NC Related Functions
 
-export function saveNC(ncData) {
+export function saveNC (ncData) {
   let sqlQuery = ` INSERT INTO NonCompliance (TowerInchargeId, TowerInchargeName, ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, FloorId, FloorName, FlatId, FlatNo,
         MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, ActivityName, NCId, NCName,
         SeverityId, SeverityName, NatureOfOccurrenceId, NatureOfOccurrenceName, NCComments, ClosureDate, ImagePath, ImagePath2, ImagePath3,
         IsOnlineUploaded, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, IsDownloadedFromOnline, FinalStatus,
         OnlineDataId, ENTRY_TYPE, RejectionReason, ReFixed, InsertedOn) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, '', '', '', '', 0, -1, 0, '${Enums.NC_ENTRY_TYPE.OFFLINE_ENTRY}', '', 0, '')`;
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, '', '', '', '', 0, -1, 0, '${Enums.NC_ENTRY_TYPE.OFFLINE_ENTRY}', '', 0, '')`
   if (ncData.Id > 0) {
     sqlQuery = `UPDATE NonCompliance SET TowerInchargeId=?, TowerInchargeName=?, ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
         FloorId=?, FloorName=?, FlatId=?, FlatNo=?,
         MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, ActivityId=?, ActivityName=?, NCId=?, NCName=?,
         SeverityId=?, SeverityName=?, NatureOfOccurrenceId=?, NatureOfOccurrenceName=?, NCComments=?, ClosureDate=?, ImagePath=?,
         ImagePath2=?, ImagePath3=? 
-        WHERE Id=${ncData.Id}`;
+        WHERE Id=${ncData.Id}`
   }
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -2835,7 +2979,7 @@ export function saveNC(ncData) {
           ncData.FloorName,
           ncData.FlatId,
           ncData.FlatNo,
-          "0", // Master Location Id
+          '0', // Master Location Id
           ncData.MasterLocation,
           ncData.ContractorId,
           ncData.ContractorName,
@@ -2854,27 +2998,27 @@ export function saveNC(ncData) {
           ncData.ImagePath3,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          console.log("ERROR", error);
-          reject(error);
-        }
-      );
-    });
-  });
+          console.log('ERROR', error)
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function saveOnlineNCForContractor(ncData) {
+export async function saveOnlineNCForContractor (ncData) {
   //  check if already downloaded
-  const previousData = await getNcList(`OnlineDataId = ${ncData.OnlineId} `);
+  const previousData = await getNcList(`OnlineDataId = ${ncData.OnlineId} `)
   if (previousData.length > 0) {
-    console.log(`Duplicate ${ncData.OnlineId} `);
+    console.log(`Duplicate ${ncData.OnlineId} `)
     return new Promise((resolve, reject) => {
-      resolve(true);
-    });
+      resolve(true)
+    })
   }
 
   // if (ncData.ImagePath != null && ncData.ImagePath.includes('ContentFiles')) {
@@ -2887,9 +3031,9 @@ export async function saveOnlineNCForContractor(ncData) {
         SeverityId, SeverityName, NatureOfOccurrenceId, NatureOfOccurrenceName, NCComments, ClosureDate, ImagePath, ImagePath2, ImagePath3,
         IsOnlineUploaded, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, IsDownloadedFromOnline, FinalStatus,
         OnlineDataId, ENTRY_TYPE, RejectionReason, ReFixed, InsertedOn) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, '', '', '', '', 1, -1, ?, '${Enums.NC_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}', '', 0, '${ncData.InsertedOn}')`;
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, '', '', '', '', 1, -1, ?, '${Enums.NC_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}', '', 0, '${ncData.InsertedOn}')`
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -2925,26 +3069,26 @@ export async function saveOnlineNCForContractor(ncData) {
           ncData.OnlineId,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function saveOnlineNCForQAApprovalPending(ncData) {
+export async function saveOnlineNCForQAApprovalPending (ncData) {
   //  check if already downloaded
-  const previousData = await getNcList(`OnlineDataId = ${ncData.OnlineId} `);
+  const previousData = await getNcList(`OnlineDataId = ${ncData.OnlineId} `)
   if (previousData.length > 0) {
-    console.log(`Duplicate ${ncData.OnlineId} `);
+    console.log(`Duplicate ${ncData.OnlineId} `)
     return new Promise((resolve, reject) => {
-      resolve(true);
-    });
+      resolve(true)
+    })
   }
 
   let sqlQuery = ` INSERT INTO NonCompliance (TowerInchargeId, TowerInchargeName, ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, FloorId, FloorName, FlatId, FlatNo,
@@ -2952,9 +3096,9 @@ export async function saveOnlineNCForQAApprovalPending(ncData) {
         SeverityId, SeverityName, NatureOfOccurrenceId, NatureOfOccurrenceName, NCComments, ClosureDate, ImagePath, ImagePath2, ImagePath3,
         IsOnlineUploaded, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, IsDownloadedFromOnline, FinalStatus,
         OnlineDataId, ENTRY_TYPE, RejectionReason, ReFixed, InsertedOn, IsQAApproved) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, '', '', '', '', 1, -1, ?, '${Enums.NC_ENTRY_TYPE.QA_APPROVAL_PENDING}', '', 0, '${ncData.InsertedOn}', -1)`;
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, '', '', '', '', 1, -1, ?, '${Enums.NC_ENTRY_TYPE.QA_APPROVAL_PENDING}', '', 0, '${ncData.InsertedOn}', -1)`
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -2990,26 +3134,26 @@ export async function saveOnlineNCForQAApprovalPending(ncData) {
           ncData.OnlineId,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function saveRejectedNCForContractor(ncData) {
+export async function saveRejectedNCForContractor (ncData) {
   //  check if already downloaded
-  const previousData = await getNcList(`OnlineDataId = ${ncData.OnlineId} `);
+  const previousData = await getNcList(`OnlineDataId = ${ncData.OnlineId} `)
   if (previousData.length > 0) {
-    console.log(`Duplicate ${ncData.OnlineId} `);
+    console.log(`Duplicate ${ncData.OnlineId} `)
     return new Promise((resolve, reject) => {
-      resolve(true);
-    });
+      resolve(true)
+    })
   }
 
   // if (ncData.ImagePath != null && ncData.ImagePath.includes('ContentFiles')) {
@@ -3027,9 +3171,9 @@ export async function saveRejectedNCForContractor(ncData) {
         SeverityId, SeverityName, NatureOfOccurrenceId, NatureOfOccurrenceName, NCComments, ClosureDate, ImagePath, ImagePath2, ImagePath3,
         IsOnlineUploaded, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ImagePathContractor2, ImagePathContractor3, IsDownloadedFromOnline, FinalStatus,
         OnlineDataId, ENTRY_TYPE, RejectionReason, ReFixed, InsertedOn) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, 1, -1, ?, '${Enums.NC_ENTRY_TYPE.REJECTED_CONTRACTOR}', ?, 0, '${ncData.InsertedOn}')`;
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, 1, -1, ?, '${Enums.NC_ENTRY_TYPE.REJECTED_CONTRACTOR}', ?, 0, '${ncData.InsertedOn}')`
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -3072,26 +3216,26 @@ export async function saveRejectedNCForContractor(ncData) {
           ncData.RejectionReason,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function saveOnlineNCForPMC(ncData) {
+export async function saveOnlineNCForPMC (ncData) {
   //  check if already downloaded
-  const previousData = await getNcList(`OnlineDataId = ${ncData.OnlineId} `);
+  const previousData = await getNcList(`OnlineDataId = ${ncData.OnlineId} `)
   if (previousData.length > 0) {
-    console.log(`Duplicate ${ncData.OnlineId} `);
+    console.log(`Duplicate ${ncData.OnlineId} `)
     return new Promise((resolve, reject) => {
-      resolve(true);
-    });
+      resolve(true)
+    })
   }
 
   // if (ncData.ImagePath != null && ncData.ImagePath.includes('ContentFiles')) {
@@ -3109,9 +3253,9 @@ export async function saveOnlineNCForPMC(ncData) {
         SeverityId, SeverityName, NatureOfOccurrenceId, NatureOfOccurrenceName, NCComments, ClosureDate, ImagePath, ImagePath2, ImagePath3,
         IsOnlineUploaded, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ImagePathContractor2, ImagePathContractor3, IsDownloadedFromOnline, FinalStatus,
         OnlineDataId, ENTRY_TYPE, RejectionReason, ReFixed, InsertedOn) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?, 1, ?, ?, ?, ?, ?, ?, 1, -1, ?, '${Enums.NC_ENTRY_TYPE.DOWNLOADED_PMC}', '', 0, '${ncData.InsertedOn}')`;
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?, 1, ?, ?, ?, ?, ?, ?, 1, -1, ?, '${Enums.NC_ENTRY_TYPE.DOWNLOADED_PMC}', '', 0, '${ncData.InsertedOn}')`
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -3153,24 +3297,24 @@ export async function saveOnlineNCForPMC(ncData) {
           ncData.OnlineId,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function updateContractorRemarks(ncData) {
+export function updateContractorRemarks (ncData) {
   let sqlQuery = `UPDATE NonCompliance SET RootCause=?, CorrectiveAction=?, PreventiveAction=?, ImagePathContractor=?,
-                    ImagePathContractor2=?, ImagePathContractor3=?, ReFixed=1 WHERE Id=${ncData.Id}`;
+                    ImagePathContractor2=?, ImagePathContractor3=?, ReFixed=1 WHERE Id=${ncData.Id}`
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -3182,108 +3326,108 @@ export function updateContractorRemarks(ncData) {
           ncData.ImagePathContractor3,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function updateQAApprovalStatus(ncId, isApproved) {
-  let sqlQuery = `UPDATE NonCompliance SET IsQAApproved=? WHERE Id=${ncId}`;
+export function updateQAApprovalStatus (ncId, isApproved) {
+  let sqlQuery = `UPDATE NonCompliance SET IsQAApproved=? WHERE Id=${ncId}`
   //console.log("Saving NC Approval ", ncId + " -> ", isApproved);
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [isApproved],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function updateFinalStatus(
+export function updateFinalStatus (
   status,
   rejectionReason,
   image1,
   image2,
   image3,
-  id
+  id,
 ) {
   let sqlQuery = `UPDATE NonCompliance SET FinalStatus=?, RejectionReason=?, 
-                    ApprovalImage=?, ApprovalImage2=?, ApprovalImage3=? WHERE Id=${id} `;
-  status = status === "APPROVE" ? 1 : 0;
+                    ApprovalImage=?, ApprovalImage2=?, ApprovalImage3=? WHERE Id=${id} `
+  status = status === 'APPROVE' ? 1 : 0
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [status, rejectionReason, image1, image2, image3],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function deleteNC(Id) {
-  let sqlQuery = `DELETE FROM NonCompliance WHERE Id=${Id}`;
+export function deleteNC (Id) {
+  let sqlQuery = `DELETE FROM NonCompliance WHERE Id=${Id}`
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function getNcList(filters = "", orderBy = "Id DESC") {
-  let sqlQuery = ` SELECT * FROM NonCompliance `;
+export function getNcList (filters = '', orderBy = 'Id DESC') {
+  let sqlQuery = ` SELECT * FROM NonCompliance `
   if (filters.length > 0) {
-    sqlQuery += ` WHERE ${filters} `;
+    sqlQuery += ` WHERE ${filters} `
   }
   if (orderBy.length > 0) {
-    sqlQuery += ` ORDER BY ${orderBy} `;
+    sqlQuery += ` ORDER BY ${orderBy} `
   }
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          const dataList = [];
+          const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
               TowerInchargeId: data.TowerInchargeId,
@@ -3334,40 +3478,39 @@ export function getNcList(filters = "", orderBy = "Id DESC") {
               ReFixed: data.ReFixed,
               InsertedOn: data.InsertedOn,
               IsQAApproved: data.IsQAApproved,
-            });
+            })
           }
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
 /* PM Check Releted Functions */
-export function savePMCheck_Master(pmCheckData) {
-  let currentDate = DateHelper.GetCurrentDate();
+export function savePMCheck_Master (pmCheckData) {
+  let currentDate = DateHelper.GetCurrentDate()
 
   let sqlQuery = ` INSERT INTO PMCHECK_MASTER (ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.PMCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `;
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.PMCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
   if (pmCheckData.Id > 0) {
     sqlQuery = `UPDATE PMCHECK_MASTER SET ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
         FloorId=?, FloorName=?, FlatId=?, FlatNo=?, MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, 
         ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}', RootCause=?, CorrectiveAction=?, 
-        PreventiveAction=?, ImagePathContractor=? WHERE Id=${pmCheckData.Id}`;
+        PreventiveAction=?, ImagePathContractor=? WHERE Id=${pmCheckData.Id}`
   }
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
-         
           pmCheckData.ProjectID,
           pmCheckData.ProjectName,
           pmCheckData.PhaseId,
@@ -3378,7 +3521,7 @@ export function savePMCheck_Master(pmCheckData) {
           pmCheckData.FloorName,
           pmCheckData.FlatId,
           pmCheckData.FlatNo,
-          "0", // auditData.MasterLocationId,
+          '0', // auditData.MasterLocationId,
           pmCheckData.MasterLocation,
           pmCheckData.ContractorId,
           pmCheckData.ContractorName,
@@ -3390,22 +3533,22 @@ export function savePMCheck_Master(pmCheckData) {
           pmCheckData.ImagePathContractor,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function savePMCheck_Child(
+export async function savePMCheck_Child (
   pmcheckData,
   masterId,
-  clearImages = false
+  clearImages = false,
 ) {
   // if (auditData.ImagePath1 != null && auditData.ImagePath1.includes('ContentFiles')) {
   //     auditData.ImagePath1 = await ImageDownloader.DownloadFileFromURL(auditData.ImagePath1);
@@ -3423,19 +3566,19 @@ export async function savePMCheck_Child(
   // }
 
   if (clearImages) {
-    pmcheckData.ImagePath1 = "";
-    pmcheckData.ImagePath2 = "";
-    pmcheckData.ImagePath3 = "";
+    pmcheckData.ImagePath1 = ''
+    pmcheckData.ImagePath2 = ''
+    pmcheckData.ImagePath3 = ''
   }
 
   let sqlQuery = ` INSERT INTO PMCHECK_Child (MasterId, ActivityId, GroupId, GroupName, ItemId, ItemName, Answer, Remarks,
-            ImagePath1, ImagePath2, ImagePath3, PMCDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `;
+            ImagePath1, ImagePath2, ImagePath3, PMCDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `
   if (pmcheckData.Id > 0) {
     sqlQuery = `UPDATE PMCHECK_Child SET MasterId=?, ActivityId=?, GroupId=?, GroupName=?, ItemId=?, ItemName=?, 
-            Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, PMCDescription=? WHERE Id=${pmcheckData.Id}`;
+            Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, PMCDescription=? WHERE Id=${pmcheckData.Id}`
   }
   promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -3453,30 +3596,30 @@ export async function savePMCheck_Child(
           pmcheckData.PMCDescription,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-function getPMCheckList_Child(masterId) {
-  let sqlQuery = ` SELECT * FROM PMCHECK_Child WHERE MasterId=${masterId} `;
+function getPMCheckList_Child (masterId) {
+  let sqlQuery = ` SELECT * FROM PMCHECK_Child WHERE MasterId=${masterId} `
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          const dataList = [];
+          const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
               MasterId: data.MasterId,
@@ -3491,42 +3634,41 @@ function getPMCheckList_Child(masterId) {
               ImagePath1: data.ImagePath1,
               ImagePath2: data.ImagePath2,
               ImagePath3: data.ImagePath3,
-            });
+            })
           }
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function getPMCheckList(filters = "", orderBy = "Id DESC") {
-  let sqlQuery = ` SELECT * FROM PMCHECK_MASTER `;
+export function getPMCheckList (filters = '', orderBy = 'Id DESC') {
+  let sqlQuery = ` SELECT * FROM PMCHECK_MASTER `
   if (filters.length > 0) {
-    sqlQuery += ` WHERE ${filters} `;
+    sqlQuery += ` WHERE ${filters} `
   }
   if (orderBy.length > 0) {
-    sqlQuery += ` ORDER BY ${orderBy} `;
+    sqlQuery += ` ORDER BY ${orderBy} `
   }
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         async (_, result) => {
-          const dataList = [];
+          const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
 
-       
             dataList.push({
-              Id: data.Id,            
+              Id: data.Id,
               ProjectID: data.ProjectID,
               ProjectName: data.ProjectName,
               PhaseId: data.PhaseId,
@@ -3555,63 +3697,63 @@ export function getPMCheckList(filters = "", orderBy = "Id DESC") {
               ENTRY_TYPE: data.ENTRY_TYPE,
               ReFixed: data.ReFixed,
               CheckListData: [],
-            });
+            })
           }
 
           for (let i = 0; i < dataList.length; i++) {
-            let data = await getPMCheckList_Child(dataList[i].Id);
-            dataList[i].CheckListData.push(...data);
+            let data = await getPMCheckList_Child(dataList[i].Id)
+            dataList[i].CheckListData.push(...data)
           }
 
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function deletePMCheck(Id) {
-  let sqlQuery = `DELETE FROM PMCHECK_MASTER WHERE Id=${Id}`;
+export function deletePMCheck (Id) {
+  let sqlQuery = `DELETE FROM PMCHECK_MASTER WHERE Id=${Id}`
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
 /* CC Check Releted Functions */
-export function saveCCCheck_Master(ccCheckData) {
-  let currentDate = DateHelper.GetCurrentDate();
+export function saveCCCheck_Master (ccCheckData) {
+  let currentDate = DateHelper.GetCurrentDate()
 
   let sqlQuery = ` INSERT INTO CCCHECK_MASTER (ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.CCCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `;
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.CCCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
   if (ccCheckData.Id > 0) {
     sqlQuery = `UPDATE CCCHECK_MASTER SET ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
         FloorId=?, FloorName=?, FlatId=?, FlatNo=?, MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, 
         ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}', RootCause=?, CorrectiveAction=?, 
-        PreventiveAction=?, ImagePathContractor=? WHERE Id=${ccCheckData.Id}`;
+        PreventiveAction=?, ImagePathContractor=? WHERE Id=${ccCheckData.Id}`
   }
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -3625,7 +3767,7 @@ export function saveCCCheck_Master(ccCheckData) {
           ccCheckData.FloorName,
           ccCheckData.FlatId,
           ccCheckData.FlatNo,
-          "0", // auditData.MasterLocationId,
+          '0', // auditData.MasterLocationId,
           ccCheckData.MasterLocation,
           ccCheckData.ContractorId,
           ccCheckData.ContractorName,
@@ -3637,22 +3779,22 @@ export function saveCCCheck_Master(ccCheckData) {
           ccCheckData.ImagePathContractor,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function saveCCCheck_Child(
+export async function saveCCCheck_Child (
   cccheckData,
   masterId,
-  clearImages = false
+  clearImages = false,
 ) {
   // if (auditData.ImagePath1 != null && auditData.ImagePath1.includes('ContentFiles')) {
   //     auditData.ImagePath1 = await ImageDownloader.DownloadFileFromURL(auditData.ImagePath1);
@@ -3670,19 +3812,19 @@ export async function saveCCCheck_Child(
   // }
 
   if (clearImages) {
-    cccheckData.ImagePath1 = "";
-    cccheckData.ImagePath2 = "";
-    cccheckData.ImagePath3 = "";
+    cccheckData.ImagePath1 = ''
+    cccheckData.ImagePath2 = ''
+    cccheckData.ImagePath3 = ''
   }
 
   let sqlQuery = ` INSERT INTO CCCHECK_Child (MasterId, ActivityId, GroupId, GroupName, ItemId, ItemName, Answer, Remarks,
-            ImagePath1, ImagePath2, ImagePath3, CCQHourCDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `;
+            ImagePath1, ImagePath2, ImagePath3, CCQHourCDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `
   if (cccheckData.Id > 0) {
     sqlQuery = `UPDATE CCCHECK_Child SET MasterId=?, ActivityId=?, GroupId=?, GroupName=?, ItemId=?, ItemName=?, 
-            Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, CCQHourCDescription=? WHERE Id=${cccheckData.Id}`;
+            Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, CCQHourCDescription=? WHERE Id=${cccheckData.Id}`
   }
   promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -3700,30 +3842,30 @@ export async function saveCCCheck_Child(
           cccheckData.CCQHourCDescription,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-function getCCCheckList_Child(masterId) {
-  let sqlQuery = ` SELECT * FROM CCCHECK_Child WHERE MasterId=${masterId} `;
+function getCCCheckList_Child (masterId) {
+  let sqlQuery = ` SELECT * FROM CCCHECK_Child WHERE MasterId=${masterId} `
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          const dataList = [];
+          const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
               MasterId: data.MasterId,
@@ -3738,38 +3880,38 @@ function getCCCheckList_Child(masterId) {
               ImagePath1: data.ImagePath1,
               ImagePath2: data.ImagePath2,
               ImagePath3: data.ImagePath3,
-            });
+            })
           }
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function getCCCheckList(filters = "", orderBy = "Id DESC") {
-  let sqlQuery = ` SELECT * FROM CCCHECK_MASTER `;
+export function getCCCheckList (filters = '', orderBy = 'Id DESC') {
+  let sqlQuery = ` SELECT * FROM CCCHECK_MASTER `
   if (filters.length > 0) {
-    sqlQuery += ` WHERE ${filters} `;
+    sqlQuery += ` WHERE ${filters} `
   }
   if (orderBy.length > 0) {
-    sqlQuery += ` ORDER BY ${orderBy} `;
+    sqlQuery += ` ORDER BY ${orderBy} `
   }
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         async (_, result) => {
-          const dataList = [];
+          const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
               ProjectID: data.ProjectID,
@@ -3800,63 +3942,63 @@ export function getCCCheckList(filters = "", orderBy = "Id DESC") {
               ENTRY_TYPE: data.ENTRY_TYPE,
               ReFixed: data.ReFixed,
               CheckListData: [],
-            });
+            })
           }
 
           for (let i = 0; i < dataList.length; i++) {
-            let data = await getCCCheckList_Child(dataList[i].Id);
-            dataList[i].CheckListData.push(...data);
+            let data = await getCCCheckList_Child(dataList[i].Id)
+            dataList[i].CheckListData.push(...data)
           }
 
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function deleteCCCheck(Id) {
-  let sqlQuery = `DELETE FROM CCCHECK_MASTER WHERE Id=${Id}`;
+export function deleteCCCheck (Id) {
+  let sqlQuery = `DELETE FROM CCCHECK_MASTER WHERE Id=${Id}`
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
 //  PD Check Related function
-export function savePDCheck_Master(ccCheckData) {
-  let currentDate = DateHelper.GetCurrentDate();
+export function savePDCheck_Master (ccCheckData) {
+  let currentDate = DateHelper.GetCurrentDate()
 
   let sqlQuery = ` INSERT INTO PDCHECK_MASTER (ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.RHCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `;
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.RHCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
   if (ccCheckData.Id > 0) {
     sqlQuery = `UPDATE PDCHECK_MASTER SET ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
         FloorId=?, FloorName=?, FlatId=?, FlatNo=?, MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, 
         ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}', RootCause=?, CorrectiveAction=?, 
-        PreventiveAction=?, ImagePathContractor=? WHERE Id=${ccCheckData.Id}`;
+        PreventiveAction=?, ImagePathContractor=? WHERE Id=${ccCheckData.Id}`
   }
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -3870,7 +4012,7 @@ export function savePDCheck_Master(ccCheckData) {
           ccCheckData.FloorName,
           ccCheckData.FlatId,
           ccCheckData.FlatNo,
-          "0", // auditData.MasterLocationId,
+          '0', // auditData.MasterLocationId,
           ccCheckData.MasterLocation,
           ccCheckData.ContractorId,
           ccCheckData.ContractorName,
@@ -3882,22 +4024,22 @@ export function savePDCheck_Master(ccCheckData) {
           ccCheckData.ImagePathContractor,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function savePDCheck_Child(
+export async function savePDCheck_Child (
   pdcheckData,
   masterId,
-  clearImages = false
+  clearImages = false,
 ) {
   // if (auditData.ImagePath1 != null && auditData.ImagePath1.includes('ContentFiles')) {
   //     auditData.ImagePath1 = await ImageDownloader.DownloadFileFromURL(auditData.ImagePath1);
@@ -3915,19 +4057,19 @@ export async function savePDCheck_Child(
   // }
 
   if (clearImages) {
-    pdcheckData.ImagePath1 = "";
-    pdcheckData.ImagePath2 = "";
-    pdcheckData.ImagePath3 = "";
+    pdcheckData.ImagePath1 = ''
+    pdcheckData.ImagePath2 = ''
+    pdcheckData.ImagePath3 = ''
   }
 
   let sqlQuery = ` INSERT INTO PDCHECK_Child (MasterId, ActivityId, GroupId, GroupName, ItemId, ItemName, Answer, Remarks,
-            ImagePath1, ImagePath2, ImagePath3, CCQHourCDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `;
+            ImagePath1, ImagePath2, ImagePath3, CCQHourCDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `
   if (pdcheckData.Id > 0) {
     sqlQuery = `UPDATE PDCHECK_Child SET MasterId=?, ActivityId=?, GroupId=?, GroupName=?, ItemId=?, ItemName=?, 
-            Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, CCQHourCDescription=? WHERE Id=${pdcheckData.Id}`;
+            Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, CCQHourCDescription=? WHERE Id=${pdcheckData.Id}`
   }
   promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -3945,30 +4087,30 @@ export async function savePDCheck_Child(
           pdcheckData.CCQHourCDescription,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-function getPDCheckList_Child(masterId) {
-  let sqlQuery = ` SELECT * FROM PDCHECK_Child WHERE MasterId=${masterId} `;
+function getPDCheckList_Child (masterId) {
+  let sqlQuery = ` SELECT * FROM PDCHECK_Child WHERE MasterId=${masterId} `
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          const dataList = [];
+          const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
               MasterId: data.MasterId,
@@ -3983,38 +4125,38 @@ function getPDCheckList_Child(masterId) {
               ImagePath1: data.ImagePath1,
               ImagePath2: data.ImagePath2,
               ImagePath3: data.ImagePath3,
-            });
+            })
           }
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function getPDCheckList(filters = "", orderBy = "Id DESC") {
-  let sqlQuery = ` SELECT * FROM PDCHECK_MASTER `;
+export function getPDCheckList (filters = '', orderBy = 'Id DESC') {
+  let sqlQuery = ` SELECT * FROM PDCHECK_MASTER `
   if (filters.length > 0) {
-    sqlQuery += ` WHERE ${filters} `;
+    sqlQuery += ` WHERE ${filters} `
   }
   if (orderBy.length > 0) {
-    sqlQuery += ` ORDER BY ${orderBy} `;
+    sqlQuery += ` ORDER BY ${orderBy} `
   }
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         async (_, result) => {
-          const dataList = [];
+          const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
               ProjectID: data.ProjectID,
@@ -4045,63 +4187,63 @@ export function getPDCheckList(filters = "", orderBy = "Id DESC") {
               ENTRY_TYPE: data.ENTRY_TYPE,
               ReFixed: data.ReFixed,
               CheckListData: [],
-            });
+            })
           }
 
           for (let i = 0; i < dataList.length; i++) {
-            let data = await getPDCheckList_Child(dataList[i].Id);
-            dataList[i].CheckListData.push(...data);
+            let data = await getPDCheckList_Child(dataList[i].Id)
+            dataList[i].CheckListData.push(...data)
           }
 
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function deletePDCheck(Id) {
-  let sqlQuery = `DELETE FROM PDCHECK_MASTER WHERE Id=${Id}`;
+export function deletePDCheck (Id) {
+  let sqlQuery = `DELETE FROM PDCHECK_MASTER WHERE Id=${Id}`
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
 //  RH Check Related function
-export function saveRHCheck_Master(rhCheckData) {
-  let currentDate = DateHelper.GetCurrentDate();
+export function saveRHCheck_Master (rhCheckData) {
+  let currentDate = DateHelper.GetCurrentDate()
 
   let sqlQuery = ` INSERT INTO RHCHECK_MASTER (ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.RHCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `;
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.RHCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
   if (rhCheckData.Id > 0) {
     sqlQuery = `UPDATE RHCHECK_MASTER SET ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
         FloorId=?, FloorName=?, FlatId=?, FlatNo=?, MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, 
         ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}', RootCause=?, CorrectiveAction=?, 
-        PreventiveAction=?, ImagePathContractor=? WHERE Id=${rhCheckData.Id}`;
+        PreventiveAction=?, ImagePathContractor=? WHERE Id=${rhCheckData.Id}`
   }
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -4115,7 +4257,7 @@ export function saveRHCheck_Master(rhCheckData) {
           rhCheckData.FloorName,
           rhCheckData.FlatId,
           rhCheckData.FlatNo,
-          "0", // auditData.MasterLocationId,
+          '0', // auditData.MasterLocationId,
           rhCheckData.MasterLocation,
           rhCheckData.ContractorId,
           rhCheckData.ContractorName,
@@ -4127,22 +4269,22 @@ export function saveRHCheck_Master(rhCheckData) {
           rhCheckData.ImagePathContractor,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function saveRHCheck_Child(
+export async function saveRHCheck_Child (
   rhcheckData,
   masterId,
-  clearImages = false
+  clearImages = false,
 ) {
   // if (auditData.ImagePath1 != null && auditData.ImagePath1.includes('ContentFiles')) {
   //     auditData.ImagePath1 = await ImageDownloader.DownloadFileFromURL(auditData.ImagePath1);
@@ -4160,19 +4302,19 @@ export async function saveRHCheck_Child(
   // }
 
   if (clearImages) {
-    rhcheckData.ImagePath1 = "";
-    rhcheckData.ImagePath2 = "";
-    rhcheckData.ImagePath3 = "";
+    rhcheckData.ImagePath1 = ''
+    rhcheckData.ImagePath2 = ''
+    rhcheckData.ImagePath3 = ''
   }
 
   let sqlQuery = ` INSERT INTO RHCHECK_Child (MasterId, ActivityId, GroupId, GroupName, ItemId, ItemName, Answer, Remarks,
-            ImagePath1, ImagePath2, ImagePath3, CCQHourCDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `;
+            ImagePath1, ImagePath2, ImagePath3, CCQHourCDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `
   if (rhcheckData.Id > 0) {
     sqlQuery = `UPDATE RHCHECK_Child SET MasterId=?, ActivityId=?, GroupId=?, GroupName=?, ItemId=?, ItemName=?, 
-            Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, CCQHourCDescription=? WHERE Id=${rhcheckData.Id}`;
+            Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, CCQHourCDescription=? WHERE Id=${rhcheckData.Id}`
   }
   promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -4190,30 +4332,30 @@ export async function saveRHCheck_Child(
           rhcheckData.CCQHourCDescription,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-function getRHCheckList_Child(masterId) {
-  let sqlQuery = ` SELECT * FROM RHCHECK_Child WHERE MasterId=${masterId} `;
+function getRHCheckList_Child (masterId) {
+  let sqlQuery = ` SELECT * FROM RHCHECK_Child WHERE MasterId=${masterId} `
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          const dataList = [];
+          const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
               MasterId: data.MasterId,
@@ -4228,38 +4370,38 @@ function getRHCheckList_Child(masterId) {
               ImagePath1: data.ImagePath1,
               ImagePath2: data.ImagePath2,
               ImagePath3: data.ImagePath3,
-            });
+            })
           }
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function getRHCheckList(filters = "", orderBy = "Id DESC") {
-  let sqlQuery = ` SELECT * FROM RHCHECK_MASTER `;
+export function getRHCheckList (filters = '', orderBy = 'Id DESC') {
+  let sqlQuery = ` SELECT * FROM RHCHECK_MASTER `
   if (filters.length > 0) {
-    sqlQuery += ` WHERE ${filters} `;
+    sqlQuery += ` WHERE ${filters} `
   }
   if (orderBy.length > 0) {
-    sqlQuery += ` ORDER BY ${orderBy} `;
+    sqlQuery += ` ORDER BY ${orderBy} `
   }
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         async (_, result) => {
-          const dataList = [];
+          const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
               ProjectID: data.ProjectID,
@@ -4290,64 +4432,64 @@ export function getRHCheckList(filters = "", orderBy = "Id DESC") {
               ENTRY_TYPE: data.ENTRY_TYPE,
               ReFixed: data.ReFixed,
               CheckListData: [],
-            });
+            })
           }
 
           for (let i = 0; i < dataList.length; i++) {
-            let data = await getRHCheckList_Child(dataList[i].Id);
-            dataList[i].CheckListData.push(...data);
+            let data = await getRHCheckList_Child(dataList[i].Id)
+            dataList[i].CheckListData.push(...data)
           }
 
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function deleteRHCheck(Id) {
-  let sqlQuery = `DELETE FROM RHCHECK_MASTER WHERE Id=${Id}`;
+export function deleteRHCheck (Id) {
+  let sqlQuery = `DELETE FROM RHCHECK_MASTER WHERE Id=${Id}`
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
 //  ZCEO Check Related function
 
-export function saveZCEOCheck_Master(zceoCheckData) {
-  let currentDate = DateHelper.GetCurrentDate();
+export function saveZCEOCheck_Master (zceoCheckData) {
+  let currentDate = DateHelper.GetCurrentDate()
 
   let sqlQuery = ` INSERT INTO ZCEOCHECK_MASTER (ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.ZCEOCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `;
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.ZCEOCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
   if (zceoCheckData.Id > 0) {
     sqlQuery = `UPDATE ZCEOCHECK_MASTER SET ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
         FloorId=?, FloorName=?, FlatId=?, FlatNo=?, MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, 
         ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}', RootCause=?, CorrectiveAction=?, 
-        PreventiveAction=?, ImagePathContractor=? WHERE Id=${zceoCheckData.Id}`;
+        PreventiveAction=?, ImagePathContractor=? WHERE Id=${zceoCheckData.Id}`
   }
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -4361,7 +4503,7 @@ export function saveZCEOCheck_Master(zceoCheckData) {
           zceoCheckData.FloorName,
           zceoCheckData.FlatId,
           zceoCheckData.FlatNo,
-          "0", // auditData.MasterLocationId,
+          '0', // auditData.MasterLocationId,
           zceoCheckData.MasterLocation,
           zceoCheckData.ContractorId,
           zceoCheckData.ContractorName,
@@ -4373,22 +4515,22 @@ export function saveZCEOCheck_Master(zceoCheckData) {
           zceoCheckData.ImagePathContractor,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function saveZCEOCheck_Child(
+export async function saveZCEOCheck_Child (
   zceocheckData,
   masterId,
-  clearImages = false
+  clearImages = false,
 ) {
   // if (auditData.ImagePath1 != null && auditData.ImagePath1.includes('ContentFiles')) {
   //     auditData.ImagePath1 = await ImageDownloader.DownloadFileFromURL(auditData.ImagePath1);
@@ -4406,19 +4548,19 @@ export async function saveZCEOCheck_Child(
   // }
 
   if (clearImages) {
-    zceocheckData.ImagePath1 = "";
-    zceocheckData.ImagePath2 = "";
-    zceocheckData.ImagePath3 = "";
+    zceocheckData.ImagePath1 = ''
+    zceocheckData.ImagePath2 = ''
+    zceocheckData.ImagePath3 = ''
   }
 
   let sqlQuery = ` INSERT INTO ZCEOCHECK_Child (MasterId, ActivityId, GroupId, GroupName, ItemId, ItemName, Answer, Remarks,
-            ImagePath1, ImagePath2, ImagePath3, CCQHourCDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `;
+            ImagePath1, ImagePath2, ImagePath3, CCQHourCDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `
   if (zceocheckData.Id > 0) {
     sqlQuery = `UPDATE ZCEOCHECK_Child SET MasterId=?, ActivityId=?, GroupId=?, GroupName=?, ItemId=?, ItemName=?, 
-            Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, CCQHourCDescription=? WHERE Id=${zceocheckData.Id}`;
+            Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, CCQHourCDescription=? WHERE Id=${zceocheckData.Id}`
   }
   promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -4436,30 +4578,30 @@ export async function saveZCEOCheck_Child(
           zceocheckData.CCQHourCDescription,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-function getZCEOCheckList_Child(masterId) {
-  let sqlQuery = ` SELECT * FROM ZCEOCHECK_Child WHERE MasterId=${masterId} `;
+function getZCEOCheckList_Child (masterId) {
+  let sqlQuery = ` SELECT * FROM ZCEOCHECK_Child WHERE MasterId=${masterId} `
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          const dataList = [];
+          const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
               MasterId: data.MasterId,
@@ -4474,39 +4616,39 @@ function getZCEOCheckList_Child(masterId) {
               ImagePath1: data.ImagePath1,
               ImagePath2: data.ImagePath2,
               ImagePath3: data.ImagePath3,
-            });
+            })
           }
 
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function getZCEOCheckList(filters = "", orderBy = "Id DESC") {
-  let sqlQuery = ` SELECT * FROM ZCEOCHECK_MASTER `;
+export function getZCEOCheckList (filters = '', orderBy = 'Id DESC') {
+  let sqlQuery = ` SELECT * FROM ZCEOCHECK_MASTER `
   if (filters.length > 0) {
-    sqlQuery += ` WHERE ${filters} `;
+    sqlQuery += ` WHERE ${filters} `
   }
   if (orderBy.length > 0) {
-    sqlQuery += ` ORDER BY ${orderBy} `;
+    sqlQuery += ` ORDER BY ${orderBy} `
   }
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         async (_, result) => {
-          const dataList = [];
+          const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
               ProjectID: data.ProjectID,
@@ -4537,63 +4679,63 @@ export function getZCEOCheckList(filters = "", orderBy = "Id DESC") {
               ENTRY_TYPE: data.ENTRY_TYPE,
               ReFixed: data.ReFixed,
               CheckListData: [],
-            });
+            })
           }
 
           for (let i = 0; i < dataList.length; i++) {
-            let data = await getZCEOCheckList_Child(dataList[i].Id);
-            dataList[i].CheckListData.push(...data);
+            let data = await getZCEOCheckList_Child(dataList[i].Id)
+            dataList[i].CheckListData.push(...data)
           }
 
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function deleteZCEOCheck(Id) {
-  let sqlQuery = `DELETE FROM ZCEOCHECK_MASTER WHERE Id=${Id}`;
+export function deleteZCEOCheck (Id) {
+  let sqlQuery = `DELETE FROM ZCEOCHECK_MASTER WHERE Id=${Id}`
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
 /* OH Check Releted Functions */
-export function saveOHCheck_Master(ohCheckData) {
-  let currentDate = DateHelper.GetCurrentDate();
+export function saveOHCheck_Master (ohCheckData) {
+  let currentDate = DateHelper.GetCurrentDate()
 
   let sqlQuery = ` INSERT INTO OHCHECK_MASTER (ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.OHCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `;
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.OHCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
   if (ohCheckData.Id > 0) {
     sqlQuery = `UPDATE OHCHECK_MASTER SET ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
         FloorId=?, FloorName=?, FlatId=?, FlatNo=?, MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, 
         ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}', RootCause=?, CorrectiveAction=?, 
-        PreventiveAction=?, ImagePathContractor=? WHERE Id=${ohCheckData.Id}`;
+        PreventiveAction=?, ImagePathContractor=? WHERE Id=${ohCheckData.Id}`
   }
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -4607,7 +4749,7 @@ export function saveOHCheck_Master(ohCheckData) {
           ohCheckData.FloorName,
           ohCheckData.FlatId,
           ohCheckData.FlatNo,
-          "0", // auditData.MasterLocationId,
+          '0', // auditData.MasterLocationId,
           ohCheckData.MasterLocation,
           ohCheckData.ContractorId,
           ohCheckData.ContractorName,
@@ -4619,37 +4761,37 @@ export function saveOHCheck_Master(ohCheckData) {
           ohCheckData.ImagePathContractor,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function saveOHCheck_Child(
+export async function saveOHCheck_Child (
   ohcheckData,
   masterId,
-  clearImages = false
+  clearImages = false,
 ) {
   if (clearImages) {
-    ohcheckData.ImagePath1 = "";
-    ohcheckData.ImagePath2 = "";
-    ohcheckData.ImagePath3 = "";
+    ohcheckData.ImagePath1 = ''
+    ohcheckData.ImagePath2 = ''
+    ohcheckData.ImagePath3 = ''
   }
 
   let sqlQuery = ` INSERT INTO OHCHECK_Child (MasterId, ActivityId, GroupId, GroupName, ItemId, ItemName, Answer, Remarks,
-            ImagePath1, ImagePath2, ImagePath3, PMCDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `;
+            ImagePath1, ImagePath2, ImagePath3, PMCDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `
   if (ohcheckData.Id > 0) {
     sqlQuery = `UPDATE OHCHECK_Child SET MasterId=?, ActivityId=?, GroupId=?, GroupName=?, ItemId=?, ItemName=?, 
-            Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, PMCDescription=? WHERE Id=${ohcheckData.Id}`;
+            Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, PMCDescription=? WHERE Id=${ohcheckData.Id}`
   }
   promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -4667,30 +4809,30 @@ export async function saveOHCheck_Child(
           ohcheckData.PMCDescription,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-function getOHCheckList_Child(masterId) {
-  let sqlQuery = ` SELECT * FROM OHCHECK_Child WHERE MasterId=${masterId} `;
+function getOHCheckList_Child (masterId) {
+  let sqlQuery = ` SELECT * FROM OHCHECK_Child WHERE MasterId=${masterId} `
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          const dataList = [];
+          const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
               MasterId: data.MasterId,
@@ -4705,38 +4847,38 @@ function getOHCheckList_Child(masterId) {
               ImagePath1: data.ImagePath1,
               ImagePath2: data.ImagePath2,
               ImagePath3: data.ImagePath3,
-            });
+            })
           }
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function getOHCheckList(filters = "", orderBy = "Id DESC") {
-  let sqlQuery = ` SELECT * FROM OHCHECK_MASTER `;
+export function getOHCheckList (filters = '', orderBy = 'Id DESC') {
+  let sqlQuery = ` SELECT * FROM OHCHECK_MASTER `
   if (filters.length > 0) {
-    sqlQuery += ` WHERE ${filters} `;
+    sqlQuery += ` WHERE ${filters} `
   }
   if (orderBy.length > 0) {
-    sqlQuery += ` ORDER BY ${orderBy} `;
+    sqlQuery += ` ORDER BY ${orderBy} `
   }
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         async (_, result) => {
-          const dataList = [];
+          const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
               ProjectID: data.ProjectID,
@@ -4767,63 +4909,63 @@ export function getOHCheckList(filters = "", orderBy = "Id DESC") {
               ENTRY_TYPE: data.ENTRY_TYPE,
               ReFixed: data.ReFixed,
               CheckListData: [],
-            });
+            })
           }
 
           for (let i = 0; i < dataList.length; i++) {
-            let data = await getOHCheckList_Child(dataList[i].Id);
-            dataList[i].CheckListData.push(...data);
+            let data = await getOHCheckList_Child(dataList[i].Id)
+            dataList[i].CheckListData.push(...data)
           }
 
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function deleteOHCheck(Id) {
-  let sqlQuery = `DELETE FROM OHCHECK_MASTER WHERE Id=${Id}`;
+export function deleteOHCheck (Id) {
+  let sqlQuery = `DELETE FROM OHCHECK_MASTER WHERE Id=${Id}`
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
 /* CH Check Releted Functions */
-export function saveCHCheck_Master(chCheckData) {
-  let currentDate = DateHelper.GetCurrentDate();
+export function saveCHCheck_Master (chCheckData) {
+  let currentDate = DateHelper.GetCurrentDate()
 
   let sqlQuery = ` INSERT INTO CHCHECK_MASTER (ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.CHCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `;
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.CHCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
   if (chCheckData.Id > 0) {
     sqlQuery = `UPDATE CHCHECK_MASTER SET ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
         FloorId=?, FloorName=?, FlatId=?, FlatNo=?, MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, 
         ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}', RootCause=?, CorrectiveAction=?, 
-        PreventiveAction=?, ImagePathContractor=? WHERE Id=${chCheckData.Id}`;
+        PreventiveAction=?, ImagePathContractor=? WHERE Id=${chCheckData.Id}`
   }
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -4837,7 +4979,7 @@ export function saveCHCheck_Master(chCheckData) {
           chCheckData.FloorName,
           chCheckData.FlatId,
           chCheckData.FlatNo,
-          "0", // auditData.MasterLocationId,
+          '0', // auditData.MasterLocationId,
           chCheckData.MasterLocation,
           chCheckData.ContractorId,
           chCheckData.ContractorName,
@@ -4849,37 +4991,37 @@ export function saveCHCheck_Master(chCheckData) {
           chCheckData.ImagePathContractor,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function saveCHCheck_Child(
+export async function saveCHCheck_Child (
   chCheckData,
   masterId,
-  clearImages = false
+  clearImages = false,
 ) {
   if (clearImages) {
-    chCheckData.ImagePath1 = "";
-    chCheckData.ImagePath2 = "";
-    chCheckData.ImagePath3 = "";
+    chCheckData.ImagePath1 = ''
+    chCheckData.ImagePath2 = ''
+    chCheckData.ImagePath3 = ''
   }
 
   let sqlQuery = ` INSERT INTO CHCHECK_Child (MasterId, ActivityId, GroupId, GroupName, ItemId, ItemName, Answer, Remarks,
-            ImagePath1, ImagePath2, ImagePath3, PMCDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `;
+            ImagePath1, ImagePath2, ImagePath3, PMCDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `
   if (chCheckData.Id > 0) {
     sqlQuery = `UPDATE CHCHECK_Child SET MasterId=?, ActivityId=?, GroupId=?, GroupName=?, ItemId=?, ItemName=?, 
-            Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, PMCDescription=? WHERE Id=${chCheckData.Id}`;
+            Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, PMCDescription=? WHERE Id=${chCheckData.Id}`
   }
   promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -4897,30 +5039,30 @@ export async function saveCHCheck_Child(
           chCheckData.PMCDescription,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-function getCHCheckList_Child(masterId) {
-  let sqlQuery = ` SELECT * FROM CHCHECK_Child WHERE MasterId=${masterId} `;
+function getCHCheckList_Child (masterId) {
+  let sqlQuery = ` SELECT * FROM CHCHECK_Child WHERE MasterId=${masterId} `
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          const dataList = [];
+          const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
               MasterId: data.MasterId,
@@ -4935,38 +5077,38 @@ function getCHCheckList_Child(masterId) {
               ImagePath1: data.ImagePath1,
               ImagePath2: data.ImagePath2,
               ImagePath3: data.ImagePath3,
-            });
+            })
           }
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function getCHCheckList(filters = "", orderBy = "Id DESC") {
-  let sqlQuery = ` SELECT * FROM CHCHECK_MASTER `;
+export function getCHCheckList (filters = '', orderBy = 'Id DESC') {
+  let sqlQuery = ` SELECT * FROM CHCHECK_MASTER `
   if (filters.length > 0) {
-    sqlQuery += ` WHERE ${filters} `;
+    sqlQuery += ` WHERE ${filters} `
   }
   if (orderBy.length > 0) {
-    sqlQuery += ` ORDER BY ${orderBy} `;
+    sqlQuery += ` ORDER BY ${orderBy} `
   }
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         async (_, result) => {
-          const dataList = [];
+          const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
               ProjectID: data.ProjectID,
@@ -4997,61 +5139,61 @@ export function getCHCheckList(filters = "", orderBy = "Id DESC") {
               ENTRY_TYPE: data.ENTRY_TYPE,
               ReFixed: data.ReFixed,
               CheckListData: [],
-            });
+            })
           }
 
           for (let i = 0; i < dataList.length; i++) {
-            let data = await getCHCheckList_Child(dataList[i].Id);
-            dataList[i].CheckListData.push(...data);
+            let data = await getCHCheckList_Child(dataList[i].Id)
+            dataList[i].CheckListData.push(...data)
           }
 
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function deleteCHCheck(Id) {
-  let sqlQuery = `DELETE FROM CHCHECK_MASTER WHERE Id=${Id}`;
+export function deleteCHCheck (Id) {
+  let sqlQuery = `DELETE FROM CHCHECK_MASTER WHERE Id=${Id}`
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
 /* PM Check Failed Related Functions */
 
-export async function saveOnlinePmcheckFailedDataForContractor(
-  pmcheckFailedData
+export async function saveOnlinePmcheckFailedDataForContractor (
+  pmcheckFailedData,
 ) {
   //  check if already downloaded
   const previousData = await getPmcheckFailedList(
-    `OnlineDataId = ${pmcheckFailedData.OnlineId} `
-  );
+    `OnlineDataId = ${pmcheckFailedData.OnlineId} `,
+  )
   if (previousData.length > 0) {
-    console.log(`Duplicate ${pmcheckFailedData.OnlineId} `);
+    console.log(`Duplicate ${pmcheckFailedData.OnlineId} `)
     return new Promise((resolve, reject) => {
-      resolve(true);
-    });
+      resolve(true)
+    })
   }
 
   // if (pmcheckFailedData.ImagePath != null && pmcheckFailedData.ImagePath.includes('ContentFiles')) {
@@ -5064,9 +5206,9 @@ export async function saveOnlinePmcheckFailedDataForContractor(
         SeverityId, SeverityName, NatureOfOccurrenceId, NatureOfOccurrenceName, NCComments, ClosureDate, ImagePath, ImagePath2, ImagePath3,
         IsOnlineUploaded, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, IsDownloadedFromOnline, FinalStatus,
         OnlineDataId, ENTRY_TYPE, RejectionReason, ReFixed, InsertedOn, ItemName, Category) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, '', '', '', '', 1, -1, ?, '${Enums.PMCHECKFAIL_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}', '', 0, '${pmcheckFailedData.InsertedOn}', ?, ?)`;
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, '', '', '', '', 1, -1, ?, '${Enums.PMCHECKFAIL_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}', '', 0, '${pmcheckFailedData.InsertedOn}', ?, ?)`
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -5104,30 +5246,30 @@ export async function saveOnlinePmcheckFailedDataForContractor(
           pmcheckFailedData.Category,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function saveRejectedPmcheckFailedForContractor(
-  pmcheckFailedData
+export async function saveRejectedPmcheckFailedForContractor (
+  pmcheckFailedData,
 ) {
   //  check if already downloaded
   const previousData = await getPmcheckFailedList(
-    `OnlineDataId = ${pmcheckFailedData.OnlineId} `
-  );
+    `OnlineDataId = ${pmcheckFailedData.OnlineId} `,
+  )
   if (previousData.length > 0) {
-    console.log(`Duplicate ${pmcheckFailedData.OnlineId} `);
+    console.log(`Duplicate ${pmcheckFailedData.OnlineId} `)
     return new Promise((resolve, reject) => {
-      resolve(true);
-    });
+      resolve(true)
+    })
   }
 
   // if (pmcheckFailedData.ImagePath != null && pmcheckFailedData.ImagePath.includes('ContentFiles')) {
@@ -5145,9 +5287,9 @@ export async function saveRejectedPmcheckFailedForContractor(
         SeverityId, SeverityName, NatureOfOccurrenceId, NatureOfOccurrenceName, NCComments, ClosureDate, ImagePath, ImagePath2, ImagePath3,
         IsOnlineUploaded, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ImagePathContractor2, ImagePathContractor3, IsDownloadedFromOnline, FinalStatus,
         OnlineDataId, ENTRY_TYPE, RejectionReason, ReFixed, InsertedOn, ItemName, Category) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, 1, -1, ?, '${Enums.PMCHECKFAIL_ENTRY_TYPE.REJECTED_CONTRACTOR}', ?, 0, '${pmcheckFailedData.InsertedOn}', ?, ?)`;
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, 1, -1, ?, '${Enums.PMCHECKFAIL_ENTRY_TYPE.REJECTED_CONTRACTOR}', ?, 0, '${pmcheckFailedData.InsertedOn}', ?, ?)`
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -5192,28 +5334,28 @@ export async function saveRejectedPmcheckFailedForContractor(
           pmcheckFailedData.Category,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function saveOnlinePmcheckFailedForPMC(pmcheckFailedData) {
+export async function saveOnlinePmcheckFailedForPMC (pmcheckFailedData) {
   //  check if already downloaded
   const previousData = await getPmcheckFailedList(
-    `OnlineDataId = ${pmcheckFailedData.OnlineId} `
-  );
+    `OnlineDataId = ${pmcheckFailedData.OnlineId} `,
+  )
   if (previousData.length > 0) {
-    console.log(`Duplicate ${pmcheckFailedData.OnlineId} `);
+    console.log(`Duplicate ${pmcheckFailedData.OnlineId} `)
     return new Promise((resolve, reject) => {
-      resolve(true);
-    });
+      resolve(true)
+    })
   }
 
   // if (pmcheckFailedData.ImagePath != null && pmcheckFailedData.ImagePath.includes('ContentFiles')) {
@@ -5231,9 +5373,9 @@ export async function saveOnlinePmcheckFailedForPMC(pmcheckFailedData) {
         SeverityId, SeverityName, NatureOfOccurrenceId, NatureOfOccurrenceName, NCComments, ClosureDate, ImagePath, ImagePath2, ImagePath3,
         IsOnlineUploaded, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ImagePathContractor2, ImagePathContractor3, IsDownloadedFromOnline, FinalStatus,
         OnlineDataId, ENTRY_TYPE, RejectionReason, ReFixed, InsertedOn, ItemName, Category) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?, 1, ?, ?, ?, ?, ?, ?, 1, -1, ?, '${Enums.PMCHECKFAIL_ENTRY_TYPE.DOWNLOADED_PMC}', '', 0, '${pmcheckFailedData.InsertedOn}', ?, ?)`;
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?, 1, ?, ?, ?, ?, ?, ?, 1, -1, ?, '${Enums.PMCHECKFAIL_ENTRY_TYPE.DOWNLOADED_PMC}', '', 0, '${pmcheckFailedData.InsertedOn}', ?, ?)`
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -5277,24 +5419,24 @@ export async function saveOnlinePmcheckFailedForPMC(pmcheckFailedData) {
           pmcheckFailedData.Category,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function updatePmcheckFailedContractorRemarks(pmcheckFailedData) {
+export function updatePmcheckFailedContractorRemarks (pmcheckFailedData) {
   let sqlQuery = `UPDATE PMCHECK_FAILED SET RootCause=?, CorrectiveAction=?, PreventiveAction=?, ImagePathContractor=?,
-                    ImagePathContractor2=?, ImagePathContractor3=?, ReFixed=1 WHERE Id=${pmcheckFailedData.Id}`;
+                    ImagePathContractor2=?, ImagePathContractor3=?, ReFixed=1 WHERE Id=${pmcheckFailedData.Id}`
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -5306,87 +5448,87 @@ export function updatePmcheckFailedContractorRemarks(pmcheckFailedData) {
           pmcheckFailedData.ImagePathContractor3,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function updatePmcheckFailedFinalStatus(
+export function updatePmcheckFailedFinalStatus (
   status,
   rejectionReason,
   image1,
   image2,
   image3,
-  id
+  id,
 ) {
   let sqlQuery = `UPDATE PMCHECK_FAILED SET FinalStatus=?, RejectionReason=?, 
-                    ApprovalImage=?, ApprovalImage2=?, ApprovalImage3=? WHERE Id=${id} `;
-  status = status === "APPROVE" ? 1 : 0;
+                    ApprovalImage=?, ApprovalImage2=?, ApprovalImage3=? WHERE Id=${id} `
+  status = status === 'APPROVE' ? 1 : 0
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [status, rejectionReason, image1, image2, image3],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function deletePmcheckFailed(Id) {
-  let sqlQuery = `DELETE FROM PMCHECK_FAILED WHERE Id=${Id}`;
+export function deletePmcheckFailed (Id) {
+  let sqlQuery = `DELETE FROM PMCHECK_FAILED WHERE Id=${Id}`
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function getPmcheckFailedList(filters = "", orderBy = "Id DESC") {
-  let sqlQuery = ` SELECT * FROM PMCHECK_FAILED `;
+export function getPmcheckFailedList (filters = '', orderBy = 'Id DESC') {
+  let sqlQuery = ` SELECT * FROM PMCHECK_FAILED `
   if (filters.length > 0) {
-    sqlQuery += ` WHERE ${filters} `;
+    sqlQuery += ` WHERE ${filters} `
   }
   if (orderBy.length > 0) {
-    sqlQuery += ` ORDER BY ${orderBy} `;
+    sqlQuery += ` ORDER BY ${orderBy} `
   }
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          const dataList = [];
+          const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
               TowerInchargeId: data.TowerInchargeId,
@@ -5438,36 +5580,36 @@ export function getPmcheckFailedList(filters = "", orderBy = "Id DESC") {
               InsertedOn: data.InsertedOn,
               ItemName: data.ItemName,
               Category: data.Category,
-            });
+            })
           }
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
 /* Architect QHour Releted Functions */
-export function saveArchitectQHour_Master(qHourData) {
-  let currentDate = DateHelper.GetCurrentDate();
+export function saveArchitectQHour_Master (qHourData) {
+  let currentDate = DateHelper.GetCurrentDate()
 
   let sqlQuery = ` INSERT INTO ARCHITECTQHOUR_MASTER (ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.PMCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `;
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.PMCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
   if (qHourData.Id > 0) {
     sqlQuery = `UPDATE ARCHITECTQHOUR_MASTER SET ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
         FloorId=?, FloorName=?, FlatId=?, FlatNo=?, MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, 
         ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}', RootCause=?, CorrectiveAction=?, 
-        PreventiveAction=?, ImagePathContractor=? WHERE Id=${qHourData.Id}`;
+        PreventiveAction=?, ImagePathContractor=? WHERE Id=${qHourData.Id}`
   }
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -5481,7 +5623,7 @@ export function saveArchitectQHour_Master(qHourData) {
           qHourData.FloorName,
           qHourData.FlatId,
           qHourData.FlatNo,
-          "0", // auditData.MasterLocationId,
+          '0', // auditData.MasterLocationId,
           qHourData.MasterLocation,
           qHourData.ContractorId,
           qHourData.ContractorName,
@@ -5493,22 +5635,22 @@ export function saveArchitectQHour_Master(qHourData) {
           qHourData.ImagePathContractor,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export async function saveArchitectQHour_Child(
+export async function saveArchitectQHour_Child (
   qhourChildData,
   masterId,
-  clearImages = false
+  clearImages = false,
 ) {
   // if (auditData.ImagePath1 != null && auditData.ImagePath1.includes('ContentFiles')) {
   //     auditData.ImagePath1 = await ImageDownloader.DownloadFileFromURL(auditData.ImagePath1);
@@ -5526,19 +5668,19 @@ export async function saveArchitectQHour_Child(
   // }
 
   if (clearImages) {
-    qhourChildData.ImagePath1 = "";
-    qhourChildData.ImagePath2 = "";
-    qhourChildData.ImagePath3 = "";
+    qhourChildData.ImagePath1 = ''
+    qhourChildData.ImagePath2 = ''
+    qhourChildData.ImagePath3 = ''
   }
 
   let sqlQuery = ` INSERT INTO ARCHITECTQHOUR_Child (MasterId, ActivityId, GroupId, GroupName, ItemId, ItemName, Answer, Remarks,
-            ImagePath1, ImagePath2, ImagePath3, PMCDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `;
+            ImagePath1, ImagePath2, ImagePath3, PMCDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `
   if (qhourChildData.Id > 0) {
     sqlQuery = `UPDATE ARCHITECTQHOUR_Child SET MasterId=?, ActivityId=?, GroupId=?, GroupName=?, ItemId=?, ItemName=?, 
-            Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, PMCDescription=? WHERE Id=${qhourChildData.Id}`;
+            Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, PMCDescription=? WHERE Id=${qhourChildData.Id}`
   }
   promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [
@@ -5556,30 +5698,30 @@ export async function saveArchitectQHour_Child(
           qhourChildData.PMCDescription,
         ],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-function getArchitectQHourList_Child(masterId) {
-  let sqlQuery = ` SELECT * FROM ARCHITECTQHOUR_Child WHERE MasterId=${masterId} `;
+function getArchitectQHourList_Child (masterId) {
+  let sqlQuery = ` SELECT * FROM ARCHITECTQHOUR_Child WHERE MasterId=${masterId} `
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          const dataList = [];
+          const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
               MasterId: data.MasterId,
@@ -5594,38 +5736,38 @@ function getArchitectQHourList_Child(masterId) {
               ImagePath1: data.ImagePath1,
               ImagePath2: data.ImagePath2,
               ImagePath3: data.ImagePath3,
-            });
+            })
           }
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function getArchitectQHourList(filters = "", orderBy = "Id DESC") {
-  let sqlQuery = ` SELECT * FROM ARCHITECTQHOUR_MASTER `;
+export function getArchitectQHourList (filters = '', orderBy = 'Id DESC') {
+  let sqlQuery = ` SELECT * FROM ARCHITECTQHOUR_MASTER `
   if (filters.length > 0) {
-    sqlQuery += ` WHERE ${filters} `;
+    sqlQuery += ` WHERE ${filters} `
   }
   if (orderBy.length > 0) {
-    sqlQuery += ` ORDER BY ${orderBy} `;
+    sqlQuery += ` ORDER BY ${orderBy} `
   }
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         async (_, result) => {
-          const dataList = [];
+          const dataList = []
           for (let i = 0; i < result.rows.length; i++) {
-            let data = result.rows.item(i);
+            let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
               ProjectID: data.ProjectID,
@@ -5656,385 +5798,385 @@ export function getArchitectQHourList(filters = "", orderBy = "Id DESC") {
               ENTRY_TYPE: data.ENTRY_TYPE,
               ReFixed: data.ReFixed,
               CheckListData: [],
-            });
+            })
           }
 
           for (let i = 0; i < dataList.length; i++) {
-            let data = await getArchitectQHourList_Child(dataList[i].Id);
-            dataList[i].CheckListData.push(...data);
+            let data = await getArchitectQHourList_Child(dataList[i].Id)
+            dataList[i].CheckListData.push(...data)
           }
 
-          resolve(dataList);
+          resolve(dataList)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
-export function deleteArchitectQHour(Id) {
-  let sqlQuery = `DELETE FROM ARCHITECTQHOUR_MASTER WHERE Id=${Id}`;
+export function deleteArchitectQHour (Id) {
+  let sqlQuery = `DELETE FROM ARCHITECTQHOUR_MASTER WHERE Id=${Id}`
 
   const promise = new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [],
         (_, result) => {
-          resolve(result);
+          resolve(result)
         },
         (_, error) => {
-          reject(error);
-        }
-      );
-    });
-  });
+          reject(error)
+        },
+      )
+    })
+  })
 
-  return promise;
+  return promise
 }
 
 /* ================  */
-export async function clearEntireDatabase() {
+export async function clearEntireDatabase () {
   new Promise((resolve, reject) => {
-    database.transaction((tx) => {
+    database.transaction(tx => {
       tx.executeSql(
         `DELETE FROM GeoFence WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared GeoFence Table");
+          console.log('Cleared GeoFence Table')
           //resolve(result);
         },
         (_, error) => {
-          console.log("ERR - GeoFence Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - GeoFence Clear Table', error)
+          reject(error)
+        },
+      )
 
       tx.executeSql(
         `DELETE FROM NonCompliance WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared NC Table");
+          console.log('Cleared NC Table')
           //resolve(result);
         },
         (_, error) => {
-          console.log("ERR - NC Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - NC Clear Table', error)
+          reject(error)
+        },
+      )
 
       tx.executeSql(
         `DELETE FROM WorkInspection_Master WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared WIR_Master Table");
+          console.log('Cleared WIR_Master Table')
           //resolve(result);
         },
         (_, error) => {
-          console.log("ERR - WIR_Master Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - WIR_Master Clear Table', error)
+          reject(error)
+        },
+      )
 
       tx.executeSql(
         `DELETE FROM WorkInspection_Child WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared WIR_Child Table");
-          resolve(result);
+          console.log('Cleared WIR_Child Table')
+          resolve(result)
         },
         (_, error) => {
-          console.log("ERR - WIR_Child Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - WIR_Child Clear Table', error)
+          reject(error)
+        },
+      )
 
       tx.executeSql(
         `DELETE FROM Audit_Master WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared Audit_Master Table");
+          console.log('Cleared Audit_Master Table')
           //resolve(result);
         },
         (_, error) => {
-          console.log("ERR - Audit_Master Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - Audit_Master Clear Table', error)
+          reject(error)
+        },
+      )
 
       tx.executeSql(
         `DELETE FROM Audit_Child WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared Audit_Child Table");
-          resolve(result);
+          console.log('Cleared Audit_Child Table')
+          resolve(result)
         },
         (_, error) => {
-          console.log("ERR - Audit_Child Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - Audit_Child Clear Table', error)
+          reject(error)
+        },
+      )
 
       tx.executeSql(
         `DELETE FROM Audit_Planner WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared Audit_Planner Table");
+          console.log('Cleared Audit_Planner Table')
           //resolve(result);
         },
         (_, error) => {
-          console.log("ERR - Audit_Planner Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - Audit_Planner Clear Table', error)
+          reject(error)
+        },
+      )
 
       tx.executeSql(
         `DELETE FROM Snagging_Master WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared Snagging_Master Table");
+          console.log('Cleared Snagging_Master Table')
           //resolve(result);
         },
         (_, error) => {
-          console.log("ERR - Snagging_Master Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - Snagging_Master Clear Table', error)
+          reject(error)
+        },
+      )
 
       tx.executeSql(
         `DELETE FROM Snagging_Child WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared Snagging_Child Table");
-          resolve(result);
+          console.log('Cleared Snagging_Child Table')
+          resolve(result)
         },
         (_, error) => {
-          console.log("ERR - Snagging_Child Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - Snagging_Child Clear Table', error)
+          reject(error)
+        },
+      )
 
       tx.executeSql(
         `DELETE FROM PMCHECK_MASTER WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared PMCHECK_MASTER Table");
+          console.log('Cleared PMCHECK_MASTER Table')
           //resolve(result);
         },
         (_, error) => {
-          console.log("ERR - PMCHECK_MASTER Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - PMCHECK_MASTER Clear Table', error)
+          reject(error)
+        },
+      )
       tx.executeSql(
         `DELETE FROM PMCHECK_Child WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared PMCHECK_CHILD Table");
+          console.log('Cleared PMCHECK_CHILD Table')
           //resolve(result);
         },
         (_, error) => {
-          console.log("ERR - PMCHECK_CHILD Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - PMCHECK_CHILD Clear Table', error)
+          reject(error)
+        },
+      )
 
       tx.executeSql(
         `DELETE FROM ARCHITECTQHOUR_MASTER WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared ARCHITECTQHOUR_MASTER Table");
+          console.log('Cleared ARCHITECTQHOUR_MASTER Table')
           //resolve(result);
         },
         (_, error) => {
-          console.log("ERR - ARCHITECTQHOUR_MASTER Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - ARCHITECTQHOUR_MASTER Clear Table', error)
+          reject(error)
+        },
+      )
       tx.executeSql(
         `DELETE FROM ARCHITECTQHOUR_Child WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared ARCHITECTQHOUR_CHILD Table");
+          console.log('Cleared ARCHITECTQHOUR_CHILD Table')
           //resolve(result);
         },
         (_, error) => {
-          console.log("ERR - ARCHITECTQHOUR_CHILD Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - ARCHITECTQHOUR_CHILD Clear Table', error)
+          reject(error)
+        },
+      )
 
       tx.executeSql(
         `DELETE FROM OHCHECK_MASTER WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared OHCHECK_MASTER Table");
+          console.log('Cleared OHCHECK_MASTER Table')
           //resolve(result);
         },
         (_, error) => {
-          console.log("ERR - OHCHECK_MASTER Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - OHCHECK_MASTER Clear Table', error)
+          reject(error)
+        },
+      )
       tx.executeSql(
         `DELETE FROM OHCHECK_Child WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared OHCHECK_Child Table");
+          console.log('Cleared OHCHECK_Child Table')
           //resolve(result);
         },
         (_, error) => {
-          console.log("ERR - OHCHECK_Child Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - OHCHECK_Child Clear Table', error)
+          reject(error)
+        },
+      )
 
       tx.executeSql(
         `DELETE FROM CHCHECK_MASTER WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared CHCHECK_MASTER Table");
+          console.log('Cleared CHCHECK_MASTER Table')
           //resolve(result);
         },
         (_, error) => {
-          console.log("ERR - CHCHECK_MASTER Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - CHCHECK_MASTER Clear Table', error)
+          reject(error)
+        },
+      )
       tx.executeSql(
         `DELETE FROM CHCHECK_Child WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared CHCHECK_Child Table");
+          console.log('Cleared CHCHECK_Child Table')
           //resolve(result);
         },
         (_, error) => {
-          console.log("ERR - CHCHECK_Child Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - CHCHECK_Child Clear Table', error)
+          reject(error)
+        },
+      )
       tx.executeSql(
         `DELETE FROM PMCHECK_FAILED WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared PMCHECK_FAILED Table");
+          console.log('Cleared PMCHECK_FAILED Table')
           //resolve(result);
         },
         (_, error) => {
-          console.log("ERR - PMCHECK_FAILED Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - PMCHECK_FAILED Clear Table', error)
+          reject(error)
+        },
+      )
 
       // CC check delete
       tx.executeSql(
         `DELETE FROM CCCHECK_MASTER WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared CCCHECK_MASTER Table");
+          console.log('Cleared CCCHECK_MASTER Table')
           //resolve(result);
         },
         (_, error) => {
-          console.log("ERR - CCCHECK_MASTER Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - CCCHECK_MASTER Clear Table', error)
+          reject(error)
+        },
+      )
       tx.executeSql(
         `DELETE FROM CCCHECK_Child WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared CCCHECK_Child Table");
+          console.log('Cleared CCCHECK_Child Table')
           //resolve(result);
         },
         (_, error) => {
-          console.log("ERR - CCCHECK_Child Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - CCCHECK_Child Clear Table', error)
+          reject(error)
+        },
+      )
 
       // PD check delete
       tx.executeSql(
         `DELETE FROM PDCHECK_MASTER WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared PDCHECK_MASTER Table");
+          console.log('Cleared PDCHECK_MASTER Table')
           //resolve(result);
         },
         (_, error) => {
-          console.log("ERR - PDCHECK_MASTER Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - PDCHECK_MASTER Clear Table', error)
+          reject(error)
+        },
+      )
       tx.executeSql(
         `DELETE FROM PDCHECK_Child WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared PDCHECK_Child Table");
+          console.log('Cleared PDCHECK_Child Table')
           //resolve(result);
         },
         (_, error) => {
-          console.log("ERR - PDCHECK_Child Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - PDCHECK_Child Clear Table', error)
+          reject(error)
+        },
+      )
 
       // RH check delete
       tx.executeSql(
         `DELETE FROM RHCHECK_MASTER WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared RHCHECK_MASTER Table");
+          console.log('Cleared RHCHECK_MASTER Table')
           //resolve(result);
         },
         (_, error) => {
-          console.log("ERR - RHCHECK_MASTER Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - RHCHECK_MASTER Clear Table', error)
+          reject(error)
+        },
+      )
       tx.executeSql(
         `DELETE FROM RHCHECK_Child WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared RHCHECK_Child Table");
+          console.log('Cleared RHCHECK_Child Table')
           //resolve(result);
         },
         (_, error) => {
-          console.log("ERR - RHCHECK_Child Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - RHCHECK_Child Clear Table', error)
+          reject(error)
+        },
+      )
 
       // ZCEO check delete
       tx.executeSql(
         `DELETE FROM ZCEOCHECK_MASTER WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared ZCEOCHECK_MASTER Table");
+          console.log('Cleared ZCEOCHECK_MASTER Table')
           //resolve(result);
         },
         (_, error) => {
-          console.log("ERR - ZCEOCHECK_MASTER Clear Table", error);
-          reject(error);
-        }
-      );
+          console.log('ERR - ZCEOCHECK_MASTER Clear Table', error)
+          reject(error)
+        },
+      )
       tx.executeSql(
         `DELETE FROM ZCEOCHECK_Child WHERE Id > 0 `,
         [],
         (_, result) => {
-          console.log("Cleared ZCEOCHECK_Child Table");
+          console.log('Cleared ZCEOCHECK_Child Table')
           //resolve(result);
         },
         (_, error) => {
-          console.log("ERR - ZCEOCHECK_Child Clear Table", error);
-          reject(error);
-        }
-      );
-    });
-  });
+          console.log('ERR - ZCEOCHECK_Child Clear Table', error)
+          reject(error)
+        },
+      )
+    })
+  })
 }
 
 // async function openLocalDatabase() {

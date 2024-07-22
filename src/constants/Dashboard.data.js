@@ -1,4 +1,5 @@
 import Enums from './Enums'
+import {RouteName} from './RouteName'
 
 const allRole = [
   Enums.USER_TYPE.CONTRACTOR,
@@ -31,7 +32,6 @@ export const mobileDbData = [
     EmployeeRole: allEmployeeRole,
 
     SubItems: [
-     
       {
         Id: 3,
         Path: 'WIRList',
@@ -77,7 +77,6 @@ export const mobileDbData = [
     Path: '',
     Title: 'Audits',
     Role: [
-
       Enums.USER_TYPE.Employee,
       Enums.USER_TYPE.PMC,
       Enums.USER_TYPE.QualityTeam,
@@ -112,9 +111,8 @@ export const mobileDbData = [
           Enums.USER_TYPE.Employee,
           Enums.USER_TYPE.AuditTeam,
         ],
-        FunctionName: 'AuditPlannerCount'
+        FunctionName: 'AuditPlannerCount',
       },
-     
     ],
   },
   {
@@ -126,7 +124,6 @@ export const mobileDbData = [
     Role: allRole,
     EmployeeRole: allEmployeeRole,
     SubItems: [
-      
       {
         Id: 3,
         Path: 'NCList',
@@ -183,7 +180,6 @@ export const mobileDbData = [
     Role: allRole,
     EmployeeRole: allEmployeeRole,
     SubItems: [
-      
       {
         Id: 3,
         Path: 'PMCheckFailedList',
@@ -218,8 +214,6 @@ export const mobileDbData = [
         Access: [Enums.USER_TYPE.CONTRACTOR],
         FunctionName: 'PmcheckFailedRejectedCount',
       },
-      
-      
     ],
   },
   {
@@ -231,7 +225,6 @@ export const mobileDbData = [
     Role: allRole,
     EmployeeRole: allEmployeeRole,
     SubItems: [
-    
       {
         Id: 3,
         Path: 'SNAGGINGList',
@@ -266,13 +259,320 @@ export const mobileDbData = [
         ],
         FunctionName: 'SnaggingPendingInspectionCount',
       },
-      
-    
     ],
   },
-  
-      
-     
-    
-  
 ]
+
+export const DashboardData = [
+  {
+    Id: 2,
+    Path: 'WIRList',
+    Icon: require('../assets/Icons/pending.png'),
+    Module: 'pending',
+    Title: 'WIR List',
+    AdditionalData: Enums.WIR_LIST_TYPE.PENDING_VERIFICATION_PMC,
+    Access: [
+      Enums.USER_TYPE.Employee,
+      Enums.USER_TYPE.PMC,
+      Enums.USER_TYPE.Employee,
+    ],
+    FunctionName: 'WIRPendingInspectionCount',
+  },
+
+  {
+    Id: 3,
+    Path: 'WIRList',
+    Icon: require('../assets/Icons/pending.png'),
+    Module: 'pending',
+    Title: 'Approval WIR List',
+    AdditionalData: Enums.WIR_LIST_TYPE.QA_APPROVAL_PENDING,
+    Access: [Enums.USER_TYPE.QualityTeam],
+    FunctionName: 'WIRPendingQAApproveCount',
+  },
+  {
+    Id: 4,
+    Path: 'NCList',
+    Icon: require('../assets/Icons/pending.png'),
+    Module: 'pending',
+    Title: 'NC Actions',
+    AdditionalData: Enums.NC_LIST_TYPE.PENDING_VERIFICATION_PMC,
+    Access: [
+      Enums.USER_TYPE.Employee,
+      Enums.USER_TYPE.PMC,
+      Enums.USER_TYPE.Employee,
+    ],
+    FunctionName: 'NCPendingInspectionCount',
+  },
+  {
+    Id: 5,
+    Path: 'NCList',
+    Icon: require('../assets/Icons/pending.png'),
+    Module: 'pending',
+    Title: 'NC List',
+    AdditionalData: Enums.NC_LIST_TYPE.PENDING_ENTRY_CONTRACTOR,
+    Access: [Enums.USER_TYPE.CONTRACTOR],
+    FunctionName: 'NCPendingCount',
+  },
+
+  {
+    Id: 7,
+    Path: 'NCList',
+    Icon: require('../assets/Icons/download.png'),
+    Module: 'download',
+    Title: 'Approval NC List',
+    AdditionalData: Enums.NC_LIST_TYPE.QA_APPROVAL_PENDING,
+    Access: [Enums.USER_TYPE.QualityTeam],
+    FunctionName: 'NCPendingQAApproveCount',
+  },
+
+  {
+    Id: 8,
+    Path: 'PMCheckFailedList',
+    Icon: require('../assets/Icons/pending.png'),
+    Module: 'pending',
+    Title: 'Q-Hour Actions',
+    AdditionalData: Enums.NC_LIST_TYPE.PENDING_VERIFICATION_PMC,
+    Access: [
+      Enums.USER_TYPE.Employee,
+      Enums.USER_TYPE.PMC,
+      Enums.USER_TYPE.Employee,
+    ],
+    FunctionName: 'PmcheckFailedPendingInspectionCount',
+  },
+  {
+    Id: 9,
+    Path: 'PMCheckFailedList',
+    Icon: require('../assets/Icons/pending.png'),
+    Module: 'pending',
+    Title: 'Q-Hour List',
+    AdditionalData: Enums.NC_LIST_TYPE.PENDING_ENTRY_CONTRACTOR,
+    Access: [Enums.USER_TYPE.CONTRACTOR],
+    FunctionName: 'PmcheckFailedPendingCount',
+  },
+
+  {
+    Id: 11,
+    Path: 'SNAGGINGList',
+    Icon: require('../assets/Icons/pending.png'),
+    Module: 'pending',
+    Title: 'Snag  List',
+    AdditionalData: Enums.SNAGGING_LIST_TYPE.DOWNLOADED_CONTRACTOR,
+    Access: [Enums.USER_TYPE.CONTRACTOR],
+    FunctionName: 'SnaggingPendingCount',
+  },
+
+  {
+    Id: 13,
+    Path: 'SNAGGINGList',
+    Icon: require('../assets/Icons/pending.png'),
+    Module: 'pending',
+    Title: 'Snag  Inspection List',
+    AdditionalData: Enums.SNAGGING_LIST_TYPE.PENDING_VERIFICATION_PMC,
+    Access: [
+      Enums.USER_TYPE.Employee,
+      Enums.USER_TYPE.PMC,
+      Enums.USER_TYPE.Employee,
+    ],
+    FunctionName: 'SnaggingPendingInspectionCount',
+  },
+]
+
+export const RejectedData = [
+  {
+    Id: 1,
+    Path: 'WIRList',
+    Icon: require('../assets/Icons/reject.png'),
+    Module: 'reject',
+    Title: 'WIR List',
+    AdditionalData: Enums.WIR_LIST_TYPE.REJECTED_CONTRACTOR,
+    Access: [Enums.USER_TYPE.CONTRACTOR],
+    FunctionName: 'WIRRejectedCount',
+  },
+
+  {
+    Id: 2,
+    Path: 'NCList',
+    Icon: require('../assets/Icons/reject.png'),
+    Module: 'reject',
+    Title: 'NC List',
+    AdditionalData: Enums.NC_LIST_TYPE.REJECTED_CONTRACTOR,
+    Access: [Enums.USER_TYPE.CONTRACTOR],
+    FunctionName: 'NCRejectedCount',
+  },
+
+  {
+    Id: 3,
+    Path: 'PMCheckFailedList',
+    Icon: require('../assets/Icons/reject.png'),
+    Module: 'reject',
+    Title: 'Q-Hour List',
+    AdditionalData: Enums.NC_LIST_TYPE.REJECTED_CONTRACTOR,
+    Access: [Enums.USER_TYPE.CONTRACTOR],
+    FunctionName: 'PmcheckFailedRejectedCount',
+  },
+
+  {
+    Id: 4,
+    Path: 'SNAGGINGList',
+    Icon: require('../assets/Icons/reject.png'),
+    Module: 'reject',
+    Title: 'Snag List',
+    AdditionalData: Enums.SNAGGING_LIST_TYPE.REJECTED_CONTRACTOR,
+    Access: [Enums.USER_TYPE.CONTRACTOR],
+    FunctionName: 'SnaggingRejectedCount',
+  },
+]
+
+export const draftItems = [
+  {
+    Id: 1,
+    Path: 'WIRList',
+    Icon: require('../assets/Icons/draft.png'),
+    Module: 'draft',
+    Title: 'WIR',
+    AdditionalData: Enums.WIR_LIST_TYPE.OFFLINE_ENTRY,
+    Access: [Enums.USER_TYPE.CONTRACTOR],
+    FunctionName: 'WIRDraftCount',
+  },
+  {
+    Id: 2,
+    Path: 'AUDITList',
+    Icon: require('../assets/Icons/draft.png'),
+    Module: 'draft',
+    Title: 'Audit',
+    AdditionalData: Enums.AUDIT_LIST_TYPE.OFFLINE_ENTRY,
+    Access: [
+      Enums.USER_TYPE.Employee,
+      Enums.USER_TYPE.PMC,
+      Enums.USER_TYPE.AuditTeam,
+    ],
+    FunctionName: 'AuditDraftCount',
+  },
+  {
+    Id: 3,
+    Path: 'NCList',
+    Icon: require('../assets/Icons/draft.png'),
+    Module: 'draft',
+    Title: 'NC',
+    AdditionalData: Enums.NC_LIST_TYPE.OFFLINE_ENTRY,
+    Access: [
+      Enums.USER_TYPE.Employee,
+      Enums.USER_TYPE.PMC,
+    ],
+    FunctionName: 'NcDraftCount',
+  },
+  {
+    Id: 4,
+    Path: 'ArchitectQHourList',
+    Icon: require('../assets/Icons/draft.png'),
+    Module: 'draft',
+    Title: 'Design Q-Hour',
+    AdditionalData: Enums.PMCHECK_LIST_TYPE.OFFLINE_ENTRY,
+    Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
+    FunctionName: 'DesignDraftCount',
+  },
+  {
+    Id: 5,
+    Path: 'SNAGGINGList',
+    Icon: require('../assets/Icons/draft.png'),
+    Module: 'draft',
+    Title: 'Snag',
+    AdditionalData: Enums.SNAGGING_LIST_TYPE.OFFLINE_ENTRY,
+    Access: [
+      Enums.USER_TYPE.Employee,
+      Enums.USER_TYPE.PMC,
+    ],
+    FunctionName: 'SnagDraftCount',
+  },
+  {
+    Id: 6,
+    Path: 'PMCHECKList',
+    Icon: require('../assets/Icons/draft.png'),
+    Module: 'draft',
+    Title: 'PM Q-Hour',
+    AdditionalData: Enums.PMCHECK_LIST_TYPE.OFFLINE_ENTRY,
+    Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
+    FunctionName: 'PMCheckDraftCount',
+  },
+  {
+    Id: 7,
+    Path: 'CHCHECKList',
+    Icon: require('../assets/Icons/draft.png'),
+    Module: 'draft',
+    Title: 'CH Q-Hour',
+    AdditionalData: Enums.OHCHECK_LIST_TYPE.OFFLINE_ENTRY,
+    Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
+    FunctionName: 'CHCheckDraftCount',
+  },
+  {
+    Id: 8,
+    Path: 'OHCHECKList',
+    Icon: require('../assets/Icons/draft.png'),
+    Module: 'draft',
+    Title: 'OH Q-Hour',
+    AdditionalData: Enums.OHCHECK_LIST_TYPE.OFFLINE_ENTRY,
+    Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
+    FunctionName: 'OHCheckDraftCount',
+  },
+  {
+    Id: 9,
+    Path: 'CCCHECKList',
+    Icon: require('../assets/Icons/draft.png'),
+    Module: 'draft',
+    Title: 'CC Q-Hour',
+    AdditionalData: Enums.PMCHECK_LIST_TYPE.OFFLINE_ENTRY,
+    Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
+    FunctionName: 'CCCheckDraftCount',
+  },
+  {
+    Id: 10,
+    Path: RouteName.PDCheckList,
+    Icon: require('../assets/Icons/draft.png'),
+    Module: 'draft',
+    Title: 'PD Q-Hour',
+    AdditionalData: Enums.PMCHECK_LIST_TYPE.OFFLINE_ENTRY,
+    Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
+    FunctionName: 'PDCheckDraftCount',
+  },
+  {
+    Id: 11,
+    Path: RouteName.RHCheckList,
+    Icon: require('../assets/Icons/draft.png'),
+    Module: 'draft',
+    Title: 'RH Q-Hour',
+    AdditionalData: Enums.PMCHECK_LIST_TYPE.OFFLINE_ENTRY,
+    Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
+    FunctionName: 'RHCheckDraftCount',
+  },
+  {
+    Id: 12,
+    Path: RouteName.ZCEOCheckList,
+    Icon: require('../assets/Icons/draft.png'),
+    Module: 'draft',
+    Title: 'ZCEO Q-Hour',
+    AdditionalData: Enums.PMCHECK_LIST_TYPE.OFFLINE_ENTRY,
+    Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
+    FunctionName: 'ZCEOCheckDraftCount',
+  },
+  {
+    Id: 13,
+    Path: RouteName.GeoFenceList,
+    Icon: require('../assets/Icons/draft.png'),
+    Module: 'draft',
+    Title: 'Geo Fence',
+    AdditionalData: Enums.PMCHECK_LIST_TYPE.OFFLINE_ENTRY,
+    Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
+    FunctionName: 'GeoFenceDraftCount',
+  },
+  {
+    Id: 14,
+    Path: RouteName.TestRepoList,
+    Icon: require('../assets/Icons/draft.png'),
+    Module: 'draft',
+    Title: 'Test Repository',
+    AdditionalData: Enums.PMCHECK_LIST_TYPE.OFFLINE_ENTRY,
+    Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
+    FunctionName: 'TestRepoDraftCount',
+  },
+];
+

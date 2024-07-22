@@ -160,7 +160,7 @@ export const customFont = {
 //general stylesheet rules
 export const commonStyles = StyleSheet.create({
   shadowElevation_2: {
-    shadowColor: 'black', //Shadow related are only for iOS
+    shadowColor: colors.black, //Shadow related are only for iOS
     shadowOffset: {width: 0, height: 2},
     shadowRadius: 2,
     shadowOpacity: 0.26,
@@ -168,7 +168,7 @@ export const commonStyles = StyleSheet.create({
   },
 
   shadowElevation_5: {
-    shadowColor: 'black', //Shadow related are only for iOS
+    shadowColor: colors.black, //Shadow related are only for iOS
     shadowOffset: {width: 0, height: 2},
     shadowRadius: 5,
     shadowOpacity: 0.26,

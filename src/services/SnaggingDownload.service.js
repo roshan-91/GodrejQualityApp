@@ -158,7 +158,7 @@ export const downloadSnaggingDetailsForPMC = async () => {
         headers: { 'Content-Type': 'application/json' },
         data: {
             pageNumber: 0,
-            pageSize: 500,
+            pageSize: 1000,
             type: 2,
             userId: sessionData.UserId,
         },

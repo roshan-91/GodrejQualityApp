@@ -9,6 +9,7 @@ import { handleError } from "../../../../utils/flashMsg";
 
 export default function usePMCheckFailedRemarks(route, navigation) {
   const { ncData, type } = route.params;
+ 
 
   const [isImageModelOpen, setIsImageModelOpen] = useState(false);
   const [isApprovalImageModelOpen, setIsApprovalImageModelOpen] =

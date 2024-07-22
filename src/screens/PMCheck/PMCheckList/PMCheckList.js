@@ -188,7 +188,7 @@ export default function usePMCheckList(route, navigation) {
             Remarks: _childData.description,
             PMCDescription: _childData.pmcDescription,
             ImagePath1: _childData.attachmentFile1Path,
-            ImagePath2: _childData.attachmentFile2Path,
+            ImagePath2: _childData.attachmentFile2Path, 
             ImagePath3: _childData.attachmentFile3Path,
           });
         });

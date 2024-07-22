@@ -71,6 +71,7 @@ export default function PMCheckFailedRemarks({route, navigation}) {
   if (+ncData.Category == 4) {
     moduleType = 'Architect Q-Hour';
   }
+  
 
   let buttonGroup = (
     <View

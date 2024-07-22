@@ -7,6 +7,7 @@ import Audit_Activity_Item from './../../../../components/Audit_Activity_Item/Au
 import SafeView from '../../../../components/UI/SafeView';
 import Header from '../../../../components/UI/Header';
 import Loader from '../../../../components/UI/Loader';
+import { colors } from '../../../../utils/theme';
 
 export default function SnaggingNewStep2({ route, navigation }) {
     const [
@@ -137,6 +138,8 @@ const styles = StyleSheet.create({
     },
     buttonSecondary: {
         backgroundColor: 'transparent',
+        borderWidth:1.2,
+        borderColor:colors.black
     },
     buttonReject: {
         backgroundColor: 'transparent',
