@@ -15,13 +15,15 @@ import Entypo from 'react-native-vector-icons/Entypo';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {TouchableOpacity} from 'react-native-gesture-handler';
 import {RouteName} from '../../constants/RouteName';
+import NetworkStatus from '../../components/UI/NetworkStatus';
+import ForceUpdateModal from '../../components/UI/ForceUpdateModal';
 
 const Menu = ({route, navigation}) => {
   const [
     onMenuPress,
     SessionData,
     isDataLoading,
-    onDownloadDataPress,
+    onDownloadDataPress, 
     onFolderMenuPress,
   ] = useMenu(route, navigation);
 
@@ -39,6 +41,7 @@ const Menu = ({route, navigation}) => {
   return (
     <SafeView style={styles.root}>
       <HomeProfile navigation={navigation} SessionData={SessionData} />
+      {/* <ForceUpdateModal/> */}
       <ScrollView
         showsVerticalScrollIndicator={false}
         style={{marginBottom: 48}}>
@@ -108,6 +111,7 @@ const Menu = ({route, navigation}) => {
        <MaterialIcons  name='dashboard' size={28} color ="#AFEEEE"/>
        </TouchableOpacity>
       </View> */}
+
 
       
     </SafeView>

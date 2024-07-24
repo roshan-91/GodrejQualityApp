@@ -228,7 +228,10 @@ export default function usePMCheckFailedList(route, navigation) {
       .then(async (data) => {
         //await new Promise((resolve) => setTimeout(resolve, 1000));
         //setNcDataList(data);
+    
         let filteredList = removeItemsAsPerFilter(filtersOffline, data);
+      
+
         setNcDataList(filteredList);
       })
       .catch((error) => {

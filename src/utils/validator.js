@@ -6,19 +6,17 @@ export const validateEmail = value => {
   } else if (value.includes('godrejproperties.com')) {
     return 'Email cannot contain "godrejproperties.com"'
   } else {
-    return null // Valid email format and domain
+    return null
   }
 }
 
 export const validateOTPEmail = value => {
- 
+  let reg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-  if (value.length <= 2) {
-    return 'Please enter a valid email / phone number.';
-  }
-
-   else {
-    return '';
+  if (!reg.test(value)) {
+    return value ? 'Invalid email' : 'Please enter your email'
+  } else {
+    return ''
   }
 }
 

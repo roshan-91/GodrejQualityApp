@@ -28,6 +28,7 @@ export default function Audit_Activity_Item({
     isSnagActivity = false,
     _sessionData = null
 }) {
+   
 
     let initialOptions = ['PASS', 'FAIL', 'NA'];
     if (type === Enums.WIR_LIST_TYPE.PENDING_VERIFICATION_PMC) {
@@ -155,6 +156,8 @@ export default function Audit_Activity_Item({
                     style={styles.inputTextBox}
                     defaultValue={checkListData.Remarks}
                     onChangeText={onRemarksChange}
+                    placeholderTextColor={colors.gray}
+                    
                 />
             )}
 
@@ -176,6 +179,7 @@ export default function Audit_Activity_Item({
                     style={styles.inputTextBox}
                     defaultValue={checkListData.PMCDescription}
                     onChangeText={onPMCDescriptionChange}
+                    placeholderTextColor={colors.gray}
                 />
             )}
 
@@ -234,7 +238,7 @@ const styles = StyleSheet.create({
     inputTextBox: {
         borderBottomColor: GlobalStyle.Colors.Primary,
         // borderBottomWidth: 1,
-        color: GlobalStyle.Colors.Primary,
+  color:colors.black,
       paddingVertical:8,
       paddingHorizontal:12,
       borderRadius:4,

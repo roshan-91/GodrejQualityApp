@@ -147,7 +147,7 @@ export default function useWIRNewStep2(route, navigation) {
         }
         for (let i = 0; i < wirData.CheckListData.length; i++) {
           await SqliteHelper.saveWIR_Child(wirData.CheckListData[i], masterId)
-            .then(async (result) => {console.log("Rsssssssssss", result)})
+            .then()
             .catch((error) => {
               console.log("ERROR : ", error);
               setError(error);

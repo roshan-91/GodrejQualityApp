@@ -557,7 +557,8 @@ export default function FilterModel ({
       animationIn='bounceInUp'
       animationOut='bounceOutDown'
 
-      animationInTiming={2000}
+
+      useNativeDriver={true}
     >
       <TouchableWithoutFeedback>
         <View style={styles.modelContainer}>

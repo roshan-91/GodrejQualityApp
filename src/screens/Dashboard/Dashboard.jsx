@@ -12,10 +12,12 @@ import DashboardItem from '../../components/UI/DashboardItem';
 import {fullWidth} from '../../constants/GlobalStyle';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import SafeView from '../../components/UI/SafeView';
-import {colors} from '../../utils/theme';
+import {colors, commonStyles} from '../../utils/theme';
 import Loader from '../../components/UI/Loader';
 import HomeProfile from '../../components/UI/HomeProfile';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+
+import AntDesign from 'react-native-vector-icons/AntDesign';
 import {RouteName} from '../../constants/RouteName';
 import SwipeButton from '../../components/UI/SwipeButton';
 
@@ -69,17 +71,21 @@ const Dashboard = ({route, navigation}) => {
           }
 
           return (
-            <View style={{flex: 1, flexDirection: 'column'}}>
+          
               <View
-                style={{
+                style={[{
                   height: 120,
                   flex: 1,
+                  width:"100%",
+              
+                 
                   margin: 6,
                   borderRadius: 8,
                   backgroundColor: backgroundColor,
-                  marginBottom: index % 3 === 2 ? 12 : 6, 
-                  marginRight: index % 3 !== 2 ? 6 : 0, 
-                }}>
+                  marginBottom: index % 3 === 2 ? 12 : 12, 
+                  marginRight: index % 3 !== 2 ? 6 : 6, 
+
+                } , commonStyles.shadowElevation_5]}>
                 <DashboardItem
                   navigation={navigation}
                   itemData={item}
@@ -90,13 +96,14 @@ const Dashboard = ({route, navigation}) => {
                   isDataLoading={isDataLoading}
                 />
               </View>
-            </View>
+     
           );
         }
       }}
       keyExtractor={(item, index) => index.toString()}
     />
   );
+
 
   return (
     <SafeView style={styles.root}>
@@ -124,8 +131,21 @@ const Dashboard = ({route, navigation}) => {
                 <PrimaryText paddingRight={4} isSemiBold>
                   {'Download'}
                 </PrimaryText>
+                <AntDesign
+                  name="download"
+                  color={colors.black}
+                  size={16}
+                />
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={uploadDraftData}
+                style={styles.sync}
+                >
+                <PrimaryText paddingRight={4} isSemiBold>
+                  {'Upload'}
+                </PrimaryText>
                 <Ionicons
-                  name="caret-down-sharp"
+                  name="cloud-upload-outline"
                   color={colors.black}
                   size={16}
                 />
@@ -163,10 +183,12 @@ const Dashboard = ({route, navigation}) => {
           </View>
         ) : (
           <View>
+            <PrimaryText isSemiBold size_12>Dashboard: Newly created module items only shown.</PrimaryText>
              <View style={styles.btnCard}>
+              
               <TouchableOpacity style={styles.btn}>
                 <PrimaryText isSemiBold size_12 isWhite>
-                  Pending tasks
+                  Draft tasks
                 </PrimaryText>
               </TouchableOpacity>
               <TouchableOpacity
@@ -177,7 +199,7 @@ const Dashboard = ({route, navigation}) => {
                   {'Upload'}
                 </PrimaryText>
                 <Ionicons
-                  name="caret-up-sharp"
+                  name="cloud-upload-outline"
                   color={colors.black}
                   size={16}
                 />
@@ -220,7 +242,8 @@ const styles = StyleSheet.create({
   btnCard:{
     flexDirection:"row",
     justifyContent:'space-between',
-    alignItems:"center"
+    alignItems:"center",
+    paddingTop:8
 
   },
   sync: {
@@ -230,9 +253,10 @@ const styles = StyleSheet.create({
     
   },
   item: {
-    width: fullWidth / 3 - 40,
-    maxWidth: fullWidth / 3 - 40,
-    minWidth: fullWidth / 3 - 40,
+    width: fullWidth / 2 - 40,
+    maxWidth: fullWidth / 2 - 40,
+    minWidth: fullWidth / 2 - 40,
+  
   },
   bottomCard: {
     position: 'absolute',

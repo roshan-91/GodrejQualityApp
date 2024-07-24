@@ -453,14 +453,16 @@ export async function DownloadWIRData() {
   console.log("Downloading WIR Data Complete.");
 }
 
-export async function DownloadSnaggingData( ) {
+export async function DownloadSnaggingData(startD, endD ) {
   const sessionData = await GetData("session");
-  console.log("Downloading Snagging Data Started");
+ 
+  
   /* =========  Download Data If Contractor User   ========= */
   if (sessionData.Category === Enums.USER_TYPE.CONTRACTOR) {
+
     /* DOWNLOAD Fresh Snagging Details For Contractor */
     let snaggingRequestResult =
-      await SnaggingDownloader.downloadSnaggingDetailsForContractor( );
+      await SnaggingDownloader.downloadSnaggingDetailsForContractor(startD, endD );
 
     if (snaggingRequestResult.success === false) {
       Alert.alert(
@@ -517,7 +519,7 @@ export async function DownloadSnaggingData( ) {
 
     // DOWNLOAD Rejected Snagging Details For Contractor
     snaggingRequestResult =
-      await SnaggingDownloader.downloadRejectedSnaggingForContractor( );
+      await SnaggingDownloader.downloadRejectedSnaggingForContractor(startD, endD );
     if (snaggingRequestResult.success === false) {
       Alert.alert(
         "Snagging Download Failed",
@@ -580,8 +582,10 @@ export async function DownloadSnaggingData( ) {
     sessionData.Category === Enums.USER_TYPE.PMC
   ) {
     // DOWNLOAD snagging Details For PMC
+ 
+ console.log('=============, start', startD, endD)
     let snaggingRequestResult =
-      await SnaggingDownloader.downloadSnaggingDetailsForPMC();
+      await SnaggingDownloader.downloadSnaggingDetailsForPMC(startD, endD);
     if (snaggingRequestResult.success === false) {
       Alert.alert(
         "Snagging Download Failed",

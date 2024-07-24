@@ -275,6 +275,7 @@ export default function useAuditNewStep2 (route, navigation) {
   }
 
   const getCheckListSuggestion = async () => {
+    
     setIsDataLoading(true)
     const displayData = []
     const finalData = []
@@ -287,6 +288,7 @@ export default function useAuditNewStep2 (route, navigation) {
           counter,
           'auditQT',
         )
+        console.log(data)
 
         displayData.push({
           title: checkListGroupData[i].title,
@@ -299,7 +301,9 @@ export default function useAuditNewStep2 (route, navigation) {
           })
         })
         counter = counter + data.length
+
       }
+
 
       setCheckListDisplayData(displayData)
       setCheckListData(finalData)
@@ -311,7 +315,15 @@ export default function useAuditNewStep2 (route, navigation) {
           return data.GroupId === checkListGroupData[i].id
         })
           .map(data => {
+
             let _answer = data.Answer
+            if(data.Answer == true){
+              _answer = "PASS"
+            }else if(data.Answer == false){
+              _answer = "FAIL"
+            }else if(data.Answer == null){
+              _answer = "NA"
+            }
             return {
               Id: data.Id,
               SerialNo: counter++,

@@ -55,11 +55,16 @@ const DatePickerModal = ({
     >
       <View style={styles.container}>
         <Image source={require('../../assets/cale.png')} style={styles.img} />
+        <View style={styles.btnCard}>
         <TouchableOpacity style={styles.clearCard} onPress={handleClear}>
           <PrimaryText isSemiBold isWhite >Clear</PrimaryText> 
         </TouchableOpacity>
+        <TouchableOpacity style={styles.clearCard} onPress={closeModal}>
+          <PrimaryText isSemiBold isWhite >Cancel</PrimaryText> 
+        </TouchableOpacity>
+        </View>
         
-        <PrimaryText isSemiBold>Start Date</PrimaryText>
+        <PrimaryText isSemiBold>Start Date <PrimaryText  isSemiBold isDanger>*</PrimaryText></PrimaryText>
         <TouchableOpacity
           style={styles.dateContainer}
           onPress={() => setOpenStartDateModal(true)}
@@ -67,12 +72,12 @@ const DatePickerModal = ({
           <PrimaryText isColor={colors.textGrey} isSemiBold>
             {formValues?.startD
               ? convertToDateOnly(formValues.startD)
-              : 'Start Date'}
+              : 'Start Date'} 
           </PrimaryText>
           <Ionicons name='calendar-sharp' size={20} color={colors.pri} />
         </TouchableOpacity>
 
-        <PrimaryText paddingTop={6} isSemiBold>End Date</PrimaryText>
+        <PrimaryText paddingTop={6} isSemiBold>End Date <PrimaryText  isSemiBold isDanger>*</PrimaryText></PrimaryText>
 
         <TouchableOpacity
           style={styles.dateContainer}
@@ -163,13 +168,18 @@ const styles = StyleSheet.create({
     alignSelf:"center"
   },
   clearCard:{
-    justifyContent:"flex-end",
-    alignSelf:"flex-end",
+    // justifyContent:"flex-end",
+    // alignSelf:"flex-end",
    
     backgroundColor:colors.pri, 
     padding:4,
     borderRadius:4,
-    paddingHorizontal:8
+    paddingHorizontal:8,
+    marginLeft:8
 
+  },
+  btnCard:{
+    flexDirection:'row',
+    justifyContent:"flex-end"
   }
 });

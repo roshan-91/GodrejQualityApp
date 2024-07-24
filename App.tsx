@@ -19,6 +19,7 @@ import store from './src/store';
 import Toast from 'react-native-toast-message';
 import { colors } from './src/utils/theme';
 
+
 const App = () => {
   LogBox.ignoreLogs(['Warning: ...']); // Ignore log notification by message
   LogBox.ignoreAllLogs();
@@ -42,6 +43,7 @@ const App = () => {
 
         
       />
+  
     </Provider>
   );
 };

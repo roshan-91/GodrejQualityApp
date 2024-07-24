@@ -4,8 +4,11 @@ import PrimaryText from './PrimaryText';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { colors } from '../../utils/theme';
 import LinearGradient from 'react-native-linear-gradient';
+import NetworkStatus from './NetworkStatus';
+import { useNavigation } from '@react-navigation/native';
 
-const HomeProfile = ({ navigation, SessionData ,disabled=false }) => {
+const HomeProfile = ({  SessionData ,disabled=false }) => {
+  const navigation = useNavigation()
   return (
     <View style={styles.root}>
       <View style={styles.profileContainer}>
@@ -41,6 +44,7 @@ const HomeProfile = ({ navigation, SessionData ,disabled=false }) => {
           </View>
         </View> */}
       </View>
+      <NetworkStatus style={styles.networkStatus}/>
       <View style={styles.colorBlocksContainer}>
         <View style={styles.colorBlockBlack} />
         <View style={styles.colorBlockWhite} />
@@ -105,4 +109,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.info,
     flex: 1,
   },
+  networkStatus:{
+    justifyContent:'center',
+    // flex:1,
+    alignSelf:"flex-end",
+
+    padding:4,
+    borderRadius:4
+  }
 });

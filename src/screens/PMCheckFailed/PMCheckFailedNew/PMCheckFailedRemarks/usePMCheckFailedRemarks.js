@@ -34,6 +34,7 @@ export default function usePMCheckFailedRemarks(route, navigation) {
     freezeControlsApproval = false;
   }
 
+
   const [formValues, setFormValues] = useState({
     RootCause: {
       value: ncData?.RootCause || "",
@@ -48,15 +49,15 @@ export default function usePMCheckFailedRemarks(route, navigation) {
       isValid: true,
     },
     ImagePathContractor: {
-      value: ncData?.ImagePathContractor || "",
+      value:type === Enums.PMCHECKFAIL_LIST_TYPE.REJECTED_CONTRACTOR ? '':  ncData?.ImagePathContractor || "",
       isValid: true,
     },
     ImagePathContractor2: {
-      value: ncData?.ImagePathContractor2 || "",
+      value:  type === Enums.PMCHECKFAIL_LIST_TYPE.REJECTED_CONTRACTOR ? '': ncData?.ImagePathContractor2 || "",
       isValid: true,
     },
     ImagePathContractor3: {
-      value: ncData?.ImagePathContractor3 || "",
+      value:type === Enums.PMCHECKFAIL_LIST_TYPE.REJECTED_CONTRACTOR ? '':  ncData?.ImagePathContractor3 || "",
       isValid: true,
     },
     RejectionReason: {

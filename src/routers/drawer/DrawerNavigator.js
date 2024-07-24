@@ -16,6 +16,7 @@ const DrawerNavigator = () => {
       drawerContent={props => <CustomDrawer {...props}/>}
       >
         <Drawer.Screen name={RouteName.Menu} component={Menu} options={{headerShown:false }} />
+        <Drawer.Screen name={RouteName.DashBoard} component={Dashboard} options={{headerShown:false }} />
        
    
 

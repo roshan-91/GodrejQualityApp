@@ -9,7 +9,7 @@ import PrimaryText from './PrimaryText.js'
 import {colors} from '../../utils/theme.js'
 
 export default function MenuItem ({menuData, onPressHandler, navigation, temp}) {
-  const [pendingCount, setPendingCount] = useState(false)
+  const [pendingCount, setPendingCount] = useState('')
 
   useEffect(() => {
     const unsubscribe = navigation.addListener('focus', () => {
@@ -22,9 +22,12 @@ export default function MenuItem ({menuData, onPressHandler, navigation, temp}) 
 
   function getListCount () {
     if (menuData.FunctionName != undefined) {
+      SqliteHelper.GetListCount(menuData.FunctionName).then(counts => {
+        if(counts.count == undefined || counts.count == false){
+          return
+        }
 
-      SqliteHelper.GetListCount(menuData.FunctionName).then(count => {
-        setPendingCount(count)
+        setPendingCount(counts?.count)
       })
     }
   }
@@ -61,7 +64,7 @@ export default function MenuItem ({menuData, onPressHandler, navigation, temp}) 
       style={styles.container}
       android_ripple={{color: GlobalStyle.Colors.Accent}}
       onPress={onPressHandler}>
-      <View style={{flexDirection:"row"}}>
+      <View style={{flexDirection: 'row'}}>
         {menuData.Icon && (
           <View style={[styles.imgContainer, {backgroundColor: bgColor}]}>
             <Image source={menuData.Icon} style={[styles.img]} />
@@ -74,7 +77,7 @@ export default function MenuItem ({menuData, onPressHandler, navigation, temp}) 
       </View>
       {pendingCount && (
         <View style={styles.bubbleContainer}>
-          <Text style={styles.bubbleText}>{pendingCount}</Text>
+          <Text style={styles.bubbleText}>{pendingCount + ''}</Text>
         </View>
       )}
     </Pressable>
@@ -92,7 +95,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 20,
     flexDirection: 'row',
     backgroundColor: colors.white,
-    justifyContent:"space-between"
+    justifyContent: 'space-between',
   },
   bubbleContainer: {
     backgroundColor: colors.cadmiumRed,
