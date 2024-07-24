@@ -17,71 +17,103 @@ export const useDashboard = (route, navigation) => {
   const [dataList, setDataList] = useState([])
   const [rejectedList , setRejectedList]= useState([])
   const [draftList , setDraftList]= useState([])
+  const [render , setRender]= useState(false)
 
   const getCountForItem = async (item) => {
     if (item.FunctionName !== undefined) {
       const count = await SqliteHelper.GetListCount(item.FunctionName);
-      return count !== false ? count : 0;
+
+
+   
+    
+
+     
+      return count
     }
     return 0;
   };
 
 
+
   const fetchData = useCallback(async () => {
     try {
-      setIsDataLoading(true);
+      setIsDataLoading(true)
 
       const filteredData = await Promise.all(
         DashboardData.filter(item => item.Access.includes(SessionData.Category))
           .map(async item => {
-            const count = await getCountForItem(item);
-            return { ...item, count };
+            const count = await getCountForItem(item)
+        
+            return { ...item, count:count?.count , workDoneCount:count?.workDoneCount  }
           })
-      );
-    
+      )
 
-      setDataList(filteredData);
+      setDataList(filteredData)
+
+
 
       const filteredRejectedData = await Promise.all(
         RejectedData.filter(item => item.Access.includes(SessionData.Category))
           .map(async item => {
-            const count = await getCountForItem(item);
-            return { ...item, count };
-          })
-      );
+            const count = await getCountForItem(item)
+        
+    
 
-      setRejectedList(filteredRejectedData);
+            return { ...item, count:count?.count , workDoneCount:count?.workDoneCount }
+          })
+      )
+
+      setRejectedList(filteredRejectedData)
 
       const filteredDraftData = await Promise.all(
         draftItems.filter(item => item.Access.includes(SessionData.Category))
           .map(async item => {
-            const count = await getCountForItem(item);
-            return { ...item, count };
+            let count = await getCountForItem(item)
+            
+
+         
+            return { ...item, count:count==false?0:count }
           })
-      );
+      )
 
-      setDraftList(filteredDraftData);
+      setDraftList(filteredDraftData)
     } catch (error) {
-      console.error('Error fetching data:', error);
+      console.error('Error fetching data:', error)
     } finally {
-      setIsDataLoading(false);
+      setIsDataLoading(false)
     }
-  }, [SessionData.Category, DashboardData, RejectedData]);
+  }, [SessionData.Category, DashboardData, RejectedData, draftItems])
 
+
+
+
+
+
+  
   useEffect(() => {
     const unsubscribe = navigation.addListener('focus', fetchData);
-    fetchData();
-    return unsubscribe;
-  }, [navigation, fetchData ]);
+    return () => {
+      unsubscribe();
+    };
+  }, [navigation, fetchData]);
+
+  useEffect(()=>{
+    fetchData()
+
+  },[render])
+  
+
 
   const syncAllData = async () => {
     try {
       setIsDataLoading(true)
       // Example: Download data services sequentially
       await DownloaderService.DownloadWIRData()
+      await DownloaderService.DownloadNCData()
       await DownloaderService.DownloadAuditData()
       await DownloaderService.DownloadSnaggingData()
       await DownloaderService.DownloadPMCheckFailedData()
+      setRender(!render)
     } catch (error) {
    
       console.error('Error syncing data:', error)
@@ -89,11 +121,11 @@ export const useDashboard = (route, navigation) => {
       setIsDataLoading(false)
     }
   }
-  console.log(rejectedList)
+
 
   const uploadDraftData = async () => {
     try {
-      isDataLoading(true)
+      setIsDataLoading(true)
       await UploaderService.UploadTestRepo(SessionData);
       await UploaderService.UploadNCData(SessionData);
       await UploaderService.UploadWIRData(SessionData);
@@ -109,6 +141,7 @@ export const useDashboard = (route, navigation) => {
       await UploaderService.UploadCHCheckData(SessionData);
       await UploaderService.UploadPMCheckFailedData(SessionData);
       await UploaderService.UploadGeoFenceData(SessionData);
+      setRender(!render)
     } catch (error) {
       console.error('Error uploading draft data:', error);
     } finally {

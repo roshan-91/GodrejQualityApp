@@ -82,7 +82,7 @@ const AppNavigator = () => {
       }}>
       <Stack.Screen name='parent' component={DrawerNavigator} />
 
-      <Stack.Screen name={RouteName.Menu} component={Menu} />
+   
       <Stack.Screen name={RouteName.DashBoard} component={Dashboard} />
 
       <Stack.Screen name={RouteName.Submenu} component={SubMenu} />

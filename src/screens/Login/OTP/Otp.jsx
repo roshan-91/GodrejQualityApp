@@ -36,14 +36,14 @@ const Otp = ({navigation , route}) => {
       <View style={styles.container}>
        
         <View>
-        <PrimaryText isSemiBold>Email / Phone Number</PrimaryText>
+        <PrimaryText isSemiBold>Email</PrimaryText>
         <View style={styles.phoneInputContainer}>
      
           <TextInput
             style={styles.input}
 
            
-            placeholder='Enter Your Email / Phone number '
+            placeholder='Enter Your Email'
             placeholderTextColor={colors.textGrey}
             keyboardType='name-phone-pad'
             value={phoneNumber}
@@ -70,7 +70,7 @@ const Otp = ({navigation , route}) => {
         </View>
 
         {otpView && <View>
-          <PrimaryText isSemiBold size_10>*OTP has been send to your registered mobile number.</PrimaryText>
+          <PrimaryText isSemiBold size_10 paddingTop={8}>*OTP has been send to your registered mobile number.</PrimaryText>
         <PrimaryText isSemiBold paddingTop={8}>Enter OTP</PrimaryText>
         <View style={styles.phoneInputContainer}>
       

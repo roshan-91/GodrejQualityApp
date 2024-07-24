@@ -24,6 +24,7 @@ export default function WIRList({route, navigation}) {
     title,
   ] = useWIRList(route, navigation);
   const [isModelOpen, setIsModelOpen] = useState(false);
+  console.log(wirDataList[0])
  
 
 

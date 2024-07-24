@@ -131,6 +131,8 @@ export default function useAuditList(route, navigation) {
       let dataList = [];
       let auditRequestResult =
         await AuditDownloader.downloadPastAuditDetailsForDisplay();
+
+      
       if (auditRequestResult.success === false) {
         setIsDataLoading(false);
         Alert.alert(

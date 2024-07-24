@@ -36,6 +36,7 @@ export default function NCList({ route, navigation }) {
  
 
   const [isModelOpen, setIsModelOpen] = useState(false);
+
  
 
 

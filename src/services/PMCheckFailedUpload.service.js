@@ -72,6 +72,8 @@ export const UploadContractorDetailsForPMCheckFailed = async (pmCheckFailedData,
                 errorMessage: '',
                 data: {},
             };
+        
+
 
             if (response.status !== 200) {
                 //Alert.alert('Error', 'Something Went Wrong At Server Side.');
@@ -177,9 +179,10 @@ export const UploadPMCApprovalForPMCheckFailed = async (pmCheckFailedData, Sessi
         })
         .catch((errorDetails) => {
             console.log('Error : ', errorDetails);
+            const errorMessage = errorDetails.response?.data?.message || errorDetails.message || 'Unknown error occurred';
             return {
                 success: false,
-                errorMessage: errorDetails.message,
+                errorMessage: errorMessage,
                 data: {},
             };
         });

@@ -7,6 +7,7 @@ import {useNavigation} from '@react-navigation/native'
 import {colors} from '../../utils/theme'
 import PrimaryText from './PrimaryText'
 import { useSelector } from 'react-redux'
+import NetworkStatus from './NetworkStatus'
 
 const Header = ({
   title,
@@ -52,12 +53,13 @@ const Header = ({
             </TouchableOpacity>
           </View>
         )}
-        {historyBtn && (
+        {historyBtn && ( 
           <TouchableOpacity style={styles.refreshCard} onPress={onTapHistory}>
             <MaterialIcons name='history' size={22} color={colors.black} />
           </TouchableOpacity>
         )}
       </View>
+      <NetworkStatus style={styles.networkStatus}/>
       <View style={styles.colorBlocksContainer}>
         <View style={styles.colorBlockBlack} />
         <View style={styles.colorBlockWhite} />
@@ -113,6 +115,14 @@ const styles = StyleSheet.create({
     backgroundColor: colors.info,
     flex: 1,
   },
+  networkStatus:{
+    justifyContent:'center',
+    // flex:1,
+    alignSelf:"flex-end",
+
+    padding:2,
+    borderRadius:4
+  }
 })
 
 export default Header

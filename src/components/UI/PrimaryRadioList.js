@@ -15,6 +15,20 @@ import {color} from 'native-base/lib/typescript/theme/styled-system'
 import {colors} from '../../utils/theme'
 
 function renderOption (option, selected, onSelect, index) {
+  let selectedOption
+
+  selectedOption = selected
+  // if(Enums.AUDIT_LIST_TYPE.ONLINE_HISTORY)
+  // if (selected == "true") {
+  //   selectedOption = 'PASS'
+  // }
+  //  else if (selected == "false") {
+  //   selectedOption = 'FAIL'
+  // } 
+  // else if (selectedOption == null) {
+  //   selectedOption = 'NA'
+  // }
+
   const textStyle = {
     color: 'black',
     flex: 2,
@@ -26,7 +40,6 @@ function renderOption (option, selected, onSelect, index) {
     flexDirection: 'row',
     width: '33.3%',
     paddingHorizontal: 15,
-
   }
   let style = baseStyle
   let checkMarkColor
@@ -40,21 +53,28 @@ function renderOption (option, selected, onSelect, index) {
   let borderColor
   let textColor
 
-  if (option === selected) {
+  if (option === selectedOption) {
     switch (option) {
       case 'PASS':
         borderColor = colors.green
         textColor = colors.white
+
         break
+      // case 'true':
+      //   borderColor = colors.green
+      //   textColor = colors.white
+      //   break
+
      
-        case 'False':
-          borderColor = colors.error
-          textColor = colors.white
-          break
-          case 'FAIL':
-          borderColor = colors.error
-          textColor = colors.white
-          break
+
+      // case 'False':
+      //   borderColor = colors.error
+      //   textColor = colors.white
+      //   break
+      case 'FAIL':
+        borderColor = colors.error
+        textColor = colors.white
+        break
       case 'NA':
         borderColor = colors.info
         textColor = colors.white
@@ -74,7 +94,8 @@ function renderOption (option, selected, onSelect, index) {
         <View
           style={{
             borderColor: borderColor,
-            backgroundColor: option === selected ? borderColor : 'transparent',
+            backgroundColor:
+              option === selectedOption ? borderColor : 'transparent',
             borderWidth: 2,
             borderRadius: 4,
             fontWeight: 'bold',
@@ -97,7 +118,6 @@ function renderContainer (options) {
   return (
     <View
       style={{
-   
         padding: 5,
         flexDirection: 'row',
       }}>
@@ -111,9 +131,10 @@ export default function PrimaryRadioList ({
   onRadioValueChange,
   radioValue,
   freezeControls,
+  type,
 }) {
   return (
-    <View style={{flex: 1, padding: 5 }}>
+    <View style={{flex: 1, padding: 5}}>
       <RadioButtons
         options={options}
         onSelection={onRadioValueChange}

@@ -17,16 +17,13 @@ export default function useMenu (route, navigation) {
   const [modalData, setModalData]= useState([])
 
   const onMenuPress = (subItemsItems, menuTitle) => {
-    // setModalVisible(true)
-    // setModalData( {
-    //   menuItems: subItemsItems,
-    //   MenuTitle: menuTitle,
-    // })
+  
     navigation.navigate(RouteName.Submenu, {
       menuItems: subItemsItems,
       menuTitle: menuTitle,
     });
   }
+
 
 
   const onFolderMenuPress = (item, title) => {
@@ -56,31 +53,7 @@ export default function useMenu (route, navigation) {
     Alert.alert('Upload complete', 'Data Upload Process Completed.')
   }
 
-  // const handleBackButton = () => {
-  //   const stackLenght = navigation.getState().routes.length;
-  //   if (stackLenght > 1) {
-  //     return false;
-  //   }
-  //   Alert.alert(
-  //     "Exit App",
-  //     "Exiting the application?",
-  //     [
-  //       {
-  //         text: "Cancel",
-  //         onPress: () => console.log("Cancel Pressed"),
-  //         style: "cancel",
-  //       },
-  //       {
-  //         text: "OK",
-  //         onPress: () => BackHandler.exitApp(),
-  //       },
-  //     ],
-  //     {
-  //       cancelable: false,
-  //     }
-  //   );
-  //   return true;
-  // };
+  
 
   const DownloadData = async () => {
     setIsDataLoading(true)
@@ -96,40 +69,25 @@ export default function useMenu (route, navigation) {
     // Alert.alert('Download complete', 'Data Download Process Completed.');
   }
 
-  // useEffect(() => {
-  //   BackHandler.addEventListener("hardwareBackPress", handleBackButton);
-
-  //   async function callAsyncTasks() {
-  //     await DownloadData();
-  //   }
-
-  //   //  If Newly Logged In Then Load The Details
-  //   // if (alreadyLoggedIn === false) {
-  //   //   //callAsyncTasks();
-  //   // }
-
-  //   return () => {
-  //     BackHandler.removeEventListener("hardwareBackPress", handleBackButton);
-  //   };
-  // }, []);
-
+  
   useEffect(() => {
-    Alert.alert(
-      'Refresh Data',
-      "Please choose 'Yes' to refresh our app's data for smoother performance and up-to-date content.",
-      [
-        {
-          text: 'Yes',
-          onPress: () => {
-            onDownloadDataPress()
-          },
-        },
-        {
-          text: 'No',
-          style: 'cancel',
-        },
-      ],
-    )
+    // Alert.alert(
+    //   'Refresh Data',
+    //   "Please choose 'Yes' to refresh our app's data for smoother performance and up-to-date content.",
+    //   [
+    //     {
+    //       text: 'Yes',
+    //       onPress: () => {
+    //         onDownloadDataPress()
+    //       },
+    //     },
+    //     {
+    //       text: 'No',
+    //       style: 'cancel',
+    //     },
+    //   ],
+    // )
+
   }, [])
 
   return [

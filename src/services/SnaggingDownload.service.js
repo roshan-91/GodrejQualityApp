@@ -102,6 +102,7 @@ export const downloadHistoricalSnagData = async (activityId) => {
 
 export const downloadSnaggingDetailsForContractor = async ( startDate , endDate) => {
   
+  
 
     const sessionData = await GetData('session');
     return AxiosRequest({
@@ -150,7 +151,9 @@ export const downloadSnaggingDetailsForContractor = async ( startDate , endDate)
         });
 };
 
-export const downloadSnaggingDetailsForPMC = async () => {
+export const downloadSnaggingDetailsForPMC = async (startDate, endDate) => {
+    
+    
     const sessionData = await GetData('session');
     return AxiosRequest({
         url: '/Snag/List',
@@ -161,6 +164,8 @@ export const downloadSnaggingDetailsForPMC = async () => {
             pageSize: 1000,
             type: 2,
             userId: sessionData.UserId,
+            fromDate:startDate,
+            endDate:endDate,
         },
     })
         .then((response) => {

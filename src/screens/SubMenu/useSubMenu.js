@@ -4,6 +4,7 @@ import {useSelector} from 'react-redux'
 
 import * as DownloaderService from '../../services/Downloader.service'
 import * as UploaderService from '../../services/Uploader.service'
+import { handleError } from '../../utils/flashMsg'
 
 export default function useSubMenu (route, navigation) {
   const SessionData = useSelector(state => state.Session)
@@ -63,7 +64,12 @@ export default function useSubMenu (route, navigation) {
   }
 
   const handleDownLoadSnag = async () => {
+    if (!formValues?.startD || !formValues?.endD) {
+      Alert.alert("Error", "Both start date and end date fields are required. Please enter the dates.");
+      return;
+    }
     setDateValidationModal(false)
+ 
     setIsDataLoading(true)
     setLoadingDataText(`Downloading Required Data \n \n Please Wait...`)
     await DownloaderService.DownloadSnaggingData(formValues?.startD , formValues?.endD)
@@ -234,14 +240,14 @@ export default function useSubMenu (route, navigation) {
         Alert.alert('Download complete', 'Data Download Process Completed.')
       }
       if (functionName.includes('DownloadSnaggingData')) {
-        // setDateValidationModal(true)
-        // setDateValidationModal(false)
-        setIsDataLoading(true)
-        setLoadingDataText(`Downloading Required Data \n \n Please Wait...`)
+        setDateValidationModal(true)
+        // // setDateValidationModal(false)
+        // setIsDataLoading(true)
+        // setLoadingDataText(`Downloading Required Data \n \n Please Wait...`)
         // await DownloaderService.DownloadSnaggingData(formValues?.startD , formValues?.endD)
-        await DownloaderService.DownloadSnaggingData()
-        setIsDataLoading(false)
-        Alert.alert('Download complete', 'Data Download Process Completed.')
+        // await DownloaderService.DownloadSnaggingData()
+        // setIsDataLoading(false)
+        // Alert.alert('Download complete', 'Data Download Process Completed.')
       }
       if (functionName.includes('DownloadQHourNCData')) {
         setIsDataLoading(true)

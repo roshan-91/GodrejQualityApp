@@ -34,7 +34,7 @@ const Loader = ({ loading = false, loadingText, onClose }) => {
             transparent={true}
             animationType="none"
             visible={loading}
-            onRequestClose={onClose} // Handle Android back button
+            onRequestClose={onClose} 
         >
             <View style={styles.modalBackground}>
                 <View style={styles.activityIndicatorWrapper}>

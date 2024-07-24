@@ -86,6 +86,7 @@ export default function SubMenu({route, navigation}) {
         formValues={formValues}
         handleEndDates={handleEndDates}
         handleClear ={handleClear}
+        closeModal={()=>setDateValidationModal(false)}
       />
     </SafeView>
   );

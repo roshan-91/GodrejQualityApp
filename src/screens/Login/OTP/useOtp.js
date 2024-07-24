@@ -60,7 +60,7 @@ export const useOtp = (navigation , route) => {
   }
 
   const handleValidateOTP = async () => {
-    // Validate OTP length and error
+  
     if (otp.length !== 4 || otpError !== '') {
       return setOtpError(validateOtp(otp));
     }
