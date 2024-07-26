@@ -1,20 +1,42 @@
-import {BackHandler, Alert, Linking} from 'react-native'
+import {BackHandler, Alert, Linking , Platform} from 'react-native'
 import React, {useEffect, useState} from 'react'
 import {useSelector} from 'react-redux'
 
 import * as DownloaderService from '../../services/Downloader.service'
 import * as SqliteHelper from './../../utils/sqlite.utils'
 import {RouteName} from '../../constants/RouteName'
-// import * as UploaderService from "../../services/Uploader.service";
+import * as AuthenticateServices from '../../services/authentication.service'
+import { platformAndroid, platformIos } from '../../utils/theme'
+
 
 export default function useMenu (route, navigation) {
   const SessionData = useSelector(state => state.Session)
 
-  //   const { alreadyLoggedIn } = route.params;
   const [isDataLoading, setIsDataLoading] = useState(false)
-  const [loadingDataText, setLoadingDataText] = useState('')
-  const [modalVisible, setModalVisible] = useState(false)
-  const [modalData, setModalData]= useState([])
+  const [isVisible , setIsVisible]= useState(false)
+  const [forceUpdate , setForceUpdate]= useState(false)
+  
+
+
+
+  const onYesPress = () => {
+    if (Platform.OS === 'android') {
+      Linking.openURL("http://play.google.com/store/apps/details?id=com.godrejproperties.quality")
+       
+    } else {
+      Linking.openURL('https://apps.apple.com/in/app/godrej-quality/id6444148566')
+    
+     
+    
+    
+       
+    }
+  };
+  
+  const onNoPress =()=>{
+    setIsVisible(false)
+  }
+
 
   const onMenuPress = (subItemsItems, menuTitle) => {
   
@@ -37,28 +59,12 @@ export default function useMenu (route, navigation) {
     DownloadData()
   }
 
-  const onResetPasswordPress = () => {
-    Linking.openURL('https://quality.godrejproperties.com:8092/forgot-password')
-  }
-
-  const onUploadDataPress = async () => {
-    setIsDataLoading(true)
-    setLoadingDataText(`Uploading Required Data \n \n Please Wait...`)
-
-    // await UploaderService.UploadAllRequiredData(SessionData);
-
-    // await DownloaderService.DownloadWIRValidationData();
-
-    setIsDataLoading(false)
-    Alert.alert('Upload complete', 'Data Upload Process Completed.')
-  }
-
   
 
   const DownloadData = async () => {
     setIsDataLoading(true)
 
-    //  Clear Sqlite Database
+
     await SqliteHelper.clearEntireDatabase()
     console.log('Sqlite Database Clear')
 
@@ -66,29 +72,25 @@ export default function useMenu (route, navigation) {
     await DownloaderService.DownloadAllRequiredDetails()
 
     setIsDataLoading(false)
-    // Alert.alert('Download complete', 'Data Download Process Completed.');
+   
   }
 
-  
   useEffect(() => {
-    // Alert.alert(
-    //   'Refresh Data',
-    //   "Please choose 'Yes' to refresh our app's data for smoother performance and up-to-date content.",
-    //   [
-    //     {
-    //       text: 'Yes',
-    //       onPress: () => {
-    //         onDownloadDataPress()
-    //       },
-    //     },
-    //     {
-    //       text: 'No',
-    //       style: 'cancel',
-    //     },
-    //   ],
-    // )
+    const getInitialData = async () => {
+      const operatingSystem = platformAndroid ? 1 : 2;
+      const response = await AuthenticateServices.ForceUpdate(operatingSystem);
 
-  }, [])
+      if (response.success) {
+        const appVersion = response?.data?.appVersion;
+        if ((platformIos && appVersion !== '2.0.5') || (platformAndroid && appVersion !== '2.0.5')) {
+          setIsVisible(true);
+          setForceUpdate(response?.data?.isForceUpdate)
+        }
+      }
+    };
+
+    getInitialData();
+  }, []);
 
   return [
     onMenuPress,
@@ -96,5 +98,6 @@ export default function useMenu (route, navigation) {
     isDataLoading,
     onDownloadDataPress,
     onFolderMenuPress,
+    isVisible , onYesPress , onNoPress , forceUpdate
   ]
 }

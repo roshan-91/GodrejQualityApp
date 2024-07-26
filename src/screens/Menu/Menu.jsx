@@ -21,10 +21,11 @@ import ForceUpdateModal from '../../components/UI/ForceUpdateModal';
 const Menu = ({route, navigation}) => {
   const [
     onMenuPress,
-    SessionData,
+    SessionData, 
     isDataLoading,
     onDownloadDataPress, 
     onFolderMenuPress,
+    isVisible , onYesPress , onNoPress,forceUpdate
   ] = useMenu(route, navigation);
 
   useEffect(() => {
@@ -41,7 +42,7 @@ const Menu = ({route, navigation}) => {
   return (
     <SafeView style={styles.root}>
       <HomeProfile navigation={navigation} SessionData={SessionData} />
-      {/* <ForceUpdateModal/> */}
+      {/* <ForceUpdateModal isVisible={isVisible} onYesPress={onYesPress} onNoPress={onNoPress} forceUpdate={forceUpdate}/> */}
       <ScrollView
         showsVerticalScrollIndicator={false}
         style={{marginBottom: 48}}>

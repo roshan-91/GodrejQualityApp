@@ -12,11 +12,11 @@ import { LinearGradient } from 'react-native-linear-gradient';
 import GlobalStyle, { neoFontFamily, size } from '../../constants/GlobalStyle';
 import { colors, fullHeight, platformAndroid } from '../../utils/theme';
 
-const ForceUpdateModal = () => {
+const ForceUpdateModal = ({isVisible , onYesPress , onNoPress ,forceUpdate}) => {
   
   return (
     <Modal
-      isVisible={false}
+      isVisible={isVisible}
       backdropOpacity={0.5}
       style={styles.modal}
       animationIn='zoomInUp'
@@ -43,21 +43,24 @@ const ForceUpdateModal = () => {
           />
           <View style={styles.modalContainer}>
             <PrimaryText isCenter isSemiBold isWhite >
-              A new version of our app is now available. Please update from the{' '}
+              A new version of the app is now available. Please update from the{' '}
               {platformAndroid ? 'Play' : 'App'} store to enjoy the latest
               enhancements.
             </PrimaryText>
             <View style={styles.buttonContainer}>
               <PrimaryButton
-                title='YES'
+                title='Update Now'
                 buttonStyles={styles.button}
                 textStyles={styles.buttonText}
+                onPress={onYesPress}
               />
-              <PrimaryButton
-                title='NO'
+              {!forceUpdate  && <PrimaryButton
+                title='Later'
                 buttonStyles={styles.button}
                 textStyles={styles.buttonText}
-              />
+                onPress={onNoPress}
+              />}
+             
             </View>
           </View>
         </ImageBackground>

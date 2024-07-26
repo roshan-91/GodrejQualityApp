@@ -15,6 +15,16 @@ const Enums = {
     GPL_PMC_USER: 6,
     EXTERNAL_AUDIT: 7,
     PD:8,
+    RH:9,
+    ZCEO:10,
+    ZQH:11,
+    CORP_AUDIT_TEAM:12,
+    PM:13,
+    SQH:14,
+    EXTERNAL_AUDIT_ADMIN:17,
+
+   
+
   },
   NC_LIST_TYPE: {
     OFFLINE_ENTRY: 1,

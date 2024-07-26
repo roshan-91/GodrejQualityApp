@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
         marginTop: 10,
         fontSize: sizes.font_16,
         fontFamily: customFont.medium,
-        color: colors.textPrimary,
+        color: colors.black,
     },
 });
 

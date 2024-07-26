@@ -197,3 +197,40 @@ export const validateOTP = async (emailAddress, otp) => {
       }
     })
 }
+
+export const ForceUpdate = async versionId => {
+  return AxiosRequest({
+    url: '/Admin/GetAppVersion',
+    method: 'GET',
+    params: {osTypeId: versionId},
+  })
+    .then(async response => {
+      const returnData = {
+        success: true,
+        errorMessage: '',
+        data: [],
+      }
+
+      if (response.status !== 200) {
+        returnData.success = false
+        returnData.errorMessage =
+          'Something Went Wrong (Unable To Communicate With Server)'
+        return returnData
+      }
+      if (response.data.status === false) {
+        returnData.success = false
+        returnData.errorMessage = response.data.message
+        return returnData
+      }
+
+      returnData.data = response.data.data
+
+      return returnData
+    })
+    .catch(error => {
+      return {
+        success: false,
+        errorMessage: error.message,
+      }
+    })
+}

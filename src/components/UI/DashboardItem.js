@@ -36,7 +36,7 @@ const DashboardItem = ({
         {itemData?.Title}
       </PrimaryText>
       <View style={styles.count}>
-        <PrimaryText size_10>Draft <PrimaryText isSemiBold size_10 isColor={colors.pri}>{itemData.workDoneCount}</PrimaryText></PrimaryText>
+        <PrimaryText size_12>Draft <PrimaryText isSemiBold size_12 isColor={colors.pri}>{itemData.workDoneCount}</PrimaryText></PrimaryText>
       </View>
       <View style={styles.arrow}>
       <AntDesign
@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
 
     backgroundColor: colors.grayLight,
-    padding: 2,
+    padding: 4,
     borderRadius: 4,
     bottom:0,
     left: 0,
