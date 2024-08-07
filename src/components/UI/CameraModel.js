@@ -18,7 +18,8 @@ import ReactNativeZoomableView from '@openspacelabs/react-native-zoomable-view/s
 import {requestCameraPermission} from '../../utils/permissions'
 import {colors, fullHeight} from '../../utils/theme'
 import PrimaryText from './PrimaryText'
-import { handleError } from '../../utils/flashMsg'
+import {handleError} from '../../utils/flashMsg'
+import * as ImageCompressor from 'react-native-compressor'
 
 export default function CameraModel ({
   isVisible,
@@ -28,7 +29,7 @@ export default function CameraModel ({
   disabled = false,
 }) {
   // const [getCameraPermission, ImagePicker] = usePermission();
- 
+
   const [capturedImage, setCapturedImage] = useState(defaultImage || '')
 
   //  For Zoom View
@@ -36,12 +37,13 @@ export default function CameraModel ({
 
   const onCameraPress = async () => {
     let res = await requestCameraPermission()
-    if(!res){
-      handleError("Error", "Something went Wrong. Please set Camera permission manually.")
+    if (!res) {
+      handleError(
+        'Error',
+        'Something went Wrong. Please set Camera permission manually.',
+      )
       return
     }
-
-
     if (disabled) {
       return
     }
@@ -53,20 +55,22 @@ export default function CameraModel ({
     }
 
     const image = await launchCamera(options)
-
-
     if (image.didCancel !== true) {
-      const uri = image.assets[0].uri; 
-      const fileExtension = uri.split('.').pop().toLowerCase();
-    
-      if (fileExtension === 'jpg' || fileExtension === 'jpeg' || fileExtension === 'png') {
-        setCapturedImage(uri);
+      const uri = image.assets[0].uri
+      const fileExtension = uri.split('.').pop().toLowerCase()
+      // const result = await ImageCompressor.Image.compress(uri)
+
+      if (
+        fileExtension === 'jpg' ||
+        fileExtension === 'jpeg' ||
+        fileExtension === 'png'
+      ) {
+        setCapturedImage(uri)
       } else {
-        Alert.alert("Error", "Only JPG, JPEG, and PNG files are accepted.");
+        Alert.alert('Error', 'Only JPG, JPEG, and PNG files are accepted.')
       }
     }
   }
-
 
   const onGalleryPress = async () => {
     if (disabled) {
@@ -83,15 +87,20 @@ export default function CameraModel ({
     const image = await launchImageLibrary(options)
 
     if (image.didCancel !== true) {
-      const uri = image.assets[0].uri; 
-      const fileExtension = uri.split('.').pop().toLowerCase();
-      console.log(fileExtension)  
-      if (fileExtension === 'jpg' || fileExtension === 'jpeg' || fileExtension === 'png') {
-        setCapturedImage(uri);
+      const uri = image.assets[0].uri
+      const fileExtension = uri.split('.').pop().toLowerCase()
+
+      // const result = await ImageCompressor.Image.compress(uri);
+
+      if (
+        fileExtension === 'jpg' ||
+        fileExtension === 'jpeg' ||
+        fileExtension === 'png'
+      ) {
+        setCapturedImage(uri)
       } else {
-        Alert.alert("Error", "only .jpg .jpeg and .png are supported");
+        Alert.alert('Error', 'only .jpg .jpeg and .png are supported')
       }
-    
     }
   }
 
@@ -122,7 +131,6 @@ export default function CameraModel ({
     onClosePressed()
   }
 
-
   let imagePreview = (
     <PrimaryText
       isCenter
@@ -136,9 +144,7 @@ export default function CameraModel ({
   if (capturedImage) {
     let imageURI = capturedImage
     if (imageURI.toString().includes('ContentFiles')) {
-        
       imageURI = Environment.Backend_URL_IMAGE + imageURI
-    
     }
 
     // imageBaseData = getImageFromBase64(imageURI).then((imageBaseData) => {
@@ -150,11 +156,10 @@ export default function CameraModel ({
     imagePreview = <Image style={styles.image} source={{uri: imageURI}} />
   }
 
-
   return (
     <Modal
       isVisible={isVisible}
-    //   onBackdropPress={onCancelPress}
+      //   onBackdropPress={onCancelPress}
       backdropOpacity={0.3}
       style={styles.modal}
       animationIn='slideInUp'
@@ -271,13 +276,13 @@ const styles = StyleSheet.create({
     justifyContent: 'space-around',
   },
   button: {
-   width:140,
-   borderWidth:1
+    width: 140,
+    borderWidth: 1,
   },
   buttonSecondary: {
     backgroundColor: 'transparent',
-    borderColor:colors.black,
-    marginBottom:12
+    borderColor: colors.black,
+    marginBottom: 12,
   },
   buttonRed: {
     backgroundColor: 'transparent',

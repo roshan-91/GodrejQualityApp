@@ -478,9 +478,11 @@ export default function useWIRNew(route, navigation) {
     //setProjectComboData(await SuggestionService.GetProjectSuggestion());
     setMasterLocationComboData(await SuggestionService.GetLocationSuggestion());
     setActivityComboData(await SuggestionService.GetActivitySuggestionForWIR());
+
     setTowerInchargeComboData(await SuggestionService.GetEmployeeSuggestion());
     setIsDataLoading(false);
   };
+  
 
   const getDependingComboSuggestions = async () => {
     //setIsDataLoading(true);

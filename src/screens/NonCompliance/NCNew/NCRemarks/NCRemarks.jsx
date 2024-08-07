@@ -43,7 +43,7 @@ export default function NCRemarks({ route, navigation }) {
         uploadButtonText = '';
         uploadButtonIcon = 'ios-image-outline'; 
     }
-
+console.log('ldsakjfs;ad',type === Enums.NC_LIST_TYPE.REJECTED_CONTRACTOR)
     if (isDataLoading) {
         if (isDataLoading) {
             return (
@@ -69,7 +69,7 @@ export default function NCRemarks({ route, navigation }) {
         buttonGroup = (
             <View style={{ paddingVertical: 50 }}>
                 <PrimaryInput
-                    label="Rejection Reason"
+                    label="Rejection Reasons"
                     disabled={type === Enums.NC_LIST_TYPE.REJECTED_CONTRACTOR}
                     customStyle={styles.inputStyles}
                     invalid={!formValues.RootCause.isValid}
@@ -82,6 +82,7 @@ export default function NCRemarks({ route, navigation }) {
                         onChangeText: onTextChanged.bind(this, 'RejectionReason'),
                         value: formValues.RejectionReason.value,
                     }}
+                   
                 />
                 <MultipleImageModel
                     isVisible={isApprovalImageModelOpen}
@@ -145,6 +146,8 @@ export default function NCRemarks({ route, navigation }) {
                         onChangeText: onTextChanged.bind(this, 'RootCause'),
                         value: formValues.RootCause.value,
                     }}
+                    // voiceRecognitionIcon={!freezeControls}
+                    // voiceText={onTextChanged.bind(this, 'RootCause')}
                 />
 
                 <PrimaryInput

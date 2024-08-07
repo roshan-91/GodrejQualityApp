@@ -39,15 +39,7 @@ const MenuItems = [
         Title: 'New WIR',
         Access: [Enums.USER_TYPE.CONTRACTOR],
       },
-      {
-        Id: 2,
-        Path: 'WIRList',
-        Icon: require('../assets/Icons/draft.png'),
-        Module: 'draft',
-        Title: 'Draft WIR',
-        AdditionalData: Enums.WIR_LIST_TYPE.OFFLINE_ENTRY,
-        Access: [Enums.USER_TYPE.CONTRACTOR],
-      },
+     
       {
         Id: 3,
         Path: 'WIRList',
@@ -71,6 +63,20 @@ const MenuItems = [
           Enums.USER_TYPE.Employee,
         ],
         FunctionName: 'WIRPendingInspectionCount',
+      },
+      {
+        Id: 2,
+        Path: 'WIRList',
+        Icon: require('../assets/Icons/draft.png'),
+        Module: 'draft',
+        Title: 'Draft WIR',
+        AdditionalData: Enums.WIR_LIST_TYPE.OFFLINE_ENTRY,
+        Access: [
+          Enums.USER_TYPE.PMC,
+          Enums.USER_TYPE.Employee,
+          Enums.USER_TYPE.CONTRACTOR,
+        ],
+       
       },
       {
         Id: 5,
@@ -261,19 +267,7 @@ const MenuItems = [
           Enums.USER_TYPE.Employee,
         ],
       },
-      {
-        Id: 2,
-        Path: 'NCList',
-        Icon: require('../assets/Icons/draft.png'),
-        Module: 'draft',
-        Title: 'Draft NC',
-        AdditionalData: Enums.NC_LIST_TYPE.OFFLINE_ENTRY,
-        Access: [
-          Enums.USER_TYPE.Employee,
-          Enums.USER_TYPE.PMC,
-          Enums.USER_TYPE.Employee,
-        ],
-      },
+
       {
         Id: 3,
         Path: 'NCList',
@@ -307,6 +301,21 @@ const MenuItems = [
         AdditionalData: Enums.NC_LIST_TYPE.REJECTED_CONTRACTOR,
         Access: [Enums.USER_TYPE.CONTRACTOR],
         FunctionName: 'NCRejectedCount',
+      },
+      {
+        Id: 2,
+        Path: 'NCList',
+        Icon: require('../assets/Icons/draft.png'),
+        Module: 'draft',
+        Title: 'Draft NC',
+        AdditionalData: Enums.NC_LIST_TYPE.OFFLINE_ENTRY,
+        Access: [
+          Enums.USER_TYPE.Employee,
+          Enums.USER_TYPE.PMC,
+          Enums.USER_TYPE.Employee,
+          Enums.USER_TYPE.CONTRACTOR,
+        ],
+       
       },
       {
         Id: 6,
@@ -353,7 +362,7 @@ const MenuItems = [
       {
         Id: 9,
         Path: 'UploadNCData',
-        Icon: require('../assets/Icons/upload.png'), 
+        Icon: require('../assets/Icons/upload.png'),
         Module: 'upload',
         Title: 'Upload NC Data',
         IsFunction: true,
@@ -570,7 +579,7 @@ const MenuItems = [
           },
         ],
       },
-     
+
       {
         Id: 8,
         Icon: require('../assets/Icons/nc.png'),
@@ -723,7 +732,7 @@ const MenuItems = [
         Module: 'zcceo',
         Path: '',
         Title: 'ZCEO Q-Hour',
-    
+
         Role: allRole,
         EmployeeRole: allEmployeeRole,
         SubItems: [
@@ -764,7 +773,6 @@ const MenuItems = [
           },
         ],
       },
-
     ],
   },
   {
@@ -783,14 +791,7 @@ const MenuItems = [
       //     Title: 'New NC',
       //     Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC, Enums.USER_TYPE.Employee],
       // },
-      // {
-      //     Id: 2,
-      //     Path: 'NCList',
-      //     Icon: '',
-      //     Title: 'Draft NC',
-      //     AdditionalData: Enums.NC_LIST_TYPE.OFFLINE_ENTRY,
-      //     Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC, Enums.USER_TYPE.Employee],
-      // },
+      
       {
         Id: 3,
         Path: 'PMCheckFailedList',
@@ -824,6 +825,20 @@ const MenuItems = [
         AdditionalData: Enums.NC_LIST_TYPE.REJECTED_CONTRACTOR,
         Access: [Enums.USER_TYPE.CONTRACTOR],
         FunctionName: 'PmcheckFailedRejectedCount',
+      },
+      {
+        Id: 2,
+        Path: 'PMCheckFailedList',
+        Icon: require('../assets/Icons/draft.png'),
+        Module: 'draft',
+        Title: 'Draft Q-Hour',
+        AdditionalData: Enums.NC_LIST_TYPE.OFFLINE_ENTRY,
+        Access: [
+          Enums.USER_TYPE.Employee,
+          Enums.USER_TYPE.PMC,
+          Enums.USER_TYPE.CONTRACTOR,
+        ],
+     
       },
       // {
       //     Id: 6,
@@ -874,19 +889,7 @@ const MenuItems = [
           Enums.USER_TYPE.Employee,
         ],
       },
-      {
-        Id: 2,
-        Path: 'SNAGGINGList',
-        Icon: require('../assets/Icons/draft.png'),
-        Module: 'draft',
-        Title: 'Draft Snag',
-        AdditionalData: Enums.SNAGGING_LIST_TYPE.OFFLINE_ENTRY,
-        Access: [
-          Enums.USER_TYPE.Employee,
-          Enums.USER_TYPE.PMC,
-          Enums.USER_TYPE.Employee,
-        ],
-      },
+
       {
         Id: 3,
         Path: 'SNAGGINGList',
@@ -922,6 +925,20 @@ const MenuItems = [
         FunctionName: 'SnaggingPendingInspectionCount',
       },
       {
+        Id: 2,
+        Path: 'SNAGGINGList',
+        Icon: require('../assets/Icons/draft.png'),
+        Module: 'draft',
+        Title: 'Draft Snag',
+        AdditionalData: Enums.SNAGGING_LIST_TYPE.OFFLINE_ENTRY,
+        Access: [
+          Enums.USER_TYPE.Employee,
+          Enums.USER_TYPE.PMC,
+          Enums.USER_TYPE.Employee,
+          Enums.USER_TYPE.CONTRACTOR,
+        ],
+      },
+      {
         Id: 6,
         Path: 'SNAGGINGList',
         Icon: require('../assets/Icons/old.png'),
@@ -936,7 +953,7 @@ const MenuItems = [
         FunctionName: '',
       },
       {
-        Id: 7, 
+        Id: 7,
         Path: 'DownloadSnaggingData',
         Icon: require('../assets/Icons/download.png'),
         Module: 'download',
@@ -953,12 +970,6 @@ const MenuItems = [
       },
     ],
   },
-  
-
-  
-
- 
-  
 
   // {
   //   Id: 14,
@@ -1012,7 +1023,6 @@ const MenuItems = [
   //   ],
   // },
 
-
   {
     Id: 14,
     Icon: require('../assets/Icons/wir.png'),
@@ -1065,7 +1075,7 @@ const MenuItems = [
     Icon: require('../assets/Icons/audit.png'),
     Module: 'geo',
     Path: '',
-    Title: 'Geo Fencing', 
+    Title: 'Geo Fencing',
 
     Role: [Enums.USER_TYPE.PMC, Enums.USER_TYPE.Employee],
     EmployeeRole: allEmployeeRole,
@@ -1100,13 +1110,13 @@ const MenuItems = [
   },
   {
     Id: 17,
-    Icon: "",
-    Path: "",
-    Title: "Test Repository",
+    Icon: '',
+    Path: '',
+    Title: 'Test Repository',
     Module: 'pd',
     Icon: require('../assets/Icons/wir.png'),
 
-    Role: [Enums.USER_TYPE.PMC ,   Enums.USER_TYPE.Employee,],
+    Role: [Enums.USER_TYPE.PMC, Enums.USER_TYPE.Employee],
     EmployeeRole: allEmployeeRole,
     SubItems: [
       {
@@ -1114,25 +1124,25 @@ const MenuItems = [
         Path: RouteName.TestRepoNew,
         Icon: require('../assets/Icons/new.png'),
 
-        Title: "Create New Test Repository",
+        Title: 'Create New Test Repository',
         Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
       },
       {
         Id: 2,
         Path: RouteName.TestRepoList,
         Icon: require('../assets/Icons/draft.png'),
-       
-        Title: "Draft Test Repository",
+
+        Title: 'Draft Test Repository',
         AdditionalData: Enums.PMCHECK_LIST_TYPE.OFFLINE_ENTRY,
         Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
       },
 
       {
         Id: 3,
-        Path: "UploadTestRepoData",
+        Path: 'UploadTestRepoData',
         Icon: require('../assets/Icons/upload.png'),
-    
-        Title: "Upload Test Repository",
+
+        Title: 'Upload Test Repository',
         IsFunction: true,
       },
     ],

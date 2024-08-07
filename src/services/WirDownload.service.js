@@ -4,7 +4,7 @@ import Enums from './../constants/Enums';
 
 export const downloadHistoricalWIRData = async (wirId) => {
     const sessionData = await GetData('session');
-    console.log("Calling : /WIR/LogList");
+   
     return AxiosRequest({
         url: '/WIR/LogList',
         method: 'POST',

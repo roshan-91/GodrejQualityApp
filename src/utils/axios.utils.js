@@ -5,7 +5,7 @@ import { handleError } from './flashMsg';
 import { Alert } from 'react-native';
 
 const opProgress = (progressEvent) => {
-    //console.log('REST API Progress : ', progressEvent.loaded);
+    console.log('REST API Progress : ', progressEvent);
 };
 
 const client = axios.create({

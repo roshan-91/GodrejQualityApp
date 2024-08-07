@@ -1,41 +1,19 @@
-import Toast from 'react-native-toast-message'
+import Toast from 'react-native-toast-message';
 
 export const handleError = (title, message) => {
-  if (message) {
-    Toast.show({
-      type: 'error',
-
-      text2: message,
-      duration: 3000,
-      text1: title,
-     
-     
-    });
-  } else {
-    Toast.show({
-      type: 'error',
-      text2: "",
-      duration: 3000,
-      text1: title, 
-      
-    });
-  }
+  Toast.show({
+    type: 'error',
+    text1: title,
+    text2: message || '',
+    duration: 3000,
+  });
 };
 
 export const handleSuccess = (title, message) => {
-  if (message) {
-    Toast.show({
-      text2: message,
-      duration: 3000,
-      text1: title,
-      
-    });
-  } else {
-    Toast.show({
-      text2: "",
-      duration: 3000,
-      text1: title,
-     
-    });
-  }
+  Toast.show({
+    type: 'success',
+    text1: title,
+    text2: message || '',
+    duration: 3000,
+  });
 };

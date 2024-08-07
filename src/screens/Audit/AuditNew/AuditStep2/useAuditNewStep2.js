@@ -73,6 +73,7 @@ export default function useAuditNewStep2 (route, navigation) {
   }
 
   const updateCheckListData = itemData => {
+   
     // const newCheckList = [...checkListData];
     // for (var i = 0; i < newCheckList.length; i++) {
     //     if (newCheckList[i].ItemId === itemData.ItemId) {
@@ -288,7 +289,7 @@ export default function useAuditNewStep2 (route, navigation) {
           counter,
           'auditQT',
         )
-        console.log(data)
+     
 
         displayData.push({
           title: checkListGroupData[i].title,

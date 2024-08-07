@@ -7,6 +7,38 @@ import GlobalStyle, {
 import {colors, fullWidth, platformIos} from '../../utils/theme.js'
 
 const Styles = StyleSheet.create({
+  gplLoginGod: {
+    flexDirection: 'row',
+    borderBottomColor: colors.black,
+    borderBottomWidth: 2,
+
+    alignItems: 'center',
+
+    justifyContent: 'space-between',
+  },
+  nonGPLInput: {
+    color: colors.black,
+    fontFamily: neoFontFamily.semibold,
+
+    width: '100%',
+    marginTop: 8,
+    height: 50,
+    paddingLeft:8,
+   
+  },
+  GPLInput: {
+    color: colors.black,
+    fontFamily: neoFontFamily.semibold,
+    width:'100%',
+   
+
+  
+    marginTop: 8,
+    height: 50,
+    paddingLeft:8,
+   
+  },
+
   root: {
     flex: 1,
 
@@ -143,22 +175,20 @@ const Styles = StyleSheet.create({
     alignSelf: 'center',
     justifyContent: 'flex-end',
     alignSelf: 'flex-end',
-    paddingBottom: 8,
+    paddingBottom: 12,
   },
   gplLogin: {
     flexDirection: 'row',
     borderBottomColor: colors.black,
     borderBottomWidth: 2,
 
-    // paddingBottom: 12,
     alignItems: 'center',
-    justifyContent: 'center',
   },
   gplLogin1: {
     flexDirection: 'row',
     borderBottomColor: colors.black,
     borderBottomWidth: 2,
-    // paddingBottom: 12,
+
     backgroundColor: GlobalStyle.Colors.Transparent,
   },
   card1: {
@@ -178,9 +208,8 @@ const Styles = StyleSheet.create({
     objectFit: 'cover',
   },
   gradientOverlay: {
-    ...StyleSheet.absoluteFillObject, 
+    ...StyleSheet.absoluteFillObject,
   },
-  
 })
 
 export default Styles

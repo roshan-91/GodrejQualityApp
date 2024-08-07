@@ -1,4 +1,10 @@
-import {View, StyleSheet, FlatList, Text, ActivityIndicator} from 'react-native';
+import {
+  View,
+  StyleSheet,
+  FlatList,
+  Text,
+  ActivityIndicator,
+} from 'react-native';
 import useWIRList from './useWIRList';
 import WIRList_Item from './../../../components/WIRList_Item/WIRList_Item';
 import FilterModel from './../../../components/UI/FilterModel';
@@ -7,7 +13,8 @@ import Header from '../../../components/UI/Header';
 import SafeView from '../../../components/UI/SafeView';
 import Loader from '../../../components/UI/Loader';
 import GlobalStyle from '../../../constants/GlobalStyle';
-import { colors } from '../../../utils/theme';
+import {colors} from '../../../utils/theme';
+import PrimaryText from '../../../components/UI/PrimaryText';
 
 export default function WIRList({route, navigation}) {
   const [
@@ -22,11 +29,13 @@ export default function WIRList({route, navigation}) {
     filterData,
     handleRefresh,
     title,
+    pageCount,
+    setPageCount,
+    flatListEndLoader,
+    setFlatListEndLoader
+
   ] = useWIRList(route, navigation);
   const [isModelOpen, setIsModelOpen] = useState(false);
-  console.log(wirDataList[0])
- 
-
 
   function onFilterPress(filterData) {
     filterList(filterData);
@@ -39,19 +48,31 @@ export default function WIRList({route, navigation}) {
   if (error) {
     return (
       <View style={styles.loader}>
-        <Text style={{...styles.loaderText, color: GlobalStyle.Colors.Error}}>
+        <PrimaryText
+          style={{...styles.loaderText, color: GlobalStyle.Colors.Error}}>
           Error : {error.toString()}
-        </Text>
+        </PrimaryText>
       </View>
     );
   }
+  const renderFooter = () => {
+    if (flatListEndLoader) {
+      return (
+        <View style={styles.footerLoader}>
+          <PrimaryText isSemiBold>Hang on new data loading.</PrimaryText>
+          <ActivityIndicator size="large" color={colors.pri} />
+        </View>
+      );
+    }
+    return null;
+  };
 
   let mainContent = (
     <>
       <FlatList
         style={styles.list}
         data={wirDataList}
-        keyExtractor={wirData => wirData.Id}
+        keyExtractor={(item, index) => index.toString()}
         renderItem={({item}) => (
           <View style={styles.listItem}>
             <WIRList_Item
@@ -62,14 +83,27 @@ export default function WIRList({route, navigation}) {
             />
           </View>
         )}
+        onEndReached={() => {
+          if (!isDataLoading && !flatListEndLoader && wirDataList.length >8 && wirDataList.length%10 == 0) {
+            
+            setFlatListEndLoader(true)
+         
+            setPageCount(prevPageCount => prevPageCount + 1);
+          }
+        }}
+        ListFooterComponent={renderFooter}
+        onEndReachedThreshold={0.1}
       />
     </>
   );
 
+
   if (wirDataList.length === 0 && isDataLoading == false) {
     mainContent = (
       <View style={styles.loader}>
-        <Text style={styles.loaderText}>No Details Available.</Text>
+        <PrimaryText style={styles.loaderText}>
+          No Details Available.
+        </PrimaryText>
       </View>
     );
   }
@@ -93,14 +127,13 @@ export default function WIRList({route, navigation}) {
         closeModal={closeModal}
       />
 
-
-{isDataLoading ? (
-          <View style={styles.loader}>
-            <ActivityIndicator size={80} color={colors.pri} />
-          </View>
-        ) : (
-          <View style={styles.container}>{mainContent}</View>
-        )}
+      {isDataLoading ? (
+        <View style={styles.loader}>
+          <ActivityIndicator size={40} color={colors.pri} />
+        </View>
+      ) : (
+        <View style={styles.container}>{mainContent}</View>
+      )}
     </SafeView>
   );
 }
@@ -146,5 +179,9 @@ const styles = StyleSheet.create({
     borderRadius: 3,
     width: '80%',
     flex: 1,
+  },
+  footerLoader: {
+    alignItems: 'center',
+    paddingVertical: 20,
   },
 });

@@ -8,28 +8,43 @@ import * as SqliteHelper from './../../utils/sqlite.utils'
 import PrimaryText from './PrimaryText.js'
 import {colors} from '../../utils/theme.js'
 
-export default function MenuItem ({menuData, onPressHandler, navigation, temp}) {
+export default function MenuItem ({menuData, onPressHandler, navigation, temp , isDataLoading}) {
   const [pendingCount, setPendingCount] = useState('')
+  const [render , setRender]= useState(false)
+
 
   useEffect(() => {
     const unsubscribe = navigation.addListener('focus', () => {
       getListCount(temp)
     })
     getListCount(temp)
-    // Return the function to unsubscribe from the event so it gets removed on unmount
+   
     return unsubscribe
-  }, [navigation, temp])
+  }, [navigation, menuData?.FunctionName , temp  ])
+
 
   function getListCount () {
     if (menuData.FunctionName != undefined) {
       SqliteHelper.GetListCount(menuData.FunctionName).then(counts => {
-        if(counts.count == undefined || counts.count == false){
+        if(counts == undefined || counts == false){
+        
+         
           return
         }
 
-        setPendingCount(counts?.count)
+    
+
+        setPendingCount(counts )
       })
     }
+  }
+
+
+  const  handlePress = ()=>{
+    setRender(prev => !prev);
+
+    onPressHandler()
+
   }
   let bgColor = colors.transparent
 
@@ -63,7 +78,7 @@ export default function MenuItem ({menuData, onPressHandler, navigation, temp}) 
     <Pressable
       style={styles.container}
       android_ripple={{color: GlobalStyle.Colors.Accent}}
-      onPress={onPressHandler}>
+      onPress={()=>handlePress()}>
       <View style={{flexDirection: 'row'}}>
         {menuData.Icon && (
           <View style={[styles.imgContainer, {backgroundColor: bgColor}]}>
@@ -75,7 +90,7 @@ export default function MenuItem ({menuData, onPressHandler, navigation, temp}) 
           <PrimaryText style={styles.text}>{menuData?.Title}</PrimaryText>
         </View>
       </View>
-      {pendingCount && (
+      {pendingCount  && (
         <View style={styles.bubbleContainer}>
           <Text style={styles.bubbleText}>{pendingCount + ''}</Text>
         </View>

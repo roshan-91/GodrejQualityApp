@@ -146,6 +146,8 @@ export default function NCNew({ route, navigation }) {
             onChangeText: onTextChanged.bind(this, "MasterLocation"),
             value: formValues.MasterLocation.value,
           }}
+          // voiceText = {  onTextChanged.bind(this, "MasterLocation")}
+          // voiceRecognitionIcon={true}
         />
 
         <PrimaryDropdown

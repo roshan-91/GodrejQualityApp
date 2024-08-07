@@ -24,10 +24,11 @@ export const StoreData = async (key, value) => {
 export const GetData = async (key) => {
   try {
     const jsonValue = await AsyncStorage.getItem(key);
+    
 
     return jsonValue != null ? JSON.parse(jsonValue) : null;
   } catch (error) {
-    console.log("ERROR ", key, " : ", error);
+    console.log("ERROR async storage ", key, " : ", error);
     return false;
   }
 };
@@ -36,6 +37,17 @@ export const RemoveData = async (key) => {
   try {
     await AsyncStorage.removeItem(key);
     console.log("Removed " + key);
+    return true;
+  } catch (error) {
+    console.log(error);
+    return false;
+  }
+};
+export const clearAsyncStorage= async () => {
+  try {
+    await AsyncStorage.clear();
+    console.log('cleared async storage.')
+   
     return true;
   } catch (error) {
     console.log(error);

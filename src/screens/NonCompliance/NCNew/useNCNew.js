@@ -150,6 +150,7 @@ export default function useNCNew(route, navigation) {
       isValid: true,
     },
   });
+
  
 
   async function onItemSelected(inputIdentifier, enteredValue) {
@@ -339,12 +340,16 @@ export default function useNCNew(route, navigation) {
         title: element.title.trim(),
       });
     });
+
+   
     setProjectComboData(_projectData);
     //setProjectComboData(await SuggestionService.GetProjectSuggestion());
 
     setMasterLocationComboData(await SuggestionService.GetLocationSuggestion());
+    
     setActivityComboData(await SuggestionService.GetActivitySuggestion());
     setTowerInchargeComboData(await SuggestionService.GetEmployeeSuggestion());
+  
 
     
 

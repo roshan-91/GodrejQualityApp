@@ -19,9 +19,9 @@ const CommonCard = ({
         <View style={{flexDirection: 'row', alignItems: 'center' , justifyContent:'center'}}>
           <Image
             source={icon}
-            style={styles.img}
+            style={[styles.img , {}]}
           />
-         <PrimaryText size_16 paddingLeft={20}>{title}</PrimaryText>
+         <PrimaryText size_16 paddingLeft={20} isSemiBold>{title}</PrimaryText>
         </View>
       
       </TouchableOpacity>
@@ -44,10 +44,11 @@ const styles = StyleSheet.create({
   
   },
   img:{
-    width: 24,
-    height: 24,
+    width: 20,
+    height: 20,
     marginLeft: 10,
-    tintColor:  '#6D6D6D',
+    objectFit:"contain"
+   
 
   }
 

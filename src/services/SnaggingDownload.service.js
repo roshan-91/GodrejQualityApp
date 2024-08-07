@@ -115,6 +115,7 @@ export const downloadSnaggingDetailsForContractor = async ( startDate , endDate)
             type: 1,
             userId: sessionData.UserId,
             
+            
         },
     })
         .then((response) => {
@@ -188,7 +189,9 @@ export const downloadSnaggingDetailsForPMC = async (startDate, endDate) => {
             }
 
             returnData.snaggingData = response.data.data;
+       
             return returnData;
+
         })
         .catch((error) => {
             return {

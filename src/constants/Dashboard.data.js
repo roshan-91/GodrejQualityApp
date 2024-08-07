@@ -308,7 +308,7 @@ export const DashboardData = [
     Path: 'NCList',
     Icon: require('../assets/Icons/pending.png'),
     Module: 'pending',
-    Title: 'NC List',
+    Title: 'Non Compliance',
     AdditionalData: Enums.NC_LIST_TYPE.PENDING_ENTRY_CONTRACTOR,
     Access: [Enums.USER_TYPE.CONTRACTOR],
     FunctionName: 'NCPendingCount',
@@ -431,7 +431,11 @@ export const draftItems = [
     Module: 'draft',
     Title: 'WIR',
     AdditionalData: Enums.WIR_LIST_TYPE.OFFLINE_ENTRY,
-    Access: [Enums.USER_TYPE.CONTRACTOR],
+    Access: [
+      Enums.USER_TYPE.CONTRACTOR,
+      Enums.USER_TYPE.Employee,
+      Enums.USER_TYPE.PMC,
+    ],
     FunctionName: 'WIRDraftCount',
   },
   {
@@ -453,13 +457,42 @@ export const draftItems = [
     Path: 'NCList',
     Icon: require('../assets/Icons/draft.png'),
     Module: 'draft',
-    Title: 'NC',
+    Title: 'Non Compliance',
+    AdditionalData: Enums.NC_LIST_TYPE.OFFLINE_ENTRY, 
+    Access: [
+      Enums.USER_TYPE.Employee,
+      Enums.USER_TYPE.PMC,
+      Enums.USER_TYPE.CONTRACTOR,
+    ],
+    FunctionName: 'NcDraftCount',
+  },
+  {
+    Id: 12,
+    Path: 'PMCheckFailedList',
+    Icon: require('../assets/Icons/draft.png'),
+    Module: 'draft',
+    Title: 'Q-Hour',
     AdditionalData: Enums.NC_LIST_TYPE.OFFLINE_ENTRY,
     Access: [
       Enums.USER_TYPE.Employee,
       Enums.USER_TYPE.PMC,
+      Enums.USER_TYPE.CONTRACTOR,
     ],
-    FunctionName: 'NcDraftCount',
+    FunctionName: 'PMFailDraftCount',
+  },
+  {
+    Id: 13,
+    Path: 'SNAGGINGList',
+    Icon: require('../assets/Icons/draft.png'),
+    Module: 'draft',
+    Title: 'Snag',
+    AdditionalData: Enums.NC_LIST_TYPE.OFFLINE_ENTRY,
+    Access: [
+      Enums.USER_TYPE.Employee,
+      Enums.USER_TYPE.PMC,
+      Enums.USER_TYPE.CONTRACTOR,
+    ],
+    FunctionName: 'SnagDraftCount',
   },
   {
     Id: 4,
@@ -471,19 +504,7 @@ export const draftItems = [
     Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
     FunctionName: 'DesignDraftCount',
   },
-  {
-    Id: 5,
-    Path: 'SNAGGINGList',
-    Icon: require('../assets/Icons/draft.png'),
-    Module: 'draft',
-    Title: 'Snag',
-    AdditionalData: Enums.SNAGGING_LIST_TYPE.OFFLINE_ENTRY,
-    Access: [
-      Enums.USER_TYPE.Employee,
-      Enums.USER_TYPE.PMC,
-    ],
-    FunctionName: 'SnagDraftCount',
-  },
+  
   {
     Id: 6,
     Path: 'PMCHECKList',
@@ -574,5 +595,4 @@ export const draftItems = [
     Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
     FunctionName: 'TestRepoDraftCount',
   },
-];
-
+]

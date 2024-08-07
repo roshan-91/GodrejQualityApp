@@ -4,6 +4,7 @@ import {
   TouchableOpacity,
   Image,
   Dimensions,
+  ImageBackground,
 } from 'react-native'
 import React, {useCallback, useEffect, useState} from 'react'
 import PrimaryText from './PrimaryText'
@@ -25,6 +26,7 @@ const DashboardItem = ({
  
 
   return (
+   
     <TouchableOpacity
       onPress={onPress}
       style={[styles.card, commonStyles.shadowElevation_5, style]}>
@@ -32,12 +34,12 @@ const DashboardItem = ({
         {itemData?.count}
       </PrimaryText>
 
-      <PrimaryText isCenter size_12 paddingTop={4} isSemiBold>
+      <PrimaryText isCenter size_14 paddingTop={4} isBold>
         {itemData?.Title}
       </PrimaryText>
-      <View style={styles.count}>
+      {/* <View style={styles.count}>
         <PrimaryText size_12>Draft <PrimaryText isSemiBold size_12 isColor={colors.pri}>{itemData.workDoneCount}</PrimaryText></PrimaryText>
-      </View>
+      </View> */}
       <View style={styles.arrow}>
       <AntDesign
                   name="arrowright"
@@ -47,6 +49,7 @@ const DashboardItem = ({
        
       </View>
     </TouchableOpacity>
+
   )
 }
 

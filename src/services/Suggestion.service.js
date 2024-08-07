@@ -243,7 +243,7 @@ export const FetchWIRValidationData = (userId) => {
 /* =================================== */
 export const GetLocationSuggestion = async () => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_LOCATION);
-  if (suggestionData?.length <= 0) {
+  if (suggestionData?.length <= 0 || suggestionData == null) {
     return [];
   }
   suggestionData = suggestionData.map((data) => {
@@ -263,7 +263,7 @@ export const LoadLocationSuggestion = (data) => {
 /* =================================== */
 export const GetSeveritySuggestion = async () => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_SEVERITY);
-  if (suggestionData?.length <= 0) {
+  if (suggestionData?.length <= 0 || suggestionData == null) {
     return [];
   }
   suggestionData = suggestionData.map((data) => {
@@ -283,7 +283,7 @@ export const LoadSeveritySuggestion = (data) => {
 /* =================================== */
 export const GetNatureOccurrenceSuggestion = async () => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_NATUREOCCURRENCE);
-  if (suggestionData?.length <= 0) {
+  if (suggestionData?.length <= 0 || suggestionData == null) {
     return [];
   }
   suggestionData = suggestionData.map((data) => {
@@ -303,7 +303,7 @@ export const LoadNatureOccurrenceSuggestion = (data) => {
 /* =================================== */
 export const GetNCSuggestion = async (acivityId = 0) => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_NC);
-  if (suggestionData?.length <= 0) {
+  if (suggestionData?.length <= 0 || suggestionData == null) {
     return [];
   }
   suggestionData = suggestionData
@@ -327,7 +327,7 @@ export const LoadNCSuggestion = (data) => {
 /* =================================== */
 export const GetActivitySuggestionForWIR = async () => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_ACTIVITY_WIR);
-  if (suggestionData?.length <= 0) {
+  if (suggestionData?.length <= 0 || suggestionData == null) {
     return [];
   }
   suggestionData = suggestionData.map((data) => {
@@ -350,7 +350,7 @@ export const LoadActivitySuggestionForWIR = (data) => {
 /* =================================== */
 export const GetActivitySuggestionForAudit = async () => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_ACTIVITY_AUDIT);
-  if (suggestionData?.length <= 0) {
+  if (suggestionData?.length <= 0 || suggestionData == null) {
     return [];
   }
   suggestionData = suggestionData.map((data) => {
@@ -374,7 +374,7 @@ export const LoadActivitySuggestionForAudit = (data) => {
 export const GetActivitySuggestionForCCCheck = async () => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_ACTIVITY_CCCHECK);
 
-  if (suggestionData?.length <= 0) {
+  if (suggestionData?.length <= 0 || suggestionData == null) {
     return [];
   }
   suggestionData = suggestionData.map((data) => {
@@ -398,7 +398,7 @@ export const LoadActivitySuggestionForCCCheck = (data) => {
 export const GetActivitySuggestionForPDCheck = async () => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_ACTIVITY_PDCHECK);
 
-  if (suggestionData?.length <= 0) {
+  if (suggestionData?.length <= 0 || suggestionData == null) {
     return [];
   }
   suggestionData = suggestionData.map((data) => {
@@ -422,7 +422,7 @@ export const LoadActivitySuggestionForPDCheck = (data) => {
 export const GetActivitySuggestionForRHCheck = async () => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_ACTIVITY_RHCHECK);
 
-  if (suggestionData?.length <= 0) {
+  if (suggestionData?.length <= 0 || suggestionData == null) {
     return [];
   }
   suggestionData = suggestionData.map((data) => {
@@ -449,7 +449,7 @@ export const GetActivitySuggestionForZCEOCheck = async () => {
     SUGGESTION_ACTIVITY_ZCEOCHECK
   );
 
-  if (suggestionData?.length <= 0) {
+  if (suggestionData?.length <= 0 || suggestionData == null) {
     return [];
   }
   suggestionData = suggestionData.map((data) => {
@@ -472,7 +472,7 @@ export const LoadActivitySuggestionForZCEOCheck = (data) => {
 /* =================================== */
 export const GetActivitySuggestionForPMCheck = async () => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_ACTIVITY_PMCHECK);
-  if (suggestionData?.length <= 0) {
+  if (suggestionData?.length <= 0 || suggestionData == null) {
     return [];
   }
   suggestionData = suggestionData.map((data) => {
@@ -497,7 +497,7 @@ export const GetActivitySuggestionForArchitectQHour = async () => {
   let suggestionData = await LocalStorage.GetData(
     SUGGESTION_ACTIVITY_ArchitectQHour
   );
-  if (suggestionData?.length <= 0) {
+  if (suggestionData?.length <= 0 || suggestionData == null) {
     return [];
   }
   suggestionData = suggestionData.map((data) => {
@@ -520,7 +520,7 @@ export const LoadActivitySuggestionForArchitectQHour = (data) => {
 /* =================================== */
 export const GetActivitySuggestionForSnagging = async () => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_ACTIVITY_SNAGGING);
-  if (suggestionData?.length <= 0) {
+  if (suggestionData?.length <= 0 || suggestionData == null) {
     return [];
   }
   suggestionData = suggestionData.map((data) => {
@@ -543,7 +543,7 @@ export const LoadActivitySuggestionForSnagging = (data) => {
 /* =================================== */
 export const GetActivitySuggestion = async () => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_ACTIVITY);
-  if (suggestionData?.length <= 0) {
+  if (suggestionData?.length <= 0 || suggestionData == null) {
     return [];
   }
   suggestionData = suggestionData.map((data) => {
@@ -565,7 +565,8 @@ export const GetProjectSuggestion = async () => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_PROJECT);
 
 
-  if (suggestionData?.length <= 0) {
+
+  if (suggestionData?.length <= 0 || suggestionData == null) {
     return [];
   }
   suggestionData = suggestionData.map((data) => {
@@ -626,7 +627,7 @@ export const LoadProjectSuggestion = async (userId) => {
 /* =================================== */
 export const GetEmployeeSuggestion = async () => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_EMPLOYEE);
-  if (suggestionData?.length <= 0) {
+  if (suggestionData?.length <= 0 || suggestionData == null) {
     return [];
   }
   suggestionData = suggestionData.map((data) => {
@@ -728,7 +729,7 @@ export const GetPhaseSuggestion = async (projectId = 0) => {
 /* =================================== */
 export const GetContractorSuggestion = async (projectId = 0) => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_PROJECT);
-  if (suggestionData?.length <= 0) {
+  if (suggestionData?.length <= 0 || suggestionData == null) {
     return [];
   }
 
@@ -752,7 +753,7 @@ export const GetContractorSuggestion = async (projectId = 0) => {
 
 export const GetContractorSuggestion_WIR = async (projectId = 0) => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_PROJECT);
-  if (suggestionData?.length <= 0) {
+  if (suggestionData?.length <= 0 || suggestionData == null) {
     return suggestionData;
   }
 
@@ -788,7 +789,7 @@ export const GetContractorSuggestionBasedActivityAndTower = async (
   activityType
 ) => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_PROJECT);
-  if (suggestionData?.length <= 0) {
+  if (suggestionData?.length <= 0 || suggestionData == null) {
     return suggestionData;
   }
 
@@ -835,7 +836,7 @@ export const GetContractorSuggestionBasedActivityAndTower = async (
 /* =================================== TOWER*/
 export const GetTowerSuggestion = async (projectId = 0, phaseId = 0) => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_PROJECT);
-  if (suggestionData?.length <= 0) {
+  if (suggestionData?.length <= 0 || suggestionData == null) {
     return suggestionData;
   }
 
@@ -873,7 +874,7 @@ export const GetGeoRegionSuggestion = async (
   towerId = 0
 ) => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_PROJECT);
-  if (suggestionData?.length <= 0) {
+  if (suggestionData?.length <= 0 || suggestionData == null) {
     return suggestionData;
   }
 
@@ -919,7 +920,7 @@ export const GetFloorSuggestion = async (
   towerId = 0
 ) => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_PROJECT);
-  if (suggestionData?.length <= 0) {
+  if (suggestionData?.length <= 0 || suggestionData == null) {
     return suggestionData;
   }
 
@@ -966,9 +967,16 @@ export const GetFlatSuggestion = async (
   floorId = 1
 ) => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_PROJECT);
-  if (suggestionData?.length <= 0) {
+
+
+  if (suggestionData?.length <= 0 || suggestionData == null ) {
     return suggestionData;
+
+
   }
+
+
+
 
   //  Filtering Projects
   suggestionData = suggestionData.filter((allData) => {
@@ -1002,9 +1010,12 @@ export const GetFlatSuggestion = async (
     return suggestionData;
   }
 
+ 
+
   suggestionData = suggestionData[0].lstFlat.map((flatData) => {
     return { id: flatData.flatId, title: flatData.flatName.trim() };
   });
+
   if (suggestionData?.length === 0) {
     return suggestionData;
   }
@@ -1055,7 +1066,7 @@ export const GetCommonSuggestionData = () => {
 export const archAllTowersByProjectId = async (projectId = 0) => {
   try {
     let suggestionData = await LocalStorage.GetData(SUGGESTION_PROJECT);
-    if (suggestionData?.length <= 0) {
+    if (suggestionData?.length <= 0 || suggestionData == null) {
       return suggestionData;
     }
 
@@ -1096,7 +1107,7 @@ export const archAllTowersByProjectId = async (projectId = 0) => {
 
 export const archGetFloorSuggestion = async (projectId = 0, towerId = 0) => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_PROJECT);
-  if (suggestionData?.length <= 0) {
+  if (suggestionData?.length <= 0 || suggestionData == null) {
     return suggestionData;
   }
 
@@ -1141,7 +1152,7 @@ export const archGetFlatSuggestion = async (
   floorId = 0
 ) => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_PROJECT);
-  if (suggestionData?.length <= 0) {
+  if (suggestionData?.length <= 0 || suggestionData == null) {
     return suggestionData;
   }
 

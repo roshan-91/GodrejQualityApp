@@ -89,8 +89,8 @@ packagingOptions {
         applicationId "com.godrejproperties.quality"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 61
-        versionName "v2.0.5"        
+        versionCode 62
+        versionName "v2.1.0"        
     }
     signingConfigs {
         debug {
@@ -126,6 +126,7 @@ dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
     implementation project(':react-native-share')
+    
 
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")

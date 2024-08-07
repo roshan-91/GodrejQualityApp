@@ -35,6 +35,7 @@ const AuditPlanner = ({ route, navigation }) => {
     handleRefresh,
   ] = useUpcomingAuditList(route, navigation);
 
+
   const [isModelOpen, setIsModelOpen] = useState(false);
 
   function onFilterPress(filterData) {

@@ -2,7 +2,7 @@ import React from 'react'
 import {View, TouchableOpacity, StyleSheet, Platform} from 'react-native'
 import Ionicons from 'react-native-vector-icons/Ionicons'
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons'
-import {useNavigation} from '@react-navigation/native'
+import {StackActions, useNavigation} from '@react-navigation/native'
 
 import {colors} from '../../utils/theme'
 import PrimaryText from './PrimaryText'
@@ -16,6 +16,7 @@ const Header = ({
   onTapFilter,
   historyBtn,
   onTapHistory,
+  refreshScreen
 }) => {
   const navigation = useNavigation()
 
@@ -23,6 +24,10 @@ const Header = ({
 
 
   const handleBack = () => {
+  
+      const popAction = StackActions.pop(0);
+      navigation.dispatch(popAction);
+    
     navigation.goBack()
   }
 

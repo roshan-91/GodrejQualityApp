@@ -8,7 +8,7 @@ import useMenu from './UseMenu';
 
 import * as SqliteHelper from '../../utils/sqlite.utils';
 import Loader from '../../components/UI/Loader';
-import {colors} from '../../utils/theme';
+import {colors, commonStyles} from '../../utils/theme';
 
 import PrimaryText from '../../components/UI/PrimaryText';
 import Entypo from 'react-native-vector-icons/Entypo';
@@ -17,6 +17,7 @@ import {TouchableOpacity} from 'react-native-gesture-handler';
 import {RouteName} from '../../constants/RouteName';
 import NetworkStatus from '../../components/UI/NetworkStatus';
 import ForceUpdateModal from '../../components/UI/ForceUpdateModal';
+import DeleteVerificationModal from '../../components/UI/Modals/DeleteVerificationModal';
 
 const Menu = ({route, navigation}) => {
   const [
@@ -25,7 +26,9 @@ const Menu = ({route, navigation}) => {
     isDataLoading,
     onDownloadDataPress, 
     onFolderMenuPress,
-    isVisible , onYesPress , onNoPress,forceUpdate
+     handleMasterData ,  
+     deleteModal,
+     setDeleteModal,
   ] = useMenu(route, navigation);
 
   useEffect(() => {
@@ -42,7 +45,7 @@ const Menu = ({route, navigation}) => {
   return (
     <SafeView style={styles.root}>
       <HomeProfile navigation={navigation} SessionData={SessionData} />
-      {/* <ForceUpdateModal isVisible={isVisible} onYesPress={onYesPress} onNoPress={onNoPress} forceUpdate={forceUpdate}/> */}
+ 
       <ScrollView
         showsVerticalScrollIndicator={false}
         style={{marginBottom: 48}}>
@@ -95,23 +98,38 @@ const Menu = ({route, navigation}) => {
         <MenuItem
           navigation={navigation}
           menuData={{
-            Title: 'Refresh Latest Data',
+            Title: 'Download Master data',
+            Icon: require('../../assets/Icons/audit.png'),
+            Module: 'wir',
+          }}
+          onPressHandler={handleMasterData}
+        />
+
+        <MenuItem
+          navigation={navigation}
+          menuData={{
+            Title: 'Clear Mobile Data',
             Icon: require('../../assets/Icons/audit.png'),
             Module: 'nc',
           }}
-          onPressHandler={onDownloadDataPress}
+          onPressHandler={()=>setDeleteModal(true)}
         />
         <Loader
           loading={isDataLoading}
           loadingText={'Please wait your data is loading..'}
         />
       </ScrollView>
-      {/* <View style={styles.bottomCard}>
+      <View style={[styles.bottomCard, commonStyles.shadowElevation_5]}>
       
        <TouchableOpacity onPress={()=>navigation.navigate(RouteName.DashBoard)}>
-       <MaterialIcons  name='dashboard' size={28} color ="#AFEEEE"/>
+       <Image source={require('../../assets/images/me.png')} style={{width:30, height:30}}/>
        </TouchableOpacity>
-      </View> */}
+      </View>
+      <DeleteVerificationModal
+        isVisible={deleteModal}
+        onNoPress={() => setDeleteModal(false)}
+        onYesPress={onDownloadDataPress}
+      />
 
 
       
@@ -140,13 +158,13 @@ const styles = StyleSheet.create({
   bottomCard: {
     position: 'absolute',
     // height:40,
-    backgroundColor: '#aaa',
+    backgroundColor: colors.white,
     bottom: 80,
     right: 20,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 8,
+    padding: 10,
     // width:72
     borderRadius: 8,
     justifyContent: 'space-between',

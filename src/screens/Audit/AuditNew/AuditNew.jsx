@@ -144,7 +144,11 @@ export default function AuditNew({ route, navigation }) {
             keyboardType: "default",
             onChangeText: onTextChanged.bind(this, "MasterLocation"),
             value: formValues.MasterLocation.value,
+
+
           }}
+       
+
         />
         <PrimaryDropdown
           label="Activity"

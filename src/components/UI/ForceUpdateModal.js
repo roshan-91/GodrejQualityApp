@@ -12,7 +12,8 @@ import { LinearGradient } from 'react-native-linear-gradient';
 import GlobalStyle, { neoFontFamily, size } from '../../constants/GlobalStyle';
 import { colors, fullHeight, platformAndroid } from '../../utils/theme';
 
-const ForceUpdateModal = ({isVisible , onYesPress , onNoPress ,forceUpdate}) => {
+const ForceUpdateModal = ({isVisible=false , onYesPress , onNoPress ,forceUpdate =false}) => {
+
   
   return (
     <Modal

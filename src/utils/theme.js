@@ -110,7 +110,7 @@ export const colors = {
   historyBtn:"#847BC9"
 }
 
-//pre-define sizes
+
 export const sizes = {
   spaceMd: 20 * sizeRatio,
   spaceLg: 30 * sizeRatio,
@@ -165,6 +165,7 @@ export const commonStyles = StyleSheet.create({
     shadowRadius: 2,
     shadowOpacity: 0.26,
     elevation: 2, //Only for Android
+
   },
 
   shadowElevation_5: {
@@ -172,7 +173,8 @@ export const commonStyles = StyleSheet.create({
     shadowOffset: {width: 0, height: 2},
     shadowRadius: 5,
     shadowOpacity: 0.26,
-    elevation: 5, //Only for Android
+    elevation: 5, 
+    
   },
 
   cardSection: {
@@ -188,11 +190,11 @@ export const commonStyles = StyleSheet.create({
         paddingBottom: 12,
       },
     }),
-    shadowColor: 'black', //Shadow related are only for iOS
+    shadowColor: 'black', 
     shadowOffset: {width: 0, height: 2},
     shadowRadius: 6,
     shadowOpacity: 0.26,
-    elevation: 5, //Only for Android
+    elevation: 5,
   },
 
   snack: {

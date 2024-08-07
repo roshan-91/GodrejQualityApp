@@ -1,25 +1,24 @@
-import { Alert } from "react-native";
-import { useState } from "react";
-import * as SqliteHelper from "./../../../utils/sqlite.utils";
-import { useEffect } from "react";
-import Enums from "./../../../constants/Enums";
-import * as NcDownloader from "./../../../services/NcDownload.service";
-import * as SuggestionService from "./../../../services/Suggestion.service";
-import * as DateTimeHelper from "./../../../utils/datetime.utils";
+import {Alert} from 'react-native'
+import {useState} from 'react'
+import * as SqliteHelper from './../../../utils/sqlite.utils'
+import {useEffect} from 'react'
+import Enums from './../../../constants/Enums'
+import * as NcDownloader from './../../../services/NcDownload.service'
+import * as SuggestionService from './../../../services/Suggestion.service'
+import * as DateTimeHelper from './../../../utils/datetime.utils'
 
-export default function useNCList(route, navigation) {
-  const [ncDataList, setNcDataList] = useState([]);
-  const [isDataLoading, setIsDataLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [activityComboData, setActivityComboData] = useState([]);
-  const [filterParams, setFilterParams] = useState("");
-  const [filterData, setFilterData] = useState("");
+export default function useNCList (route, navigation) {
+  const [ncDataList, setNcDataList] = useState([])
+  const [isDataLoading, setIsDataLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [activityComboData, setActivityComboData] = useState([])
+  const [filterParams, setFilterParams] = useState('')
+  const [filterData, setFilterData] = useState('')
 
-  const listType = route.params.type;
+  const listType = route.params.type
 
-
-  const onEditPress = async (itemData) => {
-    let historicData = undefined;
+  const onEditPress = async itemData => {
+    let historicData = undefined
     /*if (itemData.OnlineDataId > 0) {
             const ncRequestResult = await getHistoricData(itemData.OnlineDataId);
             if (ncRequestResult.success === false) {
@@ -29,158 +28,158 @@ export default function useNCList(route, navigation) {
             historicData = ncRequestResult.ncData;
         }*/
 
-    navigation.navigate("NCNew", {
-      ncData: { ...itemData, HistoricData: historicData },
+    navigation.navigate('NCNew', {
+      ncData: {...itemData, HistoricData: historicData},
       type: listType,
-    });
-  };
-
-  async function getHistoricData(ncId) {
-    return await NcDownloader.downloadHistoricalNCData(ncId);
+    })
   }
 
-  const onAddRemarksPress = async (itemData) => {
-    let historicData = undefined;
+  async function getHistoricData (ncId) {
+    return await NcDownloader.downloadHistoricalNCData(ncId)
+  }
+
+  const onAddRemarksPress = async itemData => {
+    let historicData = undefined
     /*const ncRequestResult = await getHistoricData(itemData.OnlineDataId);
         if (ncRequestResult.success === false) {
             Alert.alert('NC Historic Data', 'Failed TO Download NC Historic Details : ' + ncRequestResult.errorMessage);
             return;
         }
         historicData = ncRequestResult.ncData;*/
-    navigation.navigate("NCRemarks", {
-      ncData: { ...itemData, HistoricData: historicData },
+    navigation.navigate('NCRemarks', {
+      ncData: {...itemData, HistoricData: historicData},
       type: listType,
-    });
-  };
+    })
+  }
 
-  const onDeletePress = async (itemData) => {
-    Alert.alert("Are your sure?", "Are you sure you want to Delete ?", [
+  const onDeletePress = async itemData => {
+    Alert.alert('Are your sure?', 'Are you sure you want to Delete ?', [
       {
-        text: "Yes",
+        text: 'Yes',
         onPress: async () => {
-          setIsDataLoading(true);
+          setIsDataLoading(true)
           await SqliteHelper.deleteNC(itemData.Id)
-            .then(async (result) => {
+            .then(async result => {
               //console.log(result);
               //await new Promise((resolve) => setTimeout(resolve, 1000));
             })
-            .catch((error) => {
-              setError(error.toString());
+            .catch(error => {
+              setError(error.toString())
             })
             .finally(() => {
-              setIsDataLoading(false);
-              getNCListFromDatabase();
-            });
+              setIsDataLoading(false)
+              getNCListFromDatabase()
+            })
         },
       },
       {
-        text: "No",
+        text: 'No',
       },
-    ]);
-  };
+    ])
+  }
 
   const handleRefresh = () => {
     if (filterData) {
-      getNCListFromDatabase(filterData);
+      getNCListFromDatabase(filterData)
     } else {
-      getNCListFromDatabase();
+      getNCListFromDatabase()
     }
-  };
-  const filterList = (filters) => {
-    setFilterData(filters);
-    setFilterParams(filters.FilterStatus);
-    getNCListFromDatabase(filters);
-  };
+  }
+  const filterList = filters => {
+    setFilterData(filters)
+    setFilterParams(filters.FilterStatus)
+    getNCListFromDatabase(filters)
+  }
 
-  function removeItemsAsPerFilter(filters, mainDataList) {
-   
+  function removeItemsAsPerFilter (filters, mainDataList) {
     if (filters === undefined) {
-      return mainDataList;
+      return mainDataList
     }
 
-    let returnData = [];
+    let returnData = []
     for (let index = 0; index < mainDataList.length; index++) {
-      let _singleDataItem = mainDataList[index];
+      let _singleDataItem = mainDataList[index]
       if (
         filters.ProjectId > 0 &&
         _singleDataItem.ProjectID != filters.ProjectId
       ) {
-        continue;
+        continue
       }
       if (filters.PhaseId > 0 && _singleDataItem.PhaseId != filters.PhaseId) {
-        continue;
+        continue
       }
       if (filters.TowerId > 0 && _singleDataItem.TowerId != filters.TowerId) {
-        continue;
+        continue
       }
       if (filters.FloorId > 0 && _singleDataItem.FloorId != filters.FloorId) {
-        continue;
+        continue
       }
       if (filters.FlatId > 0 && _singleDataItem.FlatId != filters.FlatId) {
-        continue;
+        continue
       }
       if (
         filters.ContractorId > 0 &&
         _singleDataItem.ContractorId != filters.ContractorId
       ) {
-        continue;
+        continue
       }
       if (
         filters.ActivityId > 0 &&
         _singleDataItem.ActivityId != filters.ActivityId
       ) {
-        continue;
+        continue
       }
-      returnData.push(_singleDataItem);
+      returnData.push(_singleDataItem)
     }
-    return returnData;
+    return returnData
   }
 
-  const getNCListFromDatabase = async (filtersOffline) => {
-    setIsDataLoading(true);
+  const getNCListFromDatabase = async filtersOffline => {
+    // setIsDataLoading(true)
+
+   
 
     if (listType === Enums.NC_LIST_TYPE.ONLINE_HISTORY) {
-      let dataList = [];
-      let ncRequestResult =
-        await NcDownloader.downloadPastNCDetailsForDisplay();
+      let dataList = []
+      let ncRequestResult = await NcDownloader.downloadPastNCDetailsForDisplay()
       if (ncRequestResult.success === false) {
-        setIsDataLoading(false);
+        setIsDataLoading(false)
         Alert.alert(
-          "NC Download Failed",
-          "Failed TO Download Historic Details : " +
-            ncRequestResult.errorMessage
-        );
-        return;
+          'NC Download Failed',
+          'Failed TO Download Historic Details : ' +
+            ncRequestResult.errorMessage,
+        )
+        return
       }
 
       for (let index = 0; index < ncRequestResult.ncData.length; index++) {
-        _data = ncRequestResult.ncData[index];
+        _data = ncRequestResult.ncData[index]
         const ncData = {
           Id: _data.ncRecordId,
           ProjectID: _data.projectId,
-          ProjectName: _data.projectName + "",
+          ProjectName: _data.projectName + '',
           PhaseId: _data.phaseId,
-          PhaseName: _data.phaseName + "",
+          PhaseName: _data.phaseName + '',
           TowerId: _data.towerId,
-          TowerName: _data.towerName + "",
+          TowerName: _data.towerName + '',
           FloorId: _data.floorId,
-          FloorName: _data.floorName + "",
+          FloorName: _data.floorName + '',
           FlatId: _data.flatId,
           FlatNo: _data.flatName,
           MasterLocationId: 0, //,_data.locationId,
-          MasterLocation: _data.locationDesc + "",
+          MasterLocation: _data.locationDesc + '',
           ContractorId: _data.contractorId,
-          ContractorName: _data.contractorName + "",
+          ContractorName: _data.contractorName + '',
           ActivityId: _data.activityId,
-          ActivityName: _data.activityNCName + "",
+          ActivityName: _data.activityNCName + '',
           TowerInchargeId: _data.towerInchargeId,
-          TowerInchargeName: _data.towerIncharge + "",
+          TowerInchargeName: _data.towerIncharge + '',
           NCId: _data.ncId,
-          NCName: _data.ncName + "",
+          NCName: _data.ncName + '',
           SeverityId: _data.severityofNCId,
-          SeverityName: _data.severityNCName + "",
+          SeverityName: _data.severityNCName + '',
           NatureOfOccurrenceId: _data.occuranceId,
-          NatureOfOccurrenceName: _data.occuranceName + "",
+          NatureOfOccurrenceName: _data.occuranceName + '',
           NCComments: _data.comments,
           ClosureDate: DateTimeHelper.ConvertToUserFormat(_data.closerDate),
           InsertedOn: DateTimeHelper.ConvertToUserFormat(_data.insertedOn),
@@ -196,67 +195,82 @@ export default function useNCList(route, navigation) {
           OnlineDataId: _data.ncRecordId,
           ENTRY_TYPE: Enums.NC_ENTRY_TYPE.ONLINE_HISTORY,
           ONLINE_STATUS: +_data.status,
-        };
+        }
 
-        dataList.push(ncData);
+        dataList.push(ncData)
       }
 
-      let filteredList = removeItemsAsPerFilter(filtersOffline, dataList);
-      setNcDataList(filteredList);
-    
-      //setNcDataList(dataList);
-      setIsDataLoading(false);
+      let filteredList = removeItemsAsPerFilter(filtersOffline, dataList)
+      setNcDataList(filteredList)
 
-      return;
+      //setNcDataList(dataList);
+      setIsDataLoading(false)
+
+      return
     }
 
-    let filters = "";
-    let orderBy = "ID DESC";
+
+    let filters = ''
+    let orderBy = 'ID DESC'
     if (listType === Enums.NC_LIST_TYPE.OFFLINE_ENTRY) {
-      filters = ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.OFFLINE_ENTRY}' `;
+      filters = `(
+        (ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.DOWNLOADED_PMC}' AND FinalStatus IN (0, 1)) 
+        OR 
+        (ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.OFFLINE_ENTRY}' AND FinalStatus IN (-1, 0, 1))
+        OR 
+        (ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND  ReFixed = 1)
+        OR
+        (ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND ReFixed = 1)
+      )`;
     }
     if (listType === Enums.NC_LIST_TYPE.PENDING_ENTRY_CONTRACTOR) {
-      filters = ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' `;
-      orderBy = "RootCause";
+      filters = `(ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND NOT ReFixed = 1 )`
+      orderBy = 'RootCause'
     }
     if (listType === Enums.NC_LIST_TYPE.PENDING_VERIFICATION_PMC) {
-      filters = ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.DOWNLOADED_PMC}' `;
-      orderBy = "FinalStatus";
+      filters = ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.DOWNLOADED_PMC}' AND FinalStatus NOT IN (0, 1) `
+      orderBy = 'FinalStatus'
     }
     if (listType === Enums.NC_LIST_TYPE.REJECTED_CONTRACTOR) {
-      filters = ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.REJECTED_CONTRACTOR}' `;
-      orderBy = "ReFixed";
+      filters = ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND NOT ReFixed = 1 `
+      orderBy = 'ReFixed'
     }
     if (listType === Enums.NC_LIST_TYPE.QA_APPROVAL_PENDING) {
-      filters = ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.QA_APPROVAL_PENDING}' `;
-      orderBy = "IsQAApproved";
+      filters = ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.QA_APPROVAL_PENDING}' `
+      orderBy = 'IsQAApproved'
     }
 
+
     await SqliteHelper.getNcList(filters, orderBy)
-      .then(async (data) => {
+      .then(async data => {
         //await new Promise((resolve) => setTimeout(resolve, 1000));
         //setNcDataList(data);
-        let filteredList = removeItemsAsPerFilter(filtersOffline, data);
-        setNcDataList(filteredList);
+        let filteredList = removeItemsAsPerFilter(filtersOffline, data)
+     
+     
+       
+      
+
+        setNcDataList(filteredList)
       })
-      .catch((error) => {
-        setError(error.toString());
+      .catch(error => {
+        setError(error.toString())
         setIsDataLoading(false)
       })
       .finally(() => {
-        setIsDataLoading(false);
-      });
-  };
+        setIsDataLoading(false)
+      })
+  }
 
   useEffect(() => {
-    async function getNCData() {
-      setIsDataLoading(true);
-      await getNCListFromDatabase();
-      setActivityComboData(await SuggestionService.GetActivitySuggestion());
-      setIsDataLoading(false);
+    async function getNCData () {
+     
+      await getNCListFromDatabase()
+      setActivityComboData(await SuggestionService.GetActivitySuggestion())
+
     }
-    getNCData();
-  }, []);
+    getNCData()
+  }, [])
 
   return [
     ncDataList,
@@ -271,5 +285,5 @@ export default function useNCList(route, navigation) {
     filterParams,
     filterData,
     handleRefresh,
-  ];
+  ]
 }

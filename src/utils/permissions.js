@@ -1,4 +1,4 @@
-import {PermissionsAndroid, Alert} from 'react-native'
+import {PermissionsAndroid, Alert , Platform} from 'react-native'
 import {handleError} from './flashMsg'
 
 export const requestCameraPermission = async () => {
@@ -107,6 +107,48 @@ export const requestLocationPermission = async () => {
     return false
   }
 }
+
+
+export const requestAudioPermission = async () => {
+  // Check if the platform is Android
+  if (Platform.OS !== 'android') {
+    return true;
+  }
+
+  try {
+    const granted = await PermissionsAndroid.request(
+      PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
+      {
+        title: 'App Audio Recording Permission',
+        message: 'The app needs access to Audio Recording.',
+        buttonNeutral: 'Ask Me Later',
+        buttonNegative: 'Cancel',
+        buttonPositive: 'OK',
+      },
+    );
+
+    if (granted === PermissionsAndroid.RESULTS.GRANTED) {
+      return true;
+    } else if (granted === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN) {
+      handleError(
+        'Permission Error',
+        'Audio recording permission is required. Please enable it from settings.'
+      );
+      return false;
+    } else {
+      Alert.alert(
+        'Permission Denied',
+        'Audio recording permission is required to use this feature.'
+      );
+      return false;
+    }
+  } catch (err) {
+    handleError('Error', err.toString());
+    return false;
+  }
+};
+
+
 
 
 

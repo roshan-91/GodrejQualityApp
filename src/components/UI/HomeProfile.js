@@ -2,7 +2,7 @@ import { Image, StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import React from 'react';
 import PrimaryText from './PrimaryText';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import { colors } from '../../utils/theme';
+import { colors, fullWidth } from '../../utils/theme';
 import LinearGradient from 'react-native-linear-gradient';
 import NetworkStatus from './NetworkStatus';
 import { useNavigation } from '@react-navigation/native';
@@ -19,19 +19,14 @@ const HomeProfile = ({  SessionData ,disabled=false }) => {
           }}
           style={styles.profile}
         >
-          <View>
-            <Image
-              source={require('../../assets/images/profile.png')}
-              style={styles.img}
-            />
-          </View>
+        
+            <Image source={require('../../assets/images/menub.png')} style={styles.img}/>
+      
           <View style={styles.nameCard}>
             <PrimaryText isBold size_16>
-              Hello, {SessionData.UserName}
+              Hello, <Text>{SessionData.UserName}</Text>
             </PrimaryText>
-            <PrimaryText size_12 paddingTop={2}>
-              Last Log In {SessionData.LastLogOn}
-            </PrimaryText>
+            
           </View>
         </TouchableOpacity>
         {/* <View>
@@ -62,20 +57,16 @@ const styles = StyleSheet.create({
     paddingTop: 16,
 
 
-    minHeight: 80,
-    maxHeight:82
+    minHeight: 72,
+    maxHeight:72,
+    
   },
   profileContainer: {
     flex: 1,
     justifyContent: 'space-between',
+    justifyContent:"center"
   },
-  img: {
-    objectFit: 'contain',
-    width: 44,
-    height: 44,
-    borderRadius: 36,
-    marginLeft: 20,
-  },
+ 
   notification: {
     backgroundColor: colors.lightPink,
     height: 44,
@@ -116,5 +107,11 @@ const styles = StyleSheet.create({
 
     padding:4,
     borderRadius:4
+  },
+  img:{
+    height:22,
+    width:22,
+    marginLeft:12,
+    objectFit:"contain"
   }
 });

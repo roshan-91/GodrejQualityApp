@@ -16,6 +16,9 @@
         <package android:name="com.example.store" />
         <package android:name="com.example.services" />
         <package android:name="com.instagram.android" />
+        <intent>
+          <action android:name="android.speech.RecognitionService" />
+        </intent>
     </queries>
 
     <application

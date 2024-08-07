@@ -207,20 +207,29 @@ export default function usePMCheckFailedList(route, navigation) {
     let filters = "";
     let orderBy = "OnlineDataId DESC";
     if (listType === Enums.PMCHECKFAIL_LIST_TYPE.OFFLINE_ENTRY) {
-      filters = ` ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.OFFLINE_ENTRY}' `;
+      filters = ` (ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND ReFixed = 1 
+        OR 
+        ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND ReFixed = 1
+       OR 
+       ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.DOWNLOADED_PMC}' AND FinalStatus IN (0, 1)
+
+
+      )`;
     }
     if (listType === Enums.PMCHECKFAIL_LIST_TYPE.PENDING_ENTRY_CONTRACTOR) {
-      filters = ` ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' `;
+      filters = ` ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}'  AND ReFixed = 0 `;
       // orderBy = "OnlineDataId DESC";
     }
     if (listType === Enums.PMCHECKFAIL_LIST_TYPE.PENDING_VERIFICATION_PMC) {
-      filters = ` ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.DOWNLOADED_PMC}' `;
+      filters = ` ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.DOWNLOADED_PMC}'AND FinalStatus NOT IN (0, 1) `;
       // orderBy = "FinalStatus";
     }
     if (listType === Enums.PMCHECKFAIL_LIST_TYPE.REJECTED_CONTRACTOR) {
-      filters = ` ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.REJECTED_CONTRACTOR}' `;
+      filters = ` ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND ReFixed = 0 `;
       // orderBy = "ReFixed";
     }
+
+    
 
    
 
@@ -230,6 +239,9 @@ export default function usePMCheckFailedList(route, navigation) {
         //setNcDataList(data);
     
         let filteredList = removeItemsAsPerFilter(filtersOffline, data);
+       
+      
+        
       
 
         setNcDataList(filteredList);

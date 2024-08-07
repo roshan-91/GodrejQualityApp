@@ -2,9 +2,7 @@ import {
   StyleSheet,
   Text,
   View,
-
   Dimensions,
-
   ActivityIndicator,
   TouchableWithoutFeedback,
   ScrollView,
@@ -26,10 +24,7 @@ import PrimaryText from './PrimaryText'
 
 import {colors} from '../../utils/theme'
 import {useDispatch, useSelector} from 'react-redux'
-import  {
-  resetFilterState,
-  updateFilterState,
-} from '../../store/filter.store'
+import {resetFilterState, updateFilterState} from '../../store/filter.store'
 
 export default function FilterModel ({
   isVisible,
@@ -39,7 +34,6 @@ export default function FilterModel ({
   activityComboDataDefault = [],
   afterSelectData,
   upcomingAuditModal,
-  
 }) {
   const dispatch = useDispatch()
   const defaultValues = useSelector(state => state.FilterStore)
@@ -53,7 +47,6 @@ export default function FilterModel ({
   const [flatComboData, setFlatComboData] = useState([])
   const [contractorComboData, setContractorComboData] = useState([])
   const [activityComboData, setActivityComboData] = useState([])
- 
 
   const [formValues, setFormValues] = useState({
     EntryDate: '',
@@ -292,7 +285,12 @@ export default function FilterModel ({
   // Getting Combo Box Suggestion As Per Selection
   useEffect(() => {
     getDependingComboSuggestions()
-  }, [formValues])
+  }, [
+    formValues.Project.value.Id,
+    formValues.Phase.value.Id,
+    formValues.Tower.value.Id,
+    formValues.Floor.value.Id,
+  ])
 
   async function getActivitySuggestions () {
     setActivityComboData(await SuggestionService.GetActivitySuggestionForWIR())
@@ -346,7 +344,11 @@ export default function FilterModel ({
     )
   }
   let mainContent = (
-    <ScrollView showsVerticalScrollIndicator={false} alwaysBounceVertical={true} scrollsToTop style={styles.modalView}>
+    <ScrollView
+      showsVerticalScrollIndicator={false}
+      alwaysBounceVertical={true}
+      scrollsToTop
+      style={styles.modalView}>
       <PrimaryDropdown
         label='Project'
         data={projectComboData}
@@ -397,7 +399,7 @@ export default function FilterModel ({
       <PrimaryDropdown
         label='Flat'
         data={flatComboData}
-        noDataFoundText='Select Valid Phase'
+        noDataFoundText='Select Valid Floor'
         disabled={false}
         selectedItem={UIHelper.convertToDropdownValue(formValues.Flat.value)}
         invalid={false}
@@ -510,7 +512,6 @@ export default function FilterModel ({
   }
 
   const handleRemoveFilter = () => {
-   
     const payload = {
       ProjectId: 0,
       ProjectName: '',
@@ -546,7 +547,6 @@ export default function FilterModel ({
     })
     onSavePressed(payload)
     onClosePressed()
-   
   }
 
   return (
@@ -556,23 +556,27 @@ export default function FilterModel ({
       style={styles.modal}
       animationIn='bounceInUp'
       animationOut='bounceOutDown'
-
-
-      useNativeDriver={true}
-    >
+      useNativeDriver={true}>
       <TouchableWithoutFeedback>
         <View style={styles.modelContainer}>
-          <View style={{flexDirection:"row" , justifyContent:"flex-end" , alignSelf:"flex-end" }}>
-          <TouchableOpacity style={styles.topCard} onPress={onSavePress}>
-            <PrimaryText isSemiBold isWhite>
-              Apply
-            </PrimaryText>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.topCard} onPress={handleRemoveFilter}>
-            <PrimaryText isSemiBold isWhite>
-            Remove
-            </PrimaryText>
-          </TouchableOpacity>
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'flex-end',
+              alignSelf: 'flex-end',
+            }}>
+            <TouchableOpacity style={styles.topCard} onPress={onSavePress}>
+              <PrimaryText isSemiBold isWhite>
+                Apply
+              </PrimaryText>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.topCard}
+              onPress={handleRemoveFilter}>
+              <PrimaryText isSemiBold isWhite>
+                Remove
+              </PrimaryText>
+            </TouchableOpacity>
           </View>
 
           {mainContent}
@@ -588,15 +592,13 @@ const styles = StyleSheet.create({
     margin: 0,
   },
   topCard: {
-    
     backgroundColor: colors.pri,
     paddingVertical: 4,
-    paddingHorizontal:12,
+    paddingHorizontal: 12,
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 4,
-    marginLeft:4
-  
+    marginLeft: 4,
   },
   modelContainer: {
     backgroundColor: 'white',

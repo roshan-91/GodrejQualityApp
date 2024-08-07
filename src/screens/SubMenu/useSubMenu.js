@@ -1,10 +1,11 @@
 import {BackHandler, Alert} from 'react-native'
-import React, {useEffect, useState} from 'react'
+import React, {useCallback, useEffect, useState} from 'react'
 import {useSelector} from 'react-redux'
 
 import * as DownloaderService from '../../services/Downloader.service'
 import * as UploaderService from '../../services/Uploader.service'
-import { handleError } from '../../utils/flashMsg'
+import {handleError} from '../../utils/flashMsg'
+import * as SqliteHelper from '../../utils/sqlite.utils'
 
 export default function useSubMenu (route, navigation) {
   const SessionData = useSelector(state => state.Session)
@@ -17,6 +18,12 @@ export default function useSubMenu (route, navigation) {
     startD: '',
     endD: '',
   })
+
+
+
+
+
+
   const [dateValidationModal, setDateValidationModal] = useState(false)
   const onMenuPress = itemData => {
     if (itemData?.Path?.length > 1) {
@@ -65,14 +72,21 @@ export default function useSubMenu (route, navigation) {
 
   const handleDownLoadSnag = async () => {
     if (!formValues?.startD || !formValues?.endD) {
-      Alert.alert("Error", "Both start date and end date fields are required. Please enter the dates.");
-      return;
+      Alert.alert(
+        'Error',
+        'Both start date and end date fields are required. Please enter the dates.',
+      )
+      return
     }
     setDateValidationModal(false)
- 
+
     setIsDataLoading(true)
-    setLoadingDataText(`Downloading Required Data \n \n Please Wait...`)
-    await DownloaderService.DownloadSnaggingData(formValues?.startD , formValues?.endD)
+    // setLoadingDataText(`Downloading Required Data \n \n Please Wait...`)
+    await DownloaderService.DownloadSnaggingData(
+      formValues?.startD,
+      formValues?.endD,
+    )
+
     setIsDataLoading(false)
     Alert.alert('Download complete', 'Data Download Process Completed.')
   }

@@ -23,6 +23,7 @@ import Input from "./components/Input";
 import { useKeyboardHeight } from "./hooks/useKeyboardHeight";
 import { deepSearchInArr } from "./helpers/deepSearchInArr";
 import { stringInputValidator } from "../../Logical_Part/Logical_part";
+import PrimaryText from "../PrimaryText";
 const { height } = Dimensions.get("window");
 
 const SelectDropdown = (
@@ -311,7 +312,7 @@ const SelectDropdown = (
             {!data || data.length == 0 ? (
               <View style={styles.dropdownActivityIndicatorView}>
                 <ActivityIndicator size="large" color={"#999999"} />
-                <Text>{noDataFoundText}</Text>
+                <PrimaryText>{noDataFoundText}</PrimaryText>
               </View>
             ) : (
               <FlatList

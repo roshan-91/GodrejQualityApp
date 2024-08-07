@@ -140,7 +140,7 @@ export default function useWIRNewStep2(route, navigation) {
     setIsDataLoading(true);
     await SqliteHelper.saveWIR_Master(wirData)
       .then(async (result) => {
-        console.log("resulr", result )
+  
         let masterId = result.insertId;
         if (formValues.Id > 0) {
           masterId = formValues.Id;
@@ -160,6 +160,9 @@ export default function useWIRNewStep2(route, navigation) {
       })
       .finally((data) => {
         setIsDataLoading(false);
+        const popAction = StackActions.pop(2);
+        navigation.dispatch(popAction);
+        navigation.navigate("WIRList", { type: type });
         console.log("All Data Saved");
       });
     if (actionType === "SAVE_AND_NEW") {
@@ -195,11 +198,7 @@ export default function useWIRNewStep2(route, navigation) {
 
       navigation.navigate("WIRNew", { wirData: itemData, type: type });
     }
-    if (actionType === "SAVE_ONLY") {
-      const popAction = StackActions.pop(2);
-      navigation.dispatch(popAction);
-      navigation.navigate("WIRList", { type: type });
-    }
+   
   };
 
   const onApproveRejectPress = async (isApproved) => {
@@ -323,6 +322,7 @@ export default function useWIRNewStep2(route, navigation) {
       TowerInchargeName: formValues.TowerIncharge.value.Name,
       CheckListData: checkListData,
     };
+    
      
     //  Saving Data To Sqlite Database
     setIsDataLoading(true);
@@ -349,6 +349,8 @@ export default function useWIRNewStep2(route, navigation) {
         console.log(error);
         setError(error);
       });
+
+      
 
     await SqliteHelper.updateWIRRejectionData(IsRejected, formValues.Id)
       .then(async (result) => {})

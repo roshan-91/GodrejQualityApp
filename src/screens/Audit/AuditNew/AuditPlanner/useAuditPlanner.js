@@ -140,6 +140,7 @@ export default function useUpcomingAuditList(route, navigation) {
 
     await SqliteHelper.getAuditPlannerList("", orderBy)
       .then(async (data) => {
+
         let filteredList = removeItemsAsPerFilter(filtersOffline, data);
 
         setAuditDataList(filteredList);

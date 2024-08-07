@@ -1,79 +1,94 @@
-import {useSelector} from 'react-redux'
+import {useDispatch, useSelector} from 'react-redux'
 import {
   mobileDbData,
   DashboardData,
   RejectedData,
   draftItems,
-
 } from '../../constants/Dashboard.data'
 import * as DownloaderService from '../../services/Downloader.service'
+import * as DashboardService from '../../services/DashBoard.services'
 import * as UploaderService from '../../services/Uploader.service'
 import {useCallback, useEffect, useState} from 'react'
 import * as SqliteHelper from '../../utils/sqlite.utils'
+import {GetData} from '../../store/LocalStorage'
+import Enums from '../../constants/Enums'
+import {updateDashboardState} from '../../store/dashboard.store'
+import * as DashBoardHelper from '../../utils/dashBoard.utils'
+import * as AsyncStorageStoreData from '../../store/LocalStorage'
+import {AsyncStorageKeyName} from '../../constants/RouteName'
+import {handleError} from '../../utils/flashMsg'
+import * as AuthenticateServices from '../../services/authentication.service'
+import {platformAndroid, platformIos} from '../../utils/theme'
+import {Platform , Linking} from 'react-native'
+
+import * as AsyncStorageHelper from './../../store/LocalStorage'
 
 export const useDashboard = (route, navigation) => {
   const SessionData = useSelector(state => state.Session)
   const [isDataLoading, setIsDataLoading] = useState(false)
   const [dataList, setDataList] = useState([])
-  const [rejectedList , setRejectedList]= useState([])
-  const [draftList , setDraftList]= useState([])
-  const [render , setRender]= useState(false)
+  const [rejectedList, setRejectedList] = useState([])
+  const [draftList, setDraftList] = useState([])
+  const [render, setRender] = useState(false)
+  const [isVisible, setIsVisible] = useState(false)
+  const [forceUpdate, setForceUpdate] = useState(false)
+  const [deleteModal, setDeleteModal] = useState(false)
 
-  const getCountForItem = async (item) => {
+  const OnlineDataCount = useSelector(state => state.DashBoardStore)
+
+  const getCountForItem = async item => {
     if (item.FunctionName !== undefined) {
-      const count = await SqliteHelper.GetListCount(item.FunctionName);
+      const count = await SqliteHelper.GetListCount(item.FunctionName)
 
-
-   
-    
-
-     
       return count
     }
-    return 0;
-  };
+    return 0
+  }
 
+  const getOnlineCountForItem = async item => {
+    if (item.FunctionName !== undefined) {
+      const count = await DashBoardHelper.GetCount(item.FunctionName)
 
+      return count == undefined ? 0 : count
+    }
+    return 0
+  }
 
   const fetchData = useCallback(async () => {
     try {
       setIsDataLoading(true)
-
       const filteredData = await Promise.all(
-        DashboardData.filter(item => item.Access.includes(SessionData.Category))
-          .map(async item => {
-            const count = await getCountForItem(item)
-        
-            return { ...item, count:count?.count , workDoneCount:count?.workDoneCount  }
-          })
+        DashboardData.filter(item =>
+          item.Access.includes(SessionData.Category),
+        ).map(async item => {
+          const count = await getOnlineCountForItem(item)
+          return {
+            ...item,
+            count: count,
+          }
+        }),
       )
-
       setDataList(filteredData)
-
-
-
       const filteredRejectedData = await Promise.all(
-        RejectedData.filter(item => item.Access.includes(SessionData.Category))
-          .map(async item => {
-            const count = await getCountForItem(item)
-        
-    
-
-            return { ...item, count:count?.count , workDoneCount:count?.workDoneCount }
-          })
+        RejectedData.filter(item =>
+          item.Access.includes(SessionData.Category),
+        ).map(async item => {
+          const count = await getOnlineCountForItem(item)
+          return {
+            ...item,
+            count: count,
+          }
+        }),
       )
-
       setRejectedList(filteredRejectedData)
-
       const filteredDraftData = await Promise.all(
-        draftItems.filter(item => item.Access.includes(SessionData.Category))
+        draftItems
+          .filter(item => item.Access.includes(SessionData.Category))
           .map(async item => {
             let count = await getCountForItem(item)
-            
 
-         
-            return { ...item, count:count==false?0:count }
-          })
+            return {...item, count: count == false ? 0 : count}
+          }),
       )
 
       setDraftList(filteredDraftData)
@@ -82,73 +97,146 @@ export const useDashboard = (route, navigation) => {
     } finally {
       setIsDataLoading(false)
     }
-  }, [SessionData.Category, DashboardData, RejectedData, draftItems])
+  }, [
+    SessionData.Category,
+    DashboardData,
+    RejectedData,
+    draftItems,
+    OnlineDataCount,
+  ])
 
-
-
-
-
-
-  
   useEffect(() => {
-    const unsubscribe = navigation.addListener('focus', fetchData);
+    const unsubscribe = navigation.addListener('focus', fetchData)
     return () => {
-      unsubscribe();
-    };
-  }, [navigation, fetchData]);
+      unsubscribe()
+    }
+  }, [navigation, fetchData])
 
-  useEffect(()=>{
+  useEffect(() => {
     fetchData()
-
-  },[render])
-  
-
+  }, [render])
 
   const syncAllData = async () => {
+    setIsDataLoading(true)
+
     try {
-      setIsDataLoading(true)
-      // Example: Download data services sequentially
-      await DownloaderService.DownloadWIRData()
-      await DownloaderService.DownloadNCData()
-      await DownloaderService.DownloadAuditData()
-      await DownloaderService.DownloadSnaggingData()
-      await DownloaderService.DownloadPMCheckFailedData()
-      setRender(!render)
+      const sessionData = await GetData('session')
+ 
+      const isContractor = sessionData.Category === Enums.USER_TYPE.CONTRACTOR
+  
+      await DashboardService.DashboardPendingTask()
+
+      if (isContractor) {
+        await DashboardService.DashboardRejectedTask()
+      }
+      const pendingResponse = await AsyncStorageStoreData.GetData(
+        AsyncStorageKeyName.pending,
+      )
+
+      const rejectedResponse = await AsyncStorageStoreData.GetData(
+        AsyncStorageKeyName.rejected,
+      )
+
+      const downloadCommonData = async () => {
+    
+        await DownloaderService.DownloadWIRData()
+  
+        // await DownloaderService.DownloadNCData()
+        // await DownloaderService.DownloadAuditData()
+        // await DownloaderService.DownloadPMCheckFailedData()
+      }
+      if (
+        (pendingResponse?.snagPending ?? 0) > 1000 ||
+        (rejectedResponse?.snagReject ?? 0) > 1000
+      ) {
+        await downloadCommonData()
+        handleError(
+          'Error',
+          'The snag data count exceeds 1000. Please download the data manually.',
+        )
+      } else {
+        await downloadCommonData()
+        await DownloaderService.DownloadSnaggingData()
+      }
+
+      setRender(prevRender => !prevRender)
     } catch (error) {
-   
       console.error('Error syncing data:', error)
     } finally {
       setIsDataLoading(false)
     }
   }
 
-
   const uploadDraftData = async () => {
     try {
       setIsDataLoading(true)
-      await UploaderService.UploadTestRepo(SessionData);
-      await UploaderService.UploadNCData(SessionData);
-      await UploaderService.UploadWIRData(SessionData);
-      await UploaderService.UploadAuditData(SessionData);
-      await UploaderService.UploadSnaggingData(SessionData);
-      await UploaderService.UploadPMCheckData(SessionData);
-      await UploaderService.UploadCCCheckData(SessionData);
-      await UploaderService.UploadPDCheckData(SessionData);
-      await UploaderService.UploadRHCheckData(SessionData);
-      await UploaderService.UploadZCEOCheckData(SessionData);
-      await UploaderService.UploadArchitectQHourData(SessionData);
-      await UploaderService.UploadOHCheckData(SessionData);
-      await UploaderService.UploadCHCheckData(SessionData);
-      await UploaderService.UploadPMCheckFailedData(SessionData);
-      await UploaderService.UploadGeoFenceData(SessionData);
+
+      await UploaderService.UploadTestRepo(SessionData)
+      await UploaderService.UploadNCData(SessionData)
+      await UploaderService.UploadWIRData(SessionData)
+      await UploaderService.UploadAuditData(SessionData)
+      await UploaderService.UploadSnaggingData(SessionData)
+      await UploaderService.UploadPMCheckData(SessionData)
+      await UploaderService.UploadCCCheckData(SessionData)
+      await UploaderService.UploadPDCheckData(SessionData)
+      await UploaderService.UploadRHCheckData(SessionData)
+      await UploaderService.UploadZCEOCheckData(SessionData)
+      await UploaderService.UploadArchitectQHourData(SessionData)
+      await UploaderService.UploadOHCheckData(SessionData)
+      await UploaderService.UploadCHCheckData(SessionData)
+      await UploaderService.UploadPMCheckFailedData(SessionData)
+      await UploaderService.UploadGeoFenceData(SessionData)
+      const sessionData = await GetData('session')
+      const isContractor = sessionData.Category === Enums.USER_TYPE.CONTRACTOR
+      await DashboardService.DashboardPendingTask()
+      if (isContractor) {
+        await DashboardService.DashboardRejectedTask()
+      }
       setRender(!render)
     } catch (error) {
-      console.error('Error uploading draft data:', error);
+      console.error('Error uploading draft data:', error)
     } finally {
       setIsDataLoading(false)
     }
-  };
-  
+  }
+
+  const onYesPress = () => {
+    if (Platform.OS === 'android') {
+      Linking.openURL(
+        'http://play.google.com/store/apps/details?id=com.godrejproperties.quality',
+      )
+    } else {
+      Linking.openURL(
+        'https://apps.apple.com/in/app/godrej-quality/id6444148566',
+      )
+    }
+  }
+  const handleMasterData = async ()=>{
+    setIsDataLoading(true)
+
+    await DownloaderService.DownloadAllRequiredDetails()
+   
+    
+
+    setIsDataLoading(false)
+
+  }
+
+
+  const handleYesDeleteModal = async () => {
+    setIsDataLoading(true)
+    setDeleteModal(false)
+    await SqliteHelper.clearEntireDatabase()
+    console.log('Sqlite Database Clear')
+    await AsyncStorageHelper.RemoveData(AsyncStorageKeyName.pending)
+    await AsyncStorageHelper.RemoveData(AsyncStorageKeyName.rejected)
+    setRender(!render)
+    setIsDataLoading(false)
+  }
+
+  const onNoPress = () => {
+    setIsVisible(false)
+  }
 
   const onPress = itemData => {
     if (itemData?.Path?.length > 1) {
@@ -163,6 +251,44 @@ export const useDashboard = (route, navigation) => {
     }
   }
 
+  useEffect(() => {
+    const getInitialData = async () => {
+      const operatingSystem = platformAndroid ? 1 : 2
+      const response = await AuthenticateServices.ForceUpdate(operatingSystem)
+
+      if (response.success) {
+        const appVersion = response?.data?.appVersion
+        if (
+          (platformIos && appVersion !== '2.1.0') ||
+          (platformAndroid && appVersion !== '2.1.0')
+        ) {
+          setIsVisible(true)
+          setForceUpdate(response?.data?.isForceUpdate)
+        }
+      }
+    }
+
+    getInitialData()
+  }, [])
+
   // Return necessary data and functions from the hook
-  return [dataList, SessionData, onPress, syncAllData, isDataLoading, dataList , rejectedList ,draftList , uploadDraftData]
+  return [
+    dataList,
+    SessionData,
+    onPress,
+    syncAllData,
+    isDataLoading,
+    dataList,
+    rejectedList,
+    draftList,
+    uploadDraftData,
+    isVisible,
+    onYesPress,
+    onNoPress,
+    forceUpdate,
+    deleteModal,
+    setDeleteModal,
+    handleYesDeleteModal,
+    handleMasterData
+  ]
 }

@@ -242,9 +242,16 @@ export const downloadAuditPlannerListDataForPMC = async () => {
         returnData.errorMessage =
           "Something Went Wrong (No Data Received From Server)";
         return returnData;
+        
+      }
+      let data = response.data.data
+      if(response.data.data == null || response.data.data == undefined){
+        data = []
       }
 
-      returnData.auditData = response.data.data;
+      returnData.auditData = data;
+
+  
 
       return returnData;
     })

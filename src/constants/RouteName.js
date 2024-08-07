@@ -1,91 +1,100 @@
 export const RouteName = {
-  App:"App",
-  Login:"Login",
-  Auth:"Auth",
-  App:"App",
-  DashBoard:"Dashboard",
-  OTP :"OTP",
-  
-Profile:"Profile",
-  Menu:"Menu",
-  Submenu2:"SubMenu2",
-  Submenu:"SubMenu",
-  Pdf:"Pdf",
-  
+  App: 'App',
+  Login: 'Login',
+  Auth: 'Auth',
+  App: 'App',
+  DashBoard: 'Dashboard',
+  OTP: 'OTP',
 
+  Profile: 'Profile',
+  Menu: 'Menu',
+  Submenu2: 'SubMenu2',
+  Submenu: 'SubMenu',
+  Pdf: 'Pdf',
 
-  modalScreen: "modalScreen",
-  errorLog:"errorLog",
-  Splash:"Splash",
+  modalScreen: 'modalScreen',
+  errorLog: 'errorLog',
+  Splash: 'Splash',
 
-  QStart :"QStart",
+  QStart: 'QStart',
 
   //  PD Q hour
-  PDCheckStart: "PDCheckStart",
-  PDCheckNew: "PDCheckNew",
-  PDCheckList: "PDCheckList",
-  PDCheckNew_Step2: "PDCheckNew_Step2",
+  PDCheckStart: 'PDCheckStart',
+  PDCheckNew: 'PDCheckNew',
+  PDCheckList: 'PDCheckList',
+  PDCheckNew_Step2: 'PDCheckNew_Step2',
 
-     //PM
-     PMStart: "PMStart", 
-     PMCHECKNew:"PMCHECKNew",
+  //PM
+  PMStart: 'PMStart',
+  PMCHECKNew: 'PMCHECKNew',
 
-  //ch 
+  //ch
 
-  CHStart: "CHStart",
-  CHCheckNew: "CHCheckNew",
-  CHCheckList: "CHCheckList",
-  CHCheckNew_Step2: "CHCheckNew_Step2",
+  CHStart: 'CHStart',
+  CHCheckNew: 'CHCheckNew',
+  CHCheckList: 'CHCheckList',
+  CHCheckNew_Step2: 'CHCheckNew_Step2',
 
   //oh
-  OHStart: "OHStart", 
-  OHCHECKNew:"OHCHECKNew",
+  OHStart: 'OHStart',
+  OHCHECKNew: 'OHCHECKNew',
 
-
-  
- 
-
-    //  PD Review
-    PDProjectList: "PDProjectList",
-    PDReviewsNew: "PDReviewsNew",
-    PDReviewsList: "PDReviewsList",
-    PDReviewsNew_Step2: "PDReviewsNew_Step2",
+  //  PD Review
+  PDProjectList: 'PDProjectList',
+  PDReviewsNew: 'PDReviewsNew',
+  PDReviewsList: 'PDReviewsList',
+  PDReviewsNew_Step2: 'PDReviewsNew_Step2',
 
   //  RH Q hour
-  RHCheckStart: "RHCheckStart",
-  RHCheckNew: "RHCheckNew",
-  RHCheckList: "RHCheckList",
-  RHCheckNew_Step2: "RHCheckNew_Step2",
+  RHCheckStart: 'RHCheckStart',
+  RHCheckNew: 'RHCheckNew',
+  RHCheckList: 'RHCheckList',
+  RHCheckNew_Step2: 'RHCheckNew_Step2',
 
   //  ZCEO Q hour
-  ZCEOCheckStart: "ZCEOCheckStart",
-  ZCEOCheckNew: "ZCEOCheckNew",
-  ZCEOCheckList: "ZCEOCheckList",
-  ZCEOCheckNew_Step2: "ZCEOCheckNew_Step2",
-
+  ZCEOCheckStart: 'ZCEOCheckStart',
+  ZCEOCheckNew: 'ZCEOCheckNew',
+  ZCEOCheckList: 'ZCEOCheckList',
+  ZCEOCheckNew_Step2: 'ZCEOCheckNew_Step2',
 
   // Arch
-  ArchStart: "ArchStart",
-  ArchitectQHourNew:"ArchitectQHourNew",
+  ArchStart: 'ArchStart',
+  ArchitectQHourNew: 'ArchitectQHourNew',
 
-    //  Contractor Activity
-    ContractorActivityNew: "ContractorActivityNew",
+  //  Contractor Activity
+  ContractorActivityNew: 'ContractorActivityNew',
 
   //Map
-  MapScreen:"MapScreen",
+  MapScreen: 'MapScreen',
 
-  // geo fence 
-  GeoFenceNew: "GeoFenceNew",
-  GeoFenceList: "GeoFenceList",
+  // geo fence
+  GeoFenceNew: 'GeoFenceNew',
+  GeoFenceList: 'GeoFenceList',
 
-  // 
+  //
 
-  TestRepoNew: "TestRepoNew",
-  TestRepoList: "TestRepoList",
+  TestRepoNew: 'TestRepoNew',
+  TestRepoList: 'TestRepoList',
 
-  ViewSop:"ViewSop",
-  SOPList:'SOPList',
-  SOPCheckList:'SOPCheckList',
+  ViewSop: 'ViewSop',
+  SOPList: 'SOPList',
+  SOPCheckList: 'SOPCheckList',
+}
 
-    
-};
+export const AsyncStorageKeyName ={
+  pending:"pending",
+  rejected:'rejected',
+  
+  ncPending:'ncPending',
+  wirPending:'wirPending',
+  qhourPending:'qhourPending',
+  snagPending:'snagPending',
+
+  ncReject:'ncReject',
+  wirReject:'wirReject',
+  qhourReject:'qhourReject',
+  snagReject:'snagReject',
+
+}
+
+

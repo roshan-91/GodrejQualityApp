@@ -31,8 +31,9 @@ import {colors, commonStyles} from '../../utils/theme.js';
 import {LinearGradient} from 'react-native-linear-gradient';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import SafeView from '../../components/UI/SafeView.js';
-import { useEffect, useRef } from 'react';
-import { RouteName } from '../../constants/RouteName.js';
+import {useEffect, useRef, useState} from 'react';
+import {RouteName} from '../../constants/RouteName.js';
+import Ionicons from 'react-native-vector-icons/Ionicons.js';
 
 export default function Login({navigation}) {
   const [
@@ -50,6 +51,7 @@ export default function Login({navigation}) {
     handlePlayBook,
   ] = UseLogin(navigation);
   const opacity = useRef(new Animated.Value(1)).current;
+  const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
     const blink = Animated.loop(
@@ -64,7 +66,7 @@ export default function Login({navigation}) {
           duration: 1000,
           useNativeDriver: true,
         }),
-      ])
+      ]),
     );
     blink.start();
 
@@ -73,7 +75,7 @@ export default function Login({navigation}) {
 
   return (
     <SafeView style={Styles.root}>
-      <DismissKeyBoard >
+      <DismissKeyBoard>
         <ImageBackground
           source={require('../../assets/images/log.png')}
           style={{height: fullHeight}}>
@@ -98,22 +100,20 @@ export default function Login({navigation}) {
                     {!gpl ? (
                       <View>
                         <View style={Styles.gplLogin}>
-                          <PrimaryInput
+                          <TextInput
                             // label="Enter Username"
-                            customStyle={Styles.inputStyles1}
+                            style={Styles.nonGPLInput}
                             placeholderTextColor={colors.placeholder}
-                            textInputConfig={{
-                              placeholder: 'Enter Email Id',
-                              autoCapitalize: 'none',
-                              autoComplete: 'email',
-                              autoCorrect: false,
-                              keyboardType: 'email-address',
-                              onChangeText: inputChangedHandler.bind(
-                                this,
-                                'emailAddress',
-                              ),
-                              value: formValues?.emailAddress?.value,
-                            }}
+                            placeholder={'Enter Email Id'}
+                            autoCapitalize={'none'}
+                            autoComplete={'email'}
+                            autoCorrect={false}
+                            keyboardType={'email-address'}
+                            onChangeText={inputChangedHandler.bind(
+                              this,
+                              'emailAddress',
+                            )}
+                            value={formValues?.emailAddress?.value}
                           />
                         </View>
 
@@ -123,24 +123,30 @@ export default function Login({navigation}) {
                           </PrimaryText>
                         )}
                         <View style={Styles.gplLogin1}>
-                          <PrimaryInput
+                          <TextInput
                             // label="Enter Password"
-                            customStyle={Styles.inputStyles1}
+                            style={Styles.nonGPLInput}
                             placeholderTextColor={colors.placeholder}
-                            password={true}
-                            textInputConfig={{
-                              placeholder: 'Enter Password',
-
-                              autoCapitalize: 'none',
-                              autoComplete: 'password',
-                              autoCorrect: false,
-                              onChangeText: inputChangedHandler.bind(
-                                this,
-                                'password',
-                              ),
-                              value: formValues?.password?.value,
-                            }}
+                            secureTextEntry={!showPassword}
+                            placeholder={'Enter Password'}
+                            autoCapitalize={'none'}
+                            autoComplete={'password'}
+                            autoCorrect={false}
+                            onChangeText={inputChangedHandler.bind(
+                              this,
+                              'password',
+                            )}
+                            value={formValues?.password?.value}
                           />
+                          <TouchableOpacity
+                            style={{position: 'absolute', bottom: 8, right: 0}}
+                            onPress={() => setShowPassword(!showPassword)}>
+                            <Ionicons
+                              name={showPassword ? 'eye' : 'eye-off'}
+                              size={24}
+                              color={colors.black}
+                            />
+                          </TouchableOpacity>
                         </View>
                         {errorValues?.password?.value && (
                           <PrimaryText isBold isDanger>
@@ -190,25 +196,23 @@ export default function Login({navigation}) {
                         style={{
                           backgroundColor: GlobalStyle.Colors.Transparent,
                         }}>
-                        <View style={Styles.gplLogin}>
-                          <PrimaryInput
-                            // label="Enter GPL User Id"
-                            customStyle={Styles.inputStyles1}
-                            //   invalid={!formValues.emailAddress.isValid}
-                            placeholderTextColor={colors.placeholder}
-                            textInputConfig={{
-                              placeholder: 'Enter User Id',
-                              autoCapitalize: 'none',
-                              autoComplete: 'email',
-                              autoCorrect: false,
-                              keyboardType: 'email-address',
-                              onChangeText: inputChangedHandler.bind(
+                        <View style={Styles.gplLoginGod}>
+                          <View style={{flex:1 }}>
+                            <TextInput
+                              style={[Styles.GPLInput]}
+                              placeholderTextColor={colors.placeholder}
+                              placeholder={'Enter User Id'}
+                              autoCapitalize={'none'}
+                              autoComplete={'email'}
+                              autoCorrect={false}
+                              keyboardType={'email-address'}
+                              onChangeText={inputChangedHandler.bind(
                                 this,
                                 'gplemailAddress',
-                              ),
-                              value: formValues?.gplemailAddress?.value,
-                            }}
-                          />
+                              )}
+                              value={formValues?.gplemailAddress?.value}
+                            />
+                          </View>
                           <View style={Styles.text}>
                             <PrimaryText
                               isSemiBold
@@ -224,25 +228,32 @@ export default function Login({navigation}) {
                             {errorValues?.gplemailAddress?.value}
                           </PrimaryText>
                         )}
-                        <View style={Styles.gplLogin1}>
-                          <PrimaryInput
-                            // label="Enter Password"
-                            customStyle={Styles.inputStyles1}
-                            password={true}
-                            placeholderTextColor={colors.placeholder}
-                            textInputConfig={{
-                              placeholder: 'Enter Password',
-
-                              autoCapitalize: 'none',
-                              autoComplete: 'password',
-                              autoCorrect: false,
-                              onChangeText: inputChangedHandler.bind(
+                        <View style={Styles.gplLoginGod}>
+                          <View style={{flex:1}}>
+                            <TextInput
+                              style={Styles.GPLInput}
+                              secureTextEntry={!showPassword}
+                              placeholderTextColor={colors.placeholder}
+                              placeholder={'Enter Password'}
+                              autoCapitalize={'none'}
+                              autoComplete={'password'}
+                              autoCorrect={false}
+                              onChangeText={inputChangedHandler.bind(
                                 this,
                                 'gplpassword',
-                              ),
-                              value: formValues?.gplpassword?.value,
-                            }}
-                          />
+                              )}
+                              value={formValues?.gplpassword?.value}
+                            />
+                          </View>
+                          <TouchableOpacity
+                            style={{position: 'absolute', bottom: 8, right: 0}}
+                            onPress={() => setShowPassword(!showPassword)}>
+                            <Ionicons
+                              name={showPassword ? 'eye' : 'eye-off'}
+                              size={24}
+                              color={colors.black}
+                            />
+                          </TouchableOpacity>
                         </View>
                         {errorValues?.gplpassword?.value && (
                           <PrimaryText isBold isDanger>
@@ -275,15 +286,15 @@ export default function Login({navigation}) {
                           </PrimaryText>
                           <PrimaryText
                             isSemiBold
-                            onPress={()=>navigation.navigate(RouteName.OTP)}
+                            onPress={() => navigation.navigate(RouteName.OTP)}
                             style={Styles.forgotPassword}>
-                            OTP Login 
+                            OTP Login
                           </PrimaryText>
                         </View>
                       </View>
                     )}
                     <PrimaryText isColor={colors.black} isBold isCenter>
-                      v2.0.5
+                      v2.1.0
                     </PrimaryText>
                   </View>
                 </View>

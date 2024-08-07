@@ -50,7 +50,7 @@ export default function NCList({ route, navigation }) {
   };
 
 
- 
+
 
   if (error) {
     return (
@@ -61,6 +61,7 @@ export default function NCList({ route, navigation }) {
       </View>
     );
   } 
+
 
   let mainContent = (
     <>

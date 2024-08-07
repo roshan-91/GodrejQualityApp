@@ -259,6 +259,9 @@ export default function NCNewStep2({ route, navigation }) {
             onChangeText: onTextChanged.bind(this, "Comments"),
             value: formValues.Comments.value,
           }}
+          voiceRecognitionIcon={!freezeControls}
+          voiceText={ onTextChanged.bind(this, "Comments")}
+
         />
 
         <PrimaryDatePicker
@@ -348,9 +351,9 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   buttonCamera: {
-    backgroundColor: GlobalStyle.Colors.Accent,
-    marginTop: 5,
-    borderRadius: 3,
+    backgroundColor: colors.btn,
+    marginTop: 6,
+    borderRadius: 4,
     width: "30%",
     alignSelf: "flex-start",
   },

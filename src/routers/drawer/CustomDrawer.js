@@ -16,6 +16,7 @@ import {useDispatch, useSelector} from 'react-redux'
 import {StackActions} from '@react-navigation/native'
 import * as SqliteHelper from '../../utils/sqlite.utils'
 import {sessionActions} from '../../store/session.store'
+import { resetFilterState } from '../../store/filter.store'
 
 const CustomDrawer = ({navigation}) => {
   const dispatch = useDispatch()
@@ -23,10 +24,11 @@ const CustomDrawer = ({navigation}) => {
   console.log(SessionData)
 
   const handleLogout = async () => {
+    dispatch(resetFilterState())
     dispatch(sessionActions.Logout())
 
     //  Remove From Local Storage
-    const result = await LocalStorage.RemoveData('session')
+await LocalStorage.clearAsyncStorage()
 
     //  Clear Sqlite Database
     await SqliteHelper.clearEntireDatabase()
@@ -58,7 +60,7 @@ const CustomDrawer = ({navigation}) => {
 
           <View style={styles.home}>
             <CommonCard
-              icon={require('../../assets/Icons/home.png')}
+              icon={require('../../assets/images/homed.png')}
               count={''}
               title={'Home'}
               onClick={() => {
@@ -67,17 +69,29 @@ const CustomDrawer = ({navigation}) => {
               }}
             />
             <CommonCard
-              icon={require('../../assets/Icons/user.png')}
+              icon={require('../../assets/images/me.png')}
+              count={''}
+              title={'Dashboard'}
+              onClick={() => {
+                navigation.closeDrawer()
+                navigation.navigate(RouteName.DashBoard)
+              }}
+            />
+           
+           
+             <CommonCard
+              icon={require('../../assets/images/shutdown.png')}
               count={''}
               title={'Logout'}
               onClick={() => {
                 handleLogout()
               }}
             />
+           
           </View>
     
         <View style={styles.bottomContainer}>
-          <PrimaryText isSemiBold isColor={colors.pri}>V2.0.5</PrimaryText>
+          <PrimaryText isSemiBold isColor={colors.pri}>V2.1.0</PrimaryText>
         </View>
       </View>
     </SafeAreaView>

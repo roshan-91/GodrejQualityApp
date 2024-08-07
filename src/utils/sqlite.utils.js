@@ -2,9 +2,10 @@ import SqlStatements from './../constants/SqliteStatements'
 
 import Enums from './../constants/Enums'
 import * as DateHelper from './datetime.utils'
-import {Alert} from 'react-native'
 
 import {openDatabase} from 'react-native-sqlite-storage'
+import * as AsyncStorage from '../store/LocalStorage'
+import {AsyncStorageKeyName} from '../constants/RouteName'
 
 var database = openDatabase('primary_v29.db')
 
@@ -301,8 +302,7 @@ export function InitializeDatabase () {
   return promise
 }
 
-export async function GetListCount (functionName) { 
-
+export async function GetListCount (functionName) {
   switch (functionName) {
     case 'AuditPlannerCount':
       return await AuditPlannerCount()
@@ -345,29 +345,31 @@ export async function GetListCount (functionName) {
       return await AuditDraftCount()
     case 'NcDraftCount':
       return await NCDraftCount()
+
     case 'DesignDraftCount':
       return await DesignDraftCount()
+    case 'PMFailDraftCount':
+      return await PMFailDraftCount()
     case 'SnagDraftCount':
       return await SnaggingDraftCount()
     case 'GeoFenceDraftCount':
       return await GeoFenceDraftCount()
-    case 'TestRepoDraftCount': 
+    case 'TestRepoDraftCount':
       return await TestRepoDraftCount()
-      case 'PMCheckDraftCount': 
-      return await PMDraftCount() 
-      case 'CHCheckDraftCount': 
+    case 'PMCheckDraftCount':
+      return await PMDraftCount()
+    case 'CHCheckDraftCount':
       return await CHDraftCount()
-      case 'OHCheckDraftCount': 
+    case 'OHCheckDraftCount':
       return await OHDraftCount()
 
-
-      case 'CCCheckDraftCount': 
+    case 'CCCheckDraftCount':
       return await CCDraftCount()
-      case 'PDCheckDraftCount': 
+    case 'PDCheckDraftCount':
       return await PDDraftCount()
-      case 'RHCheckDraftCount': 
+    case 'RHCheckDraftCount':
       return await RHDraftCount()
-      case 'ZCEOCheckDraftCount': 
+    case 'ZCEOCheckDraftCount':
       return await ZCEODraftCount()
 
     default:
@@ -376,11 +378,13 @@ export async function GetListCount (functionName) {
 }
 
 async function WIRDraftCount () {
-  let data = await getWirList(
-    ` ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.OFFLINE_ENTRY}' AND RejectionSolved = -1 `,
-  )
+  let filters = `(ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.OFFLINE_ENTRY}' 
+  OR 
+  (ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND RejectionSolved = 1)
+  OR 
+   ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.DOWNLOADED_PMC}'    AND IsRejected IN (0, 1))`
+  let data = await getWirList(filters)
 
-  
   return data.length
 }
 
@@ -388,40 +392,31 @@ async function WIRRejectedCount () {
   let data = await getWirList(
     ` ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND RejectionSolved = -1 `,
   )
-  
-  let approve = await getWirList(
-    ` ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND RejectionSolved = 1 `,
-  )
 
-  return {count : data.length , workDoneCount: approve.length }
+
+  return data.length
 }
 
 async function WIRPendingInspectionCount () {
   let data = await getWirList(
     ` ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.DOWNLOADED_PMC}' AND IsRejected = -1 `,
   )
-  let reject = await getWirList(
-    ` ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.DOWNLOADED_PMC}' AND IsRejected = 1 `,
-  )
-  let approve = await getWirList(
-    ` ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.DOWNLOADED_PMC}' AND IsRejected = 0 `,
-  )
 
-  return {count : data.length , workDoneCount:reject.length + approve.length }
+  return data.length
 }
 
 async function WIRPendingQAApproveCount () {
   let data = await getWirList(
     ` ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.QA_APPROVAL_PENDING}' AND IsQAApproved  = -1 `,
   )
-  
+
   return data.length
 }
 async function AuditDraftCount () {
   let data = await getAuditList(
     ` ENTRY_TYPE = '${Enums.AUDIT_ENTRY_TYPE.OFFLINE_ENTRY}' AND ReFixed = -1 `,
   )
-  
+
   return data.length
 }
 
@@ -429,7 +424,7 @@ async function AuditPendingCount () {
   let data = await getAuditList(
     ` ENTRY_TYPE = '${Enums.AUDIT_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND ReFixed = -1 `,
   )
-  
+
   return data.length
 }
 
@@ -437,7 +432,7 @@ async function AuditRejectedCount () {
   let data = await getAuditList(
     ` ENTRY_TYPE = '${Enums.AUDIT_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND ReFixed = -1 `,
   )
-  
+
   return data.length
 }
 
@@ -445,20 +440,28 @@ async function AuditPendingInspectionCount () {
   let data = await getAuditList(
     ` ENTRY_TYPE = '${Enums.AUDIT_ENTRY_TYPE.DOWNLOADED_PMC}' AND IsRejected = -1 `,
   )
-  
+
   return data.length
 }
 
 async function AuditPlannerCount () {
   let data = await getAuditPlannerList()
-  
+
   return data.length
 }
 async function NCDraftCount () {
   let data = await getNcList(
-    ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.OFFLINE_ENTRY}' AND FinalStatus = -1 `,
+    `(
+      (ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.DOWNLOADED_PMC}' AND FinalStatus IN (0, 1)) 
+      OR 
+      (ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.OFFLINE_ENTRY}' AND FinalStatus IN (-1, 0, 1))
+      OR 
+      (ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND  ReFixed = 1)
+      OR
+      (ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND ReFixed = 1)
+    )`,
   )
-  
+
   return data.length
 }
 
@@ -466,43 +469,24 @@ async function NCPendingInspectionCount () {
   let data = await getNcList(
     ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.DOWNLOADED_PMC}' AND FinalStatus = -1 `,
   )
-  let reject = await getNcList(
-    ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.DOWNLOADED_PMC}' AND FinalStatus = 0 `,
-  )
-  let approve = await getNcList(
-    ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.DOWNLOADED_PMC}' AND FinalStatus = 1 `,
-  )
-  console.log(data.length)
 
-
-  return {count : data.length , workDoneCount:reject.length + approve.length }
+  return data.length
 }
 
 async function NCPendingCount () {
   let data = await getNcList(
     ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND RootCause = ''`,
   )
- 
-  let approve = await getNcList(
-    ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND  ReFixed = 1 `,
-  )
 
-
-
-  return {count : data.length , workDoneCount: approve.length }
+  return data.length
 }
 
 async function NCRejectedCount () {
   let data = await getNcList(
     ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND ReFixed = 0 `,
   )
- 
-  let approve = await getNcList(
-    ` ENTRY_TYPE ='${Enums.NC_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND  ReFixed = 1`,
-  )
 
-
-  return {count : data.length , workDoneCount: approve.length }
+  return data.length
 }
 
 async function NCPendingQAApproveCount () {
@@ -510,7 +494,6 @@ async function NCPendingQAApproveCount () {
     ` ENTRY_TYPE = '${Enums.NC_ENTRY_TYPE.QA_APPROVAL_PENDING}' AND IsQAApproved = -1 `,
   )
 
-  
   return data.length
 }
 
@@ -518,115 +501,91 @@ async function PmcheckFailedPendingInspectionCount () {
   let data = await getPmcheckFailedList(
     ` ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.DOWNLOADED_PMC}' AND FinalStatus = -1 `,
   )
-  let reject = await getPmcheckFailedList(
-    ` ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.DOWNLOADED_PMC}' AND FinalStatus = 0 `,
-  )
-  let approve = await getPmcheckFailedList(
-    ` ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.DOWNLOADED_PMC}' AND FinalStatus = 1 `,
-  )
 
-
-  return {count : data.length , workDoneCount:reject.length + approve.length }
+  return data.length
 }
 
 async function PmcheckFailedPendingCount () {
   let data = await getPmcheckFailedList(
     ` ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND RootCause = ''`,
   )
- 
 
-  let approve = await getPmcheckFailedList(
-    ` ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND ReFixed = 1 `,
-  )
-
-
-  return {count : data.length , workDoneCount:approve.length }
+  return data.length
 }
-
 
 async function PmcheckFailedRejectedCount () {
   let data = await getPmcheckFailedList(
     ` ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND ReFixed = 0 `,
   )
- 
-  let approve = await getPmcheckFailedList(
-    ` ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND ReFixed = 1 `,
-  )
 
-
-  return {count : data.length , workDoneCount:approve.length }
-}
-
-async function SnaggingDraftCount () {
-  let data = await getSnaggingList(
-    ` ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.OFFLINE_ENTRY}' AND ReFixed = -1 `,
-  )
-  
   return data.length
 }
 
+async function SnaggingDraftCount () {
+  let filters = ` (ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.OFFLINE_ENTRY}'
+  OR (ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND ReFixed = 1)
+  OR (ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND ReFixed = 1)
+  OR (ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_PMC}' AND IsRejected IN (0, 1)))`
+  let data = await getSnaggingList(filters)
+
+  
+  return data.length
+}
 
 async function SnaggingPendingCount () {
   let data = await getSnaggingList(
     ` ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND ReFixed = -1 `,
   )
-  
-  let approve = await getSnaggingList(
-    ` ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND ReFixed = 1 `,
-  )
+ 
 
-
-  return {count : data.length , workDoneCount:approve.length }
+  return data.length
 }
 
 async function SnaggingRejectedCount () {
   let data = await getSnaggingList(
     ` ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND ReFixed = -1 `,
   )
- 
-  let approve = await getSnaggingList(
-    ` ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_PMC}' AND  ReFixed = 1 `,
-  )
 
-
-  return {count : data.length , workDoneCount: approve.length }
+  return data.length
 }
 
 async function SnaggingPendingInspectionCount () {
   let data = await getSnaggingList(
     ` ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_PMC}' AND IsRejected = -1 `,
   )
-  let reject = await getSnaggingList(
-    ` ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_PMC}' AND IsRejected = 0 `,
-  )
-  let approve = await getSnaggingList(
-    ` ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_PMC}' AND IsRejected = 1 `,
-  )
 
+  return data.length
+}
 
-  return {count : data.length , workDoneCount:reject.length + approve.length }
+async function PMFailDraftCount () {
+  let filters = ` (ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND ReFixed = 1 
+        OR 
+        ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND ReFixed = 1
+        OR
+        ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.DOWNLOADED_PMC}' AND FinalStatus IN (0, 1)
+
+      )`
+  let data = await getPmcheckFailedList(filters)
+
+  return data.length
 }
 
 async function DesignDraftCount () {
   let data = await getArchitectQHourList(
     ` ENTRY_TYPE = '${Enums.PMCHECK_ENTRY_TYPE.OFFLINE_ENTRY}' AND ReFixed = -1 `,
   )
-  
+
   return data.length
 }
 async function GeoFenceDraftCount () {
-  let data = await getGeoFenceList(
-    
-  )
-  
+  let data = await getGeoFenceList()
+
   return data.length
 }
 
 async function TestRepoDraftCount () {
-  let data = await getTestRepoList(
-    
-  )
-  
+  let data = await getTestRepoList()
+
   return data.length
 }
 
@@ -634,21 +593,21 @@ async function PMDraftCount () {
   let data = await getPMCheckList(
     ` ENTRY_TYPE = '${Enums.PMCHECK_ENTRY_TYPE.OFFLINE_ENTRY}' AND ReFixed = -1 `,
   )
-  
+
   return data.length
 }
 async function CHDraftCount () {
   let data = await getCHCheckList(
     ` ENTRY_TYPE = '${Enums.PMCHECK_ENTRY_TYPE.OFFLINE_ENTRY}' AND ReFixed = -1 `,
   )
-  
+
   return data.length
 }
 async function OHDraftCount () {
   let data = await getOHCheckList(
     ` ENTRY_TYPE = '${Enums.PMCHECK_ENTRY_TYPE.OFFLINE_ENTRY}' AND ReFixed = -1 `,
   )
-  
+
   return data.length
 }
 
@@ -656,28 +615,28 @@ async function CCDraftCount () {
   let data = await getCCCheckList(
     ` ENTRY_TYPE = '${Enums.PMCHECK_ENTRY_TYPE.OFFLINE_ENTRY}' AND ReFixed = -1 `,
   )
-  
+
   return data.length
 }
 async function PDDraftCount () {
   let data = await getPDCheckList(
     ` ENTRY_TYPE = '${Enums.PMCHECK_ENTRY_TYPE.OFFLINE_ENTRY}' AND ReFixed = -1 `,
   )
-  
+
   return data.length
 }
 async function RHDraftCount () {
   let data = await getRHCheckList(
     ` ENTRY_TYPE = '${Enums.PMCHECK_ENTRY_TYPE.OFFLINE_ENTRY}' AND ReFixed = -1 `,
   )
-  
+
   return data.length
 }
 async function ZCEODraftCount () {
   let data = await getZCEOCheckList(
     ` ENTRY_TYPE = '${Enums.PMCHECK_ENTRY_TYPE.OFFLINE_ENTRY}' AND ReFixed = -1 `,
   )
-  
+
   return data.length
 }
 
@@ -1322,6 +1281,7 @@ export async function saveSnaggingForPMC (snaggingData) {
           resolve(result)
         },
         (_, error) => {
+         
           reject(error)
         },
       )
@@ -1536,6 +1496,7 @@ export function getSnaggingList (filters = '', orderBy = 'Id DESC') {
               CheckListData: [],
             })
           }
+          console.log('lksadjflksdaj---------')
 
           for (let i = 0; i < dataList.length; i++) {
             let data = await getSnaggingList_Child(dataList[i].Id)
@@ -2383,7 +2344,10 @@ export function updateWIRRejectionData (isRejected, id) {
 
 export async function saveOnlineWIRForPMC (wirData) {
   //  check if already downloaded
+
   const previousData = await getWirList(`OnlineDataId = ${wirData.OnlineId} `)
+
+
   if (previousData.length > 0) {
     console.log(`Duplicate ${wirData.OnlineId} `)
     return new Promise((resolve, reject) => {
@@ -2450,6 +2414,7 @@ export async function saveOnlineWIRForPMC (wirData) {
           resolve(result)
         },
         (_, error) => {
+     
           reject(error)
         },
       )
@@ -2735,9 +2700,13 @@ export async function saveWIR_Child (wirData, masterId, clearImages = false) {
           wirData.PMCDescription,
         ],
         (_, result) => {
+       
           resolve(result)
         },
         (_, error) => {
+        
+
+    
           reject(error)
         },
       )
@@ -2788,7 +2757,7 @@ function getWirList_Child (masterId) {
   return promise
 }
 
-export function getWirList (filters = '', orderBy = 'Id DESC') {
+export function getWirList (filters = '', orderBy = 'Id DESC', limit, offset) {
   let sqlQuery = ` SELECT * FROM WorkInspection_Master `
   if (filters.length > 0) {
     sqlQuery += ` WHERE ${filters} `
@@ -2797,6 +2766,11 @@ export function getWirList (filters = '', orderBy = 'Id DESC') {
     sqlQuery += ` ORDER BY ${orderBy} `
   }
 
+  if (limit > 0 || limit !== undefined) {
+    sqlQuery += `LIMIT ${limit} OFFSET ${offset} `
+  }
+
+ 
   const promise = new Promise((resolve, reject) => {
     database.transaction(tx => {
       tx.executeSql(
@@ -2840,13 +2814,15 @@ export function getWirList (filters = '', orderBy = 'Id DESC') {
           }
 
           for (let i = 0; i < dataList.length; i++) {
+        
             data = await getWirList_Child(dataList[i].Id)
             dataList[i].CheckListData.push(...data)
           }
-
+      
           resolve(dataList)
         },
         (_, error) => {
+        
           reject(error)
         },
       )

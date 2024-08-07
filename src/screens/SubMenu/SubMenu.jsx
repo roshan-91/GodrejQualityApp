@@ -62,6 +62,7 @@ export default function SubMenu({route, navigation}) {
               key={menuItem.Id}
               menuData={menuItem}
               onPressHandler={onMenuPress.bind(this, menuItem)}
+              isDataLoading={isDataLoading}
             />
           );
 
