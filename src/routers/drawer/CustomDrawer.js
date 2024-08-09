@@ -5,6 +5,7 @@ import {
   FlatList,
   Image,
   StyleSheet,
+  TouchableOpacity,
 } from 'react-native'
 import React from 'react'
 import CommonCard from '../../screens/common/CommonCard'
@@ -16,7 +17,7 @@ import {useDispatch, useSelector} from 'react-redux'
 import {StackActions} from '@react-navigation/native'
 import * as SqliteHelper from '../../utils/sqlite.utils'
 import {sessionActions} from '../../store/session.store'
-import { resetFilterState } from '../../store/filter.store'
+import {resetFilterState} from '../../store/filter.store'
 
 const CustomDrawer = ({navigation}) => {
   const dispatch = useDispatch()
@@ -28,7 +29,7 @@ const CustomDrawer = ({navigation}) => {
     dispatch(sessionActions.Logout())
 
     //  Remove From Local Storage
-await LocalStorage.clearAsyncStorage()
+    await LocalStorage.clearAsyncStorage()
 
     //  Clear Sqlite Database
     await SqliteHelper.clearEntireDatabase()
@@ -40,58 +41,63 @@ await LocalStorage.clearAsyncStorage()
   return (
     <SafeAreaView style={{flex: 1}}>
       <View style={styles.root}>
-        <View style={styles.main}>
-         
-
-
-            <View>
-              <Image
-                source={require('../../assets/images/profile.png')}
-                style={styles.img}
-              />
-            </View>
-            <PrimaryText isBold paddingTop={8} isColor={colors.black}>
-              {SessionData.UserName}
-            </PrimaryText>
-            <PrimaryText paddingTop={4} isSemiBold isColor={colors.pri}>
-              {SessionData.LastLogOn}
-            </PrimaryText>
+        <TouchableOpacity
+          style={styles.main}
+          onPress={() => {
+            navigation.closeDrawer()
+            navigation.navigate(RouteName.Profile)
+          }}>
+          <View>
+            <Image
+              source={require('../../assets/images/profile.png')}
+              style={styles.img}
+            />
           </View>
+          <PrimaryText isBold paddingTop={8} isColor={colors.black}>
+            {SessionData.UserName}
+          </PrimaryText>
+          <PrimaryText paddingTop={4} isSemiBold isColor={colors.pri}>
+            {SessionData.LastLogOn}
+          </PrimaryText>
+          <PrimaryText size_12 isSemiBold isColor={colors.grayDark}>
+            View Profile
+          </PrimaryText>
+        </TouchableOpacity>
 
-          <View style={styles.home}>
-            <CommonCard
-              icon={require('../../assets/images/homed.png')}
-              count={''}
-              title={'Home'}
-              onClick={() => {
-                navigation.closeDrawer()
-                navigation.navigate(RouteName.Menu)
-              }}
-            />
-            <CommonCard
-              icon={require('../../assets/images/me.png')}
-              count={''}
-              title={'Dashboard'}
-              onClick={() => {
-                navigation.closeDrawer()
-                navigation.navigate(RouteName.DashBoard)
-              }}
-            />
-           
-           
-             <CommonCard
-              icon={require('../../assets/images/shutdown.png')}
-              count={''}
-              title={'Logout'}
-              onClick={() => {
-                handleLogout()
-              }}
-            />
-           
-          </View>
-    
+        <View style={styles.home}>
+          <CommonCard
+            icon={require('../../assets/images/homed.png')}
+            count={''}
+            title={'Home'}
+            onClick={() => {
+              navigation.closeDrawer()
+              navigation.navigate(RouteName.Menu)
+            }}
+          />
+          <CommonCard
+            icon={require('../../assets/images/me.png')}
+            count={''}
+            title={'Dashboard'}
+            onClick={() => {
+              navigation.closeDrawer()
+              navigation.navigate(RouteName.DashBoard)
+            }}
+          />
+
+          <CommonCard
+            icon={require('../../assets/images/shutdown.png')}
+            count={''}
+            title={'Logout'}
+            onClick={() => {
+              handleLogout()
+            }}
+          />
+        </View>
+
         <View style={styles.bottomContainer}>
-          <PrimaryText isSemiBold isColor={colors.pri}>V2.1.0</PrimaryText>
+          <PrimaryText isSemiBold isColor={colors.pri}>
+            V2.1.1
+          </PrimaryText>
         </View>
       </View>
     </SafeAreaView>
@@ -108,11 +114,10 @@ const styles = StyleSheet.create({
   main: {
     paddingTop: 32,
     paddingLeft: 24,
- 
   },
   home: {
     width: '100%',
-    marginTop: 40,
+    marginTop: 32,
     height: 70,
     borderTopWidth: 0.8,
 
@@ -122,9 +127,9 @@ const styles = StyleSheet.create({
     paddingLeft: 12,
   },
   img: {width: 68, height: 68, borderRadius: 40},
-  bottomContainer:{
-    position:"absolute",
-    bottom:8,
-   left:16
-  }
+  bottomContainer: {
+    position: 'absolute',
+    bottom: 8,
+    left: 16,
+  },
 })

@@ -4,21 +4,22 @@ import {
   Text,
   ScrollView,
   ActivityIndicator,
-} from "react-native";
-import * as UIHelper from "../../../utils/uiHelper.utils";
+} from 'react-native';
+import * as UIHelper from '../../../utils/uiHelper.utils';
 
-import PrimaryDropdown from "../../../components/UI/PrimaryDropdown";
-import GlobalStyle from "../../../constants/GlobalStyle";
-import PrimaryButton from "../../../components/UI/PrimaryButton";
-import PrimaryInput from "../../../components/UI/PrimaryInput";
-import usePMCheckNew from "./usePMCheckNew";
-import { validateString } from "../../../utils/validator";
-import SingleDropDown from "../../../components/UI/SingleDropDown";
-import SafeView from "../../../components/UI/SafeView";
-import Header from "../../../components/UI/Header";
-import Loader from "../../../components/UI/Loader";
+import PrimaryDropdown from '../../../components/UI/PrimaryDropdown';
+import GlobalStyle from '../../../constants/GlobalStyle';
+import PrimaryButton from '../../../components/UI/PrimaryButton';
+import PrimaryInput from '../../../components/UI/PrimaryInput';
+import usePMCheckNew from './usePMCheckNew';
+import {validateString} from '../../../utils/validator';
+import SingleDropDown from '../../../components/UI/SingleDropDown';
+import SafeView from '../../../components/UI/SafeView';
+import Header from '../../../components/UI/Header';
+import Loader from '../../../components/UI/Loader';
+import LocationAlert from '../../../components/UI/Modals/LocationAlert';
 
-export default function PMCheckNew({ route, navigation }) {
+export default function PMCheckNew({route, navigation}) {
   const [
     onNextPress,
     onItemSelected,
@@ -35,13 +36,14 @@ export default function PMCheckNew({ route, navigation }) {
     error,
     freezeControls,
     onTextChanged,
+    locationAlertModal,
+    setLocationAlertModal,
   ] = usePMCheckNew(route, navigation);
-
 
   if (error) {
     return (
       <View style={styles.loader}>
-        <Text style={{ ...styles.loaderText, color: GlobalStyle.Colors.Error }}>
+        <Text style={{...styles.loaderText, color: GlobalStyle.Colors.Error}}>
           Error : {error.toString()}
         </Text>
       </View>
@@ -50,7 +52,7 @@ export default function PMCheckNew({ route, navigation }) {
 
   return (
     <SafeView style={styles.root}>
-      <Header title={"PM Check New"}/>
+      <Header title={'PM Check New'} />
       <ScrollView style={styles.container}>
         <PrimaryDropdown
           label="Project"
@@ -58,11 +60,11 @@ export default function PMCheckNew({ route, navigation }) {
           noDataFoundText="No Projects Available"
           disabled={freezeControls}
           selectedItem={UIHelper.convertToDropdownValue(
-            formValues.Project.value
+            formValues.Project.value,
           )}
           invalid={!formValues.Project.isValid}
-          onSelectHandler={onItemSelected.bind(this, "Project")}
-          onClearHandler={onItemSelected.bind(this, "Project")}
+          onSelectHandler={onItemSelected.bind(this, 'Project')}
+          onClearHandler={onItemSelected.bind(this, 'Project')}
         />
 
         <PrimaryDropdown
@@ -72,8 +74,8 @@ export default function PMCheckNew({ route, navigation }) {
           disabled={freezeControls}
           selectedItem={UIHelper.convertToDropdownValue(formValues.Phase.value)}
           invalid={!formValues.Phase.isValid}
-          onSelectHandler={onItemSelected.bind(this, "Phase")}
-          onClearHandler={onItemSelected.bind(this, "Phase")}
+          onSelectHandler={onItemSelected.bind(this, 'Phase')}
+          onClearHandler={onItemSelected.bind(this, 'Phase')}
           selectedText={formValues.Phase.value.Name}
         />
 
@@ -84,8 +86,8 @@ export default function PMCheckNew({ route, navigation }) {
           disabled={freezeControls}
           selectedItem={UIHelper.convertToDropdownValue(formValues.Tower.value)}
           invalid={!formValues.Tower.isValid}
-          onSelectHandler={onItemSelected.bind(this, "Tower")}
-          onClearHandler={onItemSelected.bind(this, "Tower")}
+          onSelectHandler={onItemSelected.bind(this, 'Tower')}
+          onClearHandler={onItemSelected.bind(this, 'Tower')}
         />
 
         <PrimaryDropdown
@@ -95,8 +97,8 @@ export default function PMCheckNew({ route, navigation }) {
           disabled={freezeControls}
           selectedItem={UIHelper.convertToDropdownValue(formValues.Floor.value)}
           invalid={!formValues.Floor.isValid}
-          onSelectHandler={onItemSelected.bind(this, "Floor")}
-          onClearHandler={onItemSelected.bind(this, "Floor")}
+          onSelectHandler={onItemSelected.bind(this, 'Floor')}
+          onClearHandler={onItemSelected.bind(this, 'Floor')}
         />
 
         <PrimaryDropdown
@@ -106,8 +108,8 @@ export default function PMCheckNew({ route, navigation }) {
           disabled={freezeControls}
           selectedItem={UIHelper.convertToDropdownValue(formValues.Flat.value)}
           invalid={!formValues.Flat.isValid}
-          onSelectHandler={onItemSelected.bind(this, "Flat")}
-          onClearHandler={onItemSelected.bind(this, "Flat")}
+          onSelectHandler={onItemSelected.bind(this, 'Flat')}
+          onClearHandler={onItemSelected.bind(this, 'Flat')}
         />
 
         {/* <PrimaryDropdown
@@ -126,12 +128,12 @@ export default function PMCheckNew({ route, navigation }) {
           customStyle={styles.inputStyles}
           invalid={!formValues.MasterLocation.isValid}
           textInputConfig={{
-            placeholder: "Enter Master Location",
-            autoCapitalize: "sentences",
+            placeholder: 'Enter Master Location',
+            autoCapitalize: 'sentences',
             //autoComplete: 'email',
             autoCorrect: true,
-            keyboardType: "default",
-            onChangeText: onTextChanged.bind(this, "MasterLocation"),
+            keyboardType: 'default',
+            onChangeText: onTextChanged.bind(this, 'MasterLocation'),
             value: formValues.MasterLocation.value,
           }}
         />
@@ -140,16 +142,16 @@ export default function PMCheckNew({ route, navigation }) {
           label="Activity"
           data={activityComboData}
           noDataFoundText="Select Valid Contractor"
-          disabled={freezeControls} 
+          disabled={freezeControls}
           selectedItem={UIHelper.convertToDropdownValue(
-            formValues.Activity.value
+            formValues.Activity.value,
           )}
           invalid={!formValues.Activity.isValid}
-          onSelectHandler={onItemSelected.bind(this, "Activity")}
-          onClearHandler={onItemSelected.bind(this, "Activity")}
+          onSelectHandler={onItemSelected.bind(this, 'Activity')}
+          onClearHandler={onItemSelected.bind(this, 'Activity')}
         />
 
-{/* {contractorComboData &&  contractorComboData.length == 1 ? (
+        {/* {contractorComboData &&  contractorComboData.length == 1 ? (
           <SingleDropDown value={contractorComboData[0].title} label={"Contractor"}/>
         ) : (
           <PrimaryDropdown
@@ -165,30 +167,34 @@ export default function PMCheckNew({ route, navigation }) {
             onClearHandler={onItemSelected.bind(this, "Contractor")}
           />
         )} */}
-         <PrimaryDropdown
-            label="Contractor"
-            data={contractorComboData}
-            noDataFoundText="Select Valid Tower or Activity"
-            disabled={freezeControls}
-            selectedItem={UIHelper.convertToDropdownValue(
-              formValues.Contractor.value
-            )}
-            invalid={!formValues.Contractor.isValid}
-            onSelectHandler={onItemSelected.bind(this, "Contractor")}
-            onClearHandler={onItemSelected.bind(this, "Contractor")}
-          />
+        <PrimaryDropdown
+          label="Contractor"
+          data={contractorComboData}
+          noDataFoundText="Select Valid Tower or Activity"
+          disabled={freezeControls}
+          selectedItem={UIHelper.convertToDropdownValue(
+            formValues.Contractor.value,
+          )}
+          invalid={!formValues.Contractor.isValid}
+          onSelectHandler={onItemSelected.bind(this, 'Contractor')}
+          onClearHandler={onItemSelected.bind(this, 'Contractor')}
+        />
 
         <PrimaryButton
           title="Next"
           buttonStyles={styles.button}
           textStyles={{
             color: GlobalStyle.Colors.Secondary,
-            fontFamily: "open-sans",
+            fontFamily: 'open-sans',
           }}
           onPress={onNextPress}
         />
       </ScrollView>
-      <Loader loading={isDataLoading}/>
+      <Loader loading={isDataLoading} />
+      {/* <LocationAlert
+        isVisible={locationAlertModal}
+        setLocationAlertModal={setLocationAlertModal}
+      /> */}
     </SafeView>
   );
 }
@@ -202,27 +208,26 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   button: {
-
     marginTop: 10,
     borderRadius: 4,
-    width: "45%",
-    alignSelf: "center",
+    width: '45%',
+    alignSelf: 'center',
   },
   loader: {
     flex: 1,
-    alignContent: "center",
-    justifyContent: "center",
+    alignContent: 'center',
+    justifyContent: 'center',
   },
   loaderText: {
-    alignContent: "center",
-    textAlign: "center",
-    fontFamily: "open-sans",
+    alignContent: 'center',
+    textAlign: 'center',
+    fontFamily: 'open-sans',
     fontSize: 20,
     marginTop: 20,
   },
   buttonContainer: {
-    flexDirection: "row",
-    justifyContent: "space-evenly",
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
     padding: 20,
   },
 });

@@ -294,7 +294,7 @@ export default function Login({navigation}) {
                       </View>
                     )}
                     <PrimaryText isColor={colors.black} isBold isCenter>
-                      v2.1.0
+                      v2.1.1
                     </PrimaryText>
                   </View>
                 </View>

@@ -18,6 +18,7 @@ export default function usePMCheckNew(route, navigation) {
   const [masterLocationComboData, setMasterLocationComboData] = useState([]);
   const [contractorComboData, setContractorComboData] = useState([]);
   const [activityComboData, setActivityComboData] = useState([]);
+  const [locationAlertModal , setLocationAlertModal]= useState(false)
 
   //  Getting Data From Navigation Parameters For Edit Form And Form Type
   const routeParams = route.params;
@@ -235,7 +236,7 @@ export default function usePMCheckNew(route, navigation) {
       !contractorIsValid ||
       !activityIsValid
     ) {
-      console.log("next press==========", formValues.Contractor.value.Name);
+
       setFormValues((curInputs) => {
         return {
           ...curInputs,
@@ -285,10 +286,7 @@ export default function usePMCheckNew(route, navigation) {
 
   const getInitialComboSuggestions = async () => {
     setIsDataLoading(true);
-    // Alert.alert(
-    //   "Location Tagging",
-    //   "Your location will be tagged."
-    // );
+  //  setLocationAlertModal(true)
 
     const _projectData = [];
     let tempData = await SuggestionService.GetProjectSuggestion();
@@ -431,5 +429,7 @@ export default function usePMCheckNew(route, navigation) {
     error,
     freezeControls,
     onTextChanged,
+    locationAlertModal,
+    setLocationAlertModal,
   ];
 }

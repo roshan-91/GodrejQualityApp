@@ -96,7 +96,7 @@ const Splash = ({navigation}) => {
 
     const timer = setTimeout(() => {
       asyncFunction();
-    }, 3000);
+    }, 2000);
     return () => clearTimeout(timer); 
   }, [dispatch, navigation]);
 

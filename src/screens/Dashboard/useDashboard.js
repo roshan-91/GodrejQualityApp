@@ -141,9 +141,9 @@ export const useDashboard = (route, navigation) => {
     
         await DownloaderService.DownloadWIRData()
   
-        // await DownloaderService.DownloadNCData()
-        // await DownloaderService.DownloadAuditData()
-        // await DownloaderService.DownloadPMCheckFailedData()
+        await DownloaderService.DownloadNCData()
+        await DownloaderService.DownloadAuditData()
+        await DownloaderService.DownloadPMCheckFailedData()
       }
       if (
         (pendingResponse?.snagPending ?? 0) > 1000 ||
@@ -259,8 +259,8 @@ export const useDashboard = (route, navigation) => {
       if (response.success) {
         const appVersion = response?.data?.appVersion
         if (
-          (platformIos && appVersion !== '2.1.0') ||
-          (platformAndroid && appVersion !== '2.1.0')
+          (platformIos && appVersion !== '2.1.1') ||
+          (platformAndroid && appVersion !== '2.1.1')
         ) {
           setIsVisible(true)
           setForceUpdate(response?.data?.isForceUpdate)

@@ -308,7 +308,7 @@ export default function FilterModel ({
   async function getAsyncDetails () {
     await getInitialComboSuggestions()
 
-    await getDependingComboSuggestions()
+    // await getDependingComboSuggestions()
   }
 
   // Initially Get All The Suggestions

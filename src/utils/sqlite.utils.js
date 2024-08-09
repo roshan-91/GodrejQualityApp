@@ -2757,7 +2757,7 @@ function getWirList_Child (masterId) {
   return promise
 }
 
-export function getWirList (filters = '', orderBy = 'Id DESC', limit, offset) {
+export function getWirList (filters = '', orderBy = 'Id DESC', limit, offset , filtersOffline ) {
   let sqlQuery = ` SELECT * FROM WorkInspection_Master `
   if (filters.length > 0) {
     sqlQuery += ` WHERE ${filters} `
@@ -2769,6 +2769,9 @@ export function getWirList (filters = '', orderBy = 'Id DESC', limit, offset) {
   if (limit > 0 || limit !== undefined) {
     sqlQuery += `LIMIT ${limit} OFFSET ${offset} `
   }
+
+
+
 
  
   const promise = new Promise((resolve, reject) => {
@@ -2831,6 +2834,7 @@ export function getWirList (filters = '', orderBy = 'Id DESC', limit, offset) {
 
   return promise
 }
+
 
 export function deleteWIR (Id) {
   let sqlQuery = `DELETE FROM WorkInspection_Master WHERE Id=${Id}`

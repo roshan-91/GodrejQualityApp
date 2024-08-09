@@ -35,9 +35,11 @@ export default function WIRList({route, navigation}) {
     setFlatListEndLoader
 
   ] = useWIRList(route, navigation);
+  
   const [isModelOpen, setIsModelOpen] = useState(false);
 
   function onFilterPress(filterData) {
+   
     filterList(filterData);
     setIsModelOpen(false);
   }
@@ -84,7 +86,7 @@ export default function WIRList({route, navigation}) {
           </View>
         )}
         onEndReached={() => {
-          if (!isDataLoading && !flatListEndLoader && wirDataList.length >8 && wirDataList.length%10 == 0) {
+          if (!isDataLoading && !flatListEndLoader && wirDataList.length >8 ) {
             
             setFlatListEndLoader(true)
          
@@ -132,7 +134,9 @@ export default function WIRList({route, navigation}) {
           <ActivityIndicator size={40} color={colors.pri} />
         </View>
       ) : (
-        <View style={styles.container}>{mainContent}</View>
+        <View style={styles.container}>
+          <PrimaryText isRight isSemiBold paddingRight={20} paddingTop={20}>Total Count : {wirDataList.length}</PrimaryText>
+          {mainContent}</View>
       )}
     </SafeView>
   );

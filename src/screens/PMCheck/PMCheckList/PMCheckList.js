@@ -225,7 +225,7 @@ export default function usePMCheckList(route, navigation) {
       .then(async (data) => {
         //await new Promise((resolve) => setTimeout(resolve, 1000));
         let filteredList = removeItemsAsPerFilter(filtersOffline, data);
-        console.log(data)
+      
         setPMCheckDataList(filteredList);
         //setPMCheckDataList(data);
       })

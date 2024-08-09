@@ -71,6 +71,7 @@ import SOPCheckList from '../../screens/Play Book/ViewSop/SOPChecklist/SOPCheckL
 import Dashboard from '../../screens/Dashboard/Dashboard'
 import TestRepoNew from '../../screens/TestRepo/TestRepo New/TestRepoNew'
 import TestRepoList from '../../screens/TestRepo/TestRepo List/TestRepoList'
+import Profile from '../../screens/profile/Profile'
 
 const Stack = createStackNavigator()
 const AppNavigator = () => {
@@ -84,6 +85,7 @@ const AppNavigator = () => {
 
    
       <Stack.Screen name={RouteName.DashBoard} component={Dashboard} />
+      <Stack.Screen name={RouteName.Profile} component={Profile} />
 
       <Stack.Screen name={RouteName.Submenu} component={SubMenu} />
       <Stack.Screen name={RouteName.Submenu2} component={SubMenu2} />
