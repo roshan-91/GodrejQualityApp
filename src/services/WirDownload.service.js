@@ -148,6 +148,7 @@ export const downloadPastWIRDetailsForDisplay = async () => {
         _type = 4;
     }
 
+
    
     return AxiosRequest({
         url: '/WIR/List',
@@ -155,7 +156,7 @@ export const downloadPastWIRDetailsForDisplay = async () => {
         headers: { 'Content-Type': 'application/json' },
         data: {
             pageNumber: 0,
-            pageSize: 50,
+            pageSize: 5,
             type: _type,
             userId: sessionData.UserId,
         },
@@ -178,9 +179,10 @@ export const downloadPastWIRDetailsForDisplay = async () => {
                 returnData.errorMessage = 'Something Went Wrong (No Data Received From Server)';
                 return returnData;
             }
-           
+        
 
             returnData.wirData = response.data.data;
+          
 
        
        

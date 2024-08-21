@@ -3,6 +3,8 @@ import { useState, useEffect } from 'react';
 import * as SqliteHelper from './../../../utils/sqlite.utils';
 import * as WirDownloader from './../../../services/WirDownload.service';
 import Enums from './../../../constants/Enums';
+import { handleError } from '../../../utils/flashMsg';
+import * as DateTimeHelper from '../../../utils/datetime.utils'
 
 export default function useWIRList(route, navigation) {
   const [wirDataList, setWirDataList] = useState([]);
@@ -64,6 +66,23 @@ export default function useWIRList(route, navigation) {
     await getWIRListFromDatabase(filters);
     setIsDataLoading(false);
   };
+  function removeItemsAsPerFilter(filters, mainDataList) {
+    if (!filters) {
+      return mainDataList;
+    }
+  
+    return mainDataList.filter(item => {
+      return (
+        (!filters.ProjectId || item.ProjectID === filters.ProjectId) &&
+        (!filters.PhaseId || item.PhaseId === filters.PhaseId) &&
+        (!filters.TowerId || item.TowerId === filters.TowerId) &&
+        (!filters.FloorId || item.FloorId === filters.FloorId) &&
+        (!filters.FlatId || item.FlatId === filters.FlatId) &&
+        (!filters.ContractorId || item.ContractorId === filters.ContractorId) &&
+        (!filters.ActivityId || item.ActivityId === filters.ActivityId)
+      );
+    });
+  }
 
   const constructFilterString = filters => {
     const filterEntries = Object.entries(filters)
@@ -77,6 +96,98 @@ export default function useWIRList(route, navigation) {
     if (wirDataList.length === 0 && pageCount === 0) {
       setIsDataLoading(true);
     }
+    if (listType === Enums.WIR_LIST_TYPE.ONLINE_HISTORY) {
+      let dataList = [];
+
+      let wirRequestResult =
+        await WirDownloader.downloadPastWIRDetailsForDisplay();
+     
+     
+        
+      if (wirRequestResult.success === false) {
+        setIsDataLoading(false);
+        Alert.alert(
+          "WIR Download Failed",
+          "Failed TO Download Historic Details : " +
+            wirRequestResult.errorMessage
+        );
+        return;
+      }
+
+      for (let index = 0; index < wirRequestResult.wirData.length; index++) {
+        _data = wirRequestResult.wirData[index];
+
+        if(_data?.OnlineDataId == 810786 ||_data?.OnlineDataId == 810785 ){
+          handleError("Error", _data.OnlineDataId)
+        }
+      
+   
+        const wirData = {
+          Id: _data.wirId,
+          ProjectID: _data.projectId,
+          ProjectName: _data.projectName,
+          PhaseId: _data.phaseId,
+          PhaseName: _data.phaseName,
+          TowerId: _data.towerId,
+          TowerName: _data.towerName,
+          FloorId: _data.floorId,
+          FloorName: _data.floorName,
+          FlatId: _data.flatId,
+          FlatNo: _data.flatName,
+          MasterLocationId: _data.locationId,
+          MasterLocation: _data.locationDesc,
+          ContractorId: _data.contractorId,
+          ContractorName: _data.contractorName,
+          ActivityId: _data.activityId,
+          ActivityName: _data.activityName,
+          TowerInchargeId: _data.towerInchargeId,
+          TowerInchargeName: _data.towerIncharge,
+          RejectionReason: "",
+          IsRejected: false,
+          OnlineDataId: _data.wirId,
+          RejectionSolved: "",
+          EntryDate: DateTimeHelper.ConvertToUserFormat(_data.insertedOn),
+          ENTRY_TYPE: Enums.WIR_ENTRY_TYPE.ONLINE_HISTORY,
+          ONLINE_STATUS: +_data.status,
+          CheckListData: [],
+        };
+
+        _data.lstchl.forEach((_childData) => {
+          wirData.CheckListData.push({
+            Id: _childData.responceId,
+            MasterId: _childData.wirId,
+            ActivityId: _data.activityId,
+            GroupId: _childData.groupId,
+            GroupName: _childData.groupName,
+            ItemId: _childData.checkListId,
+            ItemName: _childData.itemName,
+            Answer: _childData.ans,
+            Remarks: _childData.description,
+            PMCDescription: _childData.pmcDescription,
+            ImagePath1: _childData.attachmentFile1Path,
+            ImagePath2: _childData.attachmentFile2Path,
+            ImagePath3: _childData.attachmentFile3Path,
+          });
+        });
+   
+     
+        dataList.push(wirData);
+      
+      }
+
+ 
+  
+
+
+      let filteredList = removeItemsAsPerFilter(filtersOffline, dataList);
+
+
+      setWirDataList(filteredList);
+      setIsDataLoading(false);
+
+      return;
+    }
+
   
     let filters = '';
     let orderBy = 'ID DESC';
@@ -145,7 +256,7 @@ export default function useWIRList(route, navigation) {
     getWIRListFromDatabase(filterData);
   }, [pageCount, filterData]);
 
-  return [
+  return [ 
     wirDataList,
     isDataLoading,
     error,

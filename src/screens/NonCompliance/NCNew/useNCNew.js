@@ -399,9 +399,9 @@ export default function useNCNew(route, navigation) {
       )
     );
     //setIsDataLoading(false);
-  };
+  }; 
 
-  // Getting Combo Box Suggestion As Per Selection
+  // Getting Combo Box Suggestion As Per Selection 
   useEffect(() => {
     getDependingComboSuggestions();
   }, [formValues]);
@@ -434,5 +434,6 @@ export default function useNCNew(route, navigation) {
     onTextChanged,
     towerInchargeComboData,
     handleGetLocation,
+    type,
   ];
 }

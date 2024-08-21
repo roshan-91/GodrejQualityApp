@@ -57,6 +57,11 @@ const SqlStatements = {
   Create_Table_NC: `
     CREATE TABLE IF NOT EXISTS NonCompliance (
         Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+        SubmitLat INTEGER, 
+        SubmitLong INTEGER, 
+        UserWithinFence BOOLEAN , 
+        Address  TEXT,
+        Distance INTEGER,  
         ProjectID	INTEGER,
         ProjectName	TEXT,
         PhaseId	INTEGER,
@@ -109,6 +114,11 @@ const SqlStatements = {
   Create_Table_WIR_MASTER: `
     CREATE TABLE IF NOT EXISTS WorkInspection_Master (
         Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+        SubmitLat INTEGER, 
+        SubmitLong INTEGER, 
+        UserWithinFence BOOLEAN , 
+        Address  TEXT,
+        Distance INTEGER,  
         ProjectID	INTEGER,
         ProjectName	TEXT,
         PhaseId	INTEGER,
@@ -156,6 +166,11 @@ const SqlStatements = {
   Create_Table_AUDIT_MASTER: `
     CREATE TABLE IF NOT EXISTS Audit_Master (
         Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+        SubmitLat INTEGER, 
+        SubmitLong INTEGER, 
+        UserWithinFence BOOLEAN , 
+        Address  TEXT,
+        Distance INTEGER,  
         PlannerId INTEGER,   
         ProjectID	INTEGER,
         ProjectName	TEXT,
@@ -223,6 +238,11 @@ const SqlStatements = {
   Create_Table_SNAGGING_MASTER: `
     CREATE TABLE IF NOT EXISTS Snagging_Master (
         Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+        SubmitLat INTEGER, 
+        SubmitLong INTEGER, 
+        UserWithinFence BOOLEAN , 
+        Address  TEXT,
+        Distance INTEGER,  
         ProjectID	INTEGER,
         ProjectName	TEXT,
         PhaseId	INTEGER,
@@ -271,7 +291,12 @@ const SqlStatements = {
     `,
   Create_Table_PMCHECK_MASTER: `
     CREATE TABLE IF NOT EXISTS PMCHECK_MASTER (
-        Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,      
+        Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,    
+        SubmitLat INTEGER, 
+        SubmitLong INTEGER, 
+        UserWithinFence BOOLEAN , 
+        Address  TEXT,
+        Distance INTEGER,  
         ProjectID	INTEGER,
         ProjectName	TEXT,
         PhaseId	INTEGER,
@@ -321,6 +346,11 @@ const SqlStatements = {
   Create_Table_CCCHECK_MASTER: `
     CREATE TABLE IF NOT EXISTS CCCHECK_MASTER (
         Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+        SubmitLat INTEGER, 
+        SubmitLong INTEGER, 
+        UserWithinFence BOOLEAN , 
+        Address  TEXT,
+        Distance INTEGER,  
         ProjectID	INTEGER,
         ProjectName	TEXT,
         PhaseId	INTEGER,
@@ -371,6 +401,11 @@ const SqlStatements = {
   Create_Table_PDCHECK_MASTER: `
     CREATE TABLE IF NOT EXISTS PDCHECK_MASTER (
         Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+        SubmitLat INTEGER, 
+        SubmitLong INTEGER, 
+        UserWithinFence BOOLEAN , 
+        Address  TEXT,
+        Distance INTEGER,  
         ProjectID	INTEGER,
         ProjectName	TEXT,
         PhaseId	INTEGER,
@@ -421,6 +456,11 @@ const SqlStatements = {
     Create_Table_RHCHECK_MASTER: `
     CREATE TABLE IF NOT EXISTS RHCHECK_MASTER (
         Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+        SubmitLat INTEGER, 
+        SubmitLong INTEGER, 
+        UserWithinFence BOOLEAN , 
+        Address  TEXT,
+        Distance INTEGER,  
         ProjectID	INTEGER,
         ProjectName	TEXT,
         PhaseId	INTEGER,
@@ -471,6 +511,11 @@ const SqlStatements = {
     Create_Table_ZCEOCHECK_MASTER: `
     CREATE TABLE IF NOT EXISTS ZCEOCHECK_MASTER (
         Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+        SubmitLat INTEGER, 
+        SubmitLong INTEGER, 
+        UserWithinFence BOOLEAN , 
+        Address  TEXT,
+        Distance INTEGER,  
         ProjectID	INTEGER,
         ProjectName	TEXT,
         PhaseId	INTEGER,
@@ -521,6 +566,11 @@ const SqlStatements = {
   Create_Table_OHCHECK_MASTER: `
     CREATE TABLE IF NOT EXISTS OHCHECK_MASTER (
         Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+        SubmitLat INTEGER, 
+        SubmitLong INTEGER, 
+        UserWithinFence BOOLEAN , 
+        Address  TEXT,
+        Distance INTEGER,  
         ProjectID	INTEGER,
         ProjectName	TEXT,
         PhaseId	INTEGER,
@@ -570,6 +620,11 @@ const SqlStatements = {
   Create_Table_CHCHECK_MASTER: `
     CREATE TABLE IF NOT EXISTS CHCHECK_MASTER (
         Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+        SubmitLat INTEGER, 
+        SubmitLong INTEGER, 
+        UserWithinFence BOOLEAN , 
+        Address  TEXT,
+        Distance INTEGER,  
         ProjectID	INTEGER,
         ProjectName	TEXT,
         PhaseId	INTEGER,
@@ -672,6 +727,11 @@ const SqlStatements = {
   Create_Table_ARCHITECTQHOUR_MASTER: `
     CREATE TABLE IF NOT EXISTS ARCHITECTQHOUR_MASTER (
         Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+        SubmitLat INTEGER, 
+        SubmitLong INTEGER, 
+        UserWithinFence BOOLEAN , 
+        Address  TEXT,
+        Distance INTEGER,  
         ProjectID	INTEGER,
         ProjectName	TEXT,
         PhaseId	INTEGER,

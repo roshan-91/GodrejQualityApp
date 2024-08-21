@@ -285,7 +285,7 @@ export default function useArchitectQHourNew(route, navigation) {
     let phaseFilter = await SuggestionService?.GetPhaseSuggestion(
       formValues?.Project?.value?.Id
     );
-    console.log(phaseFilter)
+   
     phaseFilter = phaseFilter.filter((data) => data.discipline == true);
 
     if (phaseFilter.length == 0) {
@@ -323,6 +323,21 @@ export default function useArchitectQHourNew(route, navigation) {
         formValues.Project.value.Id
       )
     );
+    if (
+      formValues.Project.value.Id &&
+      formValues.Phase.value.Id &&
+      formValues.Tower.value.Id
+    ) {
+      const region = await SuggestionService.GetGeoRegionSuggestion(
+        formValues.Project.value.Id,
+        formValues.Phase.value.Id,
+        formValues.Tower.value.Id
+      );
+      setFormValues(prevValues => ({
+        ...prevValues,
+        GeoFenceRegion: region,
+      }));
+    }
 
     //setIsDataLoading(false);
   };
@@ -330,7 +345,7 @@ export default function useArchitectQHourNew(route, navigation) {
   // Getting Combo Box Suggestion As Per Selection
   useEffect(() => {
     getDependingComboSuggestions();
-  }, [formValues]);
+  }, [formValues.Project , formValues.Phase, formValues.Tower , formValues.Floor]);
 
   // Initially Get All The Suggestions
   useEffect(() => {
@@ -357,5 +372,6 @@ export default function useArchitectQHourNew(route, navigation) {
     error,
     freezeControls,
     onTextChanged,
+    type
   ];
 }

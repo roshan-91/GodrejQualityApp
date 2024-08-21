@@ -1,47 +1,50 @@
-import React, { useState, useEffect } from "react";
-import { Alert } from "react-native";
-import { StackActions } from "@react-navigation/native";
+import React, {useState, useEffect} from 'react'
+import {Alert} from 'react-native'
+import {StackActions} from '@react-navigation/native'
 
-import * as SqliteHelper from "../../../../utils/sqlite.utils";
+import * as SqliteHelper from '../../../../utils/sqlite.utils'
 
-import * as SuggestionService from "../../../../services/Suggestion.service";
-import Enums from "../../../../constants/Enums";
-import { handleError } from "../../../../utils/flashMsg";
+import * as SuggestionService from '../../../../services/Suggestion.service'
+import Enums from '../../../../constants/Enums'
+import {handleError} from '../../../../utils/flashMsg'
+import * as GeoLocations from '../../../../utils/geoLocation.utils'
 
-export default function usePMCheckNewStep2(route, navigation) {
-  const [isDataLoading, setIsDataLoading] = useState(false);
-  const [error, setError] = useState("");
+
+export default function usePMCheckNewStep2 (route, navigation) {
+  const [isDataLoading, setIsDataLoading] = useState(false)
+  const [error, setError] = useState('')
 
   //  To Store All The Combo Suggestion Data
-  const [checkListDisplayData, setCheckListDisplayData] = useState([]);
-  const [checkListData, setCheckListData] = useState([]);
-  const [checkListGroupData, setCheckListGroupData] = useState([]);
-  const [saveLoading, setSaveLoading] = useState(false);
+  const [checkListDisplayData, setCheckListDisplayData] = useState([])
+  const [checkListData, setCheckListData] = useState([])
+  const [checkListGroupData, setCheckListGroupData] = useState([])
+  const [saveLoading, setSaveLoading] = useState(false)
+  const [locationModal, setLocationModal] = useState(false)
 
-  const { formDataStep1, type } = route.params;
+  const {formDataStep1, type} = route.params
 
-  let freezeControls = true;
+  let freezeControls = true
   if (type === 0 || type === Enums.PMCHECK_LIST_TYPE.OFFLINE_ENTRY) {
-    freezeControls = false;
-  }
+    freezeControls = false
+  } 
 
   const [formValues, setFormValues] = useState({
     ...formDataStep1,
-  });
-
+  })
 
   const getCheckListGroupSuggestion = async () => {
-    setIsDataLoading(true);
+    setIsDataLoading(true)
+
     setCheckListGroupData(
       await SuggestionService.GetCheckListGroupSuggestion(
         formDataStep1.Activity.value.Id,
-        "PMCK"
-      )
-    );
-    setIsDataLoading(false);
-  };
+        'PMCK',
+      ),
+    )
+    setIsDataLoading(false)
+  }
 
-  const updateCheckListData = (itemData) => {
+  const updateCheckListData = itemData => {
     // const newCheckList = [...checkListData];
     // for (var i = 0; i < newCheckList.length; i++) {
     //     if (newCheckList[i].ItemId === itemData.ItemId) {
@@ -52,99 +55,101 @@ export default function usePMCheckNewStep2(route, navigation) {
     // }
     // setCheckListData(newCheckList);
 
-    const newCheckList = [...checkListData];
+    const newCheckList = [...checkListData]
 
-    let index = -1;
+    let index = -1
     const oldData = newCheckList.filter((element, _index) => {
       if (element.ItemId === itemData.ItemId) {
-        index = _index;
-        return element;
+        index = _index
+        return element
       }
-    });
+    })
 
     if (index != -1) {
-      setCheckListData((prevData) => {
-        prevData[index] = itemData;
+      setCheckListData(prevData => {
+        prevData[index] = itemData
         //console.log(prevData[index]);
-        return prevData;
-      });
+        return prevData
+      })
     } else {
-      console.log("====================================");
-      console.log("QUESTION NOT FOUND PM Check");
-      console.log("====================================");
+      console.log('====================================')
+      console.log('QUESTION NOT FOUND PM Check')
+      console.log('====================================')
     }
-  };
+  }
 
-  const onSavePress = async (actionType) => {
-
+  const onSavePress = async actionType => {
     setSaveLoading(true);
-    // const geofenceRegion = {
-    //   latitude: formDataStep1.GeoFenceRegion.geoFenceRegionLatitude,
-    //   longitude: formDataStep1.GeoFenceRegion.geoFenceRegionLongitude,
-    //   radius: formDataStep1.GeoFenceRegion.geoFenceRegionRadius,
-    // };
     
+    const geofenceRegion = {
+      latitude: formDataStep1?.GeoFenceRegion?.geoFenceRegionLatitude,
+      longitude:formDataStep1?.GeoFenceRegion?.geoFenceRegionLongitude,
+      radius: formDataStep1?.GeoFenceRegion?.geoFenceRegionRadius,
+    }
 
-    // const res = await GeoLocations.useLocation(geofenceRegion);
-    // if (!res.userWithinFence) {
-    //   Alert.alert(
-    //     "Warning",
-    //     `Your current location is far from the tower selected`
-    //   );
-    // }
-    let res;
-    
-    // Validation
+  
+
+    const res = await GeoLocations.useLocation(geofenceRegion)
+
+
+   
+
+    if (!res?.success) {
+      setSaveLoading(false)
+      return
+    }
+
+
+    if (!res.userWithinFence) {
+      Alert.alert(
+        "Warning",
+        `Your current location is far from the tower selected ${res?.distance} meter`
+      );
+    }
+
+  
 
     for (const singleItem of checkListData) {
       if (
-        singleItem.Answer === "" ||
+        singleItem.Answer === '' ||
         singleItem.Answer === undefined ||
         singleItem.Answer === null
       ) {
         Alert.alert(
-          "Missing Details",
-          `Please Select Data At Question Number ${singleItem.SerialNo}`
-        );
-        return;
+          'Missing Details',
+          `Please Select Data At Question Number ${singleItem.SerialNo}`,
+        )
+        return
       }
       if (
-        singleItem.Answer === "FAIL" &&
+        singleItem.Answer === 'FAIL' &&
         (type === Enums.PMCHECK_LIST_TYPE.DOWNLOADED_CONTRACTOR ||
           type === Enums.PMCHECK_LIST_TYPE.REJECTED_CONTRACTOR)
       ) {
         Alert.alert(
-          "Missing Details",
-          `Can Not Select 'FAIL' At Question Number ${singleItem.SerialNo}`
-        );
-        return;
+          'Missing Details',
+          `Can Not Select 'FAIL' At Question Number ${singleItem.SerialNo}`,
+        )
+        return
       }
 
-
-
-      if( singleItem.Answer === 'FAIL' && singleItem?.ImagePath1 ==''){
-        
+      if (singleItem.Answer === 'FAIL' && singleItem?.ImagePath1 == '') {
         handleError('Error', `Image 1 is mandatory at each fail question's.`)
         setSaveLoading(false)
-        
-  
-        return;
-    }
-   
+
+        return
+      }
     }
 
-   
-  
-
-    setFormValues((curInputs) => {
+    setFormValues(curInputs => {
       return {
         ...curInputs,
-        checkListData: { ...checkListData },
-      };
-    });
+        checkListData: {...checkListData},
+      }
+    })
 
     const pmcheckData = {
-      Id: formValues.Id,    
+      Id: formValues.Id,
       ProjectID: formValues.Project.value.Id,
       ProjectName: formValues.Project.value.Name,
       PhaseId: formValues.Phase.value.Id,
@@ -152,48 +157,53 @@ export default function usePMCheckNewStep2(route, navigation) {
       TowerId: formValues.Tower.value.Id,
       TowerName: formValues.Tower.value.Name,
       FloorId: formValues.Floor.value.Id,
-      FloorName: formValues.Floor.value.Name,
+      FloorName: formValues.Floor.value.Name, 
       FlatId: formValues.Flat.value.Id,
       FlatNo: formValues.Flat.value.Name,
       //MasterLocationId: formValues.MasterLocation.value.Id,
-      MasterLocation: formValues.MasterLocation.value.trim(),
+      MasterLocation: formValues.MasterLocation.value.trim(), 
       ContractorId: formValues.Contractor.value.Id,
       ContractorName: formValues.Contractor.value.Name,
       ActivityId: formValues.Activity.value.Id,
       ActivityName: formValues.Activity.value.Name,
       CheckListData: checkListData,
-    };
+      SubmitLat: res?.currentLat,
+      SubmitLong: res?.currentLong,
+      UserWithinFence: res?.userWithinFence,
+      Address: res?.address,
+      Distance: res?.distance, 
+    }
 
     //  Saving Data To Sqlite Database
-    setIsDataLoading(true);
+    setIsDataLoading(true)
     await SqliteHelper.savePMCheck_Master(pmcheckData)
-      .then(async (result) => {
-        let masterId = result.insertId;
+      .then(async result => {
+        let masterId = result.insertId
         if (formValues.Id > 0) {
-          masterId = formValues.Id;
+          masterId = formValues.Id
         }
         for (let i = 0; i < pmcheckData.CheckListData.length; i++) {
           await SqliteHelper.savePMCheck_Child(
             pmcheckData.CheckListData[i],
-            masterId
+            masterId,
           )
-            .then(async (result) => {})
-            .catch((error) => {
-              console.log("ERROR : ", error);
-              setError(error);
-            });
+            .then(async result => {})
+            .catch(error => {
+              console.log('ERROR : ', error)
+              setError(error)
+            })
         }
       })
-      .catch((error) => {
-        console.log(error);
-        setError(error);
+      .catch(error => {
+        console.log(error)
+        setError(error)
       })
-      .finally((data) => {
-        setIsDataLoading(false);
-        setSaveLoading(false);
-        console.log("All Data Saved");
-      });
-    if (actionType === "SAVE_AND_NEW") {
+      .finally(data => {
+        setIsDataLoading(false)
+        setSaveLoading(false)
+        console.log('All Data Saved')
+      })
+    if (actionType === 'SAVE_AND_NEW') {
       const itemData = {
         Id: 0,
         ProjectID: pmcheckData.ProjectID,
@@ -213,61 +223,60 @@ export default function usePMCheckNewStep2(route, navigation) {
         ActivityId: pmcheckData.ActivityId,
         ActivityName: pmcheckData.ActivityName,
         CheckListData: [],
-      };
+      }
 
       for (let i = 0; i < pmcheckData.CheckListData.length; i++) {
-        itemData.CheckListData.push({ ...pmcheckData.CheckListData[i], Id: 0 });
+        itemData.CheckListData.push({...pmcheckData.CheckListData[i], Id: 0})
       }
-      const popAction = StackActions.pop(2);
-      navigation.dispatch(popAction);
-
-      navigation.navigate("PMCHECKNew", { pmcheckData: itemData, type: type });
+      const popAction = StackActions.pop(2)
+      navigation.dispatch(popAction)
+      navigation.navigate('PMCHECKNew', {pmcheckData: itemData, type: type})
     }
-    if (actionType === "SAVE_ONLY") {
-      const popAction = StackActions.pop(2);
-      navigation.dispatch(popAction);
-      navigation.navigate("PMCHECKList", { type: type });
+    if (actionType === 'SAVE_ONLY') {
+      const popAction = StackActions.pop(2)
+      navigation.dispatch(popAction)
+      navigation.navigate('PMCHECKList', {type: type})
     }
-  };
+  }
 
   const getCheckListSuggestion = async () => {
-    setIsDataLoading(true);
-    const displayData = [];
-    const finalData = [];
+    setIsDataLoading(true)
+    const displayData = []
+    const finalData = []
 
     if (formValues.CheckListData === undefined || formValues.Id === 0) {
-      let counter = 1;
+      let counter = 1
       for (let i = 0; i < checkListGroupData.length; i++) {
         const data = await SuggestionService.GetCheckListSuggestion(
           checkListGroupData[i].id,
           counter,
-          "PMCK"
-        );
+          'PMCK',
+        )
 
         displayData.push({
           title: checkListGroupData[i].title,
           data: [...data],
-        });
-        data.forEach((element) => {
+        })
+        data.forEach(element => {
           finalData.push({
             ...element,
             Id: 0,
-          });
-        });
-        counter = counter + data.length;
+          })
+        })
+        counter = counter + data.length
       }
 
-      setCheckListDisplayData(displayData);
-      setCheckListData(finalData);
+      setCheckListDisplayData(displayData)
+      setCheckListData(finalData)
     } else {
       //  Get Checklist From Old Data
-      let counter = 1;
+      let counter = 1
       for (let i = 0; i < checkListGroupData.length; i++) {
-        const checklistArray = formValues.CheckListData.filter((data) => {
-          return data.GroupId === checkListGroupData[i].id;
+        const checklistArray = formValues.CheckListData.filter(data => {
+          return data.GroupId === checkListGroupData[i].id
         })
-          .map((data) => {
-            let _answer = data.Answer;
+          .map(data => {
+            let _answer = data.Answer
             return {
               Id: data.Id,
               SerialNo: counter++,
@@ -282,41 +291,41 @@ export default function usePMCheckNewStep2(route, navigation) {
               ImagePath1: data.ImagePath1,
               ImagePath2: data.ImagePath2,
               ImagePath3: data.ImagePath3,
-            };
+            }
           })
           .sort((a, b) => {
-            return a.ItemId - b.ItemId;
-          });
+            return a.ItemId - b.ItemId
+          })
         displayData.push({
           title: checkListGroupData[i].title,
           data: [...checklistArray],
-        });
+        })
       }
-      setCheckListDisplayData(displayData);
-      setCheckListData(formValues.CheckListData);
+      setCheckListDisplayData(displayData)
+      setCheckListData(formValues.CheckListData)
     }
 
-    setIsDataLoading(false);
-  };
+    setIsDataLoading(false)
+  }
 
   // Initially Get All The Suggestions
   useEffect(() => {
-    async function getAsyncDetails() {
-      await getCheckListGroupSuggestion();
+    async function getAsyncDetails () {
+      await getCheckListGroupSuggestion()
     }
-    getAsyncDetails();
-  }, []);
+    getAsyncDetails()
+  }, [])
 
   //Initially Get All The Suggestions
   useEffect(() => {
-    async function getAsyncDetails() {
-      await getCheckListSuggestion();
+    async function getAsyncDetails () {
+      await getCheckListSuggestion()
     }
-    getAsyncDetails();
-  }, [checkListGroupData]);
+    getAsyncDetails()
+  }, [checkListGroupData])
 
   return [
-    isDataLoading,
+    isDataLoading, 
     error,
     checkListDisplayData,
     saveLoading,
@@ -325,6 +334,6 @@ export default function usePMCheckNewStep2(route, navigation) {
     formValues,
     updateCheckListData,
     onSavePress,
-    //onContractorRemarksPress,
-  ];
+
+  ]
 }

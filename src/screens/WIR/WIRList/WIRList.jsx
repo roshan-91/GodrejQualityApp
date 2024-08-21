@@ -15,6 +15,7 @@ import Loader from '../../../components/UI/Loader';
 import GlobalStyle from '../../../constants/GlobalStyle';
 import {colors} from '../../../utils/theme';
 import PrimaryText from '../../../components/UI/PrimaryText';
+import Enums from '../../../constants/Enums';
 
 export default function WIRList({route, navigation}) {
   const [
@@ -37,6 +38,9 @@ export default function WIRList({route, navigation}) {
   ] = useWIRList(route, navigation);
   
   const [isModelOpen, setIsModelOpen] = useState(false);
+  
+
+
 
   function onFilterPress(filterData) {
    
@@ -86,7 +90,7 @@ export default function WIRList({route, navigation}) {
           </View>
         )}
         onEndReached={() => {
-          if (!isDataLoading && !flatListEndLoader && wirDataList.length >8 ) {
+          if (!isDataLoading && !flatListEndLoader && wirDataList.length >8 && listType !== Enums.WIR_LIST_TYPE.ONLINE_HISTORY) {
             
             setFlatListEndLoader(true)
          

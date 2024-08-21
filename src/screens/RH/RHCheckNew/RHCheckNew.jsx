@@ -9,6 +9,7 @@ import useRHCheckNew from './useRHCheckNew';
 import SafeView from '../../../components/UI/SafeView';
 import Header from '../../../components/UI/Header';
 import Loader from '../../../components/UI/Loader';
+import LocationAlert from '../../../components/UI/Modals/LocationAlert';
 
 
 
@@ -23,12 +24,13 @@ export default function RHCheckNew({ route, navigation }) {
         floorComboData,
         flatComboData,
         masterLocationComboData,
-        contractorComboData,
+        contractorComboData, 
         activityComboData,
         isDataLoading,
         error,
         freezeControls,
         onTextChanged,
+        type,
     ] = useRHCheckNew(route, navigation);
 
   
@@ -161,6 +163,7 @@ export default function RHCheckNew({ route, navigation }) {
                 />
             </ScrollView>
             <Loader loading = {isDataLoading}/>
+            {type == 0 && <LocationAlert /> } 
         </SafeView>
     );
 }

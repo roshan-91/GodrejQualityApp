@@ -962,7 +962,7 @@ PODS:
     - Yoga
   - react-native-document-picker (9.3.0):
     - React-Core
-  - react-native-geolocation (3.2.1):
+  - react-native-geolocation (3.3.0):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1665,7 +1665,7 @@ SPEC CHECKSUMS:
   react-native-blob-util: 18b510205c080a453574a7d2344d64673d0ad9af
   react-native-compressor: cef7d532563b6c4b190e69c12b3ffd09d8237483
   react-native-document-picker: 5b97e24a7f1a1e4a50a72c540a043f32d29a70a2
-  react-native-geolocation: fe0562c94eb0b6334f266aea717448dfd9b08cd0
+  react-native-geolocation: 5c5dd5de4571c55014e9e98214b273eed854f293
   react-native-image-picker: c3afe5472ef870d98a4b28415fc0b928161ee5f7
   react-native-maps: 7b2c2cee95271592a92ba485eea1dec66a363a6e
   react-native-netinfo: 076df4f9b07f6670acf4ce9a75aac8d34c2e2ccc

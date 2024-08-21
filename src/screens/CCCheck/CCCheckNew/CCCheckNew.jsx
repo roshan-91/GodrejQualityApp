@@ -9,6 +9,7 @@ import useCCCheckNew from './useCCCheckNew';
 import SafeView from '../../../components/UI/SafeView';
 import Header from '../../../components/UI/Header';
 import Loader from '../../../components/UI/Loader';
+import LocationAlert from '../../../components/UI/Modals/LocationAlert';
 
 export default function CCCheckNew({ route, navigation }) {
     const [
@@ -27,6 +28,7 @@ export default function CCCheckNew({ route, navigation }) {
         error,
         freezeControls,
         onTextChanged,
+        type,
     ] = useCCCheckNew(route, navigation);
 
    
@@ -157,6 +159,7 @@ export default function CCCheckNew({ route, navigation }) {
                 />
             </ScrollView>
             <Loader loading={isDataLoading}/>
+            {type == 0 && <LocationAlert /> } 
         </SafeView>
     );
 }

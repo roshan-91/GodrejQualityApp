@@ -9,6 +9,7 @@ import useOHCheckNew from './useOHCheckNew';
 import SafeView from '../../../components/UI/SafeView';
 import Header from '../../../components/UI/Header';
 import Loader from '../../../components/UI/Loader';
+import LocationAlert from '../../../components/UI/Modals/LocationAlert';
 
 export default function OHCheckNew({ route, navigation }) {
     const [
@@ -18,7 +19,7 @@ export default function OHCheckNew({ route, navigation }) {
         projectComboData,
         phaseComboData,
         towerComboData,
-        floorComboData,
+        floorComboData, 
         flatComboData,
         masterLocationComboData,
         contractorComboData,
@@ -27,6 +28,7 @@ export default function OHCheckNew({ route, navigation }) {
         error,
         freezeControls,
         onTextChanged,
+        type, 
     ] = useOHCheckNew(route, navigation);
 
    
@@ -156,6 +158,7 @@ export default function OHCheckNew({ route, navigation }) {
                 />
             </ScrollView>
             <Loader loading={isDataLoading}/>
+            {type == 0 && <LocationAlert /> } 
         </SafeView>
     );
 }

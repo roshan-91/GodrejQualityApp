@@ -35,7 +35,9 @@ export default function CHCheckList({ route, navigation }) {
     handleRefresh,
   ] = useCHCheckList(route, navigation);
 
+
   const [isModelOpen, setIsModelOpen] = useState(false);
+
   
 
   function onFilterPress(filterData) {

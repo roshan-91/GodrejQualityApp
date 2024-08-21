@@ -222,7 +222,7 @@ export default function useGeoFenceNew(route, navigation) {
     const hasPermission = await requestLocationPermission();
 
     const isLocationEnabled = await DeviceInfo.isLocationEnabled();
-    console.log(isLocationEnabled)
+ 
     if(!isLocationEnabled){
       setModalOpen(true)
       return

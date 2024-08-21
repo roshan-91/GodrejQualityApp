@@ -41,6 +41,7 @@ export default function WIRNewStep2({route, navigation}) {
     noModal,
     setNoModal,
     setIsDataLoading,
+    saveLoading,
   ] = useWIRNewStep2(route, navigation);
 
 
@@ -72,12 +73,14 @@ export default function WIRNewStep2({route, navigation}) {
         buttonStyles={{...styles.button, ...styles.buttonSecondary}}
         textStyles={{...styles.buttonText, color: GlobalStyle.Colors.Accent}}
         onPress={onSavePress.bind(this, 'SAVE_ONLY')}
+         isLoading={saveLoading}
       />
       <PrimaryButton
         title="Add New"
         buttonStyles={styles.button}
         textStyles={styles.buttonText}
         onPress={onSavePress.bind(this, 'SAVE_AND_NEW')}
+        isLoading={saveLoading}
       />
     </>
   );
@@ -109,7 +112,7 @@ export default function WIRNewStep2({route, navigation}) {
             buttonStyles={{...styles.buttonCamera, width: '45%'}}
             textStyles={{
               ...styles.buttonText,
-              fontFamily: 'open-sans',
+              fontFamily: 'open-sans', 
               fontSize: 14,
             }}
             //iconName="documents-outline"
@@ -156,7 +159,7 @@ export default function WIRNewStep2({route, navigation}) {
         sections={checkListDisplayData}
         style={styles.sectionList}
         keyExtractor={(item, index) => item.ItemId + index}
-        renderItem={({item}) => (
+        renderItem={({item}) => ( 
           <WIC_Activity_Item
             type={type}
             freezeControls={freezeControls}

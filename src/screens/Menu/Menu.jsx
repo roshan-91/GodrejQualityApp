@@ -18,6 +18,7 @@ import {RouteName} from '../../constants/RouteName';
 import NetworkStatus from '../../components/UI/NetworkStatus';
 import ForceUpdateModal from '../../components/UI/ForceUpdateModal';
 import DeleteVerificationModal from '../../components/UI/Modals/DeleteVerificationModal';
+import PrimaryButton from '../../components/UI/PrimaryButton';
 
 const Menu = ({route, navigation}) => {
   const [
@@ -41,10 +42,12 @@ const Menu = ({route, navigation}) => {
 
     prepare();
   });
+ 
 
   return (
     <SafeView style={styles.root}>
       <HomeProfile navigation={navigation} SessionData={SessionData} />
+    
  
       <ScrollView
         showsVerticalScrollIndicator={false}

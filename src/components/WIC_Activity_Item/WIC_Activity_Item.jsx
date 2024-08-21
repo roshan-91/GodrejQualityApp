@@ -132,6 +132,7 @@ export default function WIC_Activity_Item({ checkListData, historicData, onDataC
                     style={styles.inputTextBox}
                     defaultValue={checkListData.Remarks}
                     onChangeText={onRemarksChange}
+                    placeholderTextColor={colors.textGrey}
                 />
             )}
 
@@ -147,6 +148,7 @@ export default function WIC_Activity_Item({ checkListData, historicData, onDataC
                     style={styles.inputTextBox}
                     defaultValue={checkListData.PMCDescription}
                     onChangeText={onPMCDescriptionChange}
+                    placeholderTextColor={colors.textGrey}
                 />
             )}
 

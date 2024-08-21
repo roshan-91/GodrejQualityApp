@@ -8,6 +8,7 @@ import PrimaryInput from './../../../components/UI/PrimaryInput';
 import useWIRNew from './useWIRNew';
 import Header from '../../../components/UI/Header';
 import SafeView from '../../../components/UI/SafeView';
+import LocationAlert from '../../../components/UI/Modals/LocationAlert';
 
 export default function WIRNew({ route, navigation }) {
     const [
@@ -21,12 +22,13 @@ export default function WIRNew({ route, navigation }) {
         flatComboData,
         masterLocationComboData,
         contractorComboData,
-        activityComboData,
+        activityComboData, 
         isDataLoading,
         error,
         freezeControls,
         onTextChanged,
         towerInchargeComboData,
+        type
     ] = useWIRNew(route, navigation);
 
     if (isDataLoading) {
@@ -177,6 +179,7 @@ export default function WIRNew({ route, navigation }) {
                     onPress={onNextPress}
                 />
             </ScrollView>
+            {type == 0 && <LocationAlert /> } 
         </SafeView>
     );
 }

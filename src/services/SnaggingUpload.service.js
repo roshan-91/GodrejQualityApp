@@ -1,6 +1,7 @@
 import AxiosRequest from '../utils/axios.utils';
 import axios from 'axios';
 import mime from 'mime';
+import { getCurrentLocation } from '../utils/geoLocation.utils';
 
 
 
@@ -106,6 +107,7 @@ export const UploadContractorDetails = async (snaggingData, SessionData) => {
 };
 
 export const UploadSnaggingDetails = async (snaggingData, SessionData) => {
+    const res = await getCurrentLocation(snaggingData?.SubmitLat , snaggingData?.SubmitLong );  
     let requestBody = JSON.stringify({
         projectId: snaggingData.ProjectID,
         projectName: snaggingData.ProjectName,
@@ -125,6 +127,13 @@ export const UploadSnaggingDetails = async (snaggingData, SessionData) => {
         activityId: snaggingData.ActivityId,
         activityName: snaggingData.ActivityName,
         insertedBy: SessionData.UserId,
+        uploadedUserLocation: res.uploadedUserLocation,
+        isInsideGeoFencingArea: snaggingData.UserWithinFence == 0 ?false:true,
+        submittedLatitude: snaggingData.SubmitLat,
+        submittedLongitude: snaggingData.SubmitLong,
+        uploadedLatitude: res.uploadedLatitude,
+        uploadedLongitude: res.uploadedLongitude,
+        distance:res.draftAddress,
     });
     let apiResult = await AxiosRequest({
         url: '/Snag/Save',

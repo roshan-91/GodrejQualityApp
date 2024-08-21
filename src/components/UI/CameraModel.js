@@ -276,13 +276,14 @@ const styles = StyleSheet.create({
     justifyContent: 'space-around',
   },
   button: {
-    width: 140,
+    width: 120,
     borderWidth: 1,
   },
   buttonSecondary: {
     backgroundColor: 'transparent',
-    borderColor: colors.black,
+    borderColor: colors.btn,
     marginBottom: 12,
+    margin:4
   },
   buttonRed: {
     backgroundColor: 'transparent',

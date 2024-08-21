@@ -7,6 +7,7 @@ import PMCheck_Activity_Item from '../../../../components/PMCheck_Activity_Item/
 import SafeView from '../../../../components/UI/SafeView';
 import Header from '../../../../components/UI/Header';
 import { colors } from '../../../../utils/theme';
+import Loader from '../../../../components/UI/Loader';
 
 export default function ArchitectQHourStep2({ route, navigation }) {
     const [
@@ -18,19 +19,9 @@ export default function ArchitectQHourStep2({ route, navigation }) {
         type,
         updateCheckListData,
         onSavePress,
-        //onContractorRemarksPress,
+        saveLoading,
     ] = useArchitectQHourNewStep2(route, navigation);
 
-    if (isDataLoading) {
-        if (isDataLoading) {
-            return (
-                <View style={styles.loader}>
-                    <ActivityIndicator size={80} color={GlobalStyle.Colors.Accent} />
-                    <Text style={styles.loaderText}>Loading Data...</Text>
-                </View>
-            );
-        }
-    }
 
     if (error) {
         return (
@@ -47,12 +38,14 @@ export default function ArchitectQHourStep2({ route, navigation }) {
                 buttonStyles={{ ...styles.button, ...styles.buttonSecondary }}
                 textStyles={{ ...styles.buttonText, color: colors.btn }}
                 onPress={onSavePress.bind(this, 'SAVE_ONLY')}
+                isLoading={saveLoading}
             />
             <PrimaryButton
                 title="Add New"
                 buttonStyles={styles.button}
                 textStyles={styles.buttonText}
                 onPress={onSavePress.bind(this, 'SAVE_AND_NEW')}
+                isLoading={saveLoading}
             />
         </>
     );
@@ -104,6 +97,7 @@ export default function ArchitectQHourStep2({ route, navigation }) {
                 renderSectionHeader={({ section: { title } }) => <Text style={styles.title}>{title}</Text>}
             />
             <View style={styles.buttonContainer}>{buttonGroup}</View>
+            <Loader loading={isDataLoading}/>
         </SafeView>
     );
 }

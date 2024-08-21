@@ -1,10 +1,12 @@
 import AxiosRequest from '../utils/axios.utils';
 import axios from 'axios';
 import mime from 'mime';
+import { getCurrentLocation } from '../utils/geoLocation.utils';
 
 
 
 export const UploadWIRDetails = async (wirData, SessionData) => {
+    const res = await getCurrentLocation(wirData?.SubmitLat , wirData?.SubmitLong );  
     let requestBody = JSON.stringify({
         projectId: wirData.ProjectID,
         projectName: wirData.ProjectName,
@@ -27,6 +29,13 @@ export const UploadWIRDetails = async (wirData, SessionData) => {
         towerInchargeId: wirData.TowerInchargeId,
         towerIncharge: wirData.TowerInchargeName,
         oprationPerformed: 'new',
+        uploadedUserLocation: res.uploadedUserLocation,
+        isInsideGeoFencingArea: wirData.UserWithinFence == 0 ?false:true,
+        submittedLatitude: wirData.SubmitLat,
+        submittedLongitude: wirData.SubmitLong,
+        uploadedLatitude: res.uploadedLatitude,
+        uploadedLongitude: res.uploadedLongitude,
+        distance: res.draftAddress,
     }); 
   
     let apiResult = await AxiosRequest({

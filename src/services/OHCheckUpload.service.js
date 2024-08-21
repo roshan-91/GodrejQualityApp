@@ -1,10 +1,13 @@
 import AxiosRequest from "../utils/axios.utils";
 import axios from "axios";
 import mime from "mime";
+import { getCurrentLocation } from "../utils/geoLocation.utils";
 
 
 
 export const UploadOHCheck = async (ohcheckData, SessionData) => {
+  const res = await getCurrentLocation(ohcheckData?.SubmitLat , ohcheckData?.SubmitLong );  
+
   let requestBody = JSON.stringify({
     projectId: ohcheckData.ProjectID,
     projectName: ohcheckData.ProjectName,
@@ -24,6 +27,14 @@ export const UploadOHCheck = async (ohcheckData, SessionData) => {
     activityId: ohcheckData.ActivityId,
     activityName: ohcheckData.ActivityName,
     insertedBy: SessionData.UserId,
+    submittedUserLocation: res.draftAddress,
+    uploadedUserLocation: res.uploadedUserLocation,
+    isInsideGeoFencingArea: ohcheckData.UserWithinFence == 0 ?false:true,
+    submittedLatitude: ohcheckData.SubmitLat,
+    submittedLongitude: ohcheckData.SubmitLong,
+    uploadedLatitude: res.uploadedLatitude,
+    uploadedLongitude: res.uploadedLongitude,
+    distance: ohcheckData.Distance,
   });
  
   let apiResult = await AxiosRequest({

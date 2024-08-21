@@ -79,7 +79,7 @@ const Otp = ({navigation , route}) => {
             style={styles.input}
             placeholder='Enter OTP'
             placeholderTextColor={colors.textGrey}
-            keyboardType="phone-pad"
+            keyboardType='email-address'
             value={otp}
             onChangeText={e => handleOtp(e)}
             maxLength={4}

@@ -1294,12 +1294,12 @@ export async function saveSnaggingForPMC (snaggingData) {
 export function saveSnagging_Master (snaggingData) {
   let currentDate = DateHelper.GetCurrentDate()
 
-  let sqlQuery = ` INSERT INTO Snagging_Master (ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
+  let sqlQuery = ` INSERT INTO Snagging_Master (SubmitLat, SubmitLong, UserWithinFence , Address,Distance, ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.SNAGGING_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
+        VALUES (?,?,?,?,?,  ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.SNAGGING_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
   if (snaggingData.Id > 0) {
-    sqlQuery = `UPDATE Snagging_Master SET ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
+    sqlQuery = `UPDATE Snagging_Master SET  SubmitLat = ?, SubmitLong = ?, UserWithinFence  = ?, Address=?,Distance = ?, ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
         FloorId=?, FloorName=?, FlatId=?, FlatNo=?, MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, 
         ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}', RootCause=?, CorrectiveAction=?, 
         PreventiveAction=?, ImagePathContractor=? WHERE Id=${snaggingData.Id}`
@@ -1309,6 +1309,11 @@ export function saveSnagging_Master (snaggingData) {
       tx.executeSql(
         sqlQuery,
         [
+          snaggingData.SubmitLat,
+          snaggingData.SubmitLong,
+          snaggingData.UserWithinFence,
+          snaggingData.Address,
+          snaggingData.Distance,
           snaggingData.ProjectID,
           snaggingData.ProjectName,
           snaggingData.PhaseId,
@@ -1454,7 +1459,7 @@ export function getSnaggingList (filters = '', orderBy = 'Id DESC') {
   if (orderBy.length > 0) {
     sqlQuery += ` ORDER BY ${orderBy} `
   }
-
+ 
   const promise = new Promise((resolve, reject) => {
     database.transaction(tx => {
       tx.executeSql(
@@ -1466,6 +1471,11 @@ export function getSnaggingList (filters = '', orderBy = 'Id DESC') {
             let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
+              SubmitLat: data.SubmitLat,
+              SubmitLong: data.SubmitLong,
+              UserWithinFence: data.UserWithinFence,
+              Address: data.Address,
+              Distance:data.Distance,
               ProjectID: data.ProjectID,
               ProjectName: data.ProjectName,
               PhaseId: data.PhaseId,
@@ -1496,7 +1506,7 @@ export function getSnaggingList (filters = '', orderBy = 'Id DESC') {
               CheckListData: [],
             })
           }
-          console.log('lksadjflksdaj---------')
+    
 
           for (let i = 0; i < dataList.length; i++) {
             let data = await getSnaggingList_Child(dataList[i].Id)
@@ -2606,12 +2616,12 @@ export async function saveRejectedWIRForContractor (wirData) {
 export function saveWIR_Master (wirData) {
   let currentDate = DateHelper.GetCurrentDate()
 
-  let sqlQuery = ` INSERT INTO WorkInspection_Master (TowerInchargeId, TowerInchargeName, ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
+  let sqlQuery = ` INSERT INTO WorkInspection_Master (SubmitLat, SubmitLong, UserWithinFence , Address,Distance,  TowerInchargeId, TowerInchargeName, ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.WIR_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}') `
+        VALUES (?,?,?,?,?,  ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.WIR_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}') `
   if (wirData.Id > 0) {
-    sqlQuery = `UPDATE WorkInspection_Master SET TowerInchargeId=?, TowerInchargeName=?, ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
+    sqlQuery = `UPDATE WorkInspection_Master SET SubmitLat = ?, SubmitLong = ?, UserWithinFence  = ?, Address=?,Distance = ?,  TowerInchargeId=?, TowerInchargeName=?, ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
         FloorId=?, FloorName=?, FlatId=?, FlatNo=?, MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, 
         ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}' WHERE Id=${wirData.Id}`
   }
@@ -2620,6 +2630,11 @@ export function saveWIR_Master (wirData) {
       tx.executeSql(
         sqlQuery,
         [
+          wirData.SubmitLat,
+          wirData.SubmitLong,
+          wirData.UserWithinFence,
+          wirData.Address,
+          wirData.Distance,
           wirData.TowerInchargeId,
           wirData.TowerInchargeName,
           wirData.ProjectID,
@@ -2640,6 +2655,7 @@ export function saveWIR_Master (wirData) {
           wirData.ActivityName,
         ],
         (_, result) => {
+        
           resolve(result)
         },
         (_, error) => {
@@ -2787,6 +2803,11 @@ export function getWirList (filters = '', orderBy = 'Id DESC', limit, offset , f
 
             dataList.push({
               Id: data.Id,
+              SubmitLat: data.SubmitLat,
+              SubmitLong: data.SubmitLong,
+              UserWithinFence: data.UserWithinFence,
+              Address: data.Address,
+              Distance:data.Distance,
               TowerInchargeId: data.TowerInchargeId,
               TowerInchargeName: data.TowerInchargeName,
               ProjectID: data.ProjectID,
@@ -2930,14 +2951,14 @@ export function updateAuditRejectionData (isRejected, rejectionReason, id) {
 // =====>    NC Related Functions
 
 export function saveNC (ncData) {
-  let sqlQuery = ` INSERT INTO NonCompliance (TowerInchargeId, TowerInchargeName, ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, FloorId, FloorName, FlatId, FlatNo,
+  let sqlQuery = ` INSERT INTO NonCompliance (SubmitLat, SubmitLong, UserWithinFence , Address,Distance, TowerInchargeId, TowerInchargeName, ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, FloorId, FloorName, FlatId, FlatNo,
         MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, ActivityName, NCId, NCName,
         SeverityId, SeverityName, NatureOfOccurrenceId, NatureOfOccurrenceName, NCComments, ClosureDate, ImagePath, ImagePath2, ImagePath3,
         IsOnlineUploaded, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, IsDownloadedFromOnline, FinalStatus,
         OnlineDataId, ENTRY_TYPE, RejectionReason, ReFixed, InsertedOn) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, '', '', '', '', 0, -1, 0, '${Enums.NC_ENTRY_TYPE.OFFLINE_ENTRY}', '', 0, '')`
+        VALUES (?,?,?,?,?,  ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, '', '', '', '', 0, -1, 0, '${Enums.NC_ENTRY_TYPE.OFFLINE_ENTRY}', '', 0, '')`
   if (ncData.Id > 0) {
-    sqlQuery = `UPDATE NonCompliance SET TowerInchargeId=?, TowerInchargeName=?, ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
+    sqlQuery = `UPDATE NonCompliance SET SubmitLat = ?, SubmitLong = ?, UserWithinFence  = ?, Address=?,Distance = ?, TowerInchargeId=?, TowerInchargeName=?, ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
         FloorId=?, FloorName=?, FlatId=?, FlatNo=?,
         MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, ActivityId=?, ActivityName=?, NCId=?, NCName=?,
         SeverityId=?, SeverityName=?, NatureOfOccurrenceId=?, NatureOfOccurrenceName=?, NCComments=?, ClosureDate=?, ImagePath=?,
@@ -2949,6 +2970,11 @@ export function saveNC (ncData) {
       tx.executeSql(
         sqlQuery,
         [
+          ncData.SubmitLat,
+          ncData.SubmitLong,
+          ncData.UserWithinFence,
+          ncData.Address,
+          ncData.Distance,
           ncData.TowerInchargeId,
           ncData.TowerInchargeName,
           ncData.ProjectID,
@@ -3412,6 +3438,11 @@ export function getNcList (filters = '', orderBy = 'Id DESC') {
             let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
+              SubmitLat: data.SubmitLat,
+              SubmitLong: data.SubmitLong,
+              UserWithinFence: data.UserWithinFence,
+              Address: data.Address,
+              Distance:data.Distance,
               TowerInchargeId: data.TowerInchargeId,
               TowerInchargeName: data.TowerInchargeName,
               ProjectID: data.ProjectID,
@@ -3478,12 +3509,12 @@ export function getNcList (filters = '', orderBy = 'Id DESC') {
 export function savePMCheck_Master (pmCheckData) {
   let currentDate = DateHelper.GetCurrentDate()
 
-  let sqlQuery = ` INSERT INTO PMCHECK_MASTER (ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
+  let sqlQuery = ` INSERT INTO PMCHECK_MASTER (SubmitLat, SubmitLong, UserWithinFence , Address,Distance, ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.PMCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
+        VALUES (?,?,?,?,?,  ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.PMCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
   if (pmCheckData.Id > 0) {
-    sqlQuery = `UPDATE PMCHECK_MASTER SET ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
+    sqlQuery = `UPDATE PMCHECK_MASTER SET SubmitLat = ?, SubmitLong = ?, UserWithinFence  = ?, Address=?,Distance = ?, ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
         FloorId=?, FloorName=?, FlatId=?, FlatNo=?, MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, 
         ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}', RootCause=?, CorrectiveAction=?, 
         PreventiveAction=?, ImagePathContractor=? WHERE Id=${pmCheckData.Id}`
@@ -3493,6 +3524,11 @@ export function savePMCheck_Master (pmCheckData) {
       tx.executeSql(
         sqlQuery,
         [
+          pmCheckData.SubmitLat,
+          pmCheckData.SubmitLong,
+          pmCheckData.UserWithinFence,
+          pmCheckData.Address,
+          pmCheckData.Distance,
           pmCheckData.ProjectID,
           pmCheckData.ProjectName,
           pmCheckData.PhaseId,
@@ -3603,7 +3639,7 @@ function getPMCheckList_Child (masterId) {
           for (let i = 0; i < result.rows.length; i++) {
             let data = result.rows.item(i)
             dataList.push({
-              Id: data.Id,
+              Id: data.Id,              
               MasterId: data.MasterId,
               ActivityId: data.ActivityId,
               GroupId: data.GroupId,
@@ -3642,7 +3678,7 @@ export function getPMCheckList (filters = '', orderBy = 'Id DESC') {
   const promise = new Promise((resolve, reject) => {
     database.transaction(tx => {
       tx.executeSql(
-        sqlQuery,
+        sqlQuery, 
         [],
         async (_, result) => {
           const dataList = []
@@ -3651,6 +3687,11 @@ export function getPMCheckList (filters = '', orderBy = 'Id DESC') {
 
             dataList.push({
               Id: data.Id,
+              SubmitLat: data.SubmitLat,
+              SubmitLong: data.SubmitLong,
+              UserWithinFence: data.UserWithinFence,
+              Address: data.Address,
+              Distance:data.Distance,
               ProjectID: data.ProjectID,
               ProjectName: data.ProjectName,
               PhaseId: data.PhaseId,
@@ -3724,12 +3765,12 @@ export function deletePMCheck (Id) {
 export function saveCCCheck_Master (ccCheckData) {
   let currentDate = DateHelper.GetCurrentDate()
 
-  let sqlQuery = ` INSERT INTO CCCHECK_MASTER (ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
+  let sqlQuery = ` INSERT INTO CCCHECK_MASTER (SubmitLat, SubmitLong, UserWithinFence , Address,Distance, ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.CCCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
+        VALUES (?,?,?,?,?,  ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.CCCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
   if (ccCheckData.Id > 0) {
-    sqlQuery = `UPDATE CCCHECK_MASTER SET ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
+    sqlQuery = `UPDATE CCCHECK_MASTER SET SubmitLat = ?, SubmitLong = ?, UserWithinFence  = ?, Address=?,Distance = ?,  ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
         FloorId=?, FloorName=?, FlatId=?, FlatNo=?, MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, 
         ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}', RootCause=?, CorrectiveAction=?, 
         PreventiveAction=?, ImagePathContractor=? WHERE Id=${ccCheckData.Id}`
@@ -3739,6 +3780,11 @@ export function saveCCCheck_Master (ccCheckData) {
       tx.executeSql(
         sqlQuery,
         [
+          ccCheckData.SubmitLat,
+          ccCheckData.SubmitLong,
+          ccCheckData.UserWithinFence,
+          ccCheckData.Address,
+          ccCheckData.Distance,
           ccCheckData.ProjectID,
           ccCheckData.ProjectName,
           ccCheckData.PhaseId,
@@ -3896,6 +3942,11 @@ export function getCCCheckList (filters = '', orderBy = 'Id DESC') {
             let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
+                SubmitLat: data.SubmitLat,
+              SubmitLong: data.SubmitLong,
+              UserWithinFence: data.UserWithinFence,
+              Address: data.Address,
+              Distance:data.Distance,
               ProjectID: data.ProjectID,
               ProjectName: data.ProjectName,
               PhaseId: data.PhaseId,
@@ -3969,12 +4020,12 @@ export function deleteCCCheck (Id) {
 export function savePDCheck_Master (ccCheckData) {
   let currentDate = DateHelper.GetCurrentDate()
 
-  let sqlQuery = ` INSERT INTO PDCHECK_MASTER (ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
+  let sqlQuery = ` INSERT INTO PDCHECK_MASTER (SubmitLat, SubmitLong, UserWithinFence , Address,Distance,ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.RHCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
+        VALUES (?,?,?,?,?,  ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.RHCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
   if (ccCheckData.Id > 0) {
-    sqlQuery = `UPDATE PDCHECK_MASTER SET ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
+    sqlQuery = `UPDATE PDCHECK_MASTER SET SubmitLat = ?, SubmitLong = ?, UserWithinFence  = ?, Address=?,Distance = ?, ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
         FloorId=?, FloorName=?, FlatId=?, FlatNo=?, MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, 
         ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}', RootCause=?, CorrectiveAction=?, 
         PreventiveAction=?, ImagePathContractor=? WHERE Id=${ccCheckData.Id}`
@@ -3983,7 +4034,11 @@ export function savePDCheck_Master (ccCheckData) {
     database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
-        [
+        [  ccCheckData.SubmitLat,
+          ccCheckData.SubmitLong,
+          ccCheckData.UserWithinFence,
+          ccCheckData.Address,
+          ccCheckData.Distance,
           ccCheckData.ProjectID,
           ccCheckData.ProjectName,
           ccCheckData.PhaseId,
@@ -4141,6 +4196,11 @@ export function getPDCheckList (filters = '', orderBy = 'Id DESC') {
             let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
+              SubmitLat: data.SubmitLat,
+              SubmitLong: data.SubmitLong,
+              UserWithinFence: data.UserWithinFence,
+              Address: data.Address,
+              Distance:data.Distance,
               ProjectID: data.ProjectID,
               ProjectName: data.ProjectName,
               PhaseId: data.PhaseId,
@@ -4214,12 +4274,12 @@ export function deletePDCheck (Id) {
 export function saveRHCheck_Master (rhCheckData) {
   let currentDate = DateHelper.GetCurrentDate()
 
-  let sqlQuery = ` INSERT INTO RHCHECK_MASTER (ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
+  let sqlQuery = ` INSERT INTO RHCHECK_MASTER (SubmitLat, SubmitLong, UserWithinFence , Address,Distance,  ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.RHCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
+        VALUES (?,?,?,?,?,  ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.RHCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
   if (rhCheckData.Id > 0) {
-    sqlQuery = `UPDATE RHCHECK_MASTER SET ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
+    sqlQuery = `UPDATE RHCHECK_MASTER SET  SubmitLat = ?, SubmitLong = ?, UserWithinFence  = ?, Address=?,Distance = ?, ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
         FloorId=?, FloorName=?, FlatId=?, FlatNo=?, MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, 
         ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}', RootCause=?, CorrectiveAction=?, 
         PreventiveAction=?, ImagePathContractor=? WHERE Id=${rhCheckData.Id}`
@@ -4229,6 +4289,11 @@ export function saveRHCheck_Master (rhCheckData) {
       tx.executeSql(
         sqlQuery,
         [
+          rhCheckData.SubmitLat,
+          rhCheckData.SubmitLong,
+          rhCheckData.UserWithinFence,
+          rhCheckData.Address,
+          rhCheckData.Distance,
           rhCheckData.ProjectID,
           rhCheckData.ProjectName,
           rhCheckData.PhaseId,
@@ -4386,6 +4451,11 @@ export function getRHCheckList (filters = '', orderBy = 'Id DESC') {
             let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
+              SubmitLat: data.SubmitLat,
+              SubmitLong: data.SubmitLong,
+              UserWithinFence: data.UserWithinFence,
+              Address: data.Address,
+              Distance:data.Distance,
               ProjectID: data.ProjectID,
               ProjectName: data.ProjectName,
               PhaseId: data.PhaseId,
@@ -4460,12 +4530,12 @@ export function deleteRHCheck (Id) {
 export function saveZCEOCheck_Master (zceoCheckData) {
   let currentDate = DateHelper.GetCurrentDate()
 
-  let sqlQuery = ` INSERT INTO ZCEOCHECK_MASTER (ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
+  let sqlQuery = ` INSERT INTO ZCEOCHECK_MASTER (SubmitLat, SubmitLong, UserWithinFence , Address,Distance, ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.ZCEOCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
+        VALUES (?,?,?,?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.ZCEOCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
   if (zceoCheckData.Id > 0) {
-    sqlQuery = `UPDATE ZCEOCHECK_MASTER SET ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
+    sqlQuery = `UPDATE ZCEOCHECK_MASTER SET SubmitLat = ?, SubmitLong = ?, UserWithinFence  = ?, Address=?,Distance = ?,  ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
         FloorId=?, FloorName=?, FlatId=?, FlatNo=?, MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, 
         ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}', RootCause=?, CorrectiveAction=?, 
         PreventiveAction=?, ImagePathContractor=? WHERE Id=${zceoCheckData.Id}`
@@ -4475,6 +4545,11 @@ export function saveZCEOCheck_Master (zceoCheckData) {
       tx.executeSql(
         sqlQuery,
         [
+          zceoCheckData.SubmitLat,
+          zceoCheckData.SubmitLong,
+          zceoCheckData.UserWithinFence,
+          zceoCheckData.Address,
+          zceoCheckData.Distance,
           zceoCheckData.ProjectID,
           zceoCheckData.ProjectName,
           zceoCheckData.PhaseId,
@@ -4633,6 +4708,11 @@ export function getZCEOCheckList (filters = '', orderBy = 'Id DESC') {
             let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
+              SubmitLat: data.SubmitLat,
+              SubmitLong: data.SubmitLong,
+              UserWithinFence: data.UserWithinFence,
+              Address: data.Address,
+              Distance:data.Distance,
               ProjectID: data.ProjectID,
               ProjectName: data.ProjectName,
               PhaseId: data.PhaseId,
@@ -4706,12 +4786,12 @@ export function deleteZCEOCheck (Id) {
 export function saveOHCheck_Master (ohCheckData) {
   let currentDate = DateHelper.GetCurrentDate()
 
-  let sqlQuery = ` INSERT INTO OHCHECK_MASTER (ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
+  let sqlQuery = ` INSERT INTO OHCHECK_MASTER (SubmitLat, SubmitLong, UserWithinFence , Address,Distance, ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.OHCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
+        VALUES (?,?,?,?,?,  ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.OHCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
   if (ohCheckData.Id > 0) {
-    sqlQuery = `UPDATE OHCHECK_MASTER SET ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
+    sqlQuery = `UPDATE OHCHECK_MASTER SET SubmitLat = ?, SubmitLong = ?, UserWithinFence  = ?, Address=?,Distance = ?,  ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
         FloorId=?, FloorName=?, FlatId=?, FlatNo=?, MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, 
         ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}', RootCause=?, CorrectiveAction=?, 
         PreventiveAction=?, ImagePathContractor=? WHERE Id=${ohCheckData.Id}`
@@ -4721,6 +4801,11 @@ export function saveOHCheck_Master (ohCheckData) {
       tx.executeSql(
         sqlQuery,
         [
+          ohCheckData.SubmitLat,
+          ohCheckData.SubmitLong,
+          ohCheckData.UserWithinFence,
+          ohCheckData.Address,
+          ohCheckData.Distance,
           ohCheckData.ProjectID,
           ohCheckData.ProjectName,
           ohCheckData.PhaseId,
@@ -4863,6 +4948,11 @@ export function getOHCheckList (filters = '', orderBy = 'Id DESC') {
             let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
+              SubmitLat: data.SubmitLat,
+              SubmitLong: data.SubmitLong,
+              UserWithinFence: data.UserWithinFence,
+              Address: data.Address,
+              Distance:data.Distance,
               ProjectID: data.ProjectID,
               ProjectName: data.ProjectName,
               PhaseId: data.PhaseId,
@@ -4936,12 +5026,12 @@ export function deleteOHCheck (Id) {
 export function saveCHCheck_Master (chCheckData) {
   let currentDate = DateHelper.GetCurrentDate()
 
-  let sqlQuery = ` INSERT INTO CHCHECK_MASTER (ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
+  let sqlQuery = ` INSERT INTO CHCHECK_MASTER (SubmitLat, SubmitLong, UserWithinFence , Address,Distance,  ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.CHCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
+        VALUES (?,?,?,?,?,  ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.CHCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
   if (chCheckData.Id > 0) {
-    sqlQuery = `UPDATE CHCHECK_MASTER SET ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
+    sqlQuery = `UPDATE CHCHECK_MASTER SET SubmitLat = ?, SubmitLong = ?, UserWithinFence  = ?, Address=?,Distance = ?, ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
         FloorId=?, FloorName=?, FlatId=?, FlatNo=?, MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, 
         ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}', RootCause=?, CorrectiveAction=?, 
         PreventiveAction=?, ImagePathContractor=? WHERE Id=${chCheckData.Id}`
@@ -4951,6 +5041,11 @@ export function saveCHCheck_Master (chCheckData) {
       tx.executeSql(
         sqlQuery,
         [
+          chCheckData.SubmitLat,
+          chCheckData.SubmitLong,
+          chCheckData.UserWithinFence,
+          chCheckData.Address,
+          chCheckData.Distance,
           chCheckData.ProjectID,
           chCheckData.ProjectName,
           chCheckData.PhaseId,
@@ -5093,6 +5188,11 @@ export function getCHCheckList (filters = '', orderBy = 'Id DESC') {
             let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
+              SubmitLat: data.SubmitLat,
+              SubmitLong: data.SubmitLong,
+              UserWithinFence: data.UserWithinFence,
+              Address: data.Address,
+              Distance:data.Distance,
               ProjectID: data.ProjectID,
               ProjectName: data.ProjectName,
               PhaseId: data.PhaseId,
@@ -5580,12 +5680,12 @@ export function getPmcheckFailedList (filters = '', orderBy = 'Id DESC') {
 export function saveArchitectQHour_Master (qHourData) {
   let currentDate = DateHelper.GetCurrentDate()
 
-  let sqlQuery = ` INSERT INTO ARCHITECTQHOUR_MASTER (ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
+  let sqlQuery = ` INSERT INTO ARCHITECTQHOUR_MASTER (SubmitLat, SubmitLong, UserWithinFence , Address,Distance, ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
         FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
         ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.PMCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
+        VALUES (?,?,?,?,?,  ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.PMCHECK_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `
   if (qHourData.Id > 0) {
-    sqlQuery = `UPDATE ARCHITECTQHOUR_MASTER SET ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
+    sqlQuery = `UPDATE ARCHITECTQHOUR_MASTER SET  SubmitLat = ?, SubmitLong = ?, UserWithinFence  = ?, Address=?,Distance = ?,  ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
         FloorId=?, FloorName=?, FlatId=?, FlatNo=?, MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, 
         ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}', RootCause=?, CorrectiveAction=?, 
         PreventiveAction=?, ImagePathContractor=? WHERE Id=${qHourData.Id}`
@@ -5595,6 +5695,11 @@ export function saveArchitectQHour_Master (qHourData) {
       tx.executeSql(
         sqlQuery,
         [
+          qHourData.SubmitLat,
+          qHourData.SubmitLong,
+          qHourData.UserWithinFence,
+          qHourData.Address,
+          qHourData.Distance,
           qHourData.ProjectID,
           qHourData.ProjectName,
           qHourData.PhaseId,
@@ -5752,6 +5857,11 @@ export function getArchitectQHourList (filters = '', orderBy = 'Id DESC') {
             let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
+              SubmitLat: data.SubmitLat,
+              SubmitLong: data.SubmitLong,
+              UserWithinFence: data.UserWithinFence,
+              Address: data.Address,
+              Distance:data.Distance,
               ProjectID: data.ProjectID,
               ProjectName: data.ProjectName,
               PhaseId: data.PhaseId,

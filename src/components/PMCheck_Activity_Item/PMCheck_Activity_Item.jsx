@@ -131,6 +131,7 @@ export default function PMCheck_Activity_Item({ checkListData, historicData, onD
                 <TextInput
                     placeholder="Contractor Remarks"
                     autoCapitalize="sentences"
+                    placeholderTextColor={colors.textGrey}
                     //autoComplete= 'email'
                     autoCorrect={true}
                     keyboardType="default"
@@ -142,6 +143,7 @@ export default function PMCheck_Activity_Item({ checkListData, historicData, onD
                     style={styles.inputTextBox}
                     defaultValue={checkListData.Remarks}
                     onChangeText={onRemarksChange}
+               
                 />
             )}
 
@@ -164,6 +166,7 @@ export default function PMCheck_Activity_Item({ checkListData, historicData, onD
                     style={styles.inputTextBox}
                     defaultValue={checkListData.PMCDescription}
                     onChangeText={onPMCDescriptionChange}
+                    placeholderTextColor={colors.textGrey}
                 />
             )}
 

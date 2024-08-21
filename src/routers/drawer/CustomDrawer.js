@@ -96,7 +96,7 @@ const CustomDrawer = ({navigation}) => {
 
         <View style={styles.bottomContainer}>
           <PrimaryText isSemiBold isColor={colors.pri}>
-            V2.1.1
+            V2.1.2
           </PrimaryText>
         </View>
       </View>

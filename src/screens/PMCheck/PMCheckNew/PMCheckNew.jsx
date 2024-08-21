@@ -36,8 +36,8 @@ export default function PMCheckNew({route, navigation}) {
     error,
     freezeControls,
     onTextChanged,
-    locationAlertModal,
-    setLocationAlertModal,
+    type,
+  
   ] = usePMCheckNew(route, navigation);
 
   if (error) {
@@ -185,16 +185,13 @@ export default function PMCheckNew({route, navigation}) {
           buttonStyles={styles.button}
           textStyles={{
             color: GlobalStyle.Colors.Secondary,
-            fontFamily: 'open-sans',
+            fontFamily: 'open-sans', 
           }}
           onPress={onNextPress}
         />
       </ScrollView>
       <Loader loading={isDataLoading} />
-      {/* <LocationAlert
-        isVisible={locationAlertModal}
-        setLocationAlertModal={setLocationAlertModal}
-      /> */}
+     {type == 0 && <LocationAlert /> } 
     </SafeView>
   );
 }
@@ -208,7 +205,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   button: {
-    marginTop: 10,
+    marginTop: 10, 
     borderRadius: 4,
     width: '45%',
     alignSelf: 'center',

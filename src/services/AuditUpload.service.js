@@ -164,10 +164,11 @@ export const UploadAuditDetails = async (auditData, SessionData) => {
         return returnData;
       }
       returnData.data = response.data.data;
+      console.log('return==================', returnData)
       return returnData;
     })
     .catch((errorDetails) => {
-      console.log("Error : ", JSON.stringify(errorDetails));
+      // console.log("Error : ", JSON.stringify(errorDetails));
       return {
         success: false,
         errorMessage: errorDetails.message,

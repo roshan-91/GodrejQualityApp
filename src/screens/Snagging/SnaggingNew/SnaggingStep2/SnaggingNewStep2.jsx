@@ -23,6 +23,7 @@ export default function SnaggingNewStep2({ route, navigation }) {
         onDownloadHistoricalDataPress,
         historicData,
         sessionData,
+        saveLoading
     ] = useSnaggingNewStep2(route, navigation);
 
    
@@ -42,12 +43,14 @@ export default function SnaggingNewStep2({ route, navigation }) {
                 buttonStyles={{ ...styles.button, ...styles.buttonSecondary }}
                 textStyles={{ ...styles.buttonText, color: GlobalStyle.Colors.Accent }}
                 onPress={onSavePress.bind(this, 'SAVE_ONLY')}
+                isLoading={saveLoading}
             />
             <PrimaryButton
                 title="Add New"
                 buttonStyles={styles.button}
                 textStyles={styles.buttonText}
                 onPress={onSavePress.bind(this, 'SAVE_AND_NEW')}
+                isLoading={saveLoading}
             />
         </>
     );

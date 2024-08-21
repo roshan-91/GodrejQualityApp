@@ -46,6 +46,7 @@ export default function SnaggingList({route, navigation}) {
     handleClear,
   ] = useSnaggingList(route, navigation);
 
+
   const [isModelOpen, setIsModelOpen] = useState(false);
 
   function onFilterPress(filterData) {

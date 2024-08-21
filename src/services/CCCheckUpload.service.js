@@ -1,10 +1,12 @@
 import AxiosRequest from "../utils/axios.utils";
 import axios from "axios";
 import mime from "mime";
+import { getCurrentLocation } from "../utils/geoLocation.utils";
 
 
 
 export const UploadCCCheck = async (cccheckData, SessionData) => {
+  const res = await getCurrentLocation(cccheckData?.SubmitLat , cccheckData?.SubmitLong );  
   let requestBody = JSON.stringify({
     projectId: cccheckData.ProjectID,
     projectName: cccheckData.ProjectName,
@@ -24,6 +26,14 @@ export const UploadCCCheck = async (cccheckData, SessionData) => {
     activityId: cccheckData.ActivityId,
     activityName: cccheckData.ActivityName,
     insertedBy: SessionData.UserId,
+    submittedUserLocation: res.draftAddress,
+    uploadedUserLocation: res.uploadedUserLocation,
+    isInsideGeoFencingArea: cccheckData.UserWithinFence == 0 ?false:true,
+    submittedLatitude: cccheckData.SubmitLat,
+    submittedLongitude: cccheckData.SubmitLong,
+    uploadedLatitude: res.uploadedLatitude,
+    uploadedLongitude: res.uploadedLongitude,
+    distance: cccheckData.Distance,
   });
 
   let apiResult = await AxiosRequest({

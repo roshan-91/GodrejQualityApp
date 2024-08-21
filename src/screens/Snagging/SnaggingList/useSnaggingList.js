@@ -322,6 +322,7 @@ export default function useSnaggingList (route, navigation) {
     if (listType === Enums.SNAGGING_LIST_TYPE.PENDING_VERIFICATION_PMC) {
       filters = ` ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_PMC}'  AND IsRejected NOT IN (0, 1) `
 
+
       orderBy = 'ID DESC'
     }
     if (listType === Enums.SNAGGING_LIST_TYPE.REJECTED_CONTRACTOR) {
@@ -329,6 +330,7 @@ export default function useSnaggingList (route, navigation) {
 
       orderBy = 'ID DESC'
     }
+
     await SqliteHelper.getSnaggingList(filters, orderBy)
       .then(async data => {
         //await new Promise((resolve) => setTimeout(resolve, 1000));

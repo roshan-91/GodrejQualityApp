@@ -33,6 +33,7 @@ export default function NCList({ route, navigation }) {
     filterData,
     handleRefresh
   ] = useNCList(route, navigation);
+
  
 
   const [isModelOpen, setIsModelOpen] = useState(false);

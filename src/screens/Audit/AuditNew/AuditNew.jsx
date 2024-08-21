@@ -16,6 +16,7 @@ import PrimaryText from "../../../components/UI/PrimaryText";
 import SingleDropDown from "../../../components/UI/SingleDropDown";
 import SafeView from "../../../components/UI/SafeView";
 import Header from "../../../components/UI/Header";
+import LocationAlert from "../../../components/UI/Modals/LocationAlert";
 
 export default function AuditNew({ route, navigation }) {
   const [
@@ -34,6 +35,7 @@ export default function AuditNew({ route, navigation }) {
     error,
     freezeControls,
     onTextChanged,
+
   ] = useAuditNew(route, navigation);
 
   if (isDataLoading) {
@@ -203,6 +205,7 @@ export default function AuditNew({ route, navigation }) {
           onPress={onNextPress}
         />
       </ScrollView>
+
     </SafeView>
   );
 }

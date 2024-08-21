@@ -8,11 +8,12 @@ import SafeView from '../../../../components/UI/SafeView';
 import Header from '../../../../components/UI/Header';
 import { colors } from '../../../../utils/theme';
 import Loader from '../../../../components/UI/Loader';
+import LocationCheckerModal from '../../../../components/UI/Modals/LocationCheckerModal';
 
 export default function PMCheckStep2({ route, navigation }) {
     const [
         isDataLoading,
-        error,
+        error, 
         checkListDisplayData,
         saveLoading,
         freezeControls,
@@ -20,6 +21,8 @@ export default function PMCheckStep2({ route, navigation }) {
         formValues,
         updateCheckListData,
         onSavePress,
+        
+      
     ] = usePMCheckNewStep2(route, navigation);
     
   
@@ -40,7 +43,7 @@ export default function PMCheckStep2({ route, navigation }) {
                 title="Save"
                 buttonStyles={{ ...styles.button, ...styles.buttonSecondary }}
                 textStyles={{ ...styles.buttonText, color: GlobalStyle.Colors.Accent }}
-                onPress={onSavePress.bind(this, 'SAVE_ONLY')}
+                onPress={onSavePress.bind(this, 'SAVE_ONLY')} 
                 isLoading= {saveLoading}
                 
             />
@@ -49,13 +52,14 @@ export default function PMCheckStep2({ route, navigation }) {
                 buttonStyles={styles.button}
                 textStyles={styles.buttonText}
                 onPress={onSavePress.bind(this, 'SAVE_AND_NEW')}
+                isLoading= {saveLoading}
                 
             />
         </>
     );
     // if (
     //     type === Enums.PMCHECK_LIST_TYPE.PENDING_VERIFICATION_PMC ||
-    //     type === Enums.PMCHECK_LIST_TYPE.DOWNLOADED_CONTRACTOR ||
+    //     type === Enums.PMCHECK_LIST_TYPE.DOWNLOADED_CONTRACTOR || 
     //     type === Enums.PMCHECK_LIST_TYPE.REJECTED_CONTRACTOR
     // ) {
     //     buttonGroup = (
@@ -83,7 +87,7 @@ export default function PMCheckStep2({ route, navigation }) {
         );
     }
 
-    return (
+    return ( 
         <SafeView style={styles.root}>
             <Header title={'PM Check Details'} />
             <SectionList
@@ -102,6 +106,7 @@ export default function PMCheckStep2({ route, navigation }) {
             />
             <View style={styles.buttonContainer}>{buttonGroup}</View>
             <Loader loading={isDataLoading}/>
+
         </SafeView>
     );
 }

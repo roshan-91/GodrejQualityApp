@@ -1,9 +1,13 @@
 import AxiosRequest from '../utils/axios.utils'
 import axios from 'axios'
 import mime from 'mime'
+import { getCurrentLocation } from '../utils/geoLocation.utils';
 
 export const UploadPMCheck = async (pmcheckData, SessionData) => {
-  // const res = await getCurrentLocation();
+
+  
+  const res = await getCurrentLocation(pmcheckData?.SubmitLat , pmcheckData?.SubmitLong );  
+
   let requestBody = JSON.stringify({
     projectId: pmcheckData.ProjectID,
     projectName: pmcheckData.ProjectName,
@@ -14,7 +18,7 @@ export const UploadPMCheck = async (pmcheckData, SessionData) => {
     floorId: pmcheckData.FloorId,
     floorName: pmcheckData.FloorId + '',
     flatId: pmcheckData.FlatId,
-    flatName: pmcheckData.FlatNo + '',
+    flatName: pmcheckData.FlatNo + '', 
     locationId: 1,
     locationName: 'Bedroom',
     locationDesc: pmcheckData.MasterLocation,
@@ -23,14 +27,14 @@ export const UploadPMCheck = async (pmcheckData, SessionData) => {
     activityId: pmcheckData.ActivityId,
     activityName: pmcheckData.ActivityName,
     insertedBy: SessionData.UserId,
-    // submittedUserLocation: pmcheckData.Address,
-    // uploadedUserLocation: res.uploadedUserLocation,
-    // isInsideGeoFencingArea: pmcheckData.UserWithinFence == 0 ?false:true,
-    // submittedLatitude: pmcheckData.SubmitLat,
-    // submittedLongitude: pmcheckData.SubmitLong,
-    // uploadedLatitude: res.uploadedLatitude,
-    // uploadedLongitude: res.uploadedLongitude,
-    // distance: pmcheckData.Distance,
+    submittedUserLocation: res?.draftAddress,
+    uploadedUserLocation: res?.uploadedUserLocation,
+    isInsideGeoFencingArea: pmcheckData.UserWithinFence == 0 ?false:true,
+    submittedLatitude: pmcheckData.SubmitLat,
+    submittedLongitude: pmcheckData.SubmitLong,
+    uploadedLatitude: res?.uploadedLatitude,
+    uploadedLongitude: res?.uploadedLongitude,
+    distance: pmcheckData.Distance,
   })
 
   let apiResult = await AxiosRequest({

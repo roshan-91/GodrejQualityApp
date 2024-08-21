@@ -68,25 +68,25 @@ export default function useMenu (route, navigation) {
     setDeleteModal(false)
   }
 
-  useEffect(() => {
-    const getInitialData = async () => {
-      const operatingSystem = platformAndroid ? 1 : 2
-      const response = await AuthenticateServices.ForceUpdate(operatingSystem)
+  // useEffect(() => {
+  //   const getInitialData = async () => {
+  //     const operatingSystem = platformAndroid ? 1 : 2
+  //     const response = await AuthenticateServices.ForceUpdate(operatingSystem)
 
-      if (response.success) {
-        const appVersion = response?.data?.appVersion
-        if (
-          (platformIos && appVersion !== '2.0.5') ||
-          (platformAndroid && appVersion !== '2.0.5')
-        ) {
-          setIsVisible(true)
-          setForceUpdate(response?.data?.isForceUpdate)
-        }
-      }
-    }
+  //     if (response.success) {
+  //       const appVersion = response?.data?.appVersion
+  //       if (
+  //         (platformIos && appVersion !== '2.1.1') ||
+  //         (platformAndroid && appVersion !== '2.1.1')
+  //       ) {
+  //         setIsVisible(true)
+  //         setForceUpdate(response?.data?.isForceUpdate)
+  //       }
+  //     }
+  //   }
 
-    getInitialData()
-  }, [])
+  //   getInitialData()
+  // }, [])
 
   return [
     onMenuPress,

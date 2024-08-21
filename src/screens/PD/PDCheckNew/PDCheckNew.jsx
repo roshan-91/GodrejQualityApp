@@ -9,6 +9,7 @@ import usePDCheckNew from './usePDCheckNew';
 import SafeView from '../../../components/UI/SafeView';
 import Header from '../../../components/UI/Header';
 import Loader from '../../../components/UI/Loader';
+import LocationAlert from '../../../components/UI/Modals/LocationAlert';
 
 
 export default function PDCheckNew({ route, navigation }) {
@@ -28,6 +29,7 @@ export default function PDCheckNew({ route, navigation }) {
         error,
         freezeControls,
         onTextChanged,
+        type
     ] = usePDCheckNew(route, navigation);
 
     if (isDataLoading) {
@@ -169,6 +171,7 @@ export default function PDCheckNew({ route, navigation }) {
                 />
             </ScrollView>
             <Loader loading={isDataLoading}/>
+            {type == 0 && <LocationAlert /> } 
         </SafeView>
     );
 }

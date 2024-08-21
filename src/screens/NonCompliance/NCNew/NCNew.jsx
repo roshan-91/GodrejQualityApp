@@ -18,6 +18,7 @@ import PrimaryDropdown from "../../../components/UI/PrimaryDropdown";
 import Header from "../../../components/UI/Header";
 import SafeView from "../../../components/UI/SafeView";
 import Loader from "../../../components/UI/Loader";
+import LocationAlert from "../../../components/UI/Modals/LocationAlert";
 
 
 export default function NCNew({ route, navigation }) {
@@ -40,6 +41,7 @@ export default function NCNew({ route, navigation }) {
     onTextChanged,
     towerInchargeComboData,
     handleGetLocation,
+    type
   ] = useNCNew(route, navigation);
 
 
@@ -199,13 +201,14 @@ export default function NCNew({ route, navigation }) {
           buttonStyles={styles.button1}
           textStyles={{
             color: GlobalStyle.Colors.Secondary,
-            fontFamily: "open-sans-bold",
+            fontFamily: "open-sans-bold", 
           }}
           onPress={onNextPress}
         />
       </ScrollView>
       <Loader loading={isDataLoading}/>
-    </SafeView> 
+      {type == 0 && <LocationAlert /> } 
+    </SafeView>  
   );
 }
 

@@ -1,13 +1,13 @@
-import React from 'react'
-import {Image, StyleSheet, Text, View} from 'react-native'
-import Modal from 'react-native-modal'
-import PrimaryButton from '../PrimaryButton'
-import PrimaryText from '../PrimaryText'
-import {LinearGradient} from 'react-native-linear-gradient'
-import GlobalStyle, {neoFontFamily, size} from '../../../constants/GlobalStyle'
-import {colors, fullHeight, platformAndroid} from '../../../utils/theme'
+import React, { useState } from 'react';
+import { Image, StyleSheet, View } from 'react-native';
+import Modal from 'react-native-modal';
+import PrimaryButton from '../PrimaryButton';
+import PrimaryText from '../PrimaryText';
+import { colors, fullHeight } from '../../../utils/theme';
+import { neoFontFamily, size } from '../../../constants/GlobalStyle';
 
-const LocationAlert = ({isVisible, setLocationAlertModal}) => {
+const LocationAlert = () => {
+  const [isVisible , setIsVisible]= useState(true);
   return (
     <Modal
       isVisible={isVisible}
@@ -22,14 +22,8 @@ const LocationAlert = ({isVisible, setLocationAlertModal}) => {
         <View style={styles.modalContainer}>
           <Image
             source={require('../../../assets/images/location.png')}
-            style={{
-              alignSelf: 'center',
-              height: 60,
-              width: 60,
-              objectFit: 'contain',
-            }}
+            style={styles.image}
           />
-
           <PrimaryText isCenter isSemiBold>
             Your live location is now being captured.
           </PrimaryText>
@@ -38,16 +32,16 @@ const LocationAlert = ({isVisible, setLocationAlertModal}) => {
               title='Ok'
               buttonStyles={styles.ErrorButton}
               textStyles={styles.buttonText}
-              onPress={()=>setLocationAlertModal(false)}
+              onPress={() => setIsVisible(false)}
             />
           </View>
         </View>
       </View>
     </Modal>
-  )
-}
+  );
+};
 
-export default LocationAlert
+export default LocationAlert;
 
 const styles = StyleSheet.create({
   modal: {
@@ -69,35 +63,24 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   image: {
-    height: '100%',
-    width: '100%',
+    alignSelf: 'center',
+    height: 60,
+    width: 60,
+    objectFit: 'contain',
   },
   buttonContainer: {
     flexDirection: 'row',
     width: '100%',
     justifyContent: 'space-around',
   },
-  button: {
-    width: 92,
-    borderWidth: 1.2,
-    borderColor: colors.cadmiumRed,
-    backgroundColor: colors.transparent,
-    padding: 6,
-    margin: 4,
-  },
   ErrorButton: {
     width: 160,
-
     backgroundColor: colors.btn,
     padding: 6,
     margin: 4,
   },
   buttonText: {
-    // color: GlobalStyle.Colors.Secondary,
     fontFamily: neoFontFamily.semibold,
     fontSize: size.size_14,
   },
-  gradientOverlay: {
-    ...StyleSheet.absoluteFillObject,
-  },
-})
+});

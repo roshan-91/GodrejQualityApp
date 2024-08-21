@@ -831,13 +831,13 @@ export async function DownloadAuditData () {
           // Alert.alert('Audit Save Error', error.toString());
         })
     }
-    console.log('askldjf')
+
 
     //! audit planner
     let auditPlannerResponse =
       await AuditDownloader.downloadAuditPlannerListDataForPMC()
-      console.log('==========', auditPlannerResponse)
-
+     
+ 
     if (auditPlannerResponse.success === false) {
       Alert.alert(
         'Audit Planner Download Failed',
@@ -846,6 +846,7 @@ export async function DownloadAuditData () {
       )
       return
     }
+    console.log(auditPlannerResponse)
     if(auditPlannerResponse.auditData.length ==0 ){
       handleError("Error", "No Audit Planner data found.")
       return

@@ -17,8 +17,8 @@ export default function CCCheckStep2({ route, navigation }) {
         freezeControls,
         type,
         updateCheckListData,
-        onSavePress,
-        //onContractorRemarksPress,
+        onSavePress, 
+       saveLoading
     ] = useCCCheckNewStep2(route, navigation);
 
     if (isDataLoading) {
@@ -47,12 +47,14 @@ export default function CCCheckStep2({ route, navigation }) {
                 buttonStyles={{ ...styles.button, ...styles.buttonSecondary }}
                 textStyles={{ ...styles.buttonText, color: GlobalStyle.Colors.Accent }}
                 onPress={onSavePress.bind(this, 'SAVE_ONLY')}
+                isLoading= {saveLoading}
             />
             <PrimaryButton
                 title="Add New"
                 buttonStyles={styles.button}
                 textStyles={styles.buttonText}
                 onPress={onSavePress.bind(this, 'SAVE_AND_NEW')}
+                isLoading= {saveLoading}
             />
         </>
     );

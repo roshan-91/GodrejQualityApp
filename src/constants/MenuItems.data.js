@@ -692,14 +692,16 @@ const MenuItems = [
           {
             Id: 1,
             Path: RouteName.RHCheckNew,
-            Icon: '',
+            Icon: require('../assets/Icons/new.png'),
+            Module: 'new',
             Title: 'New RH Q-Hour',
             Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
           },
           {
             Id: 2,
             Path: RouteName.RHCheckList,
-            Icon: '',
+            Icon: require('../assets/Icons/draft.png'),
+            Module: 'draft',
             Title: 'Draft RH Q-Hour',
             AdditionalData: Enums.PMCHECK_LIST_TYPE.OFFLINE_ENTRY,
             Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
@@ -707,7 +709,8 @@ const MenuItems = [
           {
             Id: 6,
             Path: RouteName.RHCheckList,
-            Icon: '',
+            Icon: require('../assets/Icons/old.png'),
+            Module: 'old',
             Title: 'RH Q-Hour Data List',
             AdditionalData: Enums.PMCHECK_LIST_TYPE.ONLINE_HISTORY,
             Access: [
@@ -720,7 +723,8 @@ const MenuItems = [
           {
             Id: 8,
             Path: 'UploadRHCheckData',
-            Icon: '',
+            Icon: require('../assets/Icons/upload.png'),
+            Module: 'upload',
             Title: 'Upload RH Q-Hour',
             IsFunction: true,
           },
@@ -739,14 +743,16 @@ const MenuItems = [
           {
             Id: 1,
             Path: RouteName.ZCEOCheckNew,
-            Icon: '',
+            Icon: require('../assets/Icons/new.png'),
+            Module: 'new',
             Title: 'New ZCEO Q-Hour',
             Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
           },
           {
             Id: 2,
             Path: RouteName.ZCEOCheckList,
-            Icon: '',
+            Icon: require('../assets/Icons/draft.png'),
+            Module: 'draft',
             Title: 'Draft ZCEO Q-Hour',
             AdditionalData: Enums.PMCHECK_LIST_TYPE.OFFLINE_ENTRY,
             Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
@@ -754,7 +760,8 @@ const MenuItems = [
           {
             Id: 6,
             Path: RouteName.ZCEOCheckList,
-            Icon: '',
+            Icon: require('../assets/Icons/old.png'),
+            Module: 'old',
             Title: 'ZCEO Q-Hour Data List',
             AdditionalData: Enums.PMCHECK_LIST_TYPE.ONLINE_HISTORY,
             Access: [
@@ -767,7 +774,8 @@ const MenuItems = [
           {
             Id: 8,
             Path: 'UploadZCEOCheckData',
-            Icon: '',
+            Icon: require('../assets/Icons/upload.png'),
+            Module: 'upload',
             Title: 'Upload ZCEO Q-Hour',
             IsFunction: true,
           },

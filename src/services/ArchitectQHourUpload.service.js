@@ -1,10 +1,13 @@
 import AxiosRequest from "../utils/axios.utils";
 import axios from "axios";
 import mime from "mime";
+import { getCurrentLocation } from "../utils/geoLocation.utils";
 
 
 
 export const UploadArchitectQHour = async (qhourData, SessionData) => {
+  const res = await getCurrentLocation(qhourData?.SubmitLat , qhourData?.SubmitLong );  
+
   let requestBody = JSON.stringify({
     projectId: qhourData.ProjectID,
     projectName: qhourData.ProjectName,
@@ -24,6 +27,14 @@ export const UploadArchitectQHour = async (qhourData, SessionData) => {
     activityId: qhourData.ActivityId,
     activityName: qhourData.ActivityName,
     insertedBy: SessionData.UserId,
+    submittedUserLocation: res.draftAddress,
+    uploadedUserLocation: res.uploadedUserLocation,
+    isInsideGeoFencingArea: qhourData.UserWithinFence == 0 ?false:true,
+    submittedLatitude: qhourData.SubmitLat,
+    submittedLongitude: qhourData.SubmitLong,
+    uploadedLatitude: res.uploadedLatitude,
+    uploadedLongitude: res.uploadedLongitude,
+    distance: qhourData.Distance,
   });
 
   let apiResult = await AxiosRequest({

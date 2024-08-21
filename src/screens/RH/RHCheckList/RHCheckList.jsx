@@ -36,7 +36,7 @@ import { colors } from "../../../utils/theme";
       filterData,
       handleRefresh,
     ] = useRHCheckList(route, navigation);
-  
+
     const [isModelOpen, setIsModelOpen] = useState(false);
    
   

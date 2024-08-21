@@ -874,6 +874,7 @@ export const GetGeoRegionSuggestion = async (
   towerId = 0
 ) => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_PROJECT);
+  
   if (suggestionData?.length <= 0 || suggestionData == null) {
     return suggestionData;
   }

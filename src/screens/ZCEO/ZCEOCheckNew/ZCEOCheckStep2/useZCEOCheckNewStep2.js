@@ -1,277 +1,332 @@
-import React, { useState, useEffect } from 'react';
-import { Alert } from 'react-native';
-import { StackActions } from '@react-navigation/native';
+import React, {useState, useEffect} from 'react'
+import {Alert} from 'react-native'
+import {StackActions} from '@react-navigation/native'
 
-import * as SqliteHelper from '../../../../utils/sqlite.utils';
-import * as SuggestionService from '../../../../services/Suggestion.service';
-import Enums from '../../../../constants/Enums';
-import { RouteName } from '../../../../constants/RouteName';
-import { handleError } from '../../../../utils/flashMsg';
+import * as SqliteHelper from '../../../../utils/sqlite.utils'
+import * as SuggestionService from '../../../../services/Suggestion.service'
+import Enums from '../../../../constants/Enums'
+import {RouteName} from '../../../../constants/RouteName'
+import {handleError} from '../../../../utils/flashMsg'
+import * as GeoLocations from '../../../../utils/geoLocation.utils'
 
-export default function useZCEOCheckNewStep2(route, navigation) {
-    const [isDataLoading, setIsDataLoading] = useState(false);
-    const [error, setError] = useState('');
+export default function useZCEOCheckNewStep2 (route, navigation) {
+  const [isDataLoading, setIsDataLoading] = useState(false)
+  const [error, setError] = useState('')
 
-    //  To Store All The Combo Suggestion Data
-    const [checkListDisplayData, setCheckListDisplayData] = useState([]);
-    const [checkListData, setCheckListData] = useState([]);
-    const [checkListGroupData, setCheckListGroupData] = useState([]);
+  //  To Store All The Combo Suggestion Data
+  const [checkListDisplayData, setCheckListDisplayData] = useState([])
+  const [checkListData, setCheckListData] = useState([])
+  const [checkListGroupData, setCheckListGroupData] = useState([])
+  const [saveLoading, setSaveLoading] = useState(false)
 
-    const { formDataStep1, type } = route.params;
+  const {formDataStep1, type} = route.params
+
+  let freezeControls = true
+  if (type === 0 || type === Enums.ZCEOCHECK_LIST_TYPE.OFFLINE_ENTRY) {
+    freezeControls = false
+  }
+
+  const [formValues, setFormValues] = useState({
+    ...formDataStep1,
+  })
+
+  const getCheckListGroupSuggestion = async () => {
+    setIsDataLoading(true)
+    setCheckListGroupData(
+      await SuggestionService.GetCheckListGroupSuggestion(
+        formDataStep1.Activity.value.Id,
+        'ZCEO',
+      ),
+    )
+    setIsDataLoading(false)
+  }
+
+  const updateCheckListData = itemData => {
+    // const newCheckList = [...checkListData];
+    // for (var i = 0; i < newCheckList.length; i++) {
+    //     if (newCheckList[i].ItemId === itemData.ItemId) {
+    //         itemData.Id = newCheckList[i].Id;
+    //         newCheckList[i] = itemData;
+    //         break;
+    //     }
+    // }
+    // setCheckListData(newCheckList);
+
+    const newCheckList = [...checkListData]
+
+    let index = -1
+    const oldData = newCheckList.filter((element, _index) => {
+      if (element.ItemId === itemData.ItemId) {
+        index = _index
+        return element
+      }
+    })
+
+    if (index != -1) {
+      setCheckListData(prevData => {
+        prevData[index] = itemData
+        //console.log(prevData[index]);
+        return prevData
+      })
+    } else {
+      console.log('====================================')
+      console.log('QUESTION NOT FOUND RH Check')
+      console.log('====================================')
+    }
+  }
+
+  const onSavePress = async actionType => {
+    setSaveLoading(true);
     
-
-    let freezeControls = true;
-    if (type === 0 || type === Enums.ZCEOCHECK_LIST_TYPE.OFFLINE_ENTRY) {
-        freezeControls = false;
+    const geofenceRegion = {
+      latitude: formDataStep1?.GeoFenceRegion?.geoFenceRegionLatitude,
+      longitude:formDataStep1?.GeoFenceRegion?.geoFenceRegionLongitude,
+      radius: formDataStep1?.GeoFenceRegion?.geoFenceRegionRadius,
     }
 
-    const [formValues, setFormValues] = useState({
-        ...formDataStep1,
-    });
+  
 
-    const getCheckListGroupSuggestion = async () => {
-        setIsDataLoading(true);
-        setCheckListGroupData(await SuggestionService.GetCheckListGroupSuggestion(formDataStep1.Activity.value.Id, 'ZCEO'));
-        setIsDataLoading(false);
-    };
+    const res = await GeoLocations.useLocation(geofenceRegion)
+    if (!res.userWithinFence) {
+      Alert.alert(
+        "Warning",
+        `Your current location is far from the tower selected ${res?.distance} meter`
+      );
+    }
+   
+    if (!res.success) {
+      setSaveLoading(false)
+      return
+    }
+    
 
-    const updateCheckListData = (itemData) => {
-        // const newCheckList = [...checkListData];
-        // for (var i = 0; i < newCheckList.length; i++) {
-        //     if (newCheckList[i].ItemId === itemData.ItemId) {
-        //         itemData.Id = newCheckList[i].Id;
-        //         newCheckList[i] = itemData;
-        //         break;
-        //     }
-        // }
-        // setCheckListData(newCheckList);
+    for (const singleItem of checkListData) {
+      if (
+        singleItem.Answer === '' ||
+        singleItem.Answer === undefined ||
+        singleItem.Answer === null
+      ) {
+        Alert.alert(
+          'Missing Details',
+          `Please Select Data At Question Number ${singleItem.SerialNo}`,
+        )
+        return
+      }
+      if (
+        singleItem.Answer === 'FAIL' &&
+        (type === Enums.ZCEOCHECK_LIST_TYPE.DOWNLOADED_CONTRACTOR ||
+          type === Enums.ZCEOCHECK_LIST_TYPE.REJECTED_CONTRACTOR)
+      ) {
+        Alert.alert(
+          'Missing Details',
+          `Can Not Select 'FAIL' At Question Number ${singleItem.SerialNo}`,
+        )
+        return
+      }
+      if (singleItem.Answer === 'FAIL' && singleItem?.ImagePath1 == '') {
+        handleError('Error', `Image 1 is mandatory at each fail question's.`)
 
-        const newCheckList = [...checkListData];
+        return
+      }
+    }
 
-        let index = -1;
-        const oldData = newCheckList.filter((element, _index) => {
-            if (element.ItemId === itemData.ItemId) {
-                index = _index;
-                return element;
-            }
-        });
+    setFormValues(curInputs => {
+      return {
+        ...curInputs,
+        checkListData: {...checkListData},
+      }
+    })
 
-        if (index != -1) {
-            setCheckListData((prevData) => {
-                prevData[index] = itemData;
-                //console.log(prevData[index]);
-                return prevData;
-            });
-        } else {
-            console.log('====================================');
-            console.log('QUESTION NOT FOUND RH Check');
-            console.log('====================================');
+    const zceoCheckData = {
+      Id: formValues.Id,
+      ProjectID: formValues.Project.value.Id,
+      ProjectName: formValues.Project.value.Name,
+      PhaseId: formValues.Phase.value.Id,
+      PhaseName: formValues.Phase.value.Name,
+      TowerId: formValues.Tower.value.Id,
+      TowerName: formValues.Tower.value.Name,
+      FloorId: formValues.Floor.value.Id,
+      FloorName: formValues.Floor.value.Name,
+      FlatId: formValues.Flat.value.Id,
+      FlatNo: formValues.Flat.value.Name,
+      //MasterLocationId: formValues.MasterLocation.value.Id,
+      MasterLocation: formValues.MasterLocation.value.trim(),
+      ContractorId: formValues.Contractor.value.Id,
+      ContractorName: formValues.Contractor.value.Name,
+      ActivityId: formValues.Activity.value.Id,
+      ActivityName: formValues.Activity.value.Name,
+      CheckListData: checkListData,
+      SubmitLat: res?.currentLat,
+      SubmitLong: res?.currentLong,
+      UserWithinFence: res?.userWithinFence,
+      Address: res?.address,
+      Distance: res?.distance,
+    }
+
+    //  Saving Data To Sqlite Database
+    setIsDataLoading(true)
+
+    await SqliteHelper.saveZCEOCheck_Master(zceoCheckData)
+      .then(async result => {
+        let masterId = result.insertId
+        if (formValues.Id > 0) {
+          masterId = formValues.Id
+       
         }
-    };
-
-    const onSavePress = async (actionType) => {
-        // Validation
-
-        for (const singleItem of checkListData) {
-            if (singleItem.Answer === '' || singleItem.Answer === undefined || singleItem.Answer === null) {
-                Alert.alert('Missing Details', `Please Select Data At Question Number ${singleItem.SerialNo}`);
-                return;
-            }
-            if (
-                singleItem.Answer === 'FAIL' &&
-                (type === Enums.ZCEOCHECK_LIST_TYPE.DOWNLOADED_CONTRACTOR || type === Enums.ZCEOCHECK_LIST_TYPE.REJECTED_CONTRACTOR)
-            ) {
-                Alert.alert('Missing Details', `Can Not Select 'FAIL' At Question Number ${singleItem.SerialNo}`);
-                return;
-            }
-            if (singleItem.Answer === 'FAIL' && singleItem?.ImagePath1 == '') {
-                handleError('Error', `Image 1 is mandatory at each fail question's.`)
-        
-                return
-              }
+        for (let i = 0; i < zceoCheckData.CheckListData.length; i++) {
+          await SqliteHelper.saveZCEOCheck_Child(
+            zceoCheckData.CheckListData[i],
+            masterId,
+          )
+            .then(async result => {})
+            .catch(error => {
+              console.log('ERROR : ', error)
+              setError(error)
+            })
         }
+      })
+      .catch(error => {
+        console.log(error)
+        setError(error)
+      })
+      .finally(data => {
+        setSaveLoading(false)
+        setIsDataLoading(false)
+        console.log('All Data Saved')
+      })
+    if (actionType === 'SAVE_AND_NEW') {
+      const itemData = {
+        Id: 0,
+        ProjectID: zceoCheckData.ProjectID,
+        ProjectName: zceoCheckData.ProjectName,
+        PhaseId: zceoCheckData.PhaseId,
+        PhaseName: zceoCheckData.PhaseName,
+        TowerId: zceoCheckData.TowerId,
+        TowerName: zceoCheckData.TowerName,
+        FloorId: zceoCheckData.FloorId,
+        FloorName: zceoCheckData.FloorName,
+        FlatId: zceoCheckData.FlatId,
+        FlatNo: zceoCheckData.FlatNo,
+        //MasterLocationId: auditData.MasterLocationId,
+        MasterLocation: zceoCheckData.MasterLocation,
+        ContractorId: zceoCheckData.ContractorId,
+        ContractorName: zceoCheckData.ContractorName,
+        ActivityId: zceoCheckData.ActivityId,
+        ActivityName: zceoCheckData.ActivityName,
+        CheckListData: [],
+      }
 
-        setFormValues((curInputs) => {
+      for (let i = 0; i < zceoCheckData.CheckListData.length; i++) {
+        itemData.CheckListData.push({...zceoCheckData.CheckListData[i], Id: 0})
+      }
+
+      const popAction = StackActions.pop(2)
+      navigation.dispatch(popAction)
+
+      navigation.navigate(RouteName.ZCEOCheckNew, {
+        zceocheckData: itemData,
+        type: type,
+      })
+    }
+    if (actionType === 'SAVE_ONLY') {
+      const popAction = StackActions.pop(2)
+      navigation.dispatch(popAction)
+      navigation.navigate(RouteName.ZCEOCheckList, {type: type})
+    }
+  }
+
+  const getCheckListSuggestion = async () => {
+    setIsDataLoading(true)
+    const displayData = []
+    const finalData = []
+
+    if (formValues.CheckListData === undefined || formValues.Id === 0) {
+      let counter = 1
+      for (let i = 0; i < checkListGroupData.length; i++) {
+        const data = await SuggestionService.GetCheckListSuggestion(
+          checkListGroupData[i].id,
+          counter,
+          'ZCEO',
+        )
+        displayData.push({
+          title: checkListGroupData[i].title,
+          data: [...data],
+        })
+        data.forEach(element => {
+          finalData.push({
+            ...element,
+            Id: 0,
+          })
+        })
+        counter = counter + data.length
+      }
+      setCheckListDisplayData(displayData)
+      setCheckListData(finalData)
+    } else {
+      //  Get Checklist From Old Data
+      let counter = 1
+      for (let i = 0; i < checkListGroupData.length; i++) {
+        const checklistArray = formValues.CheckListData.filter(data => {
+          return data.GroupId === checkListGroupData[i].id
+        })
+          .map(data => {
+            let _answer = data.Answer
             return {
-                ...curInputs,
-                checkListData: { ...checkListData },
-            };
-        });
-
-        const zceoCheckData = {
-            Id: formValues.Id,
-            ProjectID: formValues.Project.value.Id,
-            ProjectName: formValues.Project.value.Name,
-            PhaseId: formValues.Phase.value.Id,
-            PhaseName: formValues.Phase.value.Name,
-            TowerId: formValues.Tower.value.Id,
-            TowerName: formValues.Tower.value.Name,
-            FloorId: formValues.Floor.value.Id,
-            FloorName: formValues.Floor.value.Name,
-            FlatId: formValues.Flat.value.Id,
-            FlatNo: formValues.Flat.value.Name,
-            //MasterLocationId: formValues.MasterLocation.value.Id,
-            MasterLocation: formValues.MasterLocation.value.trim(),
-            ContractorId: formValues.Contractor.value.Id,
-            ContractorName: formValues.Contractor.value.Name,
-            ActivityId: formValues.Activity.value.Id,
-            ActivityName: formValues.Activity.value.Name,
-            CheckListData: checkListData,
-        };
-
-        //  Saving Data To Sqlite Database
-        setIsDataLoading(true);
-        await SqliteHelper.saveZCEOCheck_Master(zceoCheckData)
-            .then(async (result) => {
-                let masterId = result.insertId;
-                if (formValues.Id > 0) {
-                    masterId = formValues.Id;
-                }
-                for (let i = 0; i < zceoCheckData.CheckListData.length; i++) {
-                    await SqliteHelper.saveZCEOCheck_Child(zceoCheckData.CheckListData[i], masterId)
-                        .then(async (result) => {})
-                        .catch((error) => {
-                            console.log('ERROR : ', error);
-                            setError(error);
-                        });
-                }
-            })
-            .catch((error) => {
-                console.log(error);
-                setError(error);
-            })
-            .finally((data) => {
-                setIsDataLoading(false);
-                console.log('All Data Saved');
-            });
-        if (actionType === 'SAVE_AND_NEW') {
-            
-
-            const itemData = {
-                Id: 0,
-                ProjectID: zceoCheckData.ProjectID,
-                ProjectName: zceoCheckData.ProjectName,
-                PhaseId: zceoCheckData.PhaseId,
-                PhaseName: zceoCheckData.PhaseName,
-                TowerId: zceoCheckData.TowerId,
-                TowerName: zceoCheckData.TowerName,
-                FloorId: zceoCheckData.FloorId,
-                FloorName: zceoCheckData.FloorName,
-                FlatId: zceoCheckData.FlatId,
-                FlatNo: zceoCheckData.FlatNo,
-                //MasterLocationId: auditData.MasterLocationId,
-                MasterLocation: zceoCheckData.MasterLocation,
-                ContractorId: zceoCheckData.ContractorId,
-                ContractorName: zceoCheckData.ContractorName,
-                ActivityId: zceoCheckData.ActivityId,
-                ActivityName: zceoCheckData.ActivityName,
-                CheckListData: [],
-            };
-
-            for (let i = 0; i < zceoCheckData.CheckListData.length; i++) {
-                itemData.CheckListData.push({ ...zceoCheckData.CheckListData[i], Id: 0 });
+              Id: data.Id,
+              SerialNo: counter++,
+              ItemId: data.ItemId,
+              ItemName: data.ItemName,
+              ActivityId: data.ActivityId,
+              GroupId: data.GroupId,
+              GroupName: data.GroupName,
+              Answer: _answer,
+              Remarks: data.Remarks,
+              CCQHourCDescription: data.CCQHourCDescription,
+              ImagePath1: data.ImagePath1,
+              ImagePath2: data.ImagePath2,
+              ImagePath3: data.ImagePath3,
             }
+          })
+          .sort((a, b) => {
+            return a.ItemId - b.ItemId
+          })
+        displayData.push({
+          title: checkListGroupData[i].title,
+          data: [...checklistArray],
+        })
+      }
+      setCheckListDisplayData(displayData)
+      setCheckListData(formValues.CheckListData)
+    }
 
-            const popAction = StackActions.pop(2);
-            navigation.dispatch(popAction);
+    setIsDataLoading(false)
+  }
 
-            navigation.navigate(RouteName.ZCEOCheckNew, { zceocheckData: itemData, type: type });
-        }
-        if (actionType === 'SAVE_ONLY') {
-            const popAction = StackActions.pop(2);
-            navigation.dispatch(popAction);
-            navigation.navigate(RouteName.ZCEOCheckList, { type: type });
-        }
-    };
+  // Initially Get All The Suggestions
+  useEffect(() => {
+    async function getAsyncDetails () {
+      await getCheckListGroupSuggestion()
+    }
+    getAsyncDetails()
+  }, [])
 
-    const getCheckListSuggestion = async () => {
-        setIsDataLoading(true);
-        const displayData = [];
-        const finalData = [];
+  //Initially Get All The Suggestions
+  useEffect(() => {
+    async function getAsyncDetails () {
+      await getCheckListSuggestion()
+    }
+    getAsyncDetails()
+  }, [checkListGroupData])
 
-        if (formValues.CheckListData === undefined || formValues.Id === 0) {
-            let counter = 1;
-            for (let i = 0; i < checkListGroupData.length; i++) {
-                const data = await SuggestionService.GetCheckListSuggestion(checkListGroupData[i].id, counter, 'ZCEO');
-                displayData.push({
-                    title: checkListGroupData[i].title,
-                    data: [...data],
-                });
-                data.forEach((element) => {
-                    finalData.push({
-                        ...element,
-                        Id: 0,
-                    });
-                });
-                counter = counter + data.length;
-            }
-            setCheckListDisplayData(displayData);
-            setCheckListData(finalData);
-        } else {
-            //  Get Checklist From Old Data
-            let counter = 1;
-            for (let i = 0; i < checkListGroupData.length; i++) {
-                const checklistArray = formValues.CheckListData.filter((data) => {
-                    return data.GroupId === checkListGroupData[i].id;
-                })
-                    .map((data) => { 
-                        let _answer = data.Answer;
-                        return {
-                            Id: data.Id,
-                            SerialNo: counter++,
-                            ItemId: data.ItemId,
-                            ItemName: data.ItemName,
-                            ActivityId: data.ActivityId,
-                            GroupId: data.GroupId,
-                            GroupName: data.GroupName,
-                            Answer: _answer,
-                            Remarks: data.Remarks,
-                            CCQHourCDescription: data.CCQHourCDescription,
-                            ImagePath1: data.ImagePath1,
-                            ImagePath2: data.ImagePath2,
-                            ImagePath3: data.ImagePath3,
-                        };
-                    })
-                    .sort((a, b) => {
-                        return a.ItemId - b.ItemId;
-                    });
-                displayData.push({
-                    title: checkListGroupData[i].title,
-                    data: [...checklistArray],
-                });
-            }
-            setCheckListDisplayData(displayData);
-            setCheckListData(formValues.CheckListData);
-        }
-
-        setIsDataLoading(false);
-    };
-
-    // Initially Get All The Suggestions
-    useEffect(() => {
-        async function getAsyncDetails() {
-            await getCheckListGroupSuggestion();
-        }
-        getAsyncDetails();
-    }, []);
-
-    //Initially Get All The Suggestions
-    useEffect(() => {
-        async function getAsyncDetails() {
-            await getCheckListSuggestion();
-        }
-        getAsyncDetails();
-    }, [checkListGroupData]);
-
-    return [
-        formValues,
-        checkListDisplayData,
-        isDataLoading,
-        error,
-        freezeControls,
-        type,
-        updateCheckListData,
-        onSavePress,
-        //onContractorRemarksPress,
-    ];
+  return [
+    formValues,
+    checkListDisplayData,
+    isDataLoading,
+    error,
+    freezeControls,
+    type,
+    updateCheckListData,
+    onSavePress,
+   saveLoading
+  ]
 }

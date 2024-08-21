@@ -8,12 +8,14 @@ import * as NcDownloader from "./../../../../services/NcDownload.service";
 import * as NcUploader from "./../../../../services/NcUpload.service";
 import Enums from "./../../../../constants/Enums";
 import { handleError } from "../../../../utils/flashMsg";
+import * as GeoLocations from '../../../../utils/geoLocation.utils'
 
 export default function useNCNewStep2(route, navigation) {
   const [isDataLoading, setIsDataLoading] = useState(false);
   const [isHistoryModelOpen, setIsHistoryModelOpen] = useState(false);
   const [error, setError] = useState("");
   const [historicalData, setHistoricalData] = useState(undefined);
+  const [saveLoading, setSaveLoading] = useState(false)
 
   //  To Store All The Combo Suggestion Data
   const [NcComboData, setNCComboData] = useState([]);
@@ -118,7 +120,7 @@ export default function useNCNewStep2(route, navigation) {
       formValues.NatureOfOccurrence.value.Name.trim().length > 1;
     const commentsIsValid = formValues.Comments.value.trim().length > 1;
     const closureDateIsValid = formValues.ClosureDate.value.trim().length > 1;
-    console.log(formValues?.ImagePath.value)
+
 
 
 
@@ -177,6 +179,32 @@ export default function useNCNewStep2(route, navigation) {
       return
      }
 
+     setSaveLoading(true);
+    
+    const geofenceRegion = {
+      latitude: formDataStep1?.GeoFenceRegion?.geoFenceRegionLatitude,
+      longitude:formDataStep1?.GeoFenceRegion?.geoFenceRegionLongitude,
+      radius: formDataStep1?.GeoFenceRegion?.geoFenceRegionRadius,
+    }
+
+  
+
+    const res = await GeoLocations.useLocation(geofenceRegion)
+
+    if (!res.userWithinFence) {
+      Alert.alert(
+        "Warning",
+        `Your current location is far from the tower selected ${res?.distance} meter`
+      );
+    }
+   
+    if (!res.success) {
+      setSaveLoading(false)
+      return
+    }
+
+
+
     const ncData = {
       Id: formValues.Id,
       ProjectID: formValues.Project.value.Id,
@@ -211,6 +239,11 @@ export default function useNCNewStep2(route, navigation) {
       ImagePath: formValues.ImagePath.value,
       ImagePath2: formValues.ImagePath2.value,
       ImagePath3: formValues.ImagePath3.value,
+      SubmitLat: res?.currentLat,
+      SubmitLong: res?.currentLong,
+      UserWithinFence: res?.userWithinFence,
+      Address: res?.address,
+      Distance: res?.distance,
     };
 
     //  Saving Data To Sqlite Database
@@ -223,6 +256,7 @@ export default function useNCNewStep2(route, navigation) {
         setError(error);
       })
       .finally(() => {
+        setSaveLoading(false)
         setIsDataLoading(false);
       });
 

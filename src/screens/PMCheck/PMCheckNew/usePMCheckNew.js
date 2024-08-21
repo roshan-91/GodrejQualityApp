@@ -18,7 +18,7 @@ export default function usePMCheckNew(route, navigation) {
   const [masterLocationComboData, setMasterLocationComboData] = useState([]);
   const [contractorComboData, setContractorComboData] = useState([]);
   const [activityComboData, setActivityComboData] = useState([]);
-  const [locationAlertModal , setLocationAlertModal]= useState(false)
+
 
   //  Getting Data From Navigation Parameters For Edit Form And Form Type
   const routeParams = route.params;
@@ -29,6 +29,7 @@ export default function usePMCheckNew(route, navigation) {
     defaultValues = routeParams.pmcheckData;
     type = routeParams.type || 0;
   }
+
 
   let freezeControls = true;
   if (type === 0 || type === Enums.PMCHECK_LIST_TYPE.OFFLINE_ENTRY) {
@@ -286,7 +287,7 @@ export default function usePMCheckNew(route, navigation) {
 
   const getInitialComboSuggestions = async () => {
     setIsDataLoading(true);
-  //  setLocationAlertModal(true)
+
 
     const _projectData = [];
     let tempData = await SuggestionService.GetProjectSuggestion();
@@ -324,7 +325,7 @@ export default function usePMCheckNew(route, navigation) {
         formValues.Project.value.Id,
         formValues.Phase.value.Id
       )
-    );
+    ); 
 
     setFloorComboData(
       await SuggestionService.GetFloorSuggestion(
@@ -333,24 +334,21 @@ export default function usePMCheckNew(route, navigation) {
         formValues.Tower.value.Id
       )
     );
-    // if (
-    //   formValues.Project.value.Id &&
-    //   formValues.Phase.value.Id &&
-    //   formValues.Tower.value.Id
-    // ) {
-    //   const region = await SuggestionService.GetGeoRegionSuggestion(
-    //     formValues.Project.value.Id,
-    //     formValues.Phase.value.Id,
-    //     formValues.Tower.value.Id
-    //   );
-
-    //   setFormValues((curInputs) => {
-    //     return {
-    //       ...curInputs,
-    //       GeoFenceRegion: region,
-    //     };
-    //   });
-    // }
+    if (
+      formValues.Project.value.Id &&
+      formValues.Phase.value.Id &&
+      formValues.Tower.value.Id
+    ) {
+      const region = await SuggestionService.GetGeoRegionSuggestion(
+        formValues.Project.value.Id,
+        formValues.Phase.value.Id,
+        formValues.Tower.value.Id
+      );
+      setFormValues(prevValues => ({
+        ...prevValues,
+        GeoFenceRegion: region,
+      }));
+    }
 
     setFlatComboData(
       await SuggestionService.GetFlatSuggestion(
@@ -402,7 +400,7 @@ export default function usePMCheckNew(route, navigation) {
   // Getting Combo Box Suggestion As Per Selection
   useEffect(() => {
     getDependingComboSuggestions();
-  }, [formValues]);
+  }, [formValues.Project , formValues.Phase, formValues.Tower , formValues.Floor]);
 
   // Initially Get All The Suggestions
   useEffect(() => {
@@ -429,7 +427,7 @@ export default function usePMCheckNew(route, navigation) {
     error,
     freezeControls,
     onTextChanged,
-    locationAlertModal,
-    setLocationAlertModal,
+    type, 
+  
   ];
 }

@@ -9,6 +9,7 @@ import useSnaggingNew from './useSnaggingNew';
 import SafeView from '../../../components/UI/SafeView';
 import Header from '../../../components/UI/Header';
 import Loader from '../../../components/UI/Loader';
+import LocationAlert from '../../../components/UI/Modals/LocationAlert';
 
 export default function SnaggingNew({ route, navigation }) {
     const [
@@ -26,7 +27,8 @@ export default function SnaggingNew({ route, navigation }) {
         isDataLoading,
         error,
         freezeControls,
-        onTextChanged
+        onTextChanged,
+        type,
     ] = useSnaggingNew(route, navigation);
 
 
@@ -159,6 +161,7 @@ export default function SnaggingNew({ route, navigation }) {
                 />
             </ScrollView>
             {isDataLoading && <Loader loading={isDataLoading} />}
+            {type == 0 && <LocationAlert /> } 
         </SafeView>
     );
 }

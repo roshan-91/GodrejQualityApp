@@ -55,9 +55,10 @@ export const requestCameraPermission = async () => {
 }
 
 export const requestLocationPermission = async () => {
-  // Check if the platform is Android
+  
+
   if (Platform.OS !== 'android') {
-    return true // iOS does not need this permission request, assume permission is granted
+    return true 
   }
 
   try {

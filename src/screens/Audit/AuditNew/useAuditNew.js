@@ -399,5 +399,6 @@ export default function useAuditNew(route, navigation) {
     error,
     freezeControls,
     onTextChanged,
+    
   ];
 }

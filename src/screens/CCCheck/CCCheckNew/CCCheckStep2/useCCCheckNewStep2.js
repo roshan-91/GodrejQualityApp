@@ -6,6 +6,7 @@ import * as SqliteHelper from '../../../../utils/sqlite.utils'
 import * as SuggestionService from '../../../../services/Suggestion.service'
 import Enums from '../../../../constants/Enums'
 import {handleError} from '../../../../utils/flashMsg'
+import * as GeoLocations from '../../../../utils/geoLocation.utils'
 
 export default function useCCCheckNewStep2 (route, navigation) {
   const [isDataLoading, setIsDataLoading] = useState(false)
@@ -15,6 +16,7 @@ export default function useCCCheckNewStep2 (route, navigation) {
   const [checkListDisplayData, setCheckListDisplayData] = useState([])
   const [checkListData, setCheckListData] = useState([])
   const [checkListGroupData, setCheckListGroupData] = useState([])
+  const [saveLoading, setSaveLoading] = useState(false)
 
   const {formDataStep1, type} = route.params
 
@@ -73,7 +75,28 @@ export default function useCCCheckNewStep2 (route, navigation) {
   }
 
   const onSavePress = async actionType => {
-    // Validation
+    setSaveLoading(true);
+    
+    const geofenceRegion = {
+      latitude: formDataStep1?.GeoFenceRegion?.geoFenceRegionLatitude,
+      longitude:formDataStep1?.GeoFenceRegion?.geoFenceRegionLongitude,
+      radius: formDataStep1?.GeoFenceRegion?.geoFenceRegionRadius,
+    }
+
+  
+
+    const res = await GeoLocations.useLocation(geofenceRegion)
+    if (!res.userWithinFence) {
+      Alert.alert(
+        "Warning",
+        `Your current location is far from the tower selected ${res?.distance} meter`
+      );
+    }
+   
+    if (!res.success) {
+      setSaveLoading(false)
+      return
+    }
 
     for (const singleItem of checkListData) {
       if (
@@ -131,6 +154,11 @@ export default function useCCCheckNewStep2 (route, navigation) {
       ActivityId: formValues.Activity.value.Id,
       ActivityName: formValues.Activity.value.Name,
       CheckListData: checkListData,
+      SubmitLat: res?.currentLat,
+      SubmitLong: res?.currentLong,
+      UserWithinFence: res?.userWithinFence,
+      Address: res?.address,
+      Distance: res?.distance, 
     }
 
     //  Saving Data To Sqlite Database
@@ -158,6 +186,7 @@ export default function useCCCheckNewStep2 (route, navigation) {
         setError(error)
       })
       .finally(data => {
+        setSaveLoading(false)
         setIsDataLoading(false)
         console.log('All Data Saved')
       })
@@ -291,6 +320,6 @@ export default function useCCCheckNewStep2 (route, navigation) {
     type,
     updateCheckListData,
     onSavePress,
-    //onContractorRemarksPress,
+    saveLoading,
   ]
 }
