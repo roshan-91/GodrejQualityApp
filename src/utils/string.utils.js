@@ -37,6 +37,7 @@ export const extractFileName = filePath => {
 }
 
 export const stringValidator = val => {
+  console.log(val)
 
-  return val !== undefined && val !== null && val !== ''
+  return val !== undefined && val !== null && val !== '' && val !==0
 }

@@ -111,7 +111,7 @@ export default function useLogin(navigation) {
 
             return;
           }
-          console.log("user rea", loginResponse);
+      
 
           //  Artificial Delay
           //await new Promise((resolve) => setTimeout(resolve, 1000));
@@ -193,7 +193,7 @@ export default function useLogin(navigation) {
       //  API Call For Authentication
       GPLLogin(formValues.gplemailAddress.value, formValues.gplpassword.value)
         .then(async (loginResponse) => {
-          // console.log('log in ress------', loginResponse)
+       
           if (loginResponse.success === false) {
            handleError("Login Failed", loginResponse.errorMessage);
 

@@ -49,6 +49,7 @@ export default function PMCheckNew({route, navigation}) {
       </View>
     );
   }
+  console.log('sdlkj')
 
   return (
     <SafeView style={styles.root}>

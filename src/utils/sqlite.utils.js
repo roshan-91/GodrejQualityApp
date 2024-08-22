@@ -11,7 +11,22 @@ var database = openDatabase('primary_v29.db')
 
 export function InitializeDatabase () {
   const promise = new Promise((resolve, reject) => {
+
+    // Check the current version of the database
+    transaction.executeSql(
+      "SELECT max(version) as version FROM version",
+      [],
+      (_, result) => {
+        const currentVersion = result.rows.item(0).version;
+        console.log(currentVersion)
+
+        // Assuming '29' is the latest version number
+        const latestVersion = 29;
+        
+      })
+    
     database.transaction(transaction => {
+     
       transaction.executeSql(
         SqlStatements.Create_Table_TestResult,
         [],

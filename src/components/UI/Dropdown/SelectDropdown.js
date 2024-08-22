@@ -266,6 +266,7 @@ const SelectDropdown = (
       <></>
     );
   };
+
   const renderDropdown = () => {
     return (
       isVisible && (

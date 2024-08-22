@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "722284716073",
+    "project_id": "gpl-quality-app",
+    "storage_bucket": "gpl-quality-app.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:722284716073:android:ec3a3c632855c4a9ff7c38",
+        "android_client_info": {
+          "package_name": "com.godrejproperties.quality"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDVE0yVjvGhWCAuPe2mc4U3rrG-76EATms"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,4 +1,4 @@
-import {StyleSheet, Image, View} from 'react-native';
+import {StyleSheet, Image, View, TouchableOpacity} from 'react-native';
 import React from 'react';
 import SafeView from '../../components/UI/SafeView';
 import PrimaryText from '../../components/UI/PrimaryText';
@@ -6,44 +6,17 @@ import Header from '../../components/UI/Header';
 import {colors, commonStyles} from '../../utils/theme';
 import {useSelector} from 'react-redux';
 import Enums from '../../constants/Enums';
+import { RouteName } from '../../constants/RouteName';
 
-const Profile = () => {
+const Profile = ({navigation}) => {
   const SessionData = useSelector(state => state.Session);
-  const userTypeMap = {
-    [Enums.USER_TYPE.Employee]: 'Employee',
-    [Enums.USER_TYPE.CONTRACTOR]: 'Contractor',
-    [Enums.USER_TYPE.AuditTeam]: 'Auditor',
-    [Enums.USER_TYPE.PMC]: 'GPL / PMC',
-    [Enums.USER_TYPE.QualityTeam]: 'Quality Team'
-  };
-  
-  let userType = userTypeMap[SessionData.Category] || '---';
-
-  const EMPLOYEE_ROLE_MAP = {
-    1: 'Super Admin',
-    2: 'User Admin',
-    3: 'RO User',
-    4: 'HO User',
-    5: 'Contractor User',
-    6: 'GPL / PMC User',
-    7: 'External Audit',
-    8: 'PD',
-    9: 'RH',
-    10: 'ZCEO',
-    11: 'ZQH',
-    12: 'Corp Audit Team',
-    13: 'PM',
-    14: 'SQH',
-    17: 'External Audit Admin'
-  };
   
 
-  const roleId = SessionData.UserRole; 
-  const roleName = EMPLOYEE_ROLE_MAP[roleId] || 'Unknown Role';
+
   return (
     <SafeView styles={styles.root}>
       <Header title={'Profile'} />
-      <View style={[styles.mainContent , commonStyles.shadowElevation_5]}>
+      <View style={[styles.mainContent, commonStyles.shadowElevation_5]}>
         <View style={[styles.profileSection]}>
           <View style={[{paddingRight: 24}]}>
             <Image
@@ -59,15 +32,22 @@ const Profile = () => {
           </View>
         </View>
         <View style={styles.subContent}>
-          
           <PrimaryText>
-             Id        : <PrimaryText isSemiBold> {SessionData.UserId}</PrimaryText>{' '}
+            Id : <PrimaryText isSemiBold> {SessionData.UserId}</PrimaryText>{' '}
           </PrimaryText>
           <PrimaryText>
-             Email : <PrimaryText isSemiBold> {SessionData.EmailAddress}</PrimaryText>{' '}
+            Email :{' '}
+            <PrimaryText isSemiBold> {SessionData.EmailAddress}</PrimaryText>{' '}
           </PrimaryText>
         </View>
       </View>
+      <TouchableOpacity onPress={()=>navigation.navigate(RouteName.Map)} style={[styles.mapCard , commonStyles.shadowElevation_5]}>
+        <PrimaryText isSemiBold >View current location.</PrimaryText>
+        <Image
+          source={require('../../assets/images/loc.png')}
+          style={styles.img1}
+        />
+      </TouchableOpacity>
     </SafeView>
   );
 };
@@ -83,9 +63,7 @@ const styles = StyleSheet.create({
     paddingTop: 20,
     borderRadius: 4,
     backgroundColor: '#F0F8FF',
-    margin:16
-
-      
+    margin: 16,
   },
   img: {
     objectFit: 'contain',
@@ -96,11 +74,23 @@ const styles = StyleSheet.create({
   profileSection: {
     flexDirection: 'row',
     alignItems: 'center',
-
-  
-  
   },
   subContent: {
     paddingVertical: 20,
   },
+  mapCard: {
+    marginHorizontal: 16,
+    flexDirection:"row",
+    alignItems:"center" , 
+    justifyContent:'space-between',
+    borderWidth:1.2,
+
+    padding:8,
+    borderRadius:4,
+    borderColor:colors.pri,
+    backgroundColor: '#F0F8FF',
+    paddingHorizontal:16
+    
+  },
+  img1:{height: 20, width: 20 , objectFit:"contain"}
 });

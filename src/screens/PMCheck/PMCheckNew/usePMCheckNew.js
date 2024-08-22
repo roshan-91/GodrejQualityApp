@@ -406,7 +406,7 @@ export default function usePMCheckNew(route, navigation) {
   useEffect(() => {
     async function getAsyncDetails() {
       await getInitialComboSuggestions();
-      await getDependingComboSuggestions();
+      
     }
     getAsyncDetails();
   }, []);

@@ -7,6 +7,7 @@ export const RouteName = {
   OTP: 'OTP',
 
   Profile: 'Profile',
+  Map:"Map",
   Menu: 'Menu',
   Submenu2: 'SubMenu2',
   Submenu: 'SubMenu',
