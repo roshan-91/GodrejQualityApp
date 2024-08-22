@@ -41,7 +41,8 @@ export default function SnaggingNew({ route, navigation }) {
     }
 
     return (
-        <SafeView style={styles.root}>
+        <View style={styles.root}>
+        <SafeView >
             <Header title={"Snag New"} />
             <ScrollView style={styles.container}>
                 <PrimaryDropdown
@@ -160,9 +161,11 @@ export default function SnaggingNew({ route, navigation }) {
                     onPress={onNextPress}
                 />
             </ScrollView>
-            {isDataLoading && <Loader loading={isDataLoading} />}
-            {type == 0 && <LocationAlert /> } 
+            
         </SafeView>
+         <Loader loading={isDataLoading} />
+         {type == 0 && isDataLoading == false && <LocationAlert />}
+       </View>
     );
 }
 

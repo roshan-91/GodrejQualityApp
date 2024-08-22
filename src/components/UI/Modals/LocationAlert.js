@@ -17,7 +17,7 @@ const LocationAlert = () => {
       animationOut='zoomOutDown'
       animationInTiming={800}
       animationOutTiming={800}
-      useNativeDriver={true}>
+      useNativeDriver={false}>
       <View style={styles.modalContent}>
         <View style={styles.modalContainer}>
           <Image

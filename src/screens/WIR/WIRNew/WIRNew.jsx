@@ -51,7 +51,8 @@ export default function WIRNew({ route, navigation }) {
     }
 
     return (
-        <SafeView style={styles.root}>
+        <View style={styles.root}>
+      <SafeView >
             <Header title={'WIR'}/>
             <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
                 <PrimaryDropdown
@@ -179,8 +180,14 @@ export default function WIRNew({ route, navigation }) {
                     onPress={onNextPress}
                 />
             </ScrollView>
-            {type == 0 && <LocationAlert /> } 
+           
         </SafeView>
+     
+
+      {type == 0 && isDataLoading == false && <LocationAlert />}
+
+    </View>
+
     );
 }
 

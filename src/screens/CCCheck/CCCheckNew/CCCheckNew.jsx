@@ -42,7 +42,8 @@ export default function CCCheckNew({ route, navigation }) {
     }
 
     return (
-        <SafeView style={styles.root}>
+        <View style={styles.root}>
+        <SafeView >
             <Header title={'CC New'}/>
             <ScrollView style={styles.container}>
                 <PrimaryDropdown
@@ -158,9 +159,11 @@ export default function CCCheckNew({ route, navigation }) {
                     onPress={onNextPress}
                 />
             </ScrollView>
-            <Loader loading={isDataLoading}/>
-            {type == 0 && <LocationAlert /> } 
+            
         </SafeView>
+         <Loader loading={isDataLoading} />
+         {type == 0 && isDataLoading == false && <LocationAlert />}
+       </View>
     );
 }
 

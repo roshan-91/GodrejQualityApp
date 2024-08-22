@@ -58,7 +58,8 @@ export default function NCNew({ route, navigation }) {
 
 
   return (
-    <SafeView style={styles.root}>
+    <View style={styles.root}>
+      <SafeView >
       <Header title={"NC New"} />
    
       <ScrollView style={styles.container}>
@@ -206,9 +207,11 @@ export default function NCNew({ route, navigation }) {
           onPress={onNextPress}
         />
       </ScrollView>
-      <Loader loading={isDataLoading}/>
-      {type == 0 && <LocationAlert /> } 
+     
     </SafeView>  
+     <Loader loading={isDataLoading} />
+     {type == 0 && isDataLoading == false && <LocationAlert />}
+   </View>
   );
 }
 

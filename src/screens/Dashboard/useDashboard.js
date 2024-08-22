@@ -259,7 +259,7 @@ export const useDashboard = (route, navigation) => {
       if (response.success) {
         const appVersion = response?.data?.appVersion
         if (
-          (platformIos && appVersion !== '2.1.2') ||
+          (platformIos && appVersion !== '2.1.3') ||
           (platformAndroid && appVersion !== '2.1.2')
         ) {
  
