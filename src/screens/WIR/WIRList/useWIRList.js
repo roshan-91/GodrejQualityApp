@@ -103,7 +103,7 @@ export default function useWIRList(route, navigation) {
         await WirDownloader.downloadPastWIRDetailsForDisplay();
      
      
-        
+        console.log(wirRequestResult.wirData.length)
       if (wirRequestResult.success === false) {
         setIsDataLoading(false);
         Alert.alert(

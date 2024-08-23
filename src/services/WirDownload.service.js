@@ -156,7 +156,7 @@ export const downloadPastWIRDetailsForDisplay = async () => {
         headers: { 'Content-Type': 'application/json' },
         data: {
             pageNumber: 0,
-            pageSize: 5,
+            pageSize: 50,
             type: _type,
             userId: sessionData.UserId,
         },

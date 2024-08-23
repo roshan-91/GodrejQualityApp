@@ -83,6 +83,15 @@ const CustomDrawer = ({navigation}) => {
               navigation.navigate(RouteName.DashBoard)
             }}
           />
+           <CommonCard
+            icon={require('../../assets/images/map.png')}
+            count={''}
+            title={'Map'}
+            onClick={() => {
+              navigation.closeDrawer()
+              navigation.navigate(RouteName.Map)
+            }}
+          />
 
           <CommonCard
             icon={require('../../assets/images/shutdown.png')}

@@ -35,7 +35,7 @@ export const UploadWIRDetails = async (wirData, SessionData) => {
         submittedLongitude: wirData.SubmitLong,
         uploadedLatitude: res.uploadedLatitude,
         uploadedLongitude: res.uploadedLongitude,
-        distance: res.draftAddress,
+        distance: res.distance,
     }); 
   
     let apiResult = await AxiosRequest({

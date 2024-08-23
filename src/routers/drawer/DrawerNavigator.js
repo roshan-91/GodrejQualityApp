@@ -7,6 +7,7 @@ import { RouteName } from '../../constants/RouteName'
 import SubMenu from '../../screens/SubMenu/SubMenu'
 import Menu from '../../screens/Menu/Menu'
 import Dashboard from '../../screens/Dashboard/Dashboard'
+import MapScreen from '../../screens/profile/MapScreen/MapScreen'
 
 const Drawer = createDrawerNavigator()
 const DrawerNavigator = () => {
@@ -18,6 +19,7 @@ const DrawerNavigator = () => {
        
         <Drawer.Screen name={RouteName.DashBoard} component={Dashboard} options={{headerShown:false }} />
         <Drawer.Screen name={RouteName.Menu} component={Menu} options={{headerShown:false }} />
+     
        
    
 

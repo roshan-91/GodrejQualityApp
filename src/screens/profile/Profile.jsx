@@ -1,53 +1,79 @@
-import {StyleSheet, Image, View, TouchableOpacity} from 'react-native';
-import React from 'react';
+import {
+  StyleSheet,
+  Image,
+  View,
+  TouchableOpacity,
+  FlatList,
+  ScrollView
+} from 'react-native';
+import React, { useState } from 'react';
 import SafeView from '../../components/UI/SafeView';
 import PrimaryText from '../../components/UI/PrimaryText';
 import Header from '../../components/UI/Header';
 import {colors, commonStyles} from '../../utils/theme';
 import {useSelector} from 'react-redux';
-import Enums from '../../constants/Enums';
-import { RouteName } from '../../constants/RouteName';
+import {useProfile} from './useProfile';
+import * as StringHelper from '../../utils/string.utils';
+import MapScreen from './MapScreen/MapScreen';
 
 const Profile = ({navigation}) => {
+  const [listShown , setListShown]= useState(false)
+  const [towerLatLong] = useProfile(navigation);
   const SessionData = useSelector(state => state.Session);
-  
-
 
   return (
     <SafeView styles={styles.root}>
       <Header title={'Profile'} />
-      <View style={[styles.mainContent, commonStyles.shadowElevation_5]}>
-        <View style={[styles.profileSection]}>
-          <View style={[{paddingRight: 24}]}>
-            <Image
-              source={require('../../assets/images/profile.png')}
-              style={styles.img}
-            />
-          </View>
-          <View>
-            <PrimaryText isSemiBold>{SessionData.UserName}</PrimaryText>
-            <PrimaryText isSemiBold paddingTop={4}>
-              {SessionData.LastLogOn}
-            </PrimaryText>
-          </View>
-        </View>
-        <View style={styles.subContent}>
-          <PrimaryText>
-            Id : <PrimaryText isSemiBold> {SessionData.UserId}</PrimaryText>{' '}
-          </PrimaryText>
-          <PrimaryText>
-            Email :{' '}
-            <PrimaryText isSemiBold> {SessionData.EmailAddress}</PrimaryText>{' '}
-          </PrimaryText>
-        </View>
-      </View>
-      <TouchableOpacity onPress={()=>navigation.navigate(RouteName.Map)} style={[styles.mapCard , commonStyles.shadowElevation_5]}>
-        <PrimaryText isSemiBold >View current location.</PrimaryText>
-        <Image
-          source={require('../../assets/images/loc.png')}
-          style={styles.img1}
+      <View style={{paddingBottom: 90}}>
+        <FlatList
+          data={[1, 1, 1]}
+          renderItem={({item, index}) => {
+            return (
+              <>
+                {index === 0 && (
+                  <View
+                    style={[styles.mainContent, commonStyles.shadowElevation_5]}>
+                    <View style={styles.profileSection}>
+                      <View style={{paddingRight: 24}}>
+                        <Image
+                          source={require('../../assets/images/profile.png')}
+                          style={styles.img}
+                        />
+                      </View>
+                      <View>
+                        <PrimaryText isSemiBold>
+                          {SessionData.UserName}
+                        </PrimaryText>
+                        <PrimaryText isSemiBold paddingTop={4}>
+                          {SessionData.LastLogOn}
+                        </PrimaryText>
+                      </View>
+                    </View>
+                    <View style={styles.subContent}>
+                      <PrimaryText>
+                        Id :{' '}
+                        <PrimaryText isSemiBold>
+                          {SessionData.UserId}
+                        </PrimaryText>{' '}
+                      </PrimaryText>
+                      <PrimaryText>
+                        Email :{' '}
+                        <PrimaryText isSemiBold>
+                          {SessionData.EmailAddress}
+                        </PrimaryText>{' '}
+                      </PrimaryText>
+                    </View>
+                  </View>
+                )}
+
+               
+              </>
+            );
+          }}
+          keyExtractor={(item, index) => index.toString()}
         />
-      </TouchableOpacity>
+      </View>
+    
     </SafeView>
   );
 };
@@ -80,17 +106,25 @@ const styles = StyleSheet.create({
   },
   mapCard: {
     marginHorizontal: 16,
-    flexDirection:"row",
-    alignItems:"center" , 
-    justifyContent:'space-between',
-    borderWidth:1.2,
-
-    padding:8,
-    borderRadius:4,
-    borderColor:colors.pri,
+    borderWidth: 1.2,
+    padding: 8,
+    borderRadius: 4,
+    borderColor: colors.pri,
     backgroundColor: '#F0F8FF',
-    paddingHorizontal:16
-    
+    paddingHorizontal: 16,
+    minHeight: 300, // Adjust as needed
   },
-  img1:{height: 20, width: 20 , objectFit:"contain"}
+  projectCard: {
+ flex:1,
+    padding: 8,
+    marginVertical: 20,
+    borderRadius: 4,
+    overflow: 'hidden',
+  },
+  projectItem: {
+    marginTop: 10,
+    padding: 8,
+    backgroundColor: colors.white,
+    borderRadius: 4,
+  },
 });

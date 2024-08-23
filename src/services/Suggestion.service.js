@@ -876,18 +876,15 @@ export const GetGeoLocationList = async () => {
     return suggestionData;
   }
 
-  // Extract all projects, phases, towers, and their coordinates
+
   let result = [];
 
   suggestionData.forEach((project) => {
     project.lstPhase.forEach((phase) => {
       phase.lstTower.forEach((tower) => {
-        result.push({
-         
-          projectName: project.proectName,
-         
-          phaseName: phase.phaseName,
-          
+        result.push({         
+          projectName: project.proectName,         
+          phaseName: phase.phaseName,          
           towerName: tower.towerName.trim(),
           latitude: tower.latitude,
           longitude: tower.longitude,

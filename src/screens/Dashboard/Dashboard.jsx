@@ -255,12 +255,13 @@ const Dashboard = ({ route, navigation }) => {
         </TouchableOpacity>
       </View>
 
-      <ForceUpdateModal
+      {!isDataLoading && isVisible  &&  <ForceUpdateModal
         isVisible={isVisible}
         onYesPress={onYesPress}
         onNoPress={onNoPress}
         forceUpdate={forceUpdate}
-      />
+      />}
+
     </SafeView>
   );
 };

@@ -93,9 +93,14 @@ export const getCurrentLocation = async (draftLat, draftLong) => {
       currentLocation.coords.latitude,
       currentLocation.coords.longitude,
     )
-    const draftAddress = await Geocoder.from(draftLat, draftLong)
-    const draftAddressComp =
-      draftAddress?.results[0]?.formatted_address || 'Address not found.'
+    let draftAddressComp = '---';
+    if(draftLat && draftLong){
+      const draftAddress = await Geocoder.from(draftLat, draftLong)
+       draftAddressComp =
+        draftAddress?.results[0]?.formatted_address || 'Address not found.'
+
+    }
+
 
     const addressComponent =
       geocodeResult?.results[0]?.formatted_address || 'Address not found.'
