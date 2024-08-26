@@ -30,6 +30,7 @@ export const UploadWIRDetails = async (wirData, SessionData) => {
         towerInchargeId: wirData.TowerInchargeId,
         towerIncharge: wirData.TowerInchargeName,
         oprationPerformed: 'new',
+        submittedUserLocation: res.draftAddress,
         uploadedUserLocation: res.uploadedUserLocation,
         isInsideGeoFencingArea: wirData.UserWithinFence == 0 ?false:true,
         submittedLatitude: wirData.SubmitLat,
