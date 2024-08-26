@@ -44,7 +44,8 @@ export default function RHCheckNew({ route, navigation }) {
     }
 
     return (
-        <SafeView style={styles.root}>
+        <View style={styles.root}>
+      <SafeView >
             <Header title={"RH New"}/>
             <ScrollView style={styles.container}>
                 <PrimaryDropdown
@@ -162,9 +163,11 @@ export default function RHCheckNew({ route, navigation }) {
                     onPress={onNextPress}
                 />
             </ScrollView>
-            <Loader loading = {isDataLoading}/>
-            {type == 0 && <LocationAlert /> } 
+           
         </SafeView>
+        <Loader loading={isDataLoading} />
+      {type == 0 && isDataLoading == false && <LocationAlert />}
+    </View>
     );
 }
 
