@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
-import { Image, StyleSheet, View } from 'react-native';
-import Modal from 'react-native-modal';
-import PrimaryButton from '../PrimaryButton';
-import PrimaryText from '../PrimaryText';
-import { colors, fullHeight } from '../../../utils/theme';
-import { neoFontFamily, size } from '../../../constants/GlobalStyle';
+import React, {useState} from 'react'
+import {Image, StyleSheet, View} from 'react-native'
+import Modal from 'react-native-modal'
+import PrimaryButton from '../PrimaryButton'
+import PrimaryText from '../PrimaryText'
+import {colors, fullHeight} from '../../../utils/theme'
+import {neoFontFamily, size} from '../../../constants/GlobalStyle'
 
 const LocationAlert = () => {
-  const [isVisible , setIsVisible]= useState(true);
+  const [isVisible, setIsVisible] = useState(true)
   return (
     <Modal
       isVisible={isVisible}
@@ -38,10 +38,10 @@ const LocationAlert = () => {
         </View>
       </View>
     </Modal>
-  );
-};
+  )
+}
 
-export default LocationAlert;
+export default LocationAlert
 
 const styles = StyleSheet.create({
   modal: {
@@ -50,22 +50,22 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   modalContent: {
-    borderRadius: 10,
+    borderRadius: 8,
     overflow: 'hidden',
     width: '100%',
     backgroundColor: colors.white,
   },
   modalContainer: {
-    height: fullHeight * 0.28,
+    height: fullHeight * 0.32,
     justifyContent: 'space-between',
-    paddingVertical: 40,
+    paddingVertical: 32,
     paddingHorizontal: 16,
     borderRadius: 10,
   },
   image: {
     alignSelf: 'center',
-    height: 60,
-    width: 60,
+    height: 52,
+    width: 52,
     objectFit: 'contain',
   },
   buttonContainer: {
@@ -83,4 +83,4 @@ const styles = StyleSheet.create({
     fontFamily: neoFontFamily.semibold,
     fontSize: size.size_14,
   },
-});
+})

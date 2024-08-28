@@ -19,7 +19,7 @@ import {AsyncStorageKeyName} from '../../constants/RouteName'
 import {handleError} from '../../utils/flashMsg'
 import * as AuthenticateServices from '../../services/authentication.service'
 import {platformAndroid, platformIos} from '../../utils/theme'
-import {Platform , Linking} from 'react-native'
+import {Platform, Linking, Alert} from 'react-native'
 
 import * as AsyncStorageHelper from './../../store/LocalStorage'
 
@@ -121,9 +121,9 @@ export const useDashboard = (route, navigation) => {
 
     try {
       const sessionData = await GetData('session')
- 
+
       const isContractor = sessionData.Category === Enums.USER_TYPE.CONTRACTOR
-  
+
       await DashboardService.DashboardPendingTask()
 
       if (isContractor) {
@@ -138,9 +138,8 @@ export const useDashboard = (route, navigation) => {
       )
 
       const downloadCommonData = async () => {
-    
         await DownloaderService.DownloadWIRData()
-  
+
         await DownloaderService.DownloadNCData()
         await DownloaderService.DownloadAuditData()
         await DownloaderService.DownloadPMCheckFailedData()
@@ -211,17 +210,13 @@ export const useDashboard = (route, navigation) => {
       )
     }
   }
-  const handleMasterData = async ()=>{
+  const handleMasterData = async () => {
     setIsDataLoading(true)
 
     await DownloaderService.DownloadAllRequiredDetails()
-   
-    
 
     setIsDataLoading(false)
-
   }
-
 
   const handleYesDeleteModal = async () => {
     setIsDataLoading(true)
@@ -259,14 +254,19 @@ export const useDashboard = (route, navigation) => {
       if (response.success) {
         const appVersion = response?.data?.appVersion
         if (
-          (platformIos && appVersion !== '2.1.3') ||
-          (platformAndroid && appVersion !== '2.1.2')
+          (platformIos && appVersion !== '2.1.4') ||
+          (platformAndroid && appVersion !== '2.1.4')
         ) {
- 
           setIsVisible(true)
           setForceUpdate(response?.data?.isForceUpdate)
         }
       }
+
+      await SqliteHelper.InitializeDatabase()
+
+      // Artificially delay for two seconds to simulate a slow loading experience.
+      // await new Promise(resolve => setTimeout(resolve, 500))
+      await SqliteHelper.updateVersionInMobileDB(1)
     }
 
     getInitialData()
@@ -290,6 +290,6 @@ export const useDashboard = (route, navigation) => {
     deleteModal,
     setDeleteModal,
     handleYesDeleteModal,
-    handleMasterData
+    handleMasterData,
   ]
 }

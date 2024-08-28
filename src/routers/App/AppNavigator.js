@@ -72,7 +72,7 @@ import Dashboard from '../../screens/Dashboard/Dashboard'
 import TestRepoNew from '../../screens/TestRepo/TestRepo New/TestRepoNew'
 import TestRepoList from '../../screens/TestRepo/TestRepo List/TestRepoList'
 import Profile from '../../screens/profile/Profile'
-import MapScreen from '../../screens/profile/MapScreen/MapScreen'
+import MapScreen from '../../screens/MapScreen/MapScreen'
 
 const Stack = createStackNavigator()
 const AppNavigator = () => {
@@ -84,7 +84,6 @@ const AppNavigator = () => {
       }}>
       <Stack.Screen name='parent' component={DrawerNavigator} />
 
-   
       <Stack.Screen name={RouteName.DashBoard} component={Dashboard} />
       <Stack.Screen name={RouteName.Profile} component={Profile} />
       <Stack.Screen name={RouteName.Map} component={MapScreen} />

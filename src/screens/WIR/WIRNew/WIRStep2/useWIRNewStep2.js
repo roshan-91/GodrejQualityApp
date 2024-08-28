@@ -42,6 +42,7 @@ export default function useWIRNewStep2 (route, navigation) {
         'wir',
       ),
     )
+
     setIsDataLoading(false)
   }
 
@@ -89,16 +90,15 @@ export default function useWIRNewStep2 (route, navigation) {
     const res = await GeoLocations.useLocation(geofenceRegion)
     if (!res.userWithinFence) {
       Alert.alert(
-        "Warning",
-        `Your current location is far from the tower selected ${res?.distance} meter`
-      );
+        'Warning',
+        `Your current location is far from the tower selected ${res?.distance} meter`,
+      )
     }
 
     if (!res.success) {
       setSaveLoading(false)
       return
     }
-
 
     for (const singleItem of checkListData) {
       if (
@@ -161,16 +161,13 @@ export default function useWIRNewStep2 (route, navigation) {
       Distance: res?.distance,
     }
 
-
     //  Saving Data To Sqlite Database
     setIsDataLoading(true)
     await SqliteHelper.saveWIR_Master(wirData)
       .then(async result => {
-
         let masterId = result.insertId
         if (formValues.Id > 0) {
           masterId = formValues.Id
-      
         }
         for (let i = 0; i < wirData.CheckListData.length; i++) {
           await SqliteHelper.saveWIR_Child(wirData.CheckListData[i], masterId)
@@ -188,10 +185,10 @@ export default function useWIRNewStep2 (route, navigation) {
       .finally(data => {
         setIsDataLoading(false)
         setSaveLoading(false)
-          const popAction = StackActions.pop(2)
+        const popAction = StackActions.pop(2)
         navigation.dispatch(popAction)
         navigation.navigate('WIRList', {type: type})
-      
+
         console.log('All Data Saved')
       })
     if (actionType === 'SAVE_AND_NEW') {

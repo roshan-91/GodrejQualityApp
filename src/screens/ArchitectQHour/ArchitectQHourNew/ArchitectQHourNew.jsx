@@ -50,7 +50,7 @@ export default function ArchitectQHourNew({route, navigation}) {
 
   return (
     <View style={styles.root}>
-      <SafeView >
+      <SafeView>
         <Header title={'Design Q Hour'} />
         <ScrollView style={styles.container}>
           <PrimaryDropdown
@@ -100,7 +100,7 @@ export default function ArchitectQHourNew({route, navigation}) {
             selectedItem={UIHelper.convertToDropdownValue(
               formValues.Floor.value,
             )}
-            // invalid={!formValues.Floor.isValid}
+            invalid={!formValues.Floor.isValid}
             onSelectHandler={onItemSelected.bind(this, 'Floor')}
             onClearHandler={onItemSelected.bind(this, 'Floor')}
           />
@@ -113,7 +113,7 @@ export default function ArchitectQHourNew({route, navigation}) {
             selectedItem={UIHelper.convertToDropdownValue(
               formValues.Flat.value,
             )}
-            // invalid={!formValues.Flat.isValid}
+            invalid={!formValues.Flat.isValid}
             onSelectHandler={onItemSelected.bind(this, 'Flat')}
             onClearHandler={onItemSelected.bind(this, 'Flat')}
           />

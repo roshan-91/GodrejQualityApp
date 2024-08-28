@@ -197,7 +197,7 @@ export default function Login({navigation}) {
                           backgroundColor: GlobalStyle.Colors.Transparent,
                         }}>
                         <View style={Styles.gplLoginGod}>
-                          <View style={{flex:1 }}>
+                          <View style={{flex: 1}}>
                             <TextInput
                               style={[Styles.GPLInput]}
                               placeholderTextColor={colors.placeholder}
@@ -229,7 +229,7 @@ export default function Login({navigation}) {
                           </PrimaryText>
                         )}
                         <View style={Styles.gplLoginGod}>
-                          <View style={{flex:1}}>
+                          <View style={{flex: 1}}>
                             <TextInput
                               style={Styles.GPLInput}
                               secureTextEntry={!showPassword}
@@ -294,7 +294,7 @@ export default function Login({navigation}) {
                       </View>
                     )}
                     <PrimaryText isColor={colors.black} isBold isCenter>
-                      v2.1.3
+                      v2.1.4
                     </PrimaryText>
                   </View>
                 </View>

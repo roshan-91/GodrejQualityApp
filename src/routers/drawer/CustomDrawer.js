@@ -83,10 +83,10 @@ const CustomDrawer = ({navigation}) => {
               navigation.navigate(RouteName.DashBoard)
             }}
           />
-           <CommonCard
+          <CommonCard
             icon={require('../../assets/images/map.png')}
             count={''}
-            title={'Map'}
+            title={'Tower Location'}
             onClick={() => {
               navigation.closeDrawer()
               navigation.navigate(RouteName.Map)
@@ -105,7 +105,7 @@ const CustomDrawer = ({navigation}) => {
 
         <View style={styles.bottomContainer}>
           <PrimaryText isSemiBold isColor={colors.pri}>
-            V2.1.3
+            V2.1.4
           </PrimaryText>
         </View>
       </View>

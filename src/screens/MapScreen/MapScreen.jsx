@@ -1,15 +1,23 @@
-import {StyleSheet, Text, TouchableOpacity, View, Image, Alert} from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  Image,
+  Alert,
+} from 'react-native';
 import React, {useEffect, useState, useRef} from 'react';
-import SafeView from '../../../components/UI/SafeView';
-import Header from '../../../components/UI/Header';
+
+import Header from '../../components/UI/Header';
 import MapView, {Marker} from 'react-native-maps';
 import Geolocation from '@react-native-community/geolocation';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import GlobalStyle, {size} from '../../../constants/GlobalStyle';
-import {fullHeight} from '../../../utils/theme';
-import {requestLocationPermission} from '../../../utils/permissions';
-import PrimaryText from '../../../components/UI/PrimaryText';
+import GlobalStyle, {size} from '../../constants/GlobalStyle';
+import {fullHeight} from '../../utils/theme';
+import {requestLocationPermission} from '../../utils/permissions';
+
 import {useMapScreen} from './useMapScreen';
+import SafeView from '../../components/UI/SafeView';
 
 const MapScreen = ({navigation}) => {
   const [latitude, setLatitude] = useState(null);
@@ -34,7 +42,7 @@ const MapScreen = ({navigation}) => {
               latitude,
               longitude,
               latitudeDelta: 0.012,
-              longitudeDelta: 0.0120,
+              longitudeDelta: 0.012,
             });
           }
         },
@@ -51,7 +59,7 @@ const MapScreen = ({navigation}) => {
 
   return (
     <SafeView style={styles.container}>
-      <Header title={"Map Screen"}/>
+      <Header title={'Map Screen'} />
 
       {latitude && longitude && (
         <MapView
@@ -61,7 +69,7 @@ const MapScreen = ({navigation}) => {
             latitude: latitude,
             longitude: longitude,
             latitudeDelta: 0.012,
-            longitudeDelta: 0.0120,
+            longitudeDelta: 0.012,
           }}
           mapType="standard">
           <Marker
@@ -73,7 +81,7 @@ const MapScreen = ({navigation}) => {
             description="This marker shows where you are currently located.">
             <View style={styles.customMarker}>
               <Image
-                source={require('../../../assets/images/usercurrent.png')}
+                source={require('../../assets/images/usercurrent.png')}
                 style={styles.markerImage}
                 resizeMode="contain"
               />
@@ -93,7 +101,7 @@ const MapScreen = ({navigation}) => {
                   description={`${item.phaseName}, ${item.towerName}`}>
                   <View style={styles.customMarker}>
                     <Image
-                      source={require('../../../assets/images/pin.png')}
+                      source={require('../../assets/images/pin.png')}
                       style={styles.markerImage}
                       resizeMode="contain"
                     />
@@ -101,7 +109,7 @@ const MapScreen = ({navigation}) => {
                 </Marker>
               );
             }
-            return null; 
+            return null;
           })}
         </MapView>
       )}

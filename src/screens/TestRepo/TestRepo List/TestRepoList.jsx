@@ -4,22 +4,19 @@ import {
   FlatList,
   Text,
   ActivityIndicator,
-} from "react-native";
-import React from "react";
-import useTestRepoList from "./useTestRepoList";
-import PrimaryText from "../../../components/UI/PrimaryText";
-import PrimaryButton from "../../../components/UI/PrimaryButton";
-import GlobalStyle, {
-  neoFontFamily,
-  size,
-} from "../../../constants/GlobalStyle";
-import Geo_Fens_Item from "../../../components/GeoFensList_item/Geo_Fens_Item";
-import TestRepo_Item from "../../../components/TestRepo/TestRepo_Item";
-import Header from "../../../components/UI/Header";
-import SafeView from "../../../components/UI/SafeView";
-import { colors } from "../../../utils/theme";
+} from 'react-native';
+import React from 'react';
+import useTestRepoList from './useTestRepoList';
+import PrimaryText from '../../../components/UI/PrimaryText';
+import PrimaryButton from '../../../components/UI/PrimaryButton';
+import GlobalStyle, {neoFontFamily, size} from '../../../constants/GlobalStyle';
+import Geo_Fens_Item from '../../../components/GeoFensList_item/Geo_Fens_Item';
+import TestRepo_Item from '../../../components/TestRepo/TestRepo_Item';
+import Header from '../../../components/UI/Header';
+import SafeView from '../../../components/UI/SafeView';
+import {colors} from '../../../utils/theme';
 
-const TestRepoList = ({ route, navigation }) => {
+const TestRepoList = ({route, navigation}) => {
   const [
     testRepoList,
     isDataLoading,
@@ -29,13 +26,10 @@ const TestRepoList = ({ route, navigation }) => {
     handleRefresh,
   ] = useTestRepoList(route, navigation);
 
-  
-
-
   if (error) {
     return (
       <View style={styles.loader}>
-        <Text style={{ ...styles.loaderText, color: GlobalStyle.Colors.Error }}>
+        <Text style={{...styles.loaderText, color: GlobalStyle.Colors.Error}}>
           Error : {error.toString()}
         </Text>
       </View>
@@ -43,12 +37,12 @@ const TestRepoList = ({ route, navigation }) => {
   }
 
   let mainContent = (
-    <View style={{ marginTop: 20 }}>
+    <View style={{marginTop: 20}}>
       <FlatList
         style={styles.list}
         data={testRepoList}
-        keyExtractor={(item) => item?.Id}
-        renderItem={({ item, index }) => {
+        keyExtractor={item => item?.Id}
+        renderItem={({item, index}) => {
           return (
             <View key={`pdreview${index}`} style={styles.listItem}>
               <TestRepo_Item
@@ -65,9 +59,11 @@ const TestRepoList = ({ route, navigation }) => {
 
   return (
     <SafeView style={styles.root}>
-      <Header title={"Test Repository List"} refreshBtn={true} handleRefresh={handleRefresh}
+      <Header
+        title={'Test Repository List (MIR)'}
+        refreshBtn={true}
+        handleRefresh={handleRefresh}
       />
-     
 
       {isDataLoading ? (
         <View style={styles.loader}>
@@ -79,7 +75,7 @@ const TestRepoList = ({ route, navigation }) => {
       ) : testRepoList?.length === 0 ? (
         <View style={styles.loader}>
           <PrimaryText isSemiBold isCenter>
-            {"No Data Found."}
+            {'No Data Found.'}
           </PrimaryText>
         </View>
       ) : (
@@ -108,22 +104,22 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   loader: {
-    alignContent: "center",
-    justifyContent: "center",
-    minHeight: "100%",
+    alignContent: 'center',
+    justifyContent: 'center',
+    minHeight: '100%',
     paddingBottom: 120,
   },
   buttonContainer: {
     marginTop: 20,
-    flexDirection: "row",
-    justifyContent: "space-evenly",
-    width: "90%",
-    alignSelf: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+    width: '90%',
+    alignSelf: 'center',
   },
   loaderText: {
-    alignContent: "center",
-    textAlign: "center",
-    fontFamily: "open-sans",
+    alignContent: 'center',
+    textAlign: 'center',
+    fontFamily: 'open-sans',
     fontSize: 20,
     marginTop: 20,
   },
@@ -131,7 +127,7 @@ const styles = StyleSheet.create({
     backgroundColor: GlobalStyle.Colors.Success,
     height: 40,
     borderRadius: 3,
-    width: "80%",
+    width: '80%',
     flex: 1,
   },
 });

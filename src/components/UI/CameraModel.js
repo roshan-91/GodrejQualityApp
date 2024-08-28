@@ -132,14 +132,16 @@ export default function CameraModel ({
   }
 
   let imagePreview = (
-    <PrimaryText
-      isCenter
-      paddingTop={20}
-      size_16
-      isSemiBold
-      isColor={colors.pri}>
-      No Image Capture Yet
-    </PrimaryText>
+    <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+      <PrimaryText
+        isCenter
+        paddingTop={20}
+        size_16
+        isSemiBold
+        isColor={colors.pri}>
+        No Image Capture Yet
+      </PrimaryText>
+    </View>
   )
   if (capturedImage) {
     let imageURI = capturedImage
@@ -160,7 +162,7 @@ export default function CameraModel ({
     <Modal
       isVisible={isVisible}
       //   onBackdropPress={onCancelPress}
-      backdropOpacity={0.3}
+      backdropOpacity={0.6}
       style={styles.modal}
       animationIn='slideInUp'
       animationOut='slideOutDown'
@@ -239,7 +241,7 @@ const styles = StyleSheet.create({
   },
 
   modelContainer: {
-    height: fullHeight * 0.4,
+    height: fullHeight * 0.52,
     justifyContent: 'center',
     alignItems: 'center',
 
@@ -283,7 +285,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
     borderColor: colors.btn,
     marginBottom: 12,
-    margin:4
+    margin: 4,
   },
   buttonRed: {
     backgroundColor: 'transparent',

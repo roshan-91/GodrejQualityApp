@@ -23,32 +23,19 @@ import PrimaryButton from '../../components/UI/PrimaryButton';
 const Menu = ({route, navigation}) => {
   const [
     onMenuPress,
-    SessionData, 
+    SessionData,
     isDataLoading,
-    onDownloadDataPress, 
+    onDownloadDataPress,
     onFolderMenuPress,
-     handleMasterData ,  
-     deleteModal,
-     setDeleteModal,
+    handleMasterData,
+    deleteModal,
+    setDeleteModal,
   ] = useMenu(route, navigation);
-
-  useEffect(() => {
-    const prepare = async () => {
-      await SqliteHelper.InitializeDatabase();
-
-      // Artificially delay for two seconds to simulate a slow loading experience.
-      await new Promise(resolve => setTimeout(resolve, 500));
-    };
-
-    prepare();
-  });
- 
 
   return (
     <SafeView style={styles.root}>
       <HomeProfile navigation={navigation} SessionData={SessionData} />
-    
- 
+
       <ScrollView
         showsVerticalScrollIndicator={false}
         style={{marginBottom: 48}}>
@@ -115,7 +102,7 @@ const Menu = ({route, navigation}) => {
             Icon: require('../../assets/Icons/audit.png'),
             Module: 'nc',
           }}
-          onPressHandler={()=>setDeleteModal(true)}
+          onPressHandler={() => setDeleteModal(true)}
         />
         <Loader
           loading={isDataLoading}
@@ -123,19 +110,19 @@ const Menu = ({route, navigation}) => {
         />
       </ScrollView>
       <View style={[styles.bottomCard, commonStyles.shadowElevation_5]}>
-      
-       <TouchableOpacity onPress={()=>navigation.navigate(RouteName.DashBoard)}>
-       <Image source={require('../../assets/images/me.png')} style={{width:30, height:30}}/>
-       </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => navigation.navigate(RouteName.DashBoard)}>
+          <Image
+            source={require('../../assets/images/me.png')}
+            style={{width: 30, height: 30}}
+          />
+        </TouchableOpacity>
       </View>
       <DeleteVerificationModal
         isVisible={deleteModal}
         onNoPress={() => setDeleteModal(false)}
         onYesPress={onDownloadDataPress}
       />
-
-
-      
     </SafeView>
   );
 };

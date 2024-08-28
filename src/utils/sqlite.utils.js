@@ -11,22 +11,18 @@ var database = openDatabase('primary_v29.db')
 
 export function InitializeDatabase () {
   const promise = new Promise((resolve, reject) => {
-
-    // Check the current version of the database
-    transaction.executeSql(
-      "SELECT max(version) as version FROM version",
-      [],
-      (_, result) => {
-        const currentVersion = result.rows.item(0).version;
-        console.log(currentVersion)
-
-        // Assuming '29' is the latest version number
-        const latestVersion = 29;
-        
-      })
-    
     database.transaction(transaction => {
-     
+      transaction.executeSql(
+        SqlStatements.Create_Table_Version,
+        [],
+        (_, result) => {
+          console.log(result)
+        },
+        (_, error) => {
+          reject(error)
+        },
+      )
+
       transaction.executeSql(
         SqlStatements.Create_Table_TestResult,
         [],
@@ -408,7 +404,6 @@ async function WIRRejectedCount () {
     ` ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND RejectionSolved = -1 `,
   )
 
-
   return data.length
 }
 
@@ -543,7 +538,6 @@ async function SnaggingDraftCount () {
   OR (ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_PMC}' AND IsRejected IN (0, 1)))`
   let data = await getSnaggingList(filters)
 
-  
   return data.length
 }
 
@@ -551,7 +545,6 @@ async function SnaggingPendingCount () {
   let data = await getSnaggingList(
     ` ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND ReFixed = -1 `,
   )
- 
 
   return data.length
 }
@@ -653,6 +646,90 @@ async function ZCEODraftCount () {
   )
 
   return data.length
+}
+
+// version control table
+export function getVersionFromMObileDB () {
+  let sqlQuery = ` SELECT * FROM Version `
+
+  const promise = new Promise((resolve, reject) => {
+    database.transaction(tx => {
+      tx.executeSql(
+        sqlQuery,
+        [],
+        async (_, result) => {
+          const dataList = []
+          for (let i = 0; i < result.rows.length; i++) {
+            let data = result.rows.item(i)
+            dataList.push(data)
+          }
+          resolve(dataList)
+        },
+        (_, error) => {
+          console.log(error)
+          reject(error)
+        },
+      )
+    })
+  })
+
+  return promise
+}
+
+export function updateVersionInMobileDB (newVersion) {
+  const sqlSelectQuery = `SELECT VersionName FROM Version WHERE Id = 1`
+  const sqlUpdateQuery = `UPDATE Version SET VersionName = ? WHERE Id = 1`
+  const sqlInsertQuery = `INSERT INTO Version (VersionName) VALUES (?)`
+
+  const promise = new Promise((resolve, reject) => {
+    database.transaction(tx => {
+      tx.executeSql(
+        sqlSelectQuery,
+        [],
+        (_, result) => {
+          if (result.rows.length > 0) {
+            const currentVersion = result.rows.item(0).VersionName
+
+            if (
+              currentVersion === undefined ||
+              currentVersion === null ||
+              currentVersion < newVersion
+            ) {
+              tx.executeSql(
+                sqlUpdateQuery,
+                [newVersion],
+                (_, updateResult) => {
+                  resolve(updateResult)
+                },
+                (_, updateError) => {
+                  reject(updateError)
+                },
+              )
+            } else {
+              resolve(result)
+            }
+          } else {
+            tx.executeSql(
+              sqlInsertQuery,
+              [newVersion],
+              (_, insertResult) => {
+                resolve(insertResult)
+              },
+              (_, insertError) => {
+                reject(insertError)
+              },
+            )
+          }
+        },
+        (_, error) => {
+          console.log('Failed to retrieve version:', error)
+          reject(error)
+        },
+      )
+    })
+  })
+
+  return promise
 }
 
 // Test repo
@@ -1296,7 +1373,6 @@ export async function saveSnaggingForPMC (snaggingData) {
           resolve(result)
         },
         (_, error) => {
-         
           reject(error)
         },
       )
@@ -1474,7 +1550,7 @@ export function getSnaggingList (filters = '', orderBy = 'Id DESC') {
   if (orderBy.length > 0) {
     sqlQuery += ` ORDER BY ${orderBy} `
   }
- 
+
   const promise = new Promise((resolve, reject) => {
     database.transaction(tx => {
       tx.executeSql(
@@ -1490,7 +1566,7 @@ export function getSnaggingList (filters = '', orderBy = 'Id DESC') {
               SubmitLong: data.SubmitLong,
               UserWithinFence: data.UserWithinFence,
               Address: data.Address,
-              Distance:data.Distance,
+              Distance: data.Distance,
               ProjectID: data.ProjectID,
               ProjectName: data.ProjectName,
               PhaseId: data.PhaseId,
@@ -1521,7 +1597,6 @@ export function getSnaggingList (filters = '', orderBy = 'Id DESC') {
               CheckListData: [],
             })
           }
-    
 
           for (let i = 0; i < dataList.length; i++) {
             let data = await getSnaggingList_Child(dataList[i].Id)
@@ -2372,7 +2447,6 @@ export async function saveOnlineWIRForPMC (wirData) {
 
   const previousData = await getWirList(`OnlineDataId = ${wirData.OnlineId} `)
 
-
   if (previousData.length > 0) {
     console.log(`Duplicate ${wirData.OnlineId} `)
     return new Promise((resolve, reject) => {
@@ -2439,7 +2513,6 @@ export async function saveOnlineWIRForPMC (wirData) {
           resolve(result)
         },
         (_, error) => {
-     
           reject(error)
         },
       )
@@ -2670,7 +2743,6 @@ export function saveWIR_Master (wirData) {
           wirData.ActivityName,
         ],
         (_, result) => {
-        
           resolve(result)
         },
         (_, error) => {
@@ -2731,13 +2803,9 @@ export async function saveWIR_Child (wirData, masterId, clearImages = false) {
           wirData.PMCDescription,
         ],
         (_, result) => {
-       
           resolve(result)
         },
         (_, error) => {
-        
-
-    
           reject(error)
         },
       )
@@ -2788,7 +2856,13 @@ function getWirList_Child (masterId) {
   return promise
 }
 
-export function getWirList (filters = '', orderBy = 'Id DESC', limit, offset , filtersOffline ) {
+export function getWirList (
+  filters = '',
+  orderBy = 'Id DESC',
+  limit,
+  offset,
+  filtersOffline,
+) {
   let sqlQuery = ` SELECT * FROM WorkInspection_Master `
   if (filters.length > 0) {
     sqlQuery += ` WHERE ${filters} `
@@ -2801,10 +2875,6 @@ export function getWirList (filters = '', orderBy = 'Id DESC', limit, offset , f
     sqlQuery += `LIMIT ${limit} OFFSET ${offset} `
   }
 
-
-
-
- 
   const promise = new Promise((resolve, reject) => {
     database.transaction(tx => {
       tx.executeSql(
@@ -2822,7 +2892,7 @@ export function getWirList (filters = '', orderBy = 'Id DESC', limit, offset , f
               SubmitLong: data.SubmitLong,
               UserWithinFence: data.UserWithinFence,
               Address: data.Address,
-              Distance:data.Distance,
+              Distance: data.Distance,
               TowerInchargeId: data.TowerInchargeId,
               TowerInchargeName: data.TowerInchargeName,
               ProjectID: data.ProjectID,
@@ -2853,15 +2923,13 @@ export function getWirList (filters = '', orderBy = 'Id DESC', limit, offset , f
           }
 
           for (let i = 0; i < dataList.length; i++) {
-        
             data = await getWirList_Child(dataList[i].Id)
             dataList[i].CheckListData.push(...data)
           }
-      
+
           resolve(dataList)
         },
         (_, error) => {
-        
           reject(error)
         },
       )
@@ -2870,7 +2938,6 @@ export function getWirList (filters = '', orderBy = 'Id DESC', limit, offset , f
 
   return promise
 }
-
 
 export function deleteWIR (Id) {
   let sqlQuery = `DELETE FROM WorkInspection_Master WHERE Id=${Id}`
@@ -3457,7 +3524,7 @@ export function getNcList (filters = '', orderBy = 'Id DESC') {
               SubmitLong: data.SubmitLong,
               UserWithinFence: data.UserWithinFence,
               Address: data.Address,
-              Distance:data.Distance,
+              Distance: data.Distance,
               TowerInchargeId: data.TowerInchargeId,
               TowerInchargeName: data.TowerInchargeName,
               ProjectID: data.ProjectID,
@@ -3654,7 +3721,7 @@ function getPMCheckList_Child (masterId) {
           for (let i = 0; i < result.rows.length; i++) {
             let data = result.rows.item(i)
             dataList.push({
-              Id: data.Id,              
+              Id: data.Id,
               MasterId: data.MasterId,
               ActivityId: data.ActivityId,
               GroupId: data.GroupId,
@@ -3693,7 +3760,7 @@ export function getPMCheckList (filters = '', orderBy = 'Id DESC') {
   const promise = new Promise((resolve, reject) => {
     database.transaction(tx => {
       tx.executeSql(
-        sqlQuery, 
+        sqlQuery,
         [],
         async (_, result) => {
           const dataList = []
@@ -3706,7 +3773,7 @@ export function getPMCheckList (filters = '', orderBy = 'Id DESC') {
               SubmitLong: data.SubmitLong,
               UserWithinFence: data.UserWithinFence,
               Address: data.Address,
-              Distance:data.Distance,
+              Distance: data.Distance,
               ProjectID: data.ProjectID,
               ProjectName: data.ProjectName,
               PhaseId: data.PhaseId,
@@ -3957,11 +4024,11 @@ export function getCCCheckList (filters = '', orderBy = 'Id DESC') {
             let data = result.rows.item(i)
             dataList.push({
               Id: data.Id,
-                SubmitLat: data.SubmitLat,
+              SubmitLat: data.SubmitLat,
               SubmitLong: data.SubmitLong,
               UserWithinFence: data.UserWithinFence,
               Address: data.Address,
-              Distance:data.Distance,
+              Distance: data.Distance,
               ProjectID: data.ProjectID,
               ProjectName: data.ProjectName,
               PhaseId: data.PhaseId,
@@ -4049,7 +4116,8 @@ export function savePDCheck_Master (ccCheckData) {
     database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
-        [  ccCheckData.SubmitLat,
+        [
+          ccCheckData.SubmitLat,
           ccCheckData.SubmitLong,
           ccCheckData.UserWithinFence,
           ccCheckData.Address,
@@ -4215,7 +4283,7 @@ export function getPDCheckList (filters = '', orderBy = 'Id DESC') {
               SubmitLong: data.SubmitLong,
               UserWithinFence: data.UserWithinFence,
               Address: data.Address,
-              Distance:data.Distance,
+              Distance: data.Distance,
               ProjectID: data.ProjectID,
               ProjectName: data.ProjectName,
               PhaseId: data.PhaseId,
@@ -4470,7 +4538,7 @@ export function getRHCheckList (filters = '', orderBy = 'Id DESC') {
               SubmitLong: data.SubmitLong,
               UserWithinFence: data.UserWithinFence,
               Address: data.Address,
-              Distance:data.Distance,
+              Distance: data.Distance,
               ProjectID: data.ProjectID,
               ProjectName: data.ProjectName,
               PhaseId: data.PhaseId,
@@ -4727,7 +4795,7 @@ export function getZCEOCheckList (filters = '', orderBy = 'Id DESC') {
               SubmitLong: data.SubmitLong,
               UserWithinFence: data.UserWithinFence,
               Address: data.Address,
-              Distance:data.Distance,
+              Distance: data.Distance,
               ProjectID: data.ProjectID,
               ProjectName: data.ProjectName,
               PhaseId: data.PhaseId,
@@ -4967,7 +5035,7 @@ export function getOHCheckList (filters = '', orderBy = 'Id DESC') {
               SubmitLong: data.SubmitLong,
               UserWithinFence: data.UserWithinFence,
               Address: data.Address,
-              Distance:data.Distance,
+              Distance: data.Distance,
               ProjectID: data.ProjectID,
               ProjectName: data.ProjectName,
               PhaseId: data.PhaseId,
@@ -5207,7 +5275,7 @@ export function getCHCheckList (filters = '', orderBy = 'Id DESC') {
               SubmitLong: data.SubmitLong,
               UserWithinFence: data.UserWithinFence,
               Address: data.Address,
-              Distance:data.Distance,
+              Distance: data.Distance,
               ProjectID: data.ProjectID,
               ProjectName: data.ProjectName,
               PhaseId: data.PhaseId,
@@ -5876,7 +5944,7 @@ export function getArchitectQHourList (filters = '', orderBy = 'Id DESC') {
               SubmitLong: data.SubmitLong,
               UserWithinFence: data.UserWithinFence,
               Address: data.Address,
-              Distance:data.Distance,
+              Distance: data.Distance,
               ProjectID: data.ProjectID,
               ProjectName: data.ProjectName,
               PhaseId: data.PhaseId,

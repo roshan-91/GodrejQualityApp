@@ -1,4 +1,9 @@
 const SqlStatements = {
+  Create_Table_Version: `
+  CREATE TABLE IF NOT EXISTS Version (
+    Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    VersionName INTEGER
+    )`,
   Create_Table_TestRepo: `
   CREATE TABLE IF NOT EXISTS TestRepo (
     Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
@@ -40,7 +45,7 @@ const SqlStatements = {
     TestResult	TEXT,
     TestRemark	TEXT 
     )`,
-  Create_Table_GeoFence:`
+  Create_Table_GeoFence: `
   CREATE TABLE IF NOT EXISTS GeoFence (
     Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
     ProjectID	INTEGER,
@@ -453,7 +458,7 @@ const SqlStatements = {
         ImagePath3	TEXT
     );
     `,
-    Create_Table_RHCHECK_MASTER: `
+  Create_Table_RHCHECK_MASTER: `
     CREATE TABLE IF NOT EXISTS RHCHECK_MASTER (
         Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
         SubmitLat INTEGER, 
@@ -508,7 +513,7 @@ const SqlStatements = {
         ImagePath3	TEXT
     );
     `,
-    Create_Table_ZCEOCHECK_MASTER: `
+  Create_Table_ZCEOCHECK_MASTER: `
     CREATE TABLE IF NOT EXISTS ZCEOCHECK_MASTER (
         Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
         SubmitLat INTEGER, 
@@ -778,7 +783,7 @@ const SqlStatements = {
         ImagePath3	TEXT
     );
     `,
-};
-Object.freeze(SqlStatements);
+}
+Object.freeze(SqlStatements)
 
-export default SqlStatements;
+export default SqlStatements

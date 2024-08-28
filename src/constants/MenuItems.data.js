@@ -39,7 +39,7 @@ const MenuItems = [
         Title: 'New WIR',
         Access: [Enums.USER_TYPE.CONTRACTOR],
       },
-     
+
       {
         Id: 3,
         Path: 'WIRList',
@@ -76,7 +76,6 @@ const MenuItems = [
           Enums.USER_TYPE.Employee,
           Enums.USER_TYPE.CONTRACTOR,
         ],
-       
       },
       {
         Id: 5,
@@ -315,7 +314,6 @@ const MenuItems = [
           Enums.USER_TYPE.Employee,
           Enums.USER_TYPE.CONTRACTOR,
         ],
-       
       },
       {
         Id: 6,
@@ -799,7 +797,7 @@ const MenuItems = [
       //     Title: 'New NC',
       //     Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC, Enums.USER_TYPE.Employee],
       // },
-      
+
       {
         Id: 3,
         Path: 'PMCheckFailedList',
@@ -846,7 +844,6 @@ const MenuItems = [
           Enums.USER_TYPE.PMC,
           Enums.USER_TYPE.CONTRACTOR,
         ],
-     
       },
       // {
       //     Id: 6,
@@ -1120,7 +1117,7 @@ const MenuItems = [
     Id: 17,
     Icon: '',
     Path: '',
-    Title: 'Test Repository',
+    Title: 'Test Repository (MIR)',
     Module: 'pd',
     Icon: require('../assets/Icons/wir.png'),
 
@@ -1132,7 +1129,7 @@ const MenuItems = [
         Path: RouteName.TestRepoNew,
         Icon: require('../assets/Icons/new.png'),
 
-        Title: 'Create New Test Repository',
+        Title: 'Create New Test Repository (MIR)',
         Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
       },
       {
@@ -1140,7 +1137,7 @@ const MenuItems = [
         Path: RouteName.TestRepoList,
         Icon: require('../assets/Icons/draft.png'),
 
-        Title: 'Draft Test Repository',
+        Title: 'Draft Test Repository (MIR)',
         AdditionalData: Enums.PMCHECK_LIST_TYPE.OFFLINE_ENTRY,
         Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
       },
@@ -1150,7 +1147,7 @@ const MenuItems = [
         Path: 'UploadTestRepoData',
         Icon: require('../assets/Icons/upload.png'),
 
-        Title: 'Upload Test Repository',
+        Title: 'Upload Test Repository (MIR)',
         IsFunction: true,
       },
     ],

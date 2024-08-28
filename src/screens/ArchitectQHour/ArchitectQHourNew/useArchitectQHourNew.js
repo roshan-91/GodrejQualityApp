@@ -1,38 +1,37 @@
-import { useState, useEffect } from "react";
-import { Alert } from "react-native";
-import { StackActions } from "@react-navigation/native";
-import * as SqliteHelper from "../../../utils/sqlite.utils";
-import * as SuggestionService from "../../../services/Suggestion.service";
-import Enums from "../../../constants/Enums";
+import {useState, useEffect} from 'react'
+import {Alert} from 'react-native'
+import {StackActions} from '@react-navigation/native'
+import * as SqliteHelper from '../../../utils/sqlite.utils'
+import * as SuggestionService from '../../../services/Suggestion.service'
+import Enums from '../../../constants/Enums'
 
-
-export default function useArchitectQHourNew(route, navigation) {
-  const [isDataLoading, setIsDataLoading] = useState(false);
-  const [error, setError] = useState("");
+export default function useArchitectQHourNew (route, navigation) {
+  const [isDataLoading, setIsDataLoading] = useState(false)
+  const [error, setError] = useState('')
 
   //  To Store All The Combo Suggestion Data
-  const [projectComboData, setProjectComboData] = useState([]);
-  const [phaseComboData, setPhaseComboData] = useState([]);
-  const [towerComboData, setTowerComboData] = useState([]);
-  const [floorComboData, setFloorComboData] = useState([]);
-  const [flatComboData, setFlatComboData] = useState([]);
-  const [masterLocationComboData, setMasterLocationComboData] = useState([]);
-  const [contractorComboData, setContractorComboData] = useState([]);
-  const [activityComboData, setActivityComboData] = useState([]);
+  const [projectComboData, setProjectComboData] = useState([])
+  const [phaseComboData, setPhaseComboData] = useState([])
+  const [towerComboData, setTowerComboData] = useState([])
+  const [floorComboData, setFloorComboData] = useState([])
+  const [flatComboData, setFlatComboData] = useState([])
+  const [masterLocationComboData, setMasterLocationComboData] = useState([])
+  const [contractorComboData, setContractorComboData] = useState([])
+  const [activityComboData, setActivityComboData] = useState([])
 
   //  Getting Data From Navigation Parameters For Edit Form And Form Type
-  const routeParams = route.params;
-  let defaultValues = null;
+  const routeParams = route.params
+  let defaultValues = null
 
-  let type = 0;
+  let type = 0
   if (routeParams) {
-    defaultValues = routeParams.pmcheckData;
-    type = routeParams.type || 0;
+    defaultValues = routeParams.pmcheckData
+    type = routeParams.type || 0
   }
 
-  let freezeControls = true;
+  let freezeControls = true
   if (type === 0 || type === Enums.PMCHECK_LIST_TYPE.OFFLINE_ENTRY) {
-    freezeControls = false;
+    freezeControls = false
   }
 
   const [formValues, setFormValues] = useState({
@@ -41,178 +40,177 @@ export default function useArchitectQHourNew(route, navigation) {
     Project: {
       value: {
         Id: defaultValues?.ProjectID || 0,
-        Name: defaultValues?.ProjectName || "",
+        Name: defaultValues?.ProjectName || '',
       },
       isValid: true,
     },
     Phase: {
       value: {
         Id: defaultValues?.PhaseId || 0,
-        Name: defaultValues?.PhaseName || "",
+        Name: defaultValues?.PhaseName || '',
       },
       isValid: true,
     },
     Tower: {
       value: {
         Id: defaultValues?.TowerId || 0,
-        Name: defaultValues?.TowerName || "",
+        Name: defaultValues?.TowerName || '',
       },
       isValid: true,
     },
     Floor: {
       value: {
         Id: defaultValues?.FloorId || 0,
-        Name: defaultValues?.FloorName || "",
+        Name: defaultValues?.FloorName || '',
       },
       isValid: true,
     },
     Flat: {
       value: {
         Id: defaultValues?.FlatId || 0,
-        Name: defaultValues?.FlatNo || "",
+        Name: defaultValues?.FlatNo || '',
       },
       isValid: true,
     },
     MasterLocation: {
-      value: defaultValues?.MasterLocation || "",
+      value: defaultValues?.MasterLocation || '',
       isValid: true,
     },
     Contractor: {
       value: {
         Id: defaultValues?.ContractorId || 0,
-        Name: defaultValues?.ContractorName || "",
+        Name: defaultValues?.ContractorName || '',
       },
       isValid: true,
     },
     Activity: {
       value: {
         Id: defaultValues?.ActivityId || 0,
-        Name: defaultValues?.ActivityName || "",
+        Name: defaultValues?.ActivityName || '',
       },
       isValid: true,
     },
-  });
+  })
 
-  async function onItemSelected(inputIdentifier, enteredValue) {
-    setFormValues((curInputs) => {
+  async function onItemSelected (inputIdentifier, enteredValue) {
+    setFormValues(curInputs => {
       return {
         ...curInputs,
         [inputIdentifier]: {
           value: {
-            Id: enteredValue ? enteredValue.id : "",
-            Name: enteredValue ? enteredValue.title : "",
+            Id: enteredValue ? enteredValue.id : '',
+            Name: enteredValue ? enteredValue.title : '',
           },
           isValid: true,
         },
-      };
-    });
+      }
+    })
 
     // reset other inputs
-    if (inputIdentifier === "Project") {
-      console.log("Project So Phase Reset.");
-      setFormValues((curInputs) => {
+    if (inputIdentifier === 'Project') {
+      console.log('Project So Phase Reset.')
+      setFormValues(curInputs => {
         return {
           ...curInputs,
           Phase: {
             value: {
               Id: 0,
-              Name: "",
+              Name: '',
             },
             isValid: false,
           },
-        };
-      });
-      inputIdentifier = "Phase";
+        }
+      })
+      inputIdentifier = 'Phase'
     }
 
-    if (inputIdentifier === "Phase") {
-      console.log("Phase So Tower Reset.");
-      setFormValues((curInputs) => {
+    if (inputIdentifier === 'Phase') {
+      console.log('Phase So Tower Reset.')
+      setFormValues(curInputs => {
         return {
           ...curInputs,
           Tower: {
             value: {
               Id: 0,
-              Name: "",
+              Name: '',
             },
             isValid: false,
           },
-        };
-      });
-      inputIdentifier = "Tower";
+        }
+      })
+      inputIdentifier = 'Tower'
     }
 
-    if (inputIdentifier === "Tower") {
-      console.log("Tower So Floor Reset.");
-      setFormValues((curInputs) => {
+    if (inputIdentifier === 'Tower') {
+      console.log('Tower So Floor Reset.')
+      setFormValues(curInputs => {
         return {
           ...curInputs,
           Floor: {
             value: {
               Id: 0,
-              Name: "",
+              Name: '',
             },
             isValid: false,
           },
-        };
-      });
-      inputIdentifier = "Floor";
+        }
+      })
+      inputIdentifier = 'Floor'
     }
 
-    if (inputIdentifier === "Floor") {
-      console.log("Floor So Flat Reset.");
-      setFormValues((curInputs) => {
+    if (inputIdentifier === 'Floor') {
+      console.log('Floor So Flat Reset.')
+      setFormValues(curInputs => {
         return {
           ...curInputs,
           Flat: {
             value: {
               Id: 0,
-              Name: "",
+              Name: '',
             },
             isValid: false,
           },
-        };
-      });
-      inputIdentifier = "Flat";
+        }
+      })
+      inputIdentifier = 'Flat'
     }
   }
 
-  function onTextChanged(inputIdentifier, enteredValue) {
-    setFormValues((curInputs) => {
+  function onTextChanged (inputIdentifier, enteredValue) {
+    setFormValues(curInputs => {
       return {
         ...curInputs,
         [inputIdentifier]: {
           value: enteredValue,
           isValid: true,
         },
-      };
-    });
+      }
+    })
   }
 
-  const onNextPress = async (actionType) => {
+  const onNextPress = async actionType => {
     // Validation
-    const projectIsValid = formValues.Project.value.Name.trim().length > 1;
-    const phaseIsValid = formValues.Phase.value.Name.trim().length > 1;
-    const towerIsValid = formValues.Tower.value.Name.trim().length > 1;
-    // const floorIsValid = formValues.Floor.value.Name.trim().length > 1;
-    // const flatIsValid = formValues.Flat.value.Name.trim().length > 1;
+    const projectIsValid = formValues.Project.value.Name.trim().length > 1
+    const phaseIsValid = formValues.Phase.value.Name.trim().length > 1
+    const towerIsValid = formValues.Tower.value.Name.trim().length > 1
+    const floorIsValid = formValues.Floor.value.Name.trim().length > 1
+    const flatIsValid = formValues.Flat.value.Name.trim().length > 1
     const masterLocationIsValid =
-      formValues.MasterLocation.value.trim().length > 1;
-    const contractorIsValid =
-      formValues.Contractor.value.Name.trim().length > 1;
-    const activityIsValid = formValues.Activity.value.Name.trim().length > 1;
+      formValues.MasterLocation.value.trim().length > 1
+    const contractorIsValid = formValues.Contractor.value.Name.trim().length > 1
+    const activityIsValid = formValues.Activity.value.Name.trim().length > 1
 
     if (
       !projectIsValid ||
       !phaseIsValid ||
       !towerIsValid ||
-      // !floorIsValid ||
-      // !flatIsValid ||
+      !floorIsValid ||
+      !flatIsValid ||
       !masterLocationIsValid ||
       !contractorIsValid ||
       !activityIsValid
     ) {
-      setFormValues((curInputs) => {
+      setFormValues(curInputs => {
         return {
           ...curInputs,
           Project: {
@@ -227,14 +225,14 @@ export default function useArchitectQHourNew(route, navigation) {
             value: curInputs.Tower.value,
             isValid: towerIsValid,
           },
-          // Floor: {
-          //   value: curInputs.Floor.value,
-          //   isValid: floorIsValid,
-          // },
-          // Flat: {
-          //   value: curInputs.Flat.value,
-          //   isValid: flatIsValid,
-          // },
+          Floor: {
+            value: curInputs.Floor.value,
+            isValid: floorIsValid,
+          },
+          Flat: {
+            value: curInputs.Flat.value,
+            isValid: flatIsValid,
+          },
           MasterLocation: {
             value: curInputs.MasterLocation.value,
             isValid: masterLocationIsValid,
@@ -247,82 +245,79 @@ export default function useArchitectQHourNew(route, navigation) {
             value: curInputs.Activity.value,
             isValid: activityIsValid,
           },
-        };
-      });
-      return;
+        }
+      })
+      return
     }
 
-    navigation.navigate("ArchitectQHourNew_Step2", {
+    navigation.navigate('ArchitectQHourNew_Step2', {
       formDataStep1: formValues,
       type: type,
-    });
-  };
+    })
+  }
 
   const getInitialComboSuggestions = async () => {
-    setIsDataLoading(true);
+    setIsDataLoading(true)
 
-    const _projectData = [];
-    let tempData = await SuggestionService.GetProjectSuggestion();
-    tempData.forEach((element) => {
+    const _projectData = []
+    let tempData = await SuggestionService.GetProjectSuggestion()
+    tempData.forEach(element => {
       _projectData.push({
         id: element.id,
         title: element.title.trim(),
-      });
-    });
+      })
+    })
 
-    setProjectComboData(_projectData);
+    setProjectComboData(_projectData)
 
     //setProjectComboData(await SuggestionService.GetProjectSuggestion());
-    setMasterLocationComboData(await SuggestionService.GetLocationSuggestion());
+    setMasterLocationComboData(await SuggestionService.GetLocationSuggestion())
     setActivityComboData(
-      await SuggestionService.GetActivitySuggestionForArchitectQHour()
-    );
-    setIsDataLoading(false);
-  };
+      await SuggestionService.GetActivitySuggestionForArchitectQHour(),
+    )
+    setIsDataLoading(false)
+  }
 
   const getDependingComboSuggestions = async () => {
     //setIsDataLoading(true);
     let phaseFilter = await SuggestionService?.GetPhaseSuggestion(
-      formValues?.Project?.value?.Id
-    );
-   
-    phaseFilter = phaseFilter.filter((data) => data.discipline == true);
+      formValues?.Project?.value?.Id,
+    )
+
+    phaseFilter = phaseFilter.filter(data => data.discipline == true)
 
     if (phaseFilter.length == 0) {
-      setPhaseComboData([]);
+      setPhaseComboData([])
     } else {
-      setPhaseComboData(phaseFilter);
+      setPhaseComboData(phaseFilter)
     }
 
     setTowerComboData(
       await SuggestionService.archAllTowersByProjectId(
         formValues.Project.value.Id,
-        
-      
-      )
-    );
- 
+      ),
+    )
+
     setFloorComboData(
       await SuggestionService.archGetFloorSuggestion(
         formValues.Project.value.Id,
-       
-        formValues.Tower.value.Id
-      )
-    );
+
+        formValues.Tower.value.Id,
+      ),
+    )
     setFlatComboData(
       await SuggestionService.archGetFlatSuggestion(
         formValues.Project.value.Id,
         formValues.Tower.value.Id,
-        formValues.Floor.value.Id
-
-      )
-    );
+        formValues.Floor.value.Id,
+      ),
+    )
 
     setContractorComboData(
       await SuggestionService.GetContractorSuggestion_WIR(
-        formValues.Project.value.Id
-      )
-    );
+        formValues.Project.value.Id,
+      ),
+    )
     if (
       formValues.Project.value.Id &&
       formValues.Phase.value.Id &&
@@ -331,30 +326,30 @@ export default function useArchitectQHourNew(route, navigation) {
       const region = await SuggestionService.GetGeoRegionSuggestion(
         formValues.Project.value.Id,
         formValues.Phase.value.Id,
-        formValues.Tower.value.Id
-      );
+        formValues.Tower.value.Id,
+      )
       setFormValues(prevValues => ({
         ...prevValues,
         GeoFenceRegion: region,
-      }));
+      }))
     }
 
     //setIsDataLoading(false);
-  };
+  }
 
   // Getting Combo Box Suggestion As Per Selection
   useEffect(() => {
-    getDependingComboSuggestions();
-  }, [formValues.Project , formValues.Phase, formValues.Tower , formValues.Floor]);
+    getDependingComboSuggestions()
+  }, [formValues.Project, formValues.Phase, formValues.Tower, formValues.Floor])
 
   // Initially Get All The Suggestions
   useEffect(() => {
-    async function getAsyncDetails() {
-      await getInitialComboSuggestions();
-      await getDependingComboSuggestions();
+    async function getAsyncDetails () {
+      await getInitialComboSuggestions()
+      await getDependingComboSuggestions()
     }
-    getAsyncDetails();
-  }, []);
+    getAsyncDetails()
+  }, [])
 
   return [
     onNextPress,
@@ -372,6 +367,6 @@ export default function useArchitectQHourNew(route, navigation) {
     error,
     freezeControls,
     onTextChanged,
-    type
-  ];
+    type,
+  ]
 }

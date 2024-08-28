@@ -4,20 +4,18 @@ import {
   View,
   TouchableOpacity,
   FlatList,
-  ScrollView
+  ScrollView,
 } from 'react-native';
-import React, { useState } from 'react';
+import React, {useState} from 'react';
 import SafeView from '../../components/UI/SafeView';
 import PrimaryText from '../../components/UI/PrimaryText';
 import Header from '../../components/UI/Header';
 import {colors, commonStyles} from '../../utils/theme';
 import {useSelector} from 'react-redux';
 import {useProfile} from './useProfile';
-import * as StringHelper from '../../utils/string.utils';
-import MapScreen from './MapScreen/MapScreen';
 
 const Profile = ({navigation}) => {
-  const [listShown , setListShown]= useState(false)
+  const [listShown, setListShown] = useState(false);
   const [towerLatLong] = useProfile(navigation);
   const SessionData = useSelector(state => state.Session);
 
@@ -32,7 +30,10 @@ const Profile = ({navigation}) => {
               <>
                 {index === 0 && (
                   <View
-                    style={[styles.mainContent, commonStyles.shadowElevation_5]}>
+                    style={[
+                      styles.mainContent,
+                      commonStyles.shadowElevation_5,
+                    ]}>
                     <View style={styles.profileSection}>
                       <View style={{paddingRight: 24}}>
                         <Image
@@ -65,15 +66,12 @@ const Profile = ({navigation}) => {
                     </View>
                   </View>
                 )}
-
-               
               </>
             );
           }}
           keyExtractor={(item, index) => index.toString()}
         />
       </View>
-    
     </SafeView>
   );
 };
@@ -115,7 +113,7 @@ const styles = StyleSheet.create({
     minHeight: 300, // Adjust as needed
   },
   projectCard: {
- flex:1,
+    flex: 1,
     padding: 8,
     marginVertical: 20,
     borderRadius: 4,
