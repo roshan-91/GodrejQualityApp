@@ -104,12 +104,11 @@ export const colors = {
 
   draft: '#e3f2fd', //'#12A8C4',
   pending: '#fff9c4', //'#ffdd57',
-  approved: '#8bc34a', // '#e8f5e9', 
-  rejected:   '#ff3860' ,  //'#ffebee', //'#ff3860', //#e9504b
-  btn:'#57A8E0',
-  historyBtn:"#847BC9"
+  approved: '#8bc34a', // '#e8f5e9',
+  rejected: '#ff3860', //'#ffebee', //'#ff3860', //#e9504b
+  btn: '#57A8E0',
+  historyBtn: '#847BC9',
 }
-
 
 export const sizes = {
   spaceMd: 20 * sizeRatio,
@@ -165,7 +164,6 @@ export const commonStyles = StyleSheet.create({
     shadowRadius: 2,
     shadowOpacity: 0.26,
     elevation: 2, //Only for Android
-
   },
 
   shadowElevation_5: {
@@ -173,8 +171,7 @@ export const commonStyles = StyleSheet.create({
     shadowOffset: {width: 0, height: 2},
     shadowRadius: 5,
     shadowOpacity: 0.26,
-    elevation: 5, 
-    
+    elevation: 5,
   },
 
   cardSection: {
@@ -190,7 +187,7 @@ export const commonStyles = StyleSheet.create({
         paddingBottom: 12,
       },
     }),
-    shadowColor: 'black', 
+    shadowColor: 'black',
     shadowOffset: {width: 0, height: 2},
     shadowRadius: 6,
     shadowOpacity: 0.26,

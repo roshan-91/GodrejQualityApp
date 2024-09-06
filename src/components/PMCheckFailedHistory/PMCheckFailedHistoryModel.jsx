@@ -13,7 +13,7 @@ import GlobalStyle from '../../constants/GlobalStyle';
 import PrimaryButton from '../UI/PrimaryButton';
 import PMCheckFailedHistory_Item from './PMCheckFailedHistory_Item';
 import Modal from 'react-native-modal';
-import { colors, fullHeight } from '../../utils/theme';
+import {colors, fullHeight} from '../../utils/theme';
 import PrimaryText from '../UI/PrimaryText';
 import HeaderBottom from '../UI/HeaderBottom';
 export default function PMCheckFailedHistoryModel({
@@ -55,8 +55,8 @@ export default function PMCheckFailedHistoryModel({
 
   return (
     <Modal
-    isVisible={isVisible}
-    onBackdropPress={() => onCancelPress(true)}
+      isVisible={isVisible}
+      onBackdropPress={() => onCancelPress(true)}
       backdropOpacity={0.3}
       style={styles.modal}
       animationIn="slideInUp"
@@ -65,7 +65,7 @@ export default function PMCheckFailedHistoryModel({
       animationOutTiming={800}
       useNativeDriver={true}>
       <View style={styles.modelContainer}>
-      <PrimaryText isSemiBold size_16 paddingBottom={20} paddingLeft={24}>
+        <PrimaryText isSemiBold size_16 paddingBottom={20} paddingLeft={24}>
           History
         </PrimaryText>
         <HeaderBottom />
@@ -89,75 +89,75 @@ export default function PMCheckFailedHistoryModel({
 }
 
 const styles = StyleSheet.create({
-    modal: {
-      justifyContent: 'flex-end',
-      margin: 0,
-    },
-    modelContainer: {
-      height: 'auto',
-      backgroundColor: colors.app_bg,
-      borderTopLeftRadius: 24,
-      borderTopRightRadius: 24,
-      paddingVertical: 16,
-    },
-    modalView: {
-      // backgroundColor: GlobalStyle.Colors.Secondary,
-  
-      width: '100%',
-      padding: 10,
-      alignItems: 'center',
-      maxHeight: fullHeight * 0.8,
-    },
-    imageContainer: {
-      flex: 1,
-      justifyContent: 'center',
-      alignItems: 'center',
-      width: '100%',
-      borderRadius: 10,
-      marginBottom: 10,
-    },
-    buttonContainer: {
-      flexDirection: 'row',
-      width: '100%',
-      justifyContent: 'space-around',
-    },
-    button: {
-      width: 140,
-    },
-    buttonSecondary: {
-      backgroundColor: 'transparent',
-    },
-    buttonRed: {
-      backgroundColor: 'transparent',
-      borderColor: GlobalStyle.Colors.Error,
-    },
-    buttonRedText: {
-      color: GlobalStyle.Colors.Error,
-    },
-    buttonText: {
-      color: GlobalStyle.Colors.Secondary,
-      fontFamily: 'open-sans-bold',
-      fontSize: 14,
-    },
-    container: {
-      flex: 1,
-      alignItems: 'center',
-      justifyContent: 'center',
-      padding: 0,
-    },
-    contents: {
-      flex: 1,
-      alignSelf: 'stretch',
-    },
-    box: {
-      borderWidth: 0,
-      flexShrink: 1,
-      height: Dimensions.get('window').height,
-      width: Dimensions.get('window').width - 75,
-    },
-    image: {
-      width: '100%',
-      height: '100%',
-      resizeMode: 'contain',
-    },
-  });
+  modal: {
+    justifyContent: 'flex-end',
+    margin: 0,
+  },
+  modelContainer: {
+    height: 'auto',
+    backgroundColor: colors.app_bg,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    paddingVertical: 16,
+  },
+  modalView: {
+    // backgroundColor: GlobalStyle.Colors.Secondary,
+
+    width: '100%',
+    padding: 10,
+    alignItems: 'center',
+    maxHeight: fullHeight * 0.8,
+  },
+  imageContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: '100%',
+    borderRadius: 10,
+    marginBottom: 10,
+  },
+  buttonContainer: {
+    flexDirection: 'row',
+    width: '100%',
+    justifyContent: 'space-around',
+  },
+  button: {
+    width: 140,
+  },
+  buttonSecondary: {
+    backgroundColor: 'transparent',
+  },
+  buttonRed: {
+    backgroundColor: 'transparent',
+    borderColor: GlobalStyle.Colors.Error,
+  },
+  buttonRedText: {
+    color: GlobalStyle.Colors.Error,
+  },
+  buttonText: {
+    color: GlobalStyle.Colors.Secondary,
+    fontFamily: 'open-sans-bold',
+    fontSize: 14,
+  },
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 0,
+  },
+  contents: {
+    flex: 1,
+    alignSelf: 'stretch',
+  },
+  box: {
+    borderWidth: 0,
+    flexShrink: 1,
+    height: Dimensions.get('window').height,
+    width: Dimensions.get('window').width - 75,
+  },
+  image: {
+    width: '100%',
+    height: '100%',
+    resizeMode: 'contain',
+  },
+});

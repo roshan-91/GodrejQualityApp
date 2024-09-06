@@ -71,7 +71,6 @@ export default function PMCheckFailedRemarks({route, navigation}) {
   if (+ncData.Category == 4) {
     moduleType = 'Architect Q-Hour';
   }
-  
 
   let buttonGroup = (
     <View
@@ -165,6 +164,7 @@ export default function PMCheckFailedRemarks({route, navigation}) {
           label="Root Cause"
           disabled={freezeControls}
           customStyle={styles.inputStyles}
+          multiline={true}
           invalid={!formValues.RootCause.isValid}
           textInputConfig={{
             placeholder: 'Enter Root Cause',
@@ -182,6 +182,7 @@ export default function PMCheckFailedRemarks({route, navigation}) {
           disabled={freezeControls}
           customStyle={styles.inputStyles}
           invalid={!formValues.CorrectiveAction.isValid}
+          multiline={true}
           textInputConfig={{
             placeholder: 'Enter Correction',
             autoCapitalize: 'sentences',
@@ -198,6 +199,7 @@ export default function PMCheckFailedRemarks({route, navigation}) {
           disabled={freezeControls}
           customStyle={styles.inputStyles}
           invalid={!formValues.PreventiveAction.isValid}
+          multiline={true}
           textInputConfig={{
             placeholder: 'Enter Corrective Action',
             autoCapitalize: 'sentences',

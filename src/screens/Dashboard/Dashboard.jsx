@@ -132,12 +132,15 @@ const Dashboard = ({route, navigation}) => {
                   </View>
                 )}
                 {index == 1 && !toggleState && (
-                  <View style={{alignSelf: 'flex-end'}}>
+                  <View style={{alignSelf: 'center'}}>
                     <TouchableOpacity
                       onPress={handleMasterData}
                       style={[
                         styles.btn,
-                        {backgroundColor: colors.btn, width: 140},
+                        {
+                          backgroundColor: colors.btn,
+                          width: 140,
+                        },
                       ]}>
                       <PrimaryText paddingRight={10} isSemiBold isWhite size_12>
                         Master Data
@@ -155,36 +158,49 @@ const Dashboard = ({route, navigation}) => {
                     {!toggleState ? (
                       <View>
                         <View style={styles.btnCard}>
-                          <TouchableOpacity style={styles.btn}>
-                            <PrimaryText isSemiBold size_12 isWhite>
-                              Pending tasks
-                            </PrimaryText>
-                          </TouchableOpacity>
                           <TouchableOpacity
                             onPress={syncAllData}
                             style={styles.sync}>
-                            <PrimaryText paddingRight={4} isSemiBold>
+                            <PrimaryText
+                              size_12
+                              paddingRight={4}
+                              isSemiBold
+                              isWhite>
                               {'Download'}
                             </PrimaryText>
                             <AntDesign
                               name="download"
-                              color={colors.black}
+                              color={colors.white}
                               size={16}
                             />
                           </TouchableOpacity>
                           <TouchableOpacity
                             onPress={uploadDraftData}
                             style={styles.sync}>
-                            <PrimaryText paddingRight={4} isSemiBold>
+                            <PrimaryText
+                              size_12
+                              paddingRight={4}
+                              isSemiBold
+                              isWhite>
                               {'Upload'}
                             </PrimaryText>
                             <Ionicons
                               name="cloud-upload-outline"
-                              color={colors.black}
+                              color={colors.white}
                               size={16}
                             />
                           </TouchableOpacity>
                         </View>
+                        <TouchableOpacity>
+                          <PrimaryText
+                            isCenter
+                            paddingTop={8}
+                            paddingBottom={8}
+                            isBold
+                            size_12>
+                            PENDING COUNT
+                          </PrimaryText>
+                        </TouchableOpacity>
                         {showPendingRefresh ? (
                           <View style={styles.refreshContainer}>
                             <PrimaryText isSemiBold size_12>
@@ -206,13 +222,17 @@ const Dashboard = ({route, navigation}) => {
                             {renderDashboardItems(DashboardData)}
                             {rejectedList.length > 0 && (
                               <View style={{paddingBottom: 40}}>
-                                <TouchableOpacity style={styles.btn}>
-                                  <PrimaryText isSemiBold size_12 isWhite>
-                                    Rejected tasks
-                                  </PrimaryText>
-                                </TouchableOpacity>
+                                <PrimaryText
+                                  isBold
+                                  size_12
+                                  isCenter
+                                  paddingTop={8}
+                                  paddingBottom={8}>
+                                  REJECTED COUNT
+                                </PrimaryText>
+
                                 {showRejectedRefresh ? (
-                                  <View style={styles.refreshContainer}>
+                                  <View style={[styles.refreshContainer]}>
                                     <PrimaryText isSemiBold size_12>
                                       No rejected tasks found.
                                     </PrimaryText>
@@ -231,24 +251,33 @@ const Dashboard = ({route, navigation}) => {
                           Dashboard: Newly created module items only shown.
                         </PrimaryText>
                         <View style={styles.btnCard}>
-                          <TouchableOpacity style={styles.btn}>
-                            <PrimaryText isSemiBold size_12 isWhite>
-                              Draft tasks
-                            </PrimaryText>
-                          </TouchableOpacity>
                           <TouchableOpacity
                             onPress={uploadDraftData}
                             style={styles.sync}>
-                            <PrimaryText paddingRight={4} isSemiBold>
+                            <PrimaryText
+                              size_12
+                              paddingRight={4}
+                              isSemiBold
+                              isWhite>
                               {'Upload'}
                             </PrimaryText>
                             <Ionicons
                               name="cloud-upload-outline"
-                              color={colors.black}
-                              size={16}
+                              color={colors.white}
+                              size={14}
                             />
                           </TouchableOpacity>
                         </View>
+                        <TouchableOpacity>
+                          <PrimaryText
+                            isCenter
+                            paddingTop={8}
+                            paddingBottom={8}
+                            isBold
+                            size_12>
+                            DRAFT
+                          </PrimaryText>
+                        </TouchableOpacity>
                         {showDraftRefresh ? (
                           <View style={styles.refreshContainer}>
                             <PrimaryText isSemiBold size_12>
@@ -317,6 +346,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: colors.pri,
+    borderRadius: 4,
+    marginTop: 8,
+    width: 120,
+
+    padding: 4,
+    backgroundColor: colors.pri,
   },
   item: {
     width: fullWidth / 2 - 40,
@@ -340,7 +376,7 @@ const styles = StyleSheet.create({
     width: 120,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 6,
+    padding: 4,
     backgroundColor: colors.pri,
     flexDirection: 'row',
   },

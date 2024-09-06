@@ -1,73 +1,66 @@
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
-import React, { useState } from "react";
-import PrimaryText from "./PrimaryText";
-import GlobalStyle from "../../constants/GlobalStyle";
+import {StyleSheet, Text, TouchableOpacity, View} from 'react-native'
+import React, {useState} from 'react'
+import PrimaryText from './PrimaryText'
+import GlobalStyle from '../../constants/GlobalStyle'
+import {colors, commonStyles} from '../../utils/theme'
 
-const Radio = ({ gpl, setGpl }) => {
-
-
+const Radio = ({gpl, setGpl}) => {
   return (
     <View style={styles.root}>
-      <View style={styles.radioContainer}>
-        <TouchableOpacity
-          onPress={() => setGpl(true)}
-          style={[
-            styles.touchableOpacity,
-            {
-              borderBottomColor: gpl ? GlobalStyle.Colors.black : GlobalStyle.Colors.DarkGrey,
-              borderBottomWidth: gpl ? 2.6 :1.6,
-            },
-          ]}
-        >
-          <PrimaryText
-             isColor={ gpl ? GlobalStyle.Colors.black  : GlobalStyle.Colors.LightGrey}
-            isBold
-            onPress={() => setGpl(true)}
-            isCenter
-            isSizeMedium
-          >
-            GPL User
-          </PrimaryText>
-        </TouchableOpacity>
-      </View>
-      <View style={styles.radioContainer}>
       <TouchableOpacity
-          onPress={() => setGpl(true)}
-          style={[
-            styles.touchableOpacity,
-            {
-              borderBottomColor: !gpl ? GlobalStyle.Colors.black : GlobalStyle.Colors.DarkGrey,
-              borderBottomWidth: !gpl ? 2.6 :1.6,
-            },
-          ]}
-        >
-          <PrimaryText
-            isColor={ !gpl ? GlobalStyle.Colors.black  : GlobalStyle.Colors.LightGrey}
-            isBold
-            onPress={() => setGpl(false)}
-            isCenter
-            isSizeMedium
-          >
-            Non GPL User
-          </PrimaryText>
-        </TouchableOpacity>
-      </View>
-    </View>
-  );
-};
+        onPress={() => setGpl(true)}
+        style={[
+          styles.touchableOpacity,
 
-export default Radio;
+          {
+            borderColor: gpl ? colors.pri : GlobalStyle.Colors.DarkGrey,
+          },
+        ]}>
+        <PrimaryText
+          isColor={gpl ? colors.pri : GlobalStyle.Colors.LightGrey}
+          isSemiBold
+          onPress={() => setGpl(true)}
+          isCenter
+          isSizeMedium>
+          GPL User
+        </PrimaryText>
+      </TouchableOpacity>
+
+      <View style={{marginHorizontal: 8}} />
+
+      <TouchableOpacity
+        onPress={() => setGpl(true)}
+        style={[
+          styles.touchableOpacity,
+
+          {
+            borderColor: !gpl ? colors.pri : GlobalStyle.Colors.DarkGrey,
+          },
+        ]}>
+        <PrimaryText
+          isColor={
+            !gpl ? GlobalStyle.Colors.black : GlobalStyle.Colors.LightGrey
+          }
+          isSemiBold
+          onPress={() => setGpl(false)}
+          isCenter
+          isSizeMedium>
+          Non GPL User
+        </PrimaryText>
+      </TouchableOpacity>
+    </View>
+  )
+}
+
+export default Radio
 
 const styles = StyleSheet.create({
   root: {
-    justifyContent: "space-between",
-    flexDirection: "row",
-    width: "96%",
-    alignSelf: "center",
-    paddingTop: 12,
-
-
-   
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    width: '96%',
+    alignSelf: 'center',
+    marginTop: 12,
   },
   radio: {
     height: 14,
@@ -77,14 +70,17 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   radioContainer: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     flex: 1,
-    justifyContent: "center",
+    justifyContent: 'center',
   },
 
   touchableOpacity: {
     flex: 1,
-   paddingBottom:8
+
+    borderWidth: 1.6,
+    borderRadius: 4,
+    padding: 6,
   },
-});
+})

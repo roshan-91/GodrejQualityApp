@@ -2,6 +2,7 @@ import AxiosRequest from '../utils/axios.utils'
 import axios from 'axios'
 import mime from 'mime'
 import {getCurrentLocation} from '../utils/geoLocation.utils'
+import {Alert} from 'react-native'
 
 export const UploadWIRDetails = async (wirData, SessionData) => {
   const res = await getCurrentLocation(wirData?.SubmitLat, wirData?.SubmitLong)
@@ -36,6 +37,7 @@ export const UploadWIRDetails = async (wirData, SessionData) => {
     uploadedLongitude: res.uploadedLongitude,
     distance: wirData?.Distance,
   })
+
   console.log(wirData)
   console.log(requestBody)
 
@@ -400,6 +402,8 @@ export const UploadWIRApproval = async (wirData, SessionData) => {
         errorMessage: '',
         data: {},
       }
+
+      console.log('rea=======', response)
 
       if (response.status !== 200) {
         //Alert.alert('Error', 'Something Went Wrong At Server Side.');

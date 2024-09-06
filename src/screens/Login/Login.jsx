@@ -11,6 +11,7 @@ import {
   ImageBackground,
   TextInput,
   Animated,
+  Linking,
 } from 'react-native';
 import GlobalStyle, {
   fullHeight,
@@ -74,232 +75,237 @@ export default function Login({navigation}) {
   }, [opacity]);
 
   return (
-    <SafeView style={Styles.root}>
+    <View style={Styles.root}>
       <DismissKeyBoard>
-        <ImageBackground
-          source={require('../../assets/images/log.png')}
-          style={{height: fullHeight}}>
-          <ScrollView>
-            <View
-              style={[
-                Styles.safeArea,
-                Platform.OS === 'ios' && Styles.iosRoot,
-              ]}>
-              <View>
-                <View style={Styles.headerContainer}>
-                  <Image
-                    style={Styles.headerImage}
-                    source={require('./../../assets/images/logo.png')}
-                  />
-                </View>
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <Image
+            source={require('../../assets/images/bglog.png')}
+            style={Styles.bgImgs}
+          />
 
-                <View style={[Styles.container]}>
+          <View style={Styles.safeArea}>
+            <View>
+              <PrimaryText isSemiBold size_24 paddingTop={28}>
+                Let's
+                <PrimaryText isBold size_24 isColor={'#4187CE'}>
+                  {' Sign In'}
+                </PrimaryText>
+              </PrimaryText>
+              <PrimaryText isColor={colors.grayDark} paddingTop={12}>
+                Track and manage construction activities with real-time project
+                updates and quality checks.
+              </PrimaryText>
+              <View style={{paddingTop: 16}}>
+                <Radio gpl={gpl} setGpl={setGpl} />
+
+                {!gpl ? (
                   <View>
-                    <Radio gpl={gpl} setGpl={setGpl} />
+                    <View style={Styles.gplLogin}>
+                      <TextInput
+                        // label="Enter Username"
+                        style={Styles.nonGPLInput}
+                        placeholderTextColor={colors.placeholder}
+                        placeholder={'Enter Email Id'}
+                        autoCapitalize={'none'}
+                        autoComplete={'email'}
+                        autoCorrect={false}
+                        keyboardType={'email-address'}
+                        onChangeText={inputChangedHandler.bind(
+                          this,
+                          'emailAddress',
+                        )}
+                        value={formValues?.emailAddress?.value}
+                      />
+                    </View>
 
-                    {!gpl ? (
+                    {errorValues?.emailAddress?.value && (
+                      <PrimaryText isBold isDanger>
+                        {errorValues?.emailAddress?.value}
+                      </PrimaryText>
+                    )}
+                    <View style={Styles.gplLogin1}>
+                      <TextInput
+                        // label="Enter Password"
+                        style={Styles.nonGPLInput}
+                        placeholderTextColor={colors.placeholder}
+                        secureTextEntry={!showPassword}
+                        placeholder={'Enter Password'}
+                        autoCapitalize={'none'}
+                        autoComplete={'password'}
+                        autoCorrect={false}
+                        onChangeText={inputChangedHandler.bind(
+                          this,
+                          'password',
+                        )}
+                        value={formValues?.password?.value}
+                      />
+                      <TouchableOpacity
+                        style={{position: 'absolute', bottom: 8, right: 0}}
+                        onPress={() => setShowPassword(!showPassword)}>
+                        <Ionicons
+                          name={showPassword ? 'eye' : 'eye-off'}
+                          size={24}
+                          color={colors.black}
+                        />
+                      </TouchableOpacity>
+                    </View>
+                    {errorValues?.password?.value && (
+                      <PrimaryText isBold isDanger>
+                        {errorValues?.password?.value}
+                      </PrimaryText>
+                    )}
+
+                    {isLogging && (
                       <View>
-                        <View style={Styles.gplLogin}>
-                          <TextInput
-                            // label="Enter Username"
-                            style={Styles.nonGPLInput}
-                            placeholderTextColor={colors.placeholder}
-                            placeholder={'Enter Email Id'}
-                            autoCapitalize={'none'}
-                            autoComplete={'email'}
-                            autoCorrect={false}
-                            keyboardType={'email-address'}
-                            onChangeText={inputChangedHandler.bind(
-                              this,
-                              'emailAddress',
-                            )}
-                            value={formValues?.emailAddress?.value}
-                          />
-                        </View>
-
-                        {errorValues?.emailAddress?.value && (
-                          <PrimaryText isBold isDanger>
-                            {errorValues?.emailAddress?.value}
-                          </PrimaryText>
-                        )}
-                        <View style={Styles.gplLogin1}>
-                          <TextInput
-                            // label="Enter Password"
-                            style={Styles.nonGPLInput}
-                            placeholderTextColor={colors.placeholder}
-                            secureTextEntry={!showPassword}
-                            placeholder={'Enter Password'}
-                            autoCapitalize={'none'}
-                            autoComplete={'password'}
-                            autoCorrect={false}
-                            onChangeText={inputChangedHandler.bind(
-                              this,
-                              'password',
-                            )}
-                            value={formValues?.password?.value}
-                          />
-                          <TouchableOpacity
-                            style={{position: 'absolute', bottom: 8, right: 0}}
-                            onPress={() => setShowPassword(!showPassword)}>
-                            <Ionicons
-                              name={showPassword ? 'eye' : 'eye-off'}
-                              size={24}
-                              color={colors.black}
-                            />
-                          </TouchableOpacity>
-                        </View>
-                        {errorValues?.password?.value && (
-                          <PrimaryText isBold isDanger>
-                            {errorValues?.password?.value}
-                          </PrimaryText>
-                        )}
-
-                        {isLogging && (
-                          <View>
-                            <ActivityIndicator
-                              size={30}
-                              color={colors.black}
-                              paddingTop={10}
-                            />
-                          </View>
-                        )}
-                        {!isLogging && (
-                          <PrimaryButton
-                            title="Login"
-                            buttonStyles={Styles.loginButton}
-                            textColor={GlobalStyle.Colors.black}
-                            textStyles={{
-                              color: GlobalStyle.Colors.black,
-                              fontFamily: 'open-sans-bold',
-                            }}
-                            // iconName="lock-open"
-                            onPress={onLoginPress}
-                          />
-                        )}
-                        <View style={Styles.passwordChangeContainer}>
-                          <PrimaryText
-                            isSemiBold
-                            onPress={onForgotPasswordPress}
-                            style={Styles.forgotPassword}>
-                            Forgot Password ?
-                          </PrimaryText>
-                          <PrimaryText
-                            isSemiBold
-                            onPress={onResetPasswordPress}
-                            style={Styles.forgotPassword}>
-                            Reset Password
-                          </PrimaryText>
-                        </View>
-                      </View>
-                    ) : (
-                      <View
-                        style={{
-                          backgroundColor: GlobalStyle.Colors.Transparent,
-                        }}>
-                        <View style={Styles.gplLoginGod}>
-                          <View style={{flex: 1}}>
-                            <TextInput
-                              style={[Styles.GPLInput]}
-                              placeholderTextColor={colors.placeholder}
-                              placeholder={'Enter User Id'}
-                              autoCapitalize={'none'}
-                              autoComplete={'email'}
-                              autoCorrect={false}
-                              keyboardType={'email-address'}
-                              onChangeText={inputChangedHandler.bind(
-                                this,
-                                'gplemailAddress',
-                              )}
-                              value={formValues?.gplemailAddress?.value}
-                            />
-                          </View>
-                          <View style={Styles.text}>
-                            <PrimaryText
-                              isSemiBold
-                              isSizeMedium
-                              isColor={colors.black}>
-                              @godrejproperties.com
-                            </PrimaryText>
-                          </View>
-                        </View>
-
-                        {errorValues?.gplemailAddress?.value && (
-                          <PrimaryText isBold isDanger>
-                            {errorValues?.gplemailAddress?.value}
-                          </PrimaryText>
-                        )}
-                        <View style={Styles.gplLoginGod}>
-                          <View style={{flex: 1}}>
-                            <TextInput
-                              style={Styles.GPLInput}
-                              secureTextEntry={!showPassword}
-                              placeholderTextColor={colors.placeholder}
-                              placeholder={'Enter Password'}
-                              autoCapitalize={'none'}
-                              autoComplete={'password'}
-                              autoCorrect={false}
-                              onChangeText={inputChangedHandler.bind(
-                                this,
-                                'gplpassword',
-                              )}
-                              value={formValues?.gplpassword?.value}
-                            />
-                          </View>
-                          <TouchableOpacity
-                            style={{position: 'absolute', bottom: 8, right: 0}}
-                            onPress={() => setShowPassword(!showPassword)}>
-                            <Ionicons
-                              name={showPassword ? 'eye' : 'eye-off'}
-                              size={24}
-                              color={colors.black}
-                            />
-                          </TouchableOpacity>
-                        </View>
-                        {errorValues?.gplpassword?.value && (
-                          <PrimaryText isBold isDanger>
-                            {errorValues?.gplpassword?.value}
-                          </PrimaryText>
-                        )}
-
-                        {isLogging && (
-                          <ActivityIndicator size={30} color={colors.black} />
-                        )}
-                        {!isLogging && (
-                          <PrimaryButton
-                            title="Login"
-                            textColor={colors.white}
-                            buttonStyles={Styles.loginButton}
-                            textStyles={{
-                              // color: GlobalStyle.Colors.black,
-                              fontFamily: neoFontFamily.semibold,
-                            }}
-                            // iconName="lock-open"
-                            onPress={onGplLoginPress}
-                          />
-                        )}
-                        <View style={Styles.passwordChangeContainer}>
-                          <PrimaryText
-                            isSemiBold
-                            onPress={onGplForgotPasswordPress}
-                            style={Styles.forgotPassword}>
-                            Forgot Password ?
-                          </PrimaryText>
-                          <PrimaryText
-                            isSemiBold
-                            onPress={() => navigation.navigate(RouteName.OTP)}
-                            style={Styles.forgotPassword}>
-                            OTP Login
-                          </PrimaryText>
-                        </View>
+                        <ActivityIndicator
+                          size={30}
+                          color={colors.black}
+                          paddingTop={10}
+                        />
                       </View>
                     )}
-                    <PrimaryText isColor={colors.black} isBold isCenter>
-                      v2.1.4
-                    </PrimaryText>
+                    {!isLogging && (
+                      <PrimaryButton
+                        title="Login"
+                        buttonStyles={Styles.loginButton}
+                        textColor={GlobalStyle.Colors.white}
+                        textStyles={{
+                          color: GlobalStyle.Colors.white,
+                          fontFamily: neoFontFamily.semibold,
+                          fontSize: 14,
+                        }}
+                        // iconName="lock-open"
+                        onPress={onLoginPress}
+                      />
+                    )}
+                    <View style={Styles.passwordChangeContainer}>
+                      <PrimaryText
+                        isSemiBold
+                        onPress={onForgotPasswordPress}
+                        style={Styles.forgotPassword}
+                        isColor={colors.pri}>
+                        Forgot Password ?
+                      </PrimaryText>
+                      <PrimaryText
+                        isColor={'#4187CE'}
+                        isSemiBold
+                        onPress={onResetPasswordPress}
+                        style={Styles.forgotPassword}>
+                        Reset Password
+                      </PrimaryText>
+                    </View>
                   </View>
-                </View>
+                ) : (
+                  <View
+                    style={{
+                      backgroundColor: GlobalStyle.Colors.Transparent,
+                    }}>
+                    <View style={Styles.gplLoginGod}>
+                      <View style={{flex: 1}}>
+                        <TextInput
+                          style={[Styles.GPLInput]}
+                          placeholderTextColor={colors.placeholder}
+                          placeholder={'Enter User Id'}
+                          autoCapitalize={'none'}
+                          autoComplete={'email'}
+                          autoCorrect={false}
+                          keyboardType={'email-address'}
+                          onChangeText={inputChangedHandler.bind(
+                            this,
+                            'gplemailAddress',
+                          )}
+                          value={formValues?.gplemailAddress?.value}
+                        />
+                      </View>
+                      <View style={Styles.text}>
+                        <PrimaryText
+                          isSemiBold
+                          isSizeMedium
+                          isColor={colors.black}>
+                          @godrejproperties.com
+                        </PrimaryText>
+                      </View>
+                    </View>
+
+                    {errorValues?.gplemailAddress?.value && (
+                      <PrimaryText isBold isDanger>
+                        {errorValues?.gplemailAddress?.value}
+                      </PrimaryText>
+                    )}
+                    <View style={Styles.gplLoginGod}>
+                      <View style={{flex: 1}}>
+                        <TextInput
+                          style={Styles.GPLInput}
+                          secureTextEntry={!showPassword}
+                          placeholderTextColor={colors.placeholder}
+                          placeholder={'Enter Password'}
+                          autoCapitalize={'none'}
+                          autoComplete={'password'}
+                          autoCorrect={false}
+                          onChangeText={inputChangedHandler.bind(
+                            this,
+                            'gplpassword',
+                          )}
+                          value={formValues?.gplpassword?.value}
+                        />
+                      </View>
+                      <TouchableOpacity
+                        style={{position: 'absolute', bottom: 8, right: 0}}
+                        onPress={() => setShowPassword(!showPassword)}>
+                        <Ionicons
+                          name={showPassword ? 'eye' : 'eye-off'}
+                          size={24}
+                          color={colors.black}
+                        />
+                      </TouchableOpacity>
+                    </View>
+                    {errorValues?.gplpassword?.value && (
+                      <PrimaryText isBold isDanger>
+                        {errorValues?.gplpassword?.value}
+                      </PrimaryText>
+                    )}
+
+                    {isLogging && (
+                      <ActivityIndicator size={30} color={colors.black} />
+                    )}
+                    {!isLogging && (
+                      <PrimaryButton
+                        title="Login"
+                        textColor={colors.white}
+                        buttonStyles={Styles.loginButton}
+                        textStyles={{
+                          fontSize: 14,
+                          fontFamily: neoFontFamily.semibold,
+                        }}
+                        // iconName="lock-open"
+                        onPress={onGplLoginPress}
+                      />
+                    )}
+                    <View style={Styles.passwordChangeContainer}>
+                      <PrimaryText
+                        isSemiBold
+                        onPress={onGplForgotPasswordPress}
+                        style={Styles.forgotPassword}
+                        isColor={colors.pri}>
+                        Forgot Password ?
+                      </PrimaryText>
+                      <PrimaryText
+                        isColor={'#4187CE'}
+                        isSemiBold
+                        onPress={() => navigation.navigate(RouteName.OTP)}
+                        style={Styles.forgotPassword}>
+                        OTP Login
+                      </PrimaryText>
+                    </View>
+                  </View>
+                )}
+                <PrimaryText isBold isCenter paddingTop={12}>
+                  v2.1.5
+                </PrimaryText>
               </View>
-              {/* <TouchableOpacity
+            </View>
+
+            {/* <TouchableOpacity
                 onPress={handlePlayBook}
                 style={[Styles.card1, commonStyles.shadowElevation_2]}>
                 <ImageBackground
@@ -358,18 +364,22 @@ export default function Login({navigation}) {
                 </ImageBackground>
               </TouchableOpacity> */}
 
-              <View style={{paddingBottom: 72}}>
-                <PrimaryText isBold isCenter paddingBottom={8}>
-                  Feel free to reach out to us.
-                </PrimaryText>
-                <PrimaryText isBold isCenter>
-                  GPLQualityApp@godrejproperties.com
-                </PrimaryText>
-              </View>
+            <View style={{paddingBottom: 72}}>
+              <Image
+                source={require('../../assets/images/logc.png')}
+                style={Styles.imgs}
+              />
+              <PrimaryText isBold isCenter paddingBottom={8}>
+                Feel free to reach out to us.
+              </PrimaryText>
+
+              <PrimaryText isBold isCenter>
+                GPLQualityApp@godrejproperties.com
+              </PrimaryText>
             </View>
-          </ScrollView>
-        </ImageBackground>
+          </View>
+        </ScrollView>
       </DismissKeyBoard>
-    </SafeView>
+    </View>
   );
 }

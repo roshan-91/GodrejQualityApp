@@ -24,7 +24,7 @@ export default function PMCheckFailedHistory_Item({item}) {
   // console.log('====================================');
   // console.log(item);
   // console.log('====================================');
-
+  let date = item.backupDate;
   let imagePath1 = item.rejectedImagePath1;
   let imagePath2 = item.rejectedImagePath2;
   let imagePath3 = item.rejectedImagePath3;
@@ -34,7 +34,6 @@ export default function PMCheckFailedHistory_Item({item}) {
     imagePath3 = item.attachmentFile3Path;
   }
 
-
   let headerTitle = 'Created By';
   if (item.opration === 'insert') {
     //return <></>;
@@ -43,15 +42,19 @@ export default function PMCheckFailedHistory_Item({item}) {
     imagePath1 = item.attachmentFile1Path;
     imagePath2 = item.attachmentFile2Path;
     imagePath3 = item.attachmentFile3Path;
+    date = item?.insertedOn;
   }
   if (item.opration === 'AuditFix') {
     headerTitle = 'Compliance By';
+    date = item?.FixedOn;
   }
   if (item.opration === 'AuditReject') {
     headerTitle = 'Rejected By';
+    date = item?.RejectedOn;
   }
   if (item.opration === 'approve') {
     headerTitle = 'Approved By';
+    date = item?.FixedOn;
   }
 
   let bodyContent = (
@@ -107,8 +110,7 @@ export default function PMCheckFailedHistory_Item({item}) {
 
   return (
     <View style={styles.root}>
-     <View
-        style={styles.headerCard}>
+      <View style={styles.headerCard}>
         <PrimaryText paddingLeft={4}>
           {headerTitle} :{' '}
           <PrimaryText paddingLeft={4} isSemiBold>
@@ -119,7 +121,7 @@ export default function PMCheckFailedHistory_Item({item}) {
           On
           <PrimaryText isSemiBold>
             {' '}
-            {DateTimeHelper.ConvertToUserFormatWithTime(item.backupDate)}
+            {DateTimeHelper.ConvertToUserFormatWithTime(date)}
           </PrimaryText>
         </PrimaryText>
       </View>

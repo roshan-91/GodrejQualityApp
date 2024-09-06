@@ -23,31 +23,27 @@ const Styles = StyleSheet.create({
     width: '100%',
     marginTop: 8,
     height: 50,
-    paddingLeft:8,
-   
+    paddingLeft: 8,
   },
   GPLInput: {
     color: colors.black,
     fontFamily: neoFontFamily.semibold,
-    width:'100%',
-   
+    width: '100%',
 
-  
     marginTop: 8,
     height: 50,
-    paddingLeft:8,
-   
+    paddingLeft: 8,
   },
 
   root: {
     flex: 1,
-
-    paddingTop: platformIos ? 40 : 20,
+    backgroundColor: colors.white,
   },
   safeArea: {
     justifyContent: 'space-between',
 
-    height: fullHeight,
+    height: fullHeight - fullHeight * 0.2,
+    paddingHorizontal: 16,
   },
   background: {
     flex: 1,
@@ -61,22 +57,7 @@ const Styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  container: {
-    // flex: 1,
-    marginTop: 12,
-    paddingHorizontal: 20,
-    justifyContent: 'space-between',
-    marginHorizontal: 16,
-    paddingVertical: 12,
-    borderRadius: 12,
 
-    backgroundColor: colors.white,
-    shadowColor: 'black',
-    shadowOffset: {width: 0, height: 2},
-    shadowRadius: 5,
-    shadowOpacity: 0.26,
-    elevation: 8,
-  },
   headerImage: {
     width: 80,
     height: 80,
@@ -95,7 +76,7 @@ const Styles = StyleSheet.create({
     // backgroundColor: GlobalStyle.Colors.white,
     marginTop: 20,
     borderRadius: 8,
-    width: '80%',
+    width: '60%',
     alignSelf: 'center',
     paddingVertical: 8,
   },
@@ -148,17 +129,14 @@ const Styles = StyleSheet.create({
   },
   passwordChangeContainer: {
     flexDirection: 'row',
-    justifyContent: 'space-around',
+    justifyContent: 'space-between',
     width: '100%',
   },
   forgotPassword: {
-    // color: GlobalStyle.Colors.white,
     margin: 4,
-    marginTop: 20,
-    borderBottomColor: GlobalStyle.Colors.Accent,
-    borderBottomWidth: 1,
-    // fontFamily: 'open-sans',
-    fontSize: 16,
+    marginTop: 12,
+
+    fontSize: 14,
   },
   card: {
     borderWidth: 1,
@@ -209,6 +187,17 @@ const Styles = StyleSheet.create({
   },
   gradientOverlay: {
     ...StyleSheet.absoluteFillObject,
+  },
+
+  bgImgs: {
+    height: fullHeight * 0.16,
+  },
+  imgs: {
+    width: fullWidth * 0.6,
+    height: 40,
+    objectFit: 'contain',
+    alignSelf: 'center',
+    marginVertical: 12,
   },
 })
 

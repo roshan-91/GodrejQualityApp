@@ -1,198 +1,192 @@
-import { BackHandler, Alert } from "react-native";
-import React, { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import {BackHandler, Alert} from 'react-native'
+import React, {useEffect, useState} from 'react'
+import {useSelector} from 'react-redux'
 
-import * as DownloaderService from "../../services/Downloader.service";
-import * as UploaderService from "../../services/Uploader.service";
+import * as DownloaderService from '../../services/Downloader.service'
+import * as UploaderService from '../../services/Uploader.service'
 
-export default function useSubMenu2(route, navigation) {
-  const SessionData = useSelector((state) => state.Session);
-  const { menuItems  } = route.params;
+export default function useSubMenu2 (route, navigation) {
+  const SessionData = useSelector(state => state.Session)
+  const {menuItems} = route.params
 
-
-
-
-  const [isDataLoading, setIsDataLoading] = useState(false);
-  const [loadingDataText, setLoadingDataText] = useState("");
-
+  const [isDataLoading, setIsDataLoading] = useState(false)
+  const [loadingDataText, setLoadingDataText] = useState('')
 
   const onMenuPress = (subItemsItems, menuTitle) => {
-   
-   
-    navigation.navigate("SubMenu", { 
+    navigation.navigate('SubMenu', {
       menuItems: subItemsItems,
       menuTitle: menuTitle,
-    });
-  };
+    })
+  }
 
-  const FunctionCallHelper = async (functionName) => {
-    if (functionName.includes("Upload")) {
-      if (functionName.includes("UploadNCData")) {
-        setIsDataLoading(true);
-        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`);
-        await UploaderService.UploadNCData(SessionData);
-        setIsDataLoading(false);
-        Alert.alert("Upload complete", "Data Upload Process Completed.");
+  const FunctionCallHelper = async functionName => {
+    if (functionName.includes('Upload')) {
+      if (functionName.includes('UploadNCData')) {
+        setIsDataLoading(true)
+        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`)
+        await UploaderService.UploadNCData(SessionData)
+        setIsDataLoading(false)
+        Alert.alert('Upload complete', 'Data Upload Process Completed.')
       }
-      if (functionName.includes("UploadWIRData")) {
-        setIsDataLoading(true);
-        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`);
-        await UploaderService.UploadWIRData(SessionData);
-        setIsDataLoading(false);
-        Alert.alert("Upload complete", "Data Upload Process Completed.");
+      if (functionName.includes('UploadWIRData')) {
+        setIsDataLoading(true)
+        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`)
+        await UploaderService.UploadWIRData(SessionData)
+        setIsDataLoading(false)
+        Alert.alert('Upload complete', 'Data Upload Process Completed.')
       }
-      if (functionName.includes("UploadAuditData")) {
-        setIsDataLoading(true);
-        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`);
-        await UploaderService.UploadAuditData(SessionData);
-        setIsDataLoading(false);
-        Alert.alert("Upload complete", "Data Upload Process Completed.");
+      if (functionName.includes('UploadAuditData')) {
+        setIsDataLoading(true)
+        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`)
+        await UploaderService.UploadAuditData(SessionData)
+        setIsDataLoading(false)
+        Alert.alert('Upload complete', 'Data Upload Process Completed.')
       }
-      if (functionName.includes("UploadSnaggingData")) {
-        setIsDataLoading(true);
-        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`);
-        await UploaderService.UploadSnaggingData(SessionData);
-        setIsDataLoading(false);
-        Alert.alert("Upload complete", "Data Upload Process Completed.");
+      if (functionName.includes('UploadSnaggingData')) {
+        setIsDataLoading(true)
+        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`)
+        await UploaderService.UploadSnaggingData(SessionData)
+        setIsDataLoading(false)
+        Alert.alert('Upload complete', 'Data Upload Process Completed.')
       }
-      if (functionName.includes("UploadPMCheckData")) {
-        setIsDataLoading(true);
-        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`);
-        await UploaderService.UploadPMCheckData(SessionData);
-        setIsDataLoading(false);
+      if (functionName.includes('UploadPMCheckData')) {
+        setIsDataLoading(true)
+        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`)
+        await UploaderService.UploadPMCheckData(SessionData)
+        setIsDataLoading(false)
         Alert.alert(
-          "Upload complete PM Check",
-          "Data Upload Process Completed."
-        );
-      }
-
-      if (functionName.includes("UploadCCCheckData")) {
-        setIsDataLoading(true);
-        setLoadingDataText(
-          `Uploading Required Data CC Check \n \n Please Wait...`
-        );
-        await UploaderService.UploadCCCheckData(SessionData);
-        setIsDataLoading(false);
-        Alert.alert(
-          "Upload complete",
-          "CC Check Data Upload Process Completed."
-        );
-      }
-      if (functionName.includes("UploadPDCheckData")) {
-        setIsDataLoading(true);
-        setLoadingDataText(
-          `Uploading Required Data PD Check \n \n Please Wait...`
-        );
-        await UploaderService.UploadPDCheckData(SessionData);
-        setIsDataLoading(false);
-        Alert.alert(
-          "Upload complete",
-          "PD Check Data Upload Process Completed."
-        );
+          'Upload complete PM Check',
+          'Data Upload Process Completed.',
+        )
       }
 
-      if (functionName.includes("UploadRHCheckData")) {
-        setIsDataLoading(true);
+      if (functionName.includes('UploadCCCheckData')) {
+        setIsDataLoading(true)
         setLoadingDataText(
-          `Uploading Required Data RH Check \n \n Please Wait...`
-        );
-        await UploaderService.UploadRHCheckData(SessionData);
-        setIsDataLoading(false);
+          `Uploading Required Data CC Check \n \n Please Wait...`,
+        )
+        await UploaderService.UploadCCCheckData(SessionData)
+        setIsDataLoading(false)
         Alert.alert(
-          "Upload complete",
-          "RH Check Data Upload Process Completed."
-        );
+          'Upload complete',
+          'CC Check Data Upload Process Completed.',
+        )
       }
-      if (functionName.includes("UploadZCEOCheckData")) {
-        setIsDataLoading(true);
+      if (functionName.includes('UploadPDCheckData')) {
+        setIsDataLoading(true)
         setLoadingDataText(
-          `Uploading Required Data ZCEO Check \n \n Please Wait...`
-        );
-        await UploaderService.UploadZCEOCheckData(SessionData);
-        setIsDataLoading(false);
+          `Uploading Required Data PD Check \n \n Please Wait...`,
+        )
+        await UploaderService.UploadPDCheckData(SessionData)
+        setIsDataLoading(false)
         Alert.alert(
-          "Upload complete",
-          "ZCEO Check Data Upload Process Completed."
-        );
+          'Upload complete',
+          'PD Check Data Upload Process Completed.',
+        )
       }
 
-      if (functionName.includes("UploadArchitectQHourData")) {
-        setIsDataLoading(true);
-        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`);
-        await UploaderService.UploadArchitectQHourData(SessionData);
-        setIsDataLoading(false);
-        Alert.alert("Upload complete", "Data Upload Process Completed.");
-      }
-      if (functionName.includes("UploadOHCheckData")) {
-        setIsDataLoading(true);
-        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`);
-        await UploaderService.UploadOHCheckData(SessionData);
-        setIsDataLoading(false);
-        Alert.alert("Upload complete", "Data Upload Process Completed.");
-      }
-      if (functionName.includes("UploadCHCheckData")) {
-        setIsDataLoading(true);
-        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`);
-        await UploaderService.UploadCHCheckData(SessionData);
-        setIsDataLoading(false);
-        Alert.alert("Upload complete", "Data Upload Process Completed.");
-      }
-      if (functionName.includes("UploadPMCheckFailedData")) {
-        setIsDataLoading(true);
-        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`);
-        await UploaderService.UploadPMCheckFailedData(SessionData);
-        setIsDataLoading(false);
-        Alert.alert("Upload complete", "Data Upload Process Completed.");
-      }
-      if (functionName.includes("UploadGeoFenceData")) {
-        setIsDataLoading(true);
-        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`);
-        await UploaderService.UploadGeoFenceData(SessionData);
-        setIsDataLoading(false);
+      if (functionName.includes('UploadRHCheckData')) {
+        setIsDataLoading(true)
+        setLoadingDataText(
+          `Uploading Required Data RH Check \n \n Please Wait...`,
+        )
+        await UploaderService.UploadRHCheckData(SessionData)
+        setIsDataLoading(false)
         Alert.alert(
-          "Upload complete",
-          "Data Upload Geo Fence Process Completed."
-        );
+          'Upload complete',
+          'RH Check Data Upload Process Completed.',
+        )
+      }
+      if (functionName.includes('UploadZCEOCheckData')) {
+        setIsDataLoading(true)
+        setLoadingDataText(
+          `Uploading Required Data ZCEO Check \n \n Please Wait...`,
+        )
+        await UploaderService.UploadZCEOCheckData(SessionData)
+        setIsDataLoading(false)
+        Alert.alert(
+          'Upload complete',
+          'ZCEO Check Data Upload Process Completed.',
+        )
+      }
+
+      if (functionName.includes('UploadArchitectQHourData')) {
+        setIsDataLoading(true)
+        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`)
+        await UploaderService.UploadArchitectQHourData(SessionData)
+        setIsDataLoading(false)
+        Alert.alert('Upload complete', 'Data Upload Process Completed.')
+      }
+      if (functionName.includes('UploadOHCheckData')) {
+        setIsDataLoading(true)
+        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`)
+        await UploaderService.UploadOHCheckData(SessionData)
+        setIsDataLoading(false)
+        Alert.alert('Upload complete', 'Data Upload Process Completed.')
+      }
+      if (functionName.includes('UploadCHCheckData')) {
+        setIsDataLoading(true)
+        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`)
+        await UploaderService.UploadCHCheckData(SessionData)
+        setIsDataLoading(false)
+        Alert.alert('Upload complete', 'Data Upload Process Completed.')
+      }
+      if (functionName.includes('UploadPMCheckFailedData')) {
+        setIsDataLoading(true)
+        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`)
+        await UploaderService.UploadPMCheckFailedData(SessionData)
+        setIsDataLoading(false)
+        Alert.alert('Upload complete', 'Data Upload Process Completed.')
+      }
+      if (functionName.includes('UploadGeoFenceData')) {
+        setIsDataLoading(true)
+        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`)
+        await UploaderService.UploadGeoFenceData(SessionData)
+        setIsDataLoading(false)
+        Alert.alert(
+          'Upload complete',
+          'Data Upload Geo Fence Process Completed.',
+        )
       }
     }
-    if (functionName.includes("Download")) {
-      if (functionName.includes("DownloadNCData")) {
-        setIsDataLoading(true);
-        setLoadingDataText(`Downloading Required Data \n \n Please Wait...`);
-        await DownloaderService.DownloadNCData();
-        setIsDataLoading(false);
-        Alert.alert("Download complete", "Data Download Process Completed.");
+    if (functionName.includes('Download')) {
+      if (functionName.includes('DownloadNCData')) {
+        setIsDataLoading(true)
+        setLoadingDataText(`Downloading Required Data \n \n Please Wait...`)
+        await DownloaderService.DownloadNCData()
+        setIsDataLoading(false)
+        Alert.alert('Download complete', 'Data Download Process Completed.')
       }
-      if (functionName.includes("DownloadWIRData")) {
-        setIsDataLoading(true);
-        setLoadingDataText(`Downloading Required Data \n \n Please Wait...`);
-        await DownloaderService.DownloadWIRData();
-        setIsDataLoading(false);
-        Alert.alert("Download complete", "Data Download Process Completed.");
+      if (functionName.includes('DownloadWIRData')) {
+        setIsDataLoading(true)
+        setLoadingDataText(`Downloading Required Data \n \n Please Wait...`)
+        await DownloaderService.DownloadWIRData()
+        setIsDataLoading(false)
+        Alert.alert('Download complete', 'Data Download Process Completed.')
       }
-      if (functionName.includes("DownloadAuditData")) {
-        setIsDataLoading(true);
-        setLoadingDataText(`Downloading Required Data \n \n Please Wait...`);
-        await DownloaderService.DownloadAuditData();
-        setIsDataLoading(false);
-        Alert.alert("Download complete", "Data Download Process Completed.");
+      if (functionName.includes('DownloadAuditData')) {
+        setIsDataLoading(true)
+        setLoadingDataText(`Downloading Required Data \n \n Please Wait...`)
+        await DownloaderService.DownloadAuditData()
+        setIsDataLoading(false)
+        Alert.alert('Download complete', 'Data Download Process Completed.')
       }
-      if (functionName.includes("DownloadSnaggingData")) {
-        setIsDataLoading(true);
-        setLoadingDataText(`Downloading Required Data \n \n Please Wait...`);
-        await DownloaderService.DownloadSnaggingData();
-        setIsDataLoading(false);
-        Alert.alert("Download complete", "Data Download Process Completed.");
+      if (functionName.includes('DownloadSnaggingData')) {
+        setIsDataLoading(true)
+        setLoadingDataText(`Downloading Required Data \n \n Please Wait...`)
+        await DownloaderService.DownloadSnaggingData()
+        setIsDataLoading(false)
+        Alert.alert('Download complete', 'Data Download Process Completed.')
       }
-      if (functionName.includes("DownloadQHourNCData")) {
-        setIsDataLoading(true);
-        setLoadingDataText(`Downloading Required Data \n \n Please Wait...`);
-        await DownloaderService.DownloadPMCheckFailedData();
-        setIsDataLoading(false);
-        Alert.alert("Download complete", "Data Download Process Completed.");
+      if (functionName.includes('DownloadQHourNCData')) {
+        setIsDataLoading(true)
+        setLoadingDataText(`Downloading Required Data \n \n Please Wait...`)
+        await DownloaderService.DownloadPMCheckFailedData()
+        setIsDataLoading(false)
+        Alert.alert('Download complete', 'Data Download Process Completed.')
       }
     }
-  };
+  }
 
-  return [menuItems , onMenuPress];
+  return [menuItems, onMenuPress, SessionData]
 }

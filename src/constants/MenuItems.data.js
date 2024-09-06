@@ -13,11 +13,15 @@ const allEmployeeRole = [
   Enums.EMPLOYEE_ROlE.HO_USER,
   Enums.EMPLOYEE_ROlE.CONTRACTOR_USER,
   Enums.EMPLOYEE_ROlE.GPL_PMC_USER,
-
+  Enums.EMPLOYEE_ROlE.EXTERNAL_AUDIT,
   Enums.EMPLOYEE_ROlE.PD,
+  Enums.EMPLOYEE_ROlE.RH,
+  Enums.EMPLOYEE_ROlE.ZCEO,
   Enums.EMPLOYEE_ROlE.ZQH,
   Enums.EMPLOYEE_ROlE.CORP_AUDIT_TEAM,
+  Enums.EMPLOYEE_ROlE.PM,
   Enums.EMPLOYEE_ROlE.SQH,
+  Enums.EMPLOYEE_ROlE.EXTERNAL_AUDIT_ADMIN,
 ]
 
 const MenuItems = [
@@ -28,7 +32,14 @@ const MenuItems = [
     Path: '',
     Title: 'Work Inspection',
     Role: allRole,
-    EmployeeRole: allEmployeeRole,
+    EmployeeRole: [
+      Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
+      Enums.EMPLOYEE_ROlE.USER_ADMIN,
+      Enums.EMPLOYEE_ROlE.CONTRACTOR_USER,
+      Enums.EMPLOYEE_ROlE.GPL_PMC_USER,
+      Enums.EMPLOYEE_ROlE.SQH,
+      Enums.EMPLOYEE_ROlE.HO_USER,
+    ],
 
     SubItems: [
       {
@@ -135,16 +146,11 @@ const MenuItems = [
     EmployeeRole: [
       Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
       Enums.EMPLOYEE_ROlE.USER_ADMIN,
-      Enums.EMPLOYEE_ROlE.RO_USER,
-      Enums.EMPLOYEE_ROlE.HO_USER,
-      Enums.EMPLOYEE_ROlE.CONTRACTOR_USER,
       Enums.EMPLOYEE_ROlE.GPL_PMC_USER,
-
-      Enums.EMPLOYEE_ROlE.PD,
-      Enums.EMPLOYEE_ROlE.ZQH,
-      Enums.EMPLOYEE_ROlE.CORP_AUDIT_TEAM,
       Enums.EMPLOYEE_ROlE.SQH,
       Enums.EMPLOYEE_ROlE.EXTERNAL_AUDIT,
+      Enums.EMPLOYEE_ROlE.PM,
+      Enums.EMPLOYEE_ROlE.HO_USER,
     ],
     SubItems: [
       {
@@ -252,7 +258,14 @@ const MenuItems = [
     Path: '',
     Title: 'Non Compliance',
     Role: allRole,
-    EmployeeRole: allEmployeeRole,
+    EmployeeRole: [
+      Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
+      Enums.EMPLOYEE_ROlE.USER_ADMIN,
+      Enums.EMPLOYEE_ROlE.CONTRACTOR_USER,
+      Enums.EMPLOYEE_ROlE.GPL_PMC_USER,
+      Enums.EMPLOYEE_ROlE.SQH,
+      Enums.EMPLOYEE_ROlE.HO_USER,
+    ],
     SubItems: [
       {
         Id: 0,
@@ -375,7 +388,17 @@ const MenuItems = [
     Title: 'Q-Hour',
     Role: allRole,
     Folder: true,
-    EmployeeRole: allEmployeeRole,
+    EmployeeRole: [
+      Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
+      Enums.EMPLOYEE_ROlE.USER_ADMIN,
+
+      Enums.EMPLOYEE_ROlE.PD,
+      Enums.EMPLOYEE_ROlE.RH,
+      Enums.EMPLOYEE_ROlE.ZCEO,
+
+      Enums.EMPLOYEE_ROlE.PM,
+      Enums.EMPLOYEE_ROlE.HO_USER,
+    ],
     SubItems: [
       {
         Id: 9,
@@ -383,8 +406,12 @@ const MenuItems = [
         Module: 'design',
         Path: '',
         Title: 'Design Q-Hour',
-        Role: allRole,
-        EmployeeRole: allEmployeeRole,
+        Role: [],
+        EmployeeRole: [
+          Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
+          Enums.EMPLOYEE_ROlE.USER_ADMIN,
+          Enums.EMPLOYEE_ROlE.GPL_PMC_USER,
+        ],
         SubItems: [
           {
             Id: 1,
@@ -434,7 +461,12 @@ const MenuItems = [
         Path: '',
         Title: 'PM Q-Hour',
         Role: allRole,
-        EmployeeRole: allEmployeeRole,
+        EmployeeRole: [
+          Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
+          Enums.EMPLOYEE_ROlE.USER_ADMIN,
+          Enums.EMPLOYEE_ROlE.PM,
+          Enums.EMPLOYEE_ROlE.HO_USER,
+        ],
         SubItems: [
           {
             Id: 1,
@@ -484,7 +516,11 @@ const MenuItems = [
         Path: '',
         Title: 'CH Q-Hour',
         Role: allRole,
-        EmployeeRole: allEmployeeRole,
+        EmployeeRole: [
+          Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
+          Enums.EMPLOYEE_ROlE.USER_ADMIN,
+          Enums.EMPLOYEE_ROlE.HO_USER,
+        ],
         SubItems: [
           {
             Id: 1,
@@ -534,7 +570,11 @@ const MenuItems = [
         Path: '',
         Title: 'OH Q-Hour',
         Role: allRole,
-        EmployeeRole: allEmployeeRole,
+        EmployeeRole: [
+          Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
+          Enums.EMPLOYEE_ROlE.USER_ADMIN,
+          Enums.EMPLOYEE_ROlE.HO_USER,
+        ],
         SubItems: [
           {
             Id: 1,
@@ -585,7 +625,11 @@ const MenuItems = [
         Path: '',
         Title: 'CC Q-Hour',
         Role: allRole,
-        EmployeeRole: allEmployeeRole,
+        EmployeeRole: [
+          Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
+          Enums.EMPLOYEE_ROlE.USER_ADMIN,
+          Enums.EMPLOYEE_ROlE.HO_USER,
+        ],
         SubItems: [
           {
             Id: 1,
@@ -635,7 +679,12 @@ const MenuItems = [
         Path: '',
         Title: 'PD Q-Hour',
         Role: allRole,
-        EmployeeRole: allEmployeeRole,
+        EmployeeRole: [
+          Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
+          Enums.EMPLOYEE_ROlE.USER_ADMIN,
+          Enums.EMPLOYEE_ROlE.PD,
+          Enums.EMPLOYEE_ROlE.HO_USER,
+        ],
         SubItems: [
           {
             Id: 1,
@@ -685,7 +734,12 @@ const MenuItems = [
         Path: '',
         Title: 'RH Q-Hour',
         Role: allRole,
-        EmployeeRole: allEmployeeRole,
+        EmployeeRole: [
+          Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
+          Enums.EMPLOYEE_ROlE.USER_ADMIN,
+          Enums.EMPLOYEE_ROlE.RH,
+          Enums.EMPLOYEE_ROlE.HO_USER,
+        ],
         SubItems: [
           {
             Id: 1,
@@ -736,7 +790,12 @@ const MenuItems = [
         Title: 'ZCEO Q-Hour',
 
         Role: allRole,
-        EmployeeRole: allEmployeeRole,
+        EmployeeRole: [
+          Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
+          Enums.EMPLOYEE_ROlE.USER_ADMIN,
+          Enums.EMPLOYEE_ROlE.ZCEO,
+          Enums.EMPLOYEE_ROlE.HO_USER,
+        ],
         SubItems: [
           {
             Id: 1,
@@ -880,7 +939,14 @@ const MenuItems = [
     Path: '',
     Title: 'Snag',
     Role: allRole,
-    EmployeeRole: allEmployeeRole,
+    EmployeeRole: [
+      Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
+      Enums.EMPLOYEE_ROlE.USER_ADMIN,
+      Enums.EMPLOYEE_ROlE.GPL_PMC_USER,
+      Enums.EMPLOYEE_ROlE.SQH,
+      Enums.EMPLOYEE_ROlE.PM,
+      Enums.EMPLOYEE_ROlE.HO_USER,
+    ],
     SubItems: [
       {
         Id: 1,
@@ -1035,7 +1101,7 @@ const MenuItems = [
     Path: '',
     Title: 'PD Quality Review',
     Role: allRole,
-    EmployeeRole: [Enums.EMPLOYEE_ROlE.PD],
+    EmployeeRole: [Enums.EMPLOYEE_ROlE.PD, Enums.EMPLOYEE_ROlE.HO_USER],
     SubItems: [
       {
         Id: 1,
@@ -1083,7 +1149,13 @@ const MenuItems = [
     Title: 'Geo Fencing',
 
     Role: [Enums.USER_TYPE.PMC, Enums.USER_TYPE.Employee],
-    EmployeeRole: allEmployeeRole,
+    EmployeeRole: [
+      Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
+      Enums.EMPLOYEE_ROlE.USER_ADMIN,
+      Enums.EMPLOYEE_ROlE.SQH,
+      Enums.EMPLOYEE_ROlE.PM,
+      Enums.EMPLOYEE_ROlE.HO_USER,
+    ],
     SubItems: [
       {
         Id: 1,
@@ -1122,7 +1194,12 @@ const MenuItems = [
     Icon: require('../assets/Icons/wir.png'),
 
     Role: [Enums.USER_TYPE.PMC, Enums.USER_TYPE.Employee],
-    EmployeeRole: allEmployeeRole,
+    EmployeeRole: [
+      Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
+      Enums.EMPLOYEE_ROlE.USER_ADMIN,
+      Enums.EMPLOYEE_ROlE.SQH,
+      Enums.EMPLOYEE_ROlE.HO_USER,
+    ],
     SubItems: [
       {
         Id: 1,

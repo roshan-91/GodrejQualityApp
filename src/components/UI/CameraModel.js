@@ -48,6 +48,7 @@ export default function CameraModel ({
       return
     }
     let options = {
+      saveToPhotos: true,
       storageOptions: {
         skipBackup: true,
         path: 'images',
