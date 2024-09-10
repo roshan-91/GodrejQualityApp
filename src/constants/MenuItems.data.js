@@ -398,6 +398,7 @@ const MenuItems = [
 
       Enums.EMPLOYEE_ROlE.PM,
       Enums.EMPLOYEE_ROlE.HO_USER,
+      Enums.EMPLOYEE_ROlE.GPL_PMC_USER,
     ],
     SubItems: [
       {
@@ -406,7 +407,7 @@ const MenuItems = [
         Module: 'design',
         Path: '',
         Title: 'Design Q-Hour',
-        Role: [],
+        Role: allRole,
         EmployeeRole: [
           Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
           Enums.EMPLOYEE_ROlE.USER_ADMIN,
@@ -946,6 +947,7 @@ const MenuItems = [
       Enums.EMPLOYEE_ROlE.SQH,
       Enums.EMPLOYEE_ROlE.PM,
       Enums.EMPLOYEE_ROlE.HO_USER,
+      Enums.EMPLOYEE_ROlE.CONTRACTOR_USER,
     ],
     SubItems: [
       {
