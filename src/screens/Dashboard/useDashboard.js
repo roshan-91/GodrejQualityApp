@@ -275,9 +275,8 @@ export const useDashboard = (route, navigation) => {
         'http://play.google.com/store/apps/details?id=com.godrejproperties.quality',
       )
     } else {
-      Linking.openURL(
-        'https://apps.apple.com/in/app/godrej-quality/id6444148566',
-      )
+      let openUrl = 'https://apps.apple.com/in/app/godrej-quality/id6444148566'
+      Linking.openURL(openUrl)
     }
   }
   const handleMasterData = async () => {
@@ -324,7 +323,7 @@ export const useDashboard = (route, navigation) => {
       if (response.success) {
         const appVersion = response?.data?.appVersion
         if (
-          (platformIos && appVersion !== '2.1.4') ||
+          (platformIos && appVersion !== '2.1.7') ||
           (platformAndroid && appVersion !== '2.1.7')
         ) {
           setIsVisible(true)
