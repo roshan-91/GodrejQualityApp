@@ -7,6 +7,7 @@ import * as DateTimeHelper from './../../utils/datetime.utils';
 import * as StringHelper from './../../utils/string.utils';
 import PrimaryText from '../UI/PrimaryText';
 import {colors, commonStyles} from '../../utils/theme';
+import {Swipeable} from 'react-native-gesture-handler';
 
 export default function NCList_Item({
   itemData,
@@ -25,13 +26,13 @@ export default function NCList_Item({
 
   const onlineIndicatorColor = {
     backgroundColor:
-      itemData.IsOnlineUploaded === 1 
+      itemData.IsOnlineUploaded === 1
         ? GlobalStyle.Colors.Success
         : GlobalStyle.Colors.Error,
   };
 
-  let recordStatus = "NC Pending";
-  let headerBorderColor =colors.pending;
+  let recordStatus = 'NC Pending';
+  let headerBorderColor = colors.pending;
   if (
     itemData.ENTRY_TYPE === Enums.NC_ENTRY_TYPE.OFFLINE_ENTRY ||
     itemData.ENTRY_TYPE === Enums.NC_ENTRY_TYPE.ONLINE_HISTORY
@@ -39,7 +40,7 @@ export default function NCList_Item({
     headerBorderColor = GlobalStyle.Colors.Success;
   }
   if (itemData.ENTRY_TYPE === Enums.NC_ENTRY_TYPE.ONLINE_HISTORY) {
-    recordStatus = "ADDED";
+    recordStatus = 'ADDED';
     /*
         
         ADDED: 1,  
@@ -49,61 +50,57 @@ export default function NCList_Item({
         RE_REJECTED: 5,    
         */
     if (itemData.ONLINE_STATUS === 2) {
-      recordStatus = "REJECTED";
+      recordStatus = 'REJECTED';
     }
     if (itemData.ONLINE_STATUS === 3) {
-      recordStatus = "APPROVED";
+      recordStatus = 'APPROVED';
     }
     if (itemData.ONLINE_STATUS === 4) {
-      recordStatus = "COMPLIANCE";
+      recordStatus = 'COMPLIANCE';
     }
     if (itemData.ONLINE_STATUS === 5) {
-      recordStatus = "RE_REJECTED";
+      recordStatus = 'RE_REJECTED';
     }
   }
   if (
     itemData.ENTRY_TYPE === Enums.NC_ENTRY_TYPE.DOWNLOADED_CONTRACTOR &&
     itemData.RootCause.length > 0
   ) {
-    recordStatus = "Review Pending";
+    recordStatus = 'Review Pending';
     headerBorderColor = colors.approved;
   }
   if (itemData.ENTRY_TYPE === Enums.NC_ENTRY_TYPE.DOWNLOADED_PMC) {
-    recordStatus = "Review Pending";
+    recordStatus = 'Review Pending';
     if (itemData.FinalStatus != -1) {
       if (itemData.FinalStatus === 0) {
-        recordStatus = "NC Rejected";
+        recordStatus = 'NC Rejected';
         headerBorderColor = colors.rejected;
       }
       if (itemData.FinalStatus === 1) {
-        recordStatus = "NC Approved";
+        recordStatus = 'NC Approved';
         headerBorderColor = colors.approved;
       }
     }
   }
   if (itemData.ENTRY_TYPE === Enums.NC_ENTRY_TYPE.QA_APPROVAL_PENDING) {
-    recordStatus = "Review Pending"; // IsQAApproved: data.IsQAApproved,
+    recordStatus = 'Review Pending'; // IsQAApproved: data.IsQAApproved,
     if (itemData.IsQAApproved != -1) {
       if (itemData.IsQAApproved === 0) {
-        recordStatus = "NC Rejected";
-        headerBorderColor =  colors.rejected;
+        recordStatus = 'NC Rejected';
+        headerBorderColor = colors.rejected;
       }
       if (itemData.IsQAApproved === 1) {
-        recordStatus = "NC Approved";
+        recordStatus = 'NC Approved';
         headerBorderColor = colors.approved;
       }
     }
   }
   if (itemData.ENTRY_TYPE === Enums.NC_ENTRY_TYPE.REJECTED_CONTRACTOR) {
-    recordStatus = "NC Rejected";
+    recordStatus = 'NC Rejected';
     if (itemData.ReFixed === 1) {
       headerBorderColor = colors.approved;
     }
   }
-
-
-
-
 
   let buttonGroup = (
     <View style={{...styles.body, borderBottomWidth: 0}}>
@@ -254,86 +251,95 @@ export default function NCList_Item({
   }
 
   return (
-    <View style={styles.root}>
-      <TouchableHighlight
-        style={[
-          commonStyles.shadowElevation_2,
-          {...styles.header, backgroundColor: headerBorderColor},
-        ]}
-        onPress={toggleVisibility}>
-        <View style={styles.card}>
-          <View>
-            <PrimaryText isSemiBold isSizeMedium paddingBottom={4}>
-              {itemData.ProjectName}
-            </PrimaryText>
-            <PrimaryText paddingBottom={4}>
-              {StringHelper.GetMinifiedString(itemData.ActivityName, 18)}
-            </PrimaryText>
+    <Swipeable>
+      <View style={styles.root}>
+        <TouchableHighlight
+          style={[
+            commonStyles.shadowElevation_2,
+            {...styles.header, backgroundColor: headerBorderColor},
+          ]}
+          onPress={toggleVisibility}>
+          <View style={styles.card}>
+            <View>
+              <PrimaryText isSemiBold isSizeMedium paddingBottom={4}>
+                {itemData.ProjectName}
+              </PrimaryText>
+              <PrimaryText paddingBottom={4}>
+                {StringHelper.GetMinifiedString(itemData.ActivityName, 18)}
+              </PrimaryText>
+            </View>
+            <View style={{flexDirection: 'row'}}>
+              <PrimaryText isSemiBold isSizeMedium paddingBottom={4}>
+                {itemData.OnlineDataId ? itemData.OnlineDataId : itemData.Id}
+              </PrimaryText>
+              <PrimaryText isSemiBold paddingBottom={4}>
+                {'| '}
+                {itemData.InsertedOn
+                  ? itemData.InsertedOn
+                  : itemData.ClosureDate}
+              </PrimaryText>
+            </View>
           </View>
-          <View style={{flexDirection: 'row'}}>
-            <PrimaryText isSemiBold isSizeMedium paddingBottom={4}>
-        {itemData.OnlineDataId ? itemData.OnlineDataId : itemData.Id}
-            </PrimaryText>
-            <PrimaryText isSemiBold paddingBottom={4}>
-            {'| '}
-              {itemData.InsertedOn ? itemData.InsertedOn : itemData.ClosureDate}
-            </PrimaryText>
-          </View>
-        </View>
-      </TouchableHighlight>
-      {detailsVisibility && (
-        <TouchableHighlight style={{backgroundColor:colors.white , paddingHorizontal:4}}>
-          <>
-            <View style={styles.body}>
-              <PrimaryText isSemiBold>Phase : {itemData.PhaseName}</PrimaryText>
-              <PrimaryText isSemiBold>Tower : {itemData.TowerName}</PrimaryText>
-            </View>
-            <View style={styles.body}>
-              <PrimaryText isSemiBold>Flat: {itemData.FlatNo}</PrimaryText>
-            </View>
-            <View style={styles.body}>
-              <PrimaryText isSemiBold>
-                Location: {itemData.MasterLocation}
-              </PrimaryText>
-            </View>
-            <View style={styles.body}>
-              <PrimaryText isSemiBold>
-                Close By:{' '}
-                {DateTimeHelper.RemoveYearFromDate(itemData.ClosureDate)}
-              </PrimaryText>
-              <PrimaryText isSemiBold>Status: {recordStatus}</PrimaryText>
-            </View>
-            <View style={{...styles.body}}>
-              <PrimaryText isSemiBold>
-                Contractor : {itemData.ContractorName}
-              </PrimaryText>
-              {/* <View style={styles.onlineStatusContainer}>
+        </TouchableHighlight>
+        {detailsVisibility && (
+          <TouchableHighlight
+            style={{backgroundColor: colors.white, paddingHorizontal: 4}}>
+            <>
+              <View style={styles.body}>
+                <PrimaryText isSemiBold>
+                  Phase : {itemData.PhaseName}
+                </PrimaryText>
+                <PrimaryText isSemiBold>
+                  Tower : {itemData.TowerName}
+                </PrimaryText>
+              </View>
+              <View style={styles.body}>
+                <PrimaryText isSemiBold>Flat: {itemData.FlatNo}</PrimaryText>
+              </View>
+              <View style={styles.body}>
+                <PrimaryText isSemiBold>
+                  Location: {itemData.MasterLocation}
+                </PrimaryText>
+              </View>
+              <View style={styles.body}>
+                <PrimaryText isSemiBold>
+                  Close By:{' '}
+                  {DateTimeHelper.RemoveYearFromDate(itemData.ClosureDate)}
+                </PrimaryText>
+                <PrimaryText isSemiBold>Status: {recordStatus}</PrimaryText>
+              </View>
+              <View style={{...styles.body}}>
+                <PrimaryText isSemiBold>
+                  Contractor : {itemData.ContractorName}
+                </PrimaryText>
+                {/* <View style={styles.onlineStatusContainer}>
                                 <Text style={styles.bodyText}>Online: </Text>
                                 <View style={{ ...styles.onlineIndicator, ...onlineIndicatorColor }}></View>
                             </View> */}
-            </View>
-            <View style={{...styles.body}}>
-              <PrimaryText isSemiBold>
-                Activity : {itemData.ActivityName}
-              </PrimaryText>
-            </View>
-
-            <View style={{...styles.body}}>
-              <PrimaryText isSemiBold>Q hour-type : {moduleType}</PrimaryText>
-            </View>
-
-            {type === Enums.NC_LIST_TYPE.REJECTED_CONTRACTOR && (
-              <View style={styles.body}>
-                <PrimaryText isSemiBold isDanger>
-                  Reason: {itemData.RejectionReason}
+              </View>
+              <View style={{...styles.body}}>
+                <PrimaryText isSemiBold>
+                  Activity : {itemData.ActivityName}
                 </PrimaryText>
               </View>
-            )}
-            {buttonGroup}
-          </>
-        </TouchableHighlight>
-      )}
-    </View>
+
+              <View style={{...styles.body}}>
+                <PrimaryText isSemiBold>Q hour-type : {moduleType}</PrimaryText>
+              </View>
+
+              {type === Enums.NC_LIST_TYPE.REJECTED_CONTRACTOR && (
+                <View style={styles.body}>
+                  <PrimaryText isSemiBold isDanger>
+                    Reason: {itemData.RejectionReason}
+                  </PrimaryText>
+                </View>
+              )}
+              {buttonGroup}
+            </>
+          </TouchableHighlight>
+        )}
+      </View>
+    </Swipeable>
   );
 }
 
@@ -427,9 +433,7 @@ const styles = StyleSheet.create({
     minWidth: 20,
     borderRadius: 20,
   },
-  card: {
-
-  },
+  card: {},
   radio: {
     height: 12,
     width: 12,

@@ -1,9 +1,9 @@
 import {useEffect, useState} from 'react'
 import * as ViewSOPServices from '../../../services/ViewSOP.services'
 import {handleError, handleSuccess} from '../../../utils/flashMsg'
-import { RouteName } from '../../../constants/RouteName'
+import {RouteName} from '../../../constants/RouteName'
 
-export default useViewSop = (navigation , route) => {
+export default useViewSop = (navigation, route) => {
   const [isDataLoading, setIsDataLoading] = useState(false)
   const [error, setError] = useState('')
 
@@ -11,7 +11,6 @@ export default useViewSop = (navigation , route) => {
   const [stageComboData, setStageComboData] = useState([])
   const [subStageComboData, setSubStageComboData] = useState([])
   const [categoryComboData, setCategoryComboData] = useState([])
-
 
   let defaultValues
   const [formValues, setFormValues] = useState({
@@ -73,15 +72,11 @@ export default useViewSop = (navigation , route) => {
       })
       inputIdentifier = 'SubStage'
     }
-
-   
   }
 
   const downloadFile = async () => {
     console.log('s')
   }
-
-
 
   const handleSave = async () => {
     const stageIsValid = formValues.Stage.value.Name.trim().length > 1
@@ -106,18 +101,14 @@ export default useViewSop = (navigation , route) => {
           },
         }
       })
-      return
+      // return
     }
-   
 
-    navigation.navigate(RouteName.SOPList ,{formValues:formValues})
-
-   
-  
-  
+    navigation.navigate(RouteName.SOPList, {formValues: formValues})
   }
 
   const getInitialComboSuggestions = async () => {
+    setIsDataLoading(true)
     const tempData = await ViewSOPServices.LoadStage()
     let _stageData = []
     if (tempData.success) {
@@ -134,6 +125,7 @@ export default useViewSop = (navigation , route) => {
     } else {
       handleError('Error', tempData.errorMessage)
     }
+    setIsDataLoading(false)
   }
 
   const getDependingComboSuggestions = async () => {
@@ -178,6 +170,6 @@ export default useViewSop = (navigation , route) => {
     formValues,
     onItemSelected,
     handleSave,
-
+    isDataLoading,
   ]
 }

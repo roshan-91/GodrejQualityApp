@@ -5,17 +5,18 @@ import {
   TextInput,
   TouchableOpacity,
   View,
+  ActivityIndicator,
+  Image,
 } from 'react-native';
 import React, {useState} from 'react';
 import useSOPList from './useSOPList';
 import SafeView from '../../../components/UI/SafeView';
 import PrimaryText from '../../../components/UI/PrimaryText';
 import GlobalStyle from '../../../constants/GlobalStyle';
-import {colors} from '../../../utils/theme';
+import {colors, fullHeight, fullWidth} from '../../../utils/theme';
 import VideoPlayer from '../../../components/UI/VideoPlayer';
-import FadeInView from '../../../animation/FadeInView';
+
 import Header from '../../../components/UI/Header';
-import Loader from '../../../components/UI/Loader';
 
 const SOPList = ({navigation, route}) => {
   const [
@@ -25,70 +26,83 @@ const SOPList = ({navigation, route}) => {
     handleDownloadPdf,
     loading,
     handleCTQ,
-    formValues
+    formValues,
   ] = useSOPList(navigation, route);
-
-
-  
 
   let mainContent = (
     <View>
-       
-        <View>
-          {filteredData?.map((item, index) => {
-            let bg = colors.white;
-            if (item.severity == 'Major') {
-              bg = colors.warning;
-            }
-            if (item.severity == 'Fatal') {
-              bg = colors.cadmiumRed;
-            }
-            if (item.severity == 'Critical') {
-              bg = colors.Persimmon;
-            }
-            return (
-              <TouchableOpacity
-                // onPress={() => handleCTQ(item)}
-                key={index}
-                style={[styles.card, {backgroundColor: bg}]}>
-                <PrimaryText size_14 key={'ctq' + index} isSemiBold isWhite>
-                  {item.ctq}
-                </PrimaryText>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-        <TouchableOpacity style={styles.pdf} onPress={handleDownloadPdf}>
-          <PrimaryText isWhite isSemiBold>
-            Open SOP
-          </PrimaryText>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.pdf} onPress={handleCTQ}>
-          <PrimaryText isWhite isSemiBold>
-            Open Checklist
-          </PrimaryText>
-        </TouchableOpacity>
-        <View style={styles.videoCard}>
-          {data?.length > 0 && <VideoPlayer path={data[0]} />}
-        </View>
+      <View>
+        {filteredData?.map((item, index) => {
+          let bg = colors.white;
+          if (item.severity == 'Major') {
+            bg = colors.warning;
+          }
+          if (item.severity == 'Fatal') {
+            bg = colors.cadmiumRed;
+          }
+          if (item.severity == 'Critical') {
+            bg = colors.Persimmon;
+          }
+          return (
+            <TouchableOpacity
+              // onPress={() => handleCTQ(item)}
+              key={index}
+              style={[styles.card, {backgroundColor: bg}]}>
+              <PrimaryText size_14 key={'ctq' + index} isSemiBold isWhite>
+                {item.ctq}
+              </PrimaryText>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
+      <TouchableOpacity style={styles.pdf} onPress={handleDownloadPdf}>
+        <PrimaryText isWhite isSemiBold>
+          Open SOP
+        </PrimaryText>
+      </TouchableOpacity>
+      <TouchableOpacity style={styles.pdf} onPress={handleCTQ}>
+        <PrimaryText isWhite isSemiBold>
+          Open Checklist
+        </PrimaryText>
+      </TouchableOpacity>
+      <View style={styles.videoCard}>
+        {data?.length > 0 && <VideoPlayer path={data[0]} />}
+      </View>
     </View>
-  )
-  if(filteredData?.length == 0 || filteredData == undefined){
+  );
+  if (filteredData?.length == 0 || filteredData == undefined) {
     mainContent = (
-     <View>
-       <PrimaryText isSemiBold paddingTop={40} isCenter>No CTQ Found.</PrimaryText>
-     </View>
-   )
- }
+      <View>
+        <PrimaryText isSemiBold paddingTop={40} isCenter>
+          No CTQ Found.
+        </PrimaryText>
+        <Image
+          source={require('../../../assets/images/nodatafound.png')}
+          style={{
+            height: fullHeight * 0.4,
+            width: fullWidth * 0.8,
+            objectFit: 'contain',
+            alignSelf: 'center',
+          }}
+        />
+      </View>
+    );
+  }
 
   return (
     <SafeView>
       <Header title={'SOP Details'} />
       <ScrollView style={styles.root}>
-        <View style={{paddingTop:12}}>
-        <PrimaryText isSemiBold>Stage         :  {formValues.Stage.value.Name}</PrimaryText>
-        <PrimaryText isSemiBold>Sub Stage :  {formValues.SubStage.value.Name}</PrimaryText>
-        <PrimaryText isSemiBold>Category  :  {formValues.Category.value.Name}</PrimaryText>
+        <View style={{paddingTop: 12}}>
+          <PrimaryText isSemiBold>
+            Stage : {formValues.Stage.value.Name}
+          </PrimaryText>
+          <PrimaryText isSemiBold>
+            Sub Stage : {formValues.SubStage.value.Name}
+          </PrimaryText>
+          <PrimaryText isSemiBold>
+            Category : {formValues.Category.value.Name}
+          </PrimaryText>
         </View>
         <View style={{flexDirection: 'row'}}>
           <View style={styles.radioCard}>
@@ -119,7 +133,6 @@ const SOPList = ({navigation, route}) => {
           />
         </View>
 
-
         {loading ? (
           <View style={styles.loader}>
             <ActivityIndicator size={80} color={colors.pri} />
@@ -127,10 +140,7 @@ const SOPList = ({navigation, route}) => {
         ) : (
           <View>{mainContent}</View>
         )}
-
-     
       </ScrollView>
-    
     </SafeView>
   );
 };
@@ -146,7 +156,7 @@ const styles = StyleSheet.create({
   },
   videoCard: {
     paddingTop: 12,
-    paddingBottom:28
+    paddingBottom: 28,
   },
   card: {
     marginTop: 8,
