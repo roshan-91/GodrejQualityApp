@@ -1,23 +1,30 @@
-import { StyleSheet, Text, View, Image, TouchableOpacity, ActivityIndicator } from 'react-native';
-import React, { useState, useRef } from 'react';
-import Video from 'react-native-video';
-import Environment from '../../constants/Environment';
-import { colors, commonStyles, fullWidth } from '../../utils/theme';
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  TouchableOpacity,
+  ActivityIndicator,
+} from 'react-native'
+import React, {useState, useRef} from 'react'
+// import Video from 'react-native-video';
+import Environment from '../../constants/Environment'
+import {colors, commonStyles, fullWidth} from '../../utils/theme'
 
-const VideoPlayer = ({ path }) => {
-  const [showVideo, setShowVideo] = useState(false);
-  const [isBuffering, setIsBuffering] = useState(false);
-  const videoRef = useRef(null);
-  const videoUrl = Environment.Backend_URL_IMAGE + path.videoPath;
-  const thumbnailUrl = require('../../assets/images/cont.png');
+const VideoPlayer = ({path}) => {
+  const [showVideo, setShowVideo] = useState(false)
+  const [isBuffering, setIsBuffering] = useState(false)
+  const videoRef = useRef(null)
+  const videoUrl = Environment.Backend_URL_IMAGE + path.videoPath
+  const thumbnailUrl = require('../../assets/images/cont.png')
 
-  const handleBuffer = ({ isBuffering }) => {
-    setIsBuffering(isBuffering);
-  };
+  const handleBuffer = ({isBuffering}) => {
+    setIsBuffering(isBuffering)
+  }
 
   return (
     <View style={styles.root}>
-      {showVideo ? (
+      {/* {showVideo ? (
         <>
           <Video
             controls={true}
@@ -40,12 +47,12 @@ const VideoPlayer = ({ path }) => {
         <TouchableOpacity onPress={() => setShowVideo(true)}>
           <Image source={thumbnailUrl} style={styles.thumbnail} />
         </TouchableOpacity>
-      )}
+      )} */}
     </View>
-  );
-};
+  )
+}
 
-export default VideoPlayer;
+export default VideoPlayer
 
 const styles = StyleSheet.create({
   root: {
@@ -82,4 +89,4 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
     borderRadius: 8,
   },
-});
+})

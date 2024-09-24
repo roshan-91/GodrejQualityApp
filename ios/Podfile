@@ -17,6 +17,8 @@ end
 target 'GodrejQuality' do
   config = use_native_modules!
 
+   # This has to come before use_react_native or you get AppDelegate or RCTEventEmitter not found
+  use_frameworks! :linkage => :static
 
  
 
