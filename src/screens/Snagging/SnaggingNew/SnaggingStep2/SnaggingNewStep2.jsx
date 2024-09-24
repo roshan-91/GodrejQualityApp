@@ -13,7 +13,7 @@ export default function SnaggingNewStep2({ route, navigation }) {
     const [
         formValues,
         checkListDisplayData,
-        isDataLoading,
+        isDataLoading,  
         error,
         freezeControls,
         type,

@@ -11,13 +11,13 @@ const Environment = {
 
   //uat
 
-  Backend_URL: 'https://qualityuat.parabtechnologies.com/api/api',
-  Backend_URL_IMAGE: 'https://qualityuat.parabtechnologies.com/api/',
+  // Backend_URL: 'https://qualityuat.parabtechnologies.com/api/api',
+  // Backend_URL_IMAGE: 'https://qualityuat.parabtechnologies.com/api/',
 
   // nimap stage test
 
-  // Backend_URL: 'http://godrejquality.fieldforceconnect.com:5050/api/api',
-  // Backend_URL_IMAGE: 'http://godrejquality.fieldforceconnect.com:5050/api/',
+  Backend_URL: 'http://godrejquality.fieldforceconnect.com:5050/api/api',
+  Backend_URL_IMAGE: 'http://godrejquality.fieldforceconnect.com:5050/api/',
 
   //live
 

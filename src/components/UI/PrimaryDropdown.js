@@ -1,14 +1,13 @@
-import React, { useState, useRef } from "react";
-import { View, StyleSheet, Text } from "react-native";
-import  Ionicons  from "react-native-vector-icons/Ionicons";
+import React, {useState, useRef} from 'react'
+import {View, StyleSheet, Text} from 'react-native'
+import Ionicons from 'react-native-vector-icons/Ionicons'
 
-import SelectDropdown from "./../UI/Dropdown/SelectDropdown";
-import InputContainer from "./InputContainer";
-import GlobalStyle, { neoFontFamily, size } from "./../../constants/GlobalStyle";
-import { colors, commonStyles, platformIos } from "../../utils/theme";
+import SelectDropdown from './../UI/Dropdown/SelectDropdown'
+import InputContainer from './InputContainer'
+import GlobalStyle, {neoFontFamily, size} from './../../constants/GlobalStyle'
+import {colors, commonStyles, platformIos} from '../../utils/theme'
 
-
-export default function PrimaryDropdown({
+export default function PrimaryDropdown ({
   label,
   invalid,
   data,
@@ -18,32 +17,26 @@ export default function PrimaryDropdown({
   disabled = false,
   noDataFoundText,
   selectedText,
- 
- 
 }) {
-
-  const dropdownRef = useRef({});
+  const dropdownRef = useRef({})
 
   const onSelect = (selectedItem, index) => {
-   
-
-    onSelectHandler(selectedItem, index);
-  };
+    onSelectHandler(selectedItem, index)
+  }
 
   const onClear = () => {
     if (disabled === true) {
-      return;
+      return
     }
-    dropdownRef.current.reset();
-    onClearHandler(null, null);
-  };
+    dropdownRef.current.reset()
+    onClearHandler(null, null)
+  }
 
   return (
     <InputContainer
       label={label}
       invalid={invalid}
-      customStyle={{ ...styles.inputStyles }}
-    >
+      customStyle={{...styles.inputStyles}}>
       <View style={styles.container}>
         <SelectDropdown
           data={data}
@@ -53,15 +46,15 @@ export default function PrimaryDropdown({
           //defaultValueByIndex={1}
           defaultValue={selectedItem}
           onSelect={onSelect}
-          defaultButtonText={"Select " + label}
+          defaultButtonText={'Select ' + label}
           selectedText={selectedText}
           buttonTextAfterSelection={(selectedItem, index) => {
-            return selectedItem?.title;
+            return selectedItem?.title
           }}
           rowTextForSelection={(item, index) => {
-            return item?.title;
+            return item?.title
           }}
-          renderDropdownIcon={(isOpened) => {
+          renderDropdownIcon={isOpened => {
             return (
               <>
                 {/* {isOpened && <Ionicons name="chevron-up" size={30} color="black" />}
@@ -76,40 +69,39 @@ export default function PrimaryDropdown({
                                     />
                                 </TouchableOpacity> */}
               </>
-            );
+            )
           }}
-          dropdownIconPosition={"right"}
+          dropdownIconPosition={'right'}
           dropdownStyle={styles.dropdown_Style}
-          buttonStyle={styles.dropdown_ButtonStyle }
+          buttonStyle={styles.dropdown_ButtonStyle}
           buttonTextStyle={styles.dropdown_ButtonTextStyle}
           rowStyle={styles.dropdown_RowStyle}
           rowTextStyle={styles.dropdown_RowTextStyle}
           selectedRowStyle={styles.dropdown_SelectedRowStyle}
           search={true}
           searchInputStyle={styles.dropdown_SearchInputStyle}
-          searchPlaceHolder={"Search Here"}
-          searchPlaceHolderColor={"grey"}
+          searchPlaceHolder={'Search Here'}
+          searchPlaceHolderColor={'grey'}
           renderSearchInputLeftIcon={() => {
-            return <Ionicons name="search" size={24} color="black" />;
+            return <Ionicons name='search' size={24} color='black' />
           }}
-          renderCustomizedRowChild={(item) => {
+          renderCustomizedRowChild={item => {
             return (
               <Text style={styles.dropdown_RowTextStyle}>{item.title}</Text>
-            );
+            )
           }}
         />
       </View>
     </InputContainer>
-  );
+  )
 }
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-around",
-    width: "100%",
-    
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-around',
+    width: '100%',
   },
   label: {
     fontSize: 18,
@@ -126,57 +118,53 @@ const styles = StyleSheet.create({
     },
     label: {
       fontSize: size.size_16,
-
     },
   },
   //  Dropdown Styles
   dropdown_ButtonStyle: {
-    width: "100%",
+    width: '100%',
     height: 48,
-    backgroundColor: "white",
-    
-    shadowColor: GlobalStyle.Colors.Shadow,
-    shadowOffset: { width: 0, height: 2 }, 
-    shadowOpacity: 0.2,
-    shadowRadius: 4, 
-    // borderWidth:0.4,
-    elevation:4
-    ,borderRadius:8,
-  
+    backgroundColor: 'white',
 
-   
+    shadowColor: GlobalStyle.Colors.Shadow,
+    shadowOffset: {width: 0, height: 2},
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
+    // borderWidth:0.4,
+    elevation: 4,
+    borderRadius: 8,
   },
   dropdown_ButtonTextStyle: {
     color: colors.textSec,
-    textAlign: "left",
+    textAlign: 'left',
     fontSize: 14,
-    fontFamily:neoFontFamily.semibold,
+    fontFamily: neoFontFamily.semibold,
     paddingHorizontal: 0,
     marginHorizontal: 0,
   },
-  dropdown_Style: { backgroundColor: colors.app_bg, borderRadius:8  },
+  dropdown_Style: {backgroundColor: colors.app_bg, borderRadius: 8},
   dropdown_RowStyle: {
-    backgroundColor: "#EFEFEF",
-    borderBottomColor: "#C5C5C5",
-    justifyContent: "center",
-    alignContent: "center",
-    paddingTop:platformIos && 12
+    backgroundColor: '#EFEFEF',
+    borderBottomColor: '#C5C5C5',
+    justifyContent: 'center',
+    alignContent: 'center',
+    paddingTop: platformIos && 12,
   },
   dropdown_RowTextStyle: {
     color: GlobalStyle.Colors.Primary,
-    textAlign: "left",
-    flexWrap: "wrap",
-    flexDirection: "row",
+    textAlign: 'left',
+    flexWrap: 'wrap',
+    flexDirection: 'row',
     fontSize: 14,
     flex: 1,
-    textAlignVertical: "center",
+    textAlignVertical: 'center',
     paddingHorizontal: 12,
   },
-  dropdown_SelectedRowStyle: { backgroundColor: "#CCC" },
+  dropdown_SelectedRowStyle: {backgroundColor: '#CCC'},
   dropdown_SearchInputStyle: {
     backgroundColor: GlobalStyle.Colors.Secondary,
     borderRadius: 0,
     borderBottomWidth: 1,
     borderBottomColor: GlobalStyle.Colors.Accent,
   },
-});
+})

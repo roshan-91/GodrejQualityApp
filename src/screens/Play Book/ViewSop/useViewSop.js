@@ -2,15 +2,20 @@ import {useEffect, useState} from 'react'
 import * as ViewSOPServices from '../../../services/ViewSOP.services'
 import {handleError, handleSuccess} from '../../../utils/flashMsg'
 import {RouteName} from '../../../constants/RouteName'
+import * as LocalStorage from '../../../store/LocalStorage'
 
 export default useViewSop = (navigation, route) => {
   const [isDataLoading, setIsDataLoading] = useState(false)
   const [error, setError] = useState('')
 
-  //  To Store All The Combo Suggestion Data
   const [stageComboData, setStageComboData] = useState([])
   const [subStageComboData, setSubStageComboData] = useState([])
-  const [categoryComboData, setCategoryComboData] = useState([])
+
+  const [categoryComboData, setCategoryComboData] = useState([
+    {title: 'Process', id: 1, selected: false},
+    {title: 'Product', id: 2, selected: false},
+    {title: 'Sequence Violation', id: 3, selected: false},
+  ])
 
   let defaultValues
   const [formValues, setFormValues] = useState({
@@ -41,7 +46,6 @@ export default useViewSop = (navigation, route) => {
   })
 
   async function onItemSelected (inputIdentifier, enteredValue) {
-    console.log(inputIdentifier)
     setFormValues(curInputs => {
       return {
         ...curInputs,
@@ -70,7 +74,6 @@ export default useViewSop = (navigation, route) => {
           },
         }
       })
-      inputIdentifier = 'SubStage'
     }
   }
 
@@ -101,10 +104,65 @@ export default useViewSop = (navigation, route) => {
           },
         }
       })
-      // return
+      return
     }
 
     navigation.navigate(RouteName.SOPList, {formValues: formValues})
+  }
+
+  const selectItem = itemData => {
+    setStageComboData(prevData => {
+      return prevData.map(item => {
+        return {
+          ...item,
+          selected: item.id === itemData.id ? !item.selected : false,
+        }
+      })
+    })
+
+    setFormValues(curInputs => {
+      return {
+        ...curInputs,
+        Stage: {
+          value: {
+            Id: itemData.id,
+            Name: itemData.title,
+          },
+          isValid: true,
+        },
+        SubStage: {
+          value: {
+            Id: 0,
+            Name: '',
+          },
+          isValid: true,
+        },
+      }
+    })
+  }
+
+  const selectCategoryItem = itemData => {
+    setCategoryComboData(prevData => {
+      return prevData.map(item => {
+        return {
+          ...item,
+          selected: item.id === itemData.id ? !item.selected : false,
+        }
+      })
+    })
+
+    setFormValues(curInputs => {
+      return {
+        ...curInputs,
+        Category: {
+          value: {
+            Id: itemData.id,
+            Name: itemData.title,
+          },
+          isValid: true,
+        },
+      }
+    })
   }
 
   const getInitialComboSuggestions = async () => {
@@ -116,6 +174,7 @@ export default useViewSop = (navigation, route) => {
         _stageData.push({
           id: element.stageId,
           title: element.stage.trim(),
+          selected: false,
         })
       })
       if (tempData?.data?.items.length < 1) {
@@ -125,10 +184,14 @@ export default useViewSop = (navigation, route) => {
     } else {
       handleError('Error', tempData.errorMessage)
     }
+
     setIsDataLoading(false)
   }
 
   const getDependingComboSuggestions = async () => {
+    if (formValues.Stage.value.Id == 0) {
+      return
+    }
     const tempData = await ViewSOPServices.LoadSubStage(
       formValues.Stage.value.Id,
     )
@@ -142,19 +205,14 @@ export default useViewSop = (navigation, route) => {
       })
     }
     setSubStageComboData(_stageData)
-    setCategoryComboData([
-      {title: 'Process', id: 1},
-      {title: 'Product', id: 2},
-      {title: 'Sequence Violation', id: 3},
-    ])
   }
 
   useEffect(() => {
-    async function getAsyncDetails () {
+    async function getAsyncDetail () {
       await getDependingComboSuggestions()
     }
-    getAsyncDetails()
-  }, [formValues.Stage])
+    getAsyncDetail()
+  }, [formValues])
 
   useEffect(() => {
     async function getAsyncDetails () {
@@ -171,5 +229,7 @@ export default useViewSop = (navigation, route) => {
     onItemSelected,
     handleSave,
     isDataLoading,
+    selectItem,
+    selectCategoryItem,
   ]
 }

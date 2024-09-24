@@ -1,51 +1,72 @@
-import { StyleSheet, Text, View, Image, TouchableOpacity, ActivityIndicator } from 'react-native';
-import React, { useState, useRef } from 'react';
-import Video from 'react-native-video';
-import Environment from '../../constants/Environment';
-import { colors, commonStyles, fullWidth } from '../../utils/theme';
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  TouchableOpacity,
+  ActivityIndicator,
+  Linking,
+} from 'react-native'
+import React, {useState, useRef} from 'react'
+import Video from 'react-native-video'
+import Environment from '../../constants/Environment'
+import {colors, commonStyles, fullWidth} from '../../utils/theme'
+import PrimaryText from './PrimaryText'
 
-const VideoPlayer = ({ path }) => {
-  const [showVideo, setShowVideo] = useState(false);
-  const [isBuffering, setIsBuffering] = useState(false);
-  const videoRef = useRef(null);
-  const videoUrl = Environment.Backend_URL_IMAGE + path.videoPath;
-  const thumbnailUrl = require('../../assets/images/cont.png');
+const VideoPlayer = ({path}) => {
+  const [showVideo, setShowVideo] = useState(false)
+  const [isBuffering, setIsBuffering] = useState(false)
+  const videoRef = useRef(null)
+  const videoUrl = Environment.Backend_URL_IMAGE + path.videoPath
 
-  const handleBuffer = ({ isBuffering }) => {
-    setIsBuffering(isBuffering);
-  };
+  const thumbnailUrl = Environment.Backend_URL_IMAGE + path.videoThumbnailPath
+
+  const handleBuffer = ({isBuffering}) => {
+    setIsBuffering(isBuffering)
+  }
+
+  if (
+    path.videoPath == null ||
+    path.videoPath == '' ||
+    path.videoPath == undefined
+  ) {
+    return (
+      <View>
+        <PrimaryText isSemiBold isCenter paddingBottom={40}>
+          No Video Found
+        </PrimaryText>
+      </View>
+    )
+  }
 
   return (
     <View style={styles.root}>
-      {showVideo ? (
-        <>
-          <Video
-            controls={true}
-            source={{ uri: videoUrl }}
-            style={styles.backgroundVideo}
-            ref={videoRef}
-            onBuffer={handleBuffer}
-            onError={(error) => console.log('Error:', error)}
-            resizeMode="contain"
-            maxBitRate={500000}
-            
-          />
-          {isBuffering && (
-            <View style={styles.loaderContainer}>
-              <ActivityIndicator size="large" color="#fff" />
-            </View>
-          )}
-        </>
-      ) : (
-        <TouchableOpacity onPress={() => setShowVideo(true)}>
-          <Image source={thumbnailUrl} style={styles.thumbnail} />
-        </TouchableOpacity>
-      )}
-    </View>
-  );
-};
+      <>
+        <Video
+          controls={true}
+          source={{uri: ''}}
+          style={styles.backgroundVideo}
+          ref={videoRef}
+          onBuffer={handleBuffer}
+          onError={error => console.log('Error:', error)}
+          resizeMode='contain'
+          maxBitRate={500000}
+        />
+        {isBuffering && (
+          <View style={styles.loaderContainer}>
+            <ActivityIndicator size='large' color='#fff' />
+          </View>
+        )}
+      </>
 
-export default VideoPlayer;
+      {/* <TouchableOpacity onPress={() => Linking.openURL(path.videoPath)}>
+        <Image source={{uri: thumbnailUrl}} style={styles.thumbnail} />
+      </TouchableOpacity> */}
+    </View>
+  )
+}
+
+export default VideoPlayer
 
 const styles = StyleSheet.create({
   root: {
@@ -82,4 +103,4 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
     borderRadius: 8,
   },
-});
+})

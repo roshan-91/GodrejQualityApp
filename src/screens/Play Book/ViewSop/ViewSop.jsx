@@ -1,5 +1,6 @@
 import {
   ActivityIndicator,
+  Dimensions,
   FlatList,
   ScrollView,
   StyleSheet,
@@ -13,11 +14,16 @@ import useViewSop from './useViewSop';
 import PrimaryDropdown from '../../../components/UI/PrimaryDropdown';
 import * as UIHelper from '../../../utils/uiHelper.utils';
 import PrimaryButton from '../../../components/UI/PrimaryButton';
-import GlobalStyle, {fullWidth} from '../../../constants/GlobalStyle';
+import GlobalStyle, {
+  fullWidth,
+  neoFontFamily,
+} from '../../../constants/GlobalStyle';
 import PrimaryInput from '../../../components/UI/PrimaryInput';
 import PrimaryText from '../../../components/UI/PrimaryText';
 import SafeView from '../../../components/UI/SafeView';
 import Header from '../../../components/UI/Header';
+import {colors, commonStyles} from '../../../utils/theme';
+import LoginValidationModal from '../../../components/UI/Modals/LoginValidationModal';
 
 const ViewSop = ({navigation, route}) => {
   const [
@@ -28,14 +34,23 @@ const ViewSop = ({navigation, route}) => {
     onItemSelected,
     handleSave,
     isDataLoading,
+    selectItem,
+    selectCategoryItem,
   ] = useViewSop(navigation, route);
+  const {width} = Dimensions.get('window');
+  const itemWidth = width / 2 - 12;
 
   return (
     <SafeView style={styles.root}>
       <Header title={'Playbook'} />
 
       {isDataLoading ? (
-        <PrimaryText>Data is Loading</PrimaryText>
+        <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+          <ActivityIndicator color={colors.pri} size={32} />
+          <PrimaryText isSemiBold paddingTop={16}>
+            Loading data, please wait a moment...
+          </PrimaryText>
+        </View>
       ) : (
         <FlatList
           data={[1, 1]}
@@ -44,7 +59,43 @@ const ViewSop = ({navigation, route}) => {
               <View style={styles.container}>
                 {index == 0 && (
                   <View>
-                    <PrimaryDropdown
+                    <View
+                      style={{
+                        borderBottomWidth: 1.2,
+                        borderBottomColor: colors.grayDark,
+                      }}>
+                      <PrimaryText isSemiBold size_16 paddingTop={12}>
+                        Select Stage{' '}
+                      </PrimaryText>
+                      <View style={styles.containers}>
+                        {stageComboData.map(item => {
+                          let selectedItem = item.selected;
+
+                          return (
+                            <TouchableOpacity
+                              key={item.id}
+                              style={[
+                                styles.tile,
+                                {
+                                  backgroundColor: selectedItem
+                                    ? colors.btn
+                                    : colors.white,
+                                },
+                              ]}
+                              onPress={() => selectItem(item)}>
+                              <PrimaryText
+                                isSemiBold
+                                isColor={
+                                  selectedItem ? colors.white : colors.black
+                                }>
+                                {item.title}
+                              </PrimaryText>
+                            </TouchableOpacity>
+                          );
+                        })}
+                      </View>
+                    </View>
+                    {/* <PrimaryDropdown
                       label="Stage"
                       data={stageComboData}
                       noDataFoundText="No Stages Available"
@@ -55,10 +106,10 @@ const ViewSop = ({navigation, route}) => {
                       onSelectHandler={onItemSelected.bind(this, 'Stage')}
                       onClearHandler={onItemSelected.bind(this, 'Stage')}
                       // selectedText={formValues.Stage.value.Name}
-                    />
-
+                    /> */}
+                    <View style={{paddingVertical: 8}} />
                     <PrimaryDropdown
-                      label="SubStage"
+                      label="Select Sub Stage"
                       data={subStageComboData}
                       noDataFoundText="Select Valid Project"
                       selectedItem={UIHelper.convertToDropdownValue(
@@ -67,10 +118,49 @@ const ViewSop = ({navigation, route}) => {
                       invalid={!formValues.SubStage.isValid}
                       onSelectHandler={onItemSelected.bind(this, 'SubStage')}
                       onClearHandler={onItemSelected.bind(this, 'SubStage')}
-                      // selectedText={formValues.SubStage.value.Name}
+                      selectedText={formValues.SubStage.value.Name}
                     />
+                    <View style={{paddingVertical: 8}} />
+                    <View
+                      style={{
+                        paddingVertical: 8,
+                        borderTopWidth: 1.2,
+                        borderTopColor: colors.grayDark,
+                      }}
+                    />
+                    <PrimaryText isSemiBold size_16>
+                      Select Category
+                    </PrimaryText>
 
-                    <PrimaryDropdown
+                    <View style={styles.containers}>
+                      {categoryComboData.map(item => {
+                        let selectedItem = item.selected;
+
+                        return (
+                          <TouchableOpacity
+                            key={item.id}
+                            style={[
+                              styles.tile,
+                              {
+                                backgroundColor: selectedItem
+                                  ? colors.btn
+                                  : colors.white,
+                              },
+                            ]}
+                            onPress={() => selectCategoryItem(item)}>
+                            <PrimaryText
+                              isSemiBold
+                              isColor={
+                                selectedItem ? colors.white : colors.black
+                              }>
+                              {item.title}
+                            </PrimaryText>
+                          </TouchableOpacity>
+                        );
+                      })}
+                    </View>
+
+                    {/* <PrimaryDropdown
                       label="Category"
                       data={categoryComboData}
                       noDataFoundText="Select Valid Phase"
@@ -81,10 +171,10 @@ const ViewSop = ({navigation, route}) => {
                       onSelectHandler={onItemSelected.bind(this, 'Category')}
                       onClearHandler={onItemSelected.bind(this, 'Category')}
                       // selectedText={formValues.Category.value.Name}
-                    />
+                    /> */}
 
                     <PrimaryButton
-                      title="Next"
+                      title="Submit"
                       buttonStyles={styles.button}
                       textStyles={{
                         color: GlobalStyle.Colors.Secondary,
@@ -114,15 +204,33 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   button: {
-    marginTop: 8,
+    marginTop: 18,
     marginBottom: 8,
     borderRadius: 8,
-    width: '45%',
+    width: '80%',
     alignSelf: 'center',
+    elevation: 4,
   },
   videoContainer: {
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 12,
+  },
+  containers: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'flex-start',
+    paddingVertical: 8,
+  },
+  tile: {
+    padding: 8,
+    margin: 4,
+    borderRadius: 4,
+    minWidth: 100,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: colors.white,
+    borderColor: colors.btn,
+    borderWidth: 1.2,
   },
 });

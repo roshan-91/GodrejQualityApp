@@ -24,7 +24,7 @@ function renderOption (option, selected, onSelect, index) {
   // }
   //  else if (selected == "false") {
   //   selectedOption = 'FAIL'
-  // } 
+  // }
   // else if (selectedOption == null) {
   //   selectedOption = 'NA'
   // }
@@ -60,18 +60,18 @@ function renderOption (option, selected, onSelect, index) {
         textColor = colors.white
 
         break
-      // case 'true':
-      //   borderColor = colors.green
-      //   textColor = colors.white
-      //   break
 
-     
-
-      // case 'False':
-      //   borderColor = colors.error
-      //   textColor = colors.white
-      //   break
       case 'FAIL':
+        borderColor = colors.error
+        textColor = colors.white
+        break
+      case 'YES':
+        borderColor = colors.green
+        textColor = colors.white
+
+        break
+
+      case 'NO':
         borderColor = colors.error
         textColor = colors.white
         break

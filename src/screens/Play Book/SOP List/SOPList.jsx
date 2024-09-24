@@ -7,16 +7,23 @@ import {
   View,
   ActivityIndicator,
   Image,
+  Linking,
 } from 'react-native';
 import React, {useState} from 'react';
 import useSOPList from './useSOPList';
 import SafeView from '../../../components/UI/SafeView';
 import PrimaryText from '../../../components/UI/PrimaryText';
 import GlobalStyle from '../../../constants/GlobalStyle';
-import {colors, fullHeight, fullWidth} from '../../../utils/theme';
-import VideoPlayer from '../../../components/UI/VideoPlayer';
+import {
+  colors,
+  commonStyles,
+  fullHeight,
+  fullWidth,
+} from '../../../utils/theme';
 
 import Header from '../../../components/UI/Header';
+import Feather from 'react-native-vector-icons/Feather';
+import YoutubePlayers from '../../../components/UI/YoutubePlayer';
 
 const SOPList = ({navigation, route}) => {
   const [
@@ -35,38 +42,82 @@ const SOPList = ({navigation, route}) => {
         {filteredData?.map((item, index) => {
           let bg = colors.white;
           if (item.severity == 'Major') {
-            bg = colors.warning;
+            bg = '#FFA500';
           }
           if (item.severity == 'Fatal') {
-            bg = colors.cadmiumRed;
+            bg = '#8B0000';
           }
           if (item.severity == 'Critical') {
-            bg = colors.Persimmon;
+            bg = '#FF0000';
           }
           return (
             <TouchableOpacity
-              // onPress={() => handleCTQ(item)}
               key={index}
-              style={[styles.card, {backgroundColor: bg}]}>
-              <PrimaryText size_14 key={'ctq' + index} isSemiBold isWhite>
-                {item.ctq}
-              </PrimaryText>
+              style={[
+                styles.card,
+                {
+                  borderWidth: 1,
+                  borderColor: bg,
+                  flexDirection: 'row',
+                },
+                commonStyles.shadowElevation_5,
+              ]}>
+              <View
+                style={[
+                  {
+                    backgroundColor: bg,
+                    height: '100%',
+                    width: 6,
+                  },
+                ]}
+              />
+              <View style={{paddingVertical: 4}}>
+                <PrimaryText
+                  paddingLeft={12}
+                  size_14
+                  key={'ctq' + index}
+                  isSemiBold>
+                  {item.ctq}
+                </PrimaryText>
+              </View>
             </TouchableOpacity>
           );
         })}
       </View>
-      <TouchableOpacity style={styles.pdf} onPress={handleDownloadPdf}>
-        <PrimaryText isWhite isSemiBold>
-          Open SOP
-        </PrimaryText>
-      </TouchableOpacity>
-      <TouchableOpacity style={styles.pdf} onPress={handleCTQ}>
-        <PrimaryText isWhite isSemiBold>
-          Open Checklist
-        </PrimaryText>
-      </TouchableOpacity>
+      <View
+        style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          paddingVertical: 20,
+        }}>
+        <TouchableOpacity
+          style={[styles.pdf, commonStyles.shadowElevation_5]}
+          onPress={handleDownloadPdf}>
+          <PrimaryText isWhite isSemiBold>
+            Open SOP
+          </PrimaryText>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.pdf, commonStyles.shadowElevation_5]}
+          onPress={handleCTQ}>
+          <PrimaryText isWhite isSemiBold>
+            Open Checklist
+          </PrimaryText>
+        </TouchableOpacity>
+      </View>
+
+      {/* <TouchableOpacity
+        onPress={() =>
+          Linking.openURL(
+            'https://youtube.com/shorts/u_15O0N46Tk?feature=share',
+          )
+        }>
+        <PrimaryText>Open Youtube</PrimaryText>
+      </TouchableOpacity> */}
+
       <View style={styles.videoCard}>
-        {data?.length > 0 && <VideoPlayer path={data[0]} />}
+        {/* {data?.length > 0 && <VideoPlayer path={data[0]} />} */}
+        <YoutubePlayers url={data[0]?.videoPath} />
       </View>
     </View>
   );
@@ -74,17 +125,10 @@ const SOPList = ({navigation, route}) => {
     mainContent = (
       <View>
         <PrimaryText isSemiBold paddingTop={40} isCenter>
-          No CTQ Found.
+          The CTQ items are currently{'\n'}
+          under development.{'\n'}
+          Please check back soon.
         </PrimaryText>
-        <Image
-          source={require('../../../assets/images/nodatafound.png')}
-          style={{
-            height: fullHeight * 0.4,
-            width: fullWidth * 0.8,
-            objectFit: 'contain',
-            alignSelf: 'center',
-          }}
-        />
       </View>
     );
   }
@@ -93,32 +137,84 @@ const SOPList = ({navigation, route}) => {
     <SafeView>
       <Header title={'SOP Details'} />
       <ScrollView style={styles.root}>
-        <View style={{paddingTop: 12}}>
-          <PrimaryText isSemiBold>
-            Stage : {formValues.Stage.value.Name}
-          </PrimaryText>
-          <PrimaryText isSemiBold>
-            Sub Stage : {formValues.SubStage.value.Name}
-          </PrimaryText>
-          <PrimaryText isSemiBold>
-            Category : {formValues.Category.value.Name}
-          </PrimaryText>
-        </View>
-        <View style={{flexDirection: 'row'}}>
+        <TouchableOpacity style={styles.rowContainer}>
+          <View style={styles.itemContainer}>
+            <TouchableOpacity style={styles.stageButton}>
+              <PrimaryText isSemiBold>
+                {formValues.Stage.value.Name}
+              </PrimaryText>
+            </TouchableOpacity>
+            <View style={styles.iconContainer}>
+              <Feather name={'chevrons-right'} size={24} color={colors.black} />
+            </View>
+          </View>
+
+          <View style={styles.itemContainer}>
+            <TouchableOpacity style={styles.subStageButton}>
+              <PrimaryText isSemiBold>
+                {formValues.SubStage.value.Name}
+              </PrimaryText>
+            </TouchableOpacity>
+            <View style={styles.iconContainer}>
+              <Feather name={'chevrons-right'} size={24} color={colors.black} />
+            </View>
+          </View>
+
+          <View style={styles.itemContainer}>
+            <TouchableOpacity style={styles.categoryButton}>
+              <PrimaryText isSemiBold>
+                {formValues.Category.value.Name}
+              </PrimaryText>
+            </TouchableOpacity>
+          </View>
+        </TouchableOpacity>
+        <View
+          style={{
+            flexDirection: 'row',
+
+            justifyContent: 'space-around',
+            padding: 4,
+
+            // marginTop: 12,
+          }}>
           <View style={styles.radioCard}>
             <View
-              style={[styles.radio, {backgroundColor: colors.cadmiumRed}]}
+              style={[
+                styles.radio,
+                {backgroundColor: '#8B0000'},
+                commonStyles.shadowElevation_5,
+              ]}
             />
-            <PrimaryText>Fatal</PrimaryText>
+            <PrimaryText size_16 isSemiBold>
+              Critical
+            </PrimaryText>
           </View>
           <View style={styles.radioCard}>
-            <View style={[styles.radio, {backgroundColor: colors.warning}]} />
-            <PrimaryText>Major</PrimaryText>
+            <View
+              style={[
+                styles.radio,
+                {
+                  backgroundColor: '#FFA500',
+                },
+                commonStyles.shadowElevation_5,
+              ]}
+            />
+            <PrimaryText size_16 isSemiBold>
+              Major
+            </PrimaryText>
           </View>
 
           <View style={styles.radioCard}>
-            <View style={[styles.radio, {backgroundColor: colors.Persimmon}]} />
-            <PrimaryText>Critical</PrimaryText>
+            <View
+              style={[
+                styles.radio,
+                {backgroundColor: '#FF0000'},
+                commonStyles.shadowElevation_5,
+              ]}
+            />
+            <PrimaryText size_16 isSemiBold>
+              Fatal
+            </PrimaryText>
           </View>
         </View>
         <PrimaryText paddingTop={16} isSemiBold isColor={colors.pri}>
@@ -134,8 +230,17 @@ const SOPList = ({navigation, route}) => {
         </View>
 
         {loading ? (
-          <View style={styles.loader}>
-            <ActivityIndicator size={80} color={colors.pri} />
+          <View
+            style={{
+              flex: 1,
+              justifyContent: 'center',
+              alignItems: 'center',
+              paddingTop: 40,
+            }}>
+            <ActivityIndicator color={colors.pri} size={32} />
+            <PrimaryText isSemiBold paddingTop={16}>
+              Loading data, please wait a moment...
+            </PrimaryText>
           </View>
         ) : (
           <View>{mainContent}</View>
@@ -152,17 +257,19 @@ const styles = StyleSheet.create({
     flex: 1,
 
     paddingHorizontal: 20,
-    backgroundColor: colors.bg,
+    backgroundColor: colors.white,
   },
   videoCard: {
-    paddingTop: 12,
-    paddingBottom: 28,
+    height: 400,
+    width: '100%',
   },
   card: {
     marginTop: 8,
-    paddingVertical: 4,
-    paddingHorizontal: 8,
+    // paddingVertical: 4,
+    // paddingHorizontal: 8,
     borderRadius: 4,
+    backgroundColor: colors.white,
+    minHeight: 44,
   },
   input: {
     height: 44,
@@ -170,27 +277,79 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     paddingLeft: 8,
     marginTop: 12,
+    marginBottom: 16,
+    color: colors.black,
   },
   pdf: {
     marginTop: 12,
-    // borderWidth:1.2,
 
     width: 140,
     padding: 8,
     borderRadius: 4,
-    backgroundColor: colors.green_300,
+    backgroundColor: colors.btn,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   radio: {
-    height: 12,
-    width: 12,
-    borderRadius: 20,
+    height: 16,
+    width: 16,
+    borderRadius: 4,
 
-    marginRight: 4,
+    marginRight: 12,
   },
   radioCard: {
     flexDirection: 'row',
-    paddingTop: 12,
+
     alignItems: 'center',
-    paddingLeft: 14,
+    marginTop: 12,
+  },
+  container: {
+    paddingTop: 12,
+    borderBottomWidth: 1.6,
+    paddingBottom: 16,
+    borderColor: colors.grayDark,
+  },
+  rowContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    borderBottomWidth: 1.6,
+    paddingBottom: 10,
+    borderColor: colors.grayDark,
+    paddingTop: 12,
+  },
+  itemContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingTop: 8,
+  },
+  stageButton: {
+    backgroundColor: '#DBF3FE',
+    padding: 4,
+    borderRadius: 4,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 8,
+  },
+  subStageButton: {
+    backgroundColor: '#EAE5FC',
+    padding: 4,
+    borderRadius: 4,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 8,
+  },
+  categoryButton: {
+    backgroundColor: '#E0FFDB',
+    padding: 4,
+    borderRadius: 4,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 8,
+  },
+  iconContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 8,
   },
 });

@@ -15,13 +15,18 @@ export default useSOPList = (navigation, route) => {
   const fileUrl = 'https://api.printnode.com/static/test/pdf/multipage.pdf'
   const fileName = 'sopPdf'
   const handleDownloadPdf = () => {
-  
- 
-    navigation.navigate(RouteName.Pdf , {pdfData:data[0]?.pdfPath})
+    navigation.navigate(RouteName.Pdf, {pdfData: data[0]?.pdfPath})
   }
 
-  const handleCTQ = item => {
-    navigation.navigate(RouteName.SOPCheckList, {itemData: item})
+  const handleCTQ = () => {
+    let temp = {
+      ctqId: data[0].ctqId,
+      stageId: data[0].stageId,
+      subStageId: data[0].subStageId,
+      categoryId: data[0].categoryId,
+      severityId: data[0].severityId,
+    }
+    navigation.navigate(RouteName.SOPCheckList, {itemData: temp})
   }
 
   const handleSearch = query => {
@@ -38,16 +43,14 @@ export default useSOPList = (navigation, route) => {
 
   const getInitialComboSuggestions = async () => {
     setLoading(true)
-    
+
     const tempData = await ViewSOPServices.LoadPlayBookList(
       formValues.Stage.value.Id,
       formValues.SubStage.value.Id,
       formValues.Category.value.Id,
     )
 
-
     if (tempData.success) {
-      
       setData(tempData?.data?.items)
       setFilteredData(tempData?.data?.items)
 
@@ -60,11 +63,11 @@ export default useSOPList = (navigation, route) => {
       handleError('Error', tempData.errorMessage)
     }
 
-    const res = await ViewSOPServices.GetCTQList(
-      formValues.Stage.value.Id,
-      formValues.SubStage.value.Id,
-      formValues.Category.value.Id,
-    )
+    // const res = await ViewSOPServices.GetCTQList(
+    //   formValues.Stage.value.Id,
+    //   formValues.SubStage.value.Id,
+    //   formValues.Category.value.Id,
+    // )
 
     setLoading(false)
   }

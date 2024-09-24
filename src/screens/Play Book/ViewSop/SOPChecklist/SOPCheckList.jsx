@@ -13,19 +13,35 @@ import Header from '../../../../components/UI/Header';
 import PrimaryText from '../../../../components/UI/PrimaryText';
 import {colors} from '../../../../utils/theme';
 import PrimaryRadioList from '../../../../components/UI/PrimaryRadioList';
-import GlobalStyle, { neoFontFamily } from '../../../../constants/GlobalStyle';
+import GlobalStyle, {neoFontFamily} from '../../../../constants/GlobalStyle';
 import PrimaryButton from '../../../../components/UI/PrimaryButton';
 import PrimaryInput from '../../../../components/UI/PrimaryInput';
 
 const SOPCheckList = ({route, navigation}) => {
-  const [isDataLoading, checkListData, itemData , handleSave , onTextChanged] = useSOPChecklist(
-    route,
-    navigation,
-  );
-  let initialOptions = ['PASS', 'FAIL', 'NA'];
+  const [
+    isDataLoading,
+    checkListData,
+    itemData,
+    handleSave,
+    onTextChanged,
+
+    updateDataOnParent,
+  ] = useSOPChecklist(route, navigation);
+  let initialOptions = ['YES', 'NO', 'NA'];
   const [options, setOptions] = useState(initialOptions);
 
   const renderItem = ({item, index}) => {
+    const onRadioValueChange = value => {
+      item.Answer = value.trim();
+
+      updateDataOnParent(item);
+    };
+
+    const onPMCDescriptionChange = value => {
+      item.PMCDescription = value.trim();
+      updateDataOnParent(item);
+    };
+
     return (
       <View style={styles.itemContainer}>
         <View style={styles.titleContainer}>
@@ -36,42 +52,47 @@ const SOPCheckList = ({route, navigation}) => {
           </View>
         </View>
         <View style={{flexDirection: 'row'}}>
-          <PrimaryRadioList options={options} />
+          <PrimaryRadioList
+            onRadioValueChange={onRadioValueChange}
+            radioValue={item.Answer}
+            options={options}
+          />
         </View>
 
         <TextInput
-          placeholder="Client Remarks"
+          placeholder="Remarks"
           autoCapitalize="sentences"
-          //autoComplete= 'email'
           autoCorrect={true}
           keyboardType="default"
           selectionColor="#AAA"
           style={styles.inputTextBox}
           defaultValue={checkListData.PMCDescription}
-          // onChangeText={onPMCDescriptionChange}
+          onChangeText={onPMCDescriptionChange}
         />
       </View>
     );
   };
-
   return (
     <SafeView style={styles.root}>
       <Header title={'SOP Check List'} />
-      <View style={styles.emailContainer}>
-        <PrimaryText paddingLeft={8} isColor={colors.pri} isSemiBold>Email : </PrimaryText>
-        <TextInput placeholder='Enter Your Email.' style={styles.placeholder} onChangeText={e =>onTextChanged("Email", e)} />
-      </View>
-      <View style={styles.container}>
-        <FlatList
-          data={checkListData}
-          renderItem={renderItem}
-          keyExtractor={(item, index) => index.toString()}
-        />
-      </View>
-      <View style={styles.buttonContainer}>
-      
-      <PrimaryButton title="save" onPress={handleSave} />
-      </View>
+
+      {checkListData == null ||
+      checkListData == '' ||
+      checkListData == undefined ? (
+        <PrimaryText isCenter isSemiBold paddingTop={80}>
+          No data found.
+        </PrimaryText>
+      ) : (
+        <View style={styles.container}>
+          <FlatList
+            data={checkListData}
+            renderItem={renderItem}
+            keyExtractor={(item, index) => index.toString()}
+          />
+
+          <PrimaryButton title="Save" onPress={handleSave} />
+        </View>
+      )}
     </SafeView>
   );
 };
@@ -85,27 +106,25 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     alignItems: 'center',
   },
-  emailContainer:{
-    flexDirection:"row", 
-    marginHorizontal:16,
-    marginTop:12,
-    backgroundColor:colors.blue_grey_100,
-    height:40 , 
-    alignItems:'center', 
-    borderRadius:4
-
+  emailContainer: {
+    flexDirection: 'row',
+    marginHorizontal: 16,
+    marginTop: 12,
+    backgroundColor: colors.blue_grey_100,
+    height: 40,
+    alignItems: 'center',
+    borderRadius: 4,
   },
-  placeholder:{
-    paddingLeft:8 , 
-    fontFamily:neoFontFamily.semibold,
-    color:colors.black,
-    flex:1
-
+  placeholder: {
+    paddingLeft: 8,
+    fontFamily: neoFontFamily.semibold,
+    color: colors.black,
+    flex: 1,
   },
   container: {
     paddingHorizontal: 20,
     paddingVertical: 20,
-    paddingBottom: 80,
+    paddingBottom: 120,
   },
   itemContainer: {
     marginBottom: 12,
@@ -127,11 +146,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.white,
   },
   buttonContainer: {
-    // width: '80%',
-    position: 'absolute',
-    bottom: 20,
-    left: '10%',
-    right:"10%",
-    // transform: [{ translateX: -0.5 * 80 }]
+    // flex: 1,
   },
 });

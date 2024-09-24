@@ -176,6 +176,7 @@ const Styles = StyleSheet.create({
     alignSelf: 'center',
     overflow: 'hidden',
     marginTop: 8,
+    marginTop: 16,
   },
   cardContent: {
     paddingHorizontal: 8,

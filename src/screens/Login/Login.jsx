@@ -35,6 +35,8 @@ import SafeView from '../../components/UI/SafeView.js';
 import {useEffect, useRef, useState} from 'react';
 import {RouteName} from '../../constants/RouteName.js';
 import Ionicons from 'react-native-vector-icons/Ionicons.js';
+import YesNoModal from '../../components/UI/YesNoModal.js';
+import DeleteVerificationModal from '../../components/UI/Modals/DeleteVerificationModal.js';
 
 export default function Login({navigation}) {
   const [
@@ -305,7 +307,7 @@ export default function Login({navigation}) {
               </View>
             </View>
 
-            <TouchableOpacity
+            {/* <TouchableOpacity
               onPress={handlePlayBook}
               style={[Styles.card1, commonStyles.shadowElevation_2]}>
               <ImageBackground
@@ -342,27 +344,28 @@ export default function Login({navigation}) {
                     style={{
                       marginTop: 8,
                       backgroundColor: colors.btn,
-                      width: 120,
+                      width: 160,
                       justifyContent: 'center',
                       alignItems: 'center',
                       borderRadius: 4,
                       marginBottom: 8,
                     }}
-                    onPress={handlePlayBook}>
+                    // onPress={handlePlayBook}
+                  >
                     <Animated.View style={{opacity}}>
                       <PrimaryText
                         isWhite
-                        size_10
+                        size_12
                         isBold
                         paddingTop={8}
                         paddingBottom={8}>
-                        Click Here
+                        Login to access
                       </PrimaryText>
                     </Animated.View>
                   </TouchableOpacity>
                 </View>
               </ImageBackground>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
 
             <View style={{paddingBottom: 72}}>
               <Image

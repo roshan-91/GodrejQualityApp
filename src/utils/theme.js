@@ -30,12 +30,12 @@ export const colors = {
   white: '#ffffff',
   black: '#212121',
 
-  warning: '#FFB512',
+  warning: '#FAFA33',
   error: '#ef5350',
   info: '#57A8E0',
 
   cadmiumRed: '#D22B2B',
-  Persimmon: '#EC5800',
+  Persimmon: '#F28C28',
 
   gray: '#B5B5B5',
   grayLight: '#F5F5F5',
