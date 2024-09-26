@@ -43,6 +43,7 @@ const Menu = ({route, navigation}) => {
   ] = useMenu(route, navigation);
 
   const opacity = useRef(new Animated.Value(1)).current;
+
   useEffect(() => {
     const blink = Animated.loop(
       Animated.sequence([
@@ -160,7 +161,7 @@ const Menu = ({route, navigation}) => {
             <View style={Styles.cardContent}>
               <View>
                 <PrimaryText isWhite size_28 isBold paddingTop={4}>
-                  Alchemy Playbook
+                  Alchemy Qbook
                 </PrimaryText>
                 <PrimaryText
                   isWhite
@@ -168,8 +169,7 @@ const Menu = ({route, navigation}) => {
                   isBold
                   paddingTop={12}
                   paddingBottom={8}>
-                  The Quality Play Book- Your One Stop {'\n'} Access to CTQs,
-                  Checklists & SOP videos.
+                  Your One Stop Access to {'\n'}CTQs, Checklists & SOP videos.
                 </PrimaryText>
               </View>
               <TouchableOpacity
@@ -182,8 +182,7 @@ const Menu = ({route, navigation}) => {
                   borderRadius: 4,
                   marginBottom: 8,
                 }}
-                // onPress={handlePlayBook}
-              >
+                onPress={() => navigation.navigate(RouteName.ViewSop)}>
                 <Animated.View style={{opacity}}>
                   <PrimaryText
                     isWhite

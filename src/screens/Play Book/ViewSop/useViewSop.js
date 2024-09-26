@@ -168,6 +168,7 @@ export default useViewSop = (navigation, route) => {
   const getInitialComboSuggestions = async () => {
     setIsDataLoading(true)
     const tempData = await ViewSOPServices.LoadStage()
+
     let _stageData = []
     if (tempData.success) {
       tempData?.data?.items.forEach(element => {
@@ -177,8 +178,8 @@ export default useViewSop = (navigation, route) => {
           selected: false,
         })
       })
-      if (tempData?.data?.items.length < 1) {
-        handleError('Error', 'No data found.')
+      if (tempData?.data?.items.length < 1 || tempData?.data == null) {
+        handleError('Error', 'No data found in Stage')
       }
       setStageComboData(_stageData)
     } else {

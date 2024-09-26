@@ -23,7 +23,6 @@ import PrimaryText from '../../../components/UI/PrimaryText';
 import SafeView from '../../../components/UI/SafeView';
 import Header from '../../../components/UI/Header';
 import {colors, commonStyles} from '../../../utils/theme';
-import LoginValidationModal from '../../../components/UI/Modals/LoginValidationModal';
 
 const ViewSop = ({navigation, route}) => {
   const [
@@ -42,7 +41,7 @@ const ViewSop = ({navigation, route}) => {
 
   return (
     <SafeView style={styles.root}>
-      <Header title={'Playbook'} />
+      <Header title={'Alchemy Qbook'} />
 
       {isDataLoading ? (
         <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
@@ -64,7 +63,15 @@ const ViewSop = ({navigation, route}) => {
                         borderBottomWidth: 1.2,
                         borderBottomColor: colors.grayDark,
                       }}>
-                      <PrimaryText isSemiBold size_16 paddingTop={12}>
+                      <PrimaryText
+                        isSemiBold
+                        size_16
+                        paddingTop={12}
+                        isColor={
+                          !formValues.Stage.isValid
+                            ? colors.error
+                            : colors.black
+                        }>
                         Select Stage{' '}
                       </PrimaryText>
                       <View style={styles.containers}>
@@ -111,7 +118,7 @@ const ViewSop = ({navigation, route}) => {
                     <PrimaryDropdown
                       label="Select Sub Stage"
                       data={subStageComboData}
-                      noDataFoundText="Select Valid Project"
+                      noDataFoundText="Select Valid Stage"
                       selectedItem={UIHelper.convertToDropdownValue(
                         formValues.SubStage.value,
                       )}

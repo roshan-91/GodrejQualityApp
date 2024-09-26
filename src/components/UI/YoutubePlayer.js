@@ -1,10 +1,9 @@
 import {StyleSheet, Text, TouchableOpacity, View, Alert} from 'react-native'
 import React, {useCallback, useEffect, useState} from 'react'
-// import YoutubePlayer from 'react-native-youtube-iframe'
+import YoutubePlayer from 'react-native-youtube-iframe'
 import PrimaryText from './PrimaryText'
 
-const YoutubePlayers = () => {
-  let url = 'https://youtu.be/Vb4qfhRaBTs?si=_spUbJ8zae4evTp-'
+const YoutubePlayers = ({url}) => {
   const [videoId, setVideoId] = useState(null)
 
   function youtube_parser (url) {
@@ -21,23 +20,10 @@ const YoutubePlayers = () => {
     }
   }, [url])
 
-  const [playing, setPlaying] = useState(false)
-
-  const onStateChange = useCallback(state => {
-    if (state === 'ended') {
-      setPlaying(false)
-      Alert.alert('Video has finished playing!')
-    }
-  }, [])
-
-  const togglePlaying = useCallback(() => {
-    setPlaying(prev => !prev)
-  }, [])
-
   if (url == null || url == '' || url == undefined) {
     return (
       <View>
-        <PrimaryText isSemiBold isCenter paddingBottom={40}>
+        <PrimaryText isSemiBold isCenter paddingTop={40}>
           No Video Found
         </PrimaryText>
       </View>
@@ -51,19 +37,21 @@ const YoutubePlayers = () => {
 
   return (
     <TouchableOpacity style={styles.container}>
-      {/* {url && videoId && (
+      {url && videoId ? (
         <YoutubePlayer
           style={styles.player}
           height={262}
           initialPlayerParams={{
             start: 0,
           }}
-          play={playing}
           videoId={videoId}
-          onChangeState={onStateChange}
           onError={onError}
         />
-      )} */}
+      ) : (
+        <PrimaryText isSemiBold isCenter paddingTop={20}>
+          No Video Found
+        </PrimaryText>
+      )}
     </TouchableOpacity>
   )
 }

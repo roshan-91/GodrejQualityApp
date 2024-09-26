@@ -74,6 +74,7 @@ const SOPList = ({navigation, route}) => {
               <View style={{paddingVertical: 4}}>
                 <PrimaryText
                   paddingLeft={12}
+                  paddingRight={6}
                   size_14
                   key={'ctq' + index}
                   isSemiBold>
@@ -106,21 +107,16 @@ const SOPList = ({navigation, route}) => {
         </TouchableOpacity>
       </View>
 
-      {/* <TouchableOpacity
-        onPress={() =>
-          Linking.openURL(
-            'https://youtube.com/shorts/u_15O0N46Tk?feature=share',
-          )
-        }>
-        <PrimaryText>Open Youtube</PrimaryText>
-      </TouchableOpacity> */}
-
       <View style={styles.videoCard}>
-        {/* {data?.length > 0 && <VideoPlayer path={data[0]} />} */}
-        <YoutubePlayers url={data[0]?.videoPath} />
+        {data !== undefined ? (
+          <YoutubePlayers url={data[0]?.videoPath} />
+        ) : (
+          <PrimaryText>NO Video Found</PrimaryText>
+        )}
       </View>
     </View>
   );
+
   if (filteredData?.length == 0 || filteredData == undefined) {
     mainContent = (
       <View>

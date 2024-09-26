@@ -37,6 +37,7 @@ import {RouteName} from '../../constants/RouteName.js';
 import Ionicons from 'react-native-vector-icons/Ionicons.js';
 import YesNoModal from '../../components/UI/YesNoModal.js';
 import DeleteVerificationModal from '../../components/UI/Modals/DeleteVerificationModal.js';
+import YoutubePlayers from '../../components/UI/YoutubePlayer.js';
 
 export default function Login({navigation}) {
   const [
@@ -302,7 +303,7 @@ export default function Login({navigation}) {
                   </View>
                 )}
                 <PrimaryText isBold isCenter paddingTop={12}>
-                  v2.1.7
+                  v2.2.0
                 </PrimaryText>
               </View>
             </View>

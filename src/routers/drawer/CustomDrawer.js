@@ -174,10 +174,19 @@ const CustomDrawer = ({navigation}) => {
               </ImageBackground>
             </TouchableOpacity>
 
-            <PrimaryText paddingLeft={12} isSemiBold isColor={colors.pri}>
-              V2.1.7
-            </PrimaryText>
+       
           </View> */}
+          <View>
+            <PrimaryText paddingLeft={12} isSemiBold isColor={colors.pri}>
+              V2.2.0
+            </PrimaryText>
+            <PrimaryText paddingLeft={12} isSemiBold paddingBottom={12}>
+              Powered By{' '}
+              <PrimaryText isBold isColor={colors.pri}>
+                GPL IT
+              </PrimaryText>
+            </PrimaryText>
+          </View>
         </View>
       </View>
     </SafeAreaView>
