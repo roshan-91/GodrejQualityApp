@@ -7,11 +7,12 @@ export const RouteName = {
   OTP: 'OTP',
 
   Profile: 'Profile',
-  Map:"Map",
+  Map: 'Map',
   Menu: 'Menu',
   Submenu2: 'SubMenu2',
   Submenu: 'SubMenu',
   Pdf: 'Pdf',
+  PdfShow: 'PdfShow',
 
   modalScreen: 'modalScreen',
   errorLog: 'errorLog',
@@ -82,20 +83,17 @@ export const RouteName = {
   SOPCheckList: 'SOPCheckList',
 }
 
-export const AsyncStorageKeyName ={
-  pending:"pending",
-  rejected:'rejected',
-  
-  ncPending:'ncPending',
-  wirPending:'wirPending',
-  qhourPending:'qhourPending',
-  snagPending:'snagPending',
+export const AsyncStorageKeyName = {
+  pending: 'pending',
+  rejected: 'rejected',
 
-  ncReject:'ncReject',
-  wirReject:'wirReject',
-  qhourReject:'qhourReject',
-  snagReject:'snagReject',
+  ncPending: 'ncPending',
+  wirPending: 'wirPending',
+  qhourPending: 'qhourPending',
+  snagPending: 'snagPending',
 
+  ncReject: 'ncReject',
+  wirReject: 'wirReject',
+  qhourReject: 'qhourReject',
+  snagReject: 'snagReject',
 }
-
-

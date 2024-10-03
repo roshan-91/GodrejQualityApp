@@ -15,27 +15,27 @@ export default useSOPList = (navigation, route) => {
   const fileUrl = 'https://api.printnode.com/static/test/pdf/multipage.pdf'
   const fileName = 'sopPdf'
   const handleDownloadPdf = () => {
-    navigation.navigate(RouteName.Pdf, {pdfData: data[0]?.pdfPath})
+    navigation.navigate(RouteName.Pdf, {pdfData: data?.sopList})
   }
 
   const handleCTQ = () => {
     let temp = {
-      ctqId: data[0].ctqId,
-      stageId: data[0].stageId,
-      subStageId: data[0].subStageId,
-      categoryId: data[0].categoryId,
-      severityId: data[0].severityId,
+      ctqId: data.playBookList[0].ctqId,
+      stageId: data.playBookList[0].stageId,
+      subStageId: data.playBookList[0].subStageId,
+      categoryId: data.playBookList[0].categoryId,
+      severityId: data.playBookList[0].severityId,
     }
     navigation.navigate(RouteName.SOPCheckList, {itemData: temp})
   }
 
   const handleSearch = query => {
     if (!query) {
-      setFilteredData(data)
+      setFilteredData(data?.playBookList)
       return
     }
 
-    const filtered = data.filter(item =>
+    const filtered = data?.playBookList?.filter(item =>
       item.ctq.toLowerCase().includes(query.toLowerCase()),
     )
     setFilteredData(filtered)
@@ -51,8 +51,8 @@ export default useSOPList = (navigation, route) => {
     )
 
     if (tempData.success) {
-      setData(tempData?.data?.items)
-      setFilteredData(tempData?.data?.items)
+      setData(tempData?.data?.items[0])
+      setFilteredData(tempData?.data?.items[0].playBookList)
 
       if (tempData.data == null) {
         handleError('Error', 'No Data Found.')

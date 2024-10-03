@@ -68,6 +68,7 @@ const SOPCheckList = ({route, navigation}) => {
           style={styles.inputTextBox}
           defaultValue={checkListData.PMCDescription}
           onChangeText={onPMCDescriptionChange}
+          placeholderTextColor={colors.grayDark}
         />
       </View>
     );

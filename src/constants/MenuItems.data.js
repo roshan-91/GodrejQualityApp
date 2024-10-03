@@ -399,6 +399,10 @@ const MenuItems = [
       Enums.EMPLOYEE_ROlE.PM,
       Enums.EMPLOYEE_ROlE.HO_USER,
       Enums.EMPLOYEE_ROlE.GPL_PMC_USER,
+      Enums.EMPLOYEE_ROlE.ZCEO,
+      Enums.EMPLOYEE_ROlE.ZQH,
+
+      Enums.EMPLOYEE_ROlE.SQH,
     ],
     SubItems: [
       {
@@ -412,6 +416,10 @@ const MenuItems = [
           Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
           Enums.EMPLOYEE_ROlE.USER_ADMIN,
           Enums.EMPLOYEE_ROlE.GPL_PMC_USER,
+          Enums.EMPLOYEE_ROlE.ZCEO,
+          Enums.EMPLOYEE_ROlE.ZQH,
+          Enums.EMPLOYEE_ROlE.PM,
+          Enums.EMPLOYEE_ROlE.SQH,
         ],
         SubItems: [
           {
@@ -939,7 +947,13 @@ const MenuItems = [
     Module: 'snag',
     Path: '',
     Title: 'Snag',
-    Role: allRole,
+    Role: [
+      Enums.USER_TYPE.CONTRACTOR,
+      Enums.USER_TYPE.Employee,
+      Enums.USER_TYPE.PMC,
+      Enums.USER_TYPE.QualityTeam,
+      Enums.USER_TYPE.AuditTeam,
+    ],
     EmployeeRole: [
       Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
       Enums.EMPLOYEE_ROlE.USER_ADMIN,
@@ -948,6 +962,7 @@ const MenuItems = [
       Enums.EMPLOYEE_ROlE.PM,
       Enums.EMPLOYEE_ROlE.HO_USER,
       Enums.EMPLOYEE_ROlE.CONTRACTOR_USER,
+      Enums.EMPLOYEE_ROlE.EXTERNAL_AUDIT,
     ],
     SubItems: [
       {
@@ -960,6 +975,7 @@ const MenuItems = [
           Enums.USER_TYPE.Employee,
           Enums.USER_TYPE.PMC,
           Enums.USER_TYPE.Employee,
+          Enums.USER_TYPE.AuditTeam,
         ],
       },
 
@@ -1009,6 +1025,7 @@ const MenuItems = [
           Enums.USER_TYPE.PMC,
           Enums.USER_TYPE.Employee,
           Enums.USER_TYPE.CONTRACTOR,
+          Enums.USER_TYPE.AuditTeam,
         ],
       },
       {
@@ -1022,6 +1039,7 @@ const MenuItems = [
           Enums.USER_TYPE.PMC,
           Enums.USER_TYPE.Employee,
           Enums.USER_TYPE.CONTRACTOR,
+          Enums.USER_TYPE.AuditTeam,
         ],
         FunctionName: '',
       },
@@ -1199,8 +1217,15 @@ const MenuItems = [
     EmployeeRole: [
       Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
       Enums.EMPLOYEE_ROlE.USER_ADMIN,
-      Enums.EMPLOYEE_ROlE.SQH,
+      Enums.EMPLOYEE_ROlE.RO_USER,
       Enums.EMPLOYEE_ROlE.HO_USER,
+      Enums.EMPLOYEE_ROlE.GPL_PMC_USER,
+      Enums.EMPLOYEE_ROlE.PD,
+      Enums.EMPLOYEE_ROlE.RH,
+      Enums.EMPLOYEE_ROlE.ZCEO,
+      Enums.EMPLOYEE_ROlE.ZQH,
+      Enums.EMPLOYEE_ROlE.PM,
+      Enums.EMPLOYEE_ROlE.SQH,
     ],
     SubItems: [
       {

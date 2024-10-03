@@ -23,7 +23,7 @@ import {
 
 import Header from '../../../components/UI/Header';
 import Feather from 'react-native-vector-icons/Feather';
-import YoutubePlayers from '../../../components/UI/YoutubePlayer';
+import YoutubePlayersCardItem from '../../../components/UI/YoutubePlayerCardItem';
 
 const SOPList = ({navigation, route}) => {
   const [
@@ -108,8 +108,8 @@ const SOPList = ({navigation, route}) => {
       </View>
 
       <View style={styles.videoCard}>
-        {data !== undefined ? (
-          <YoutubePlayers url={data[0]?.videoPath} />
+        {data.videoList !== undefined ? (
+          <YoutubePlayersCardItem data={data?.videoList} />
         ) : (
           <PrimaryText>NO Video Found</PrimaryText>
         )}

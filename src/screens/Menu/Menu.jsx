@@ -29,6 +29,7 @@ import DeleteVerificationModal from '../../components/UI/Modals/DeleteVerificati
 import PrimaryButton from '../../components/UI/PrimaryButton';
 import Styles from '../Login/Login.style';
 import LinearGradient from 'react-native-linear-gradient';
+import AlcheymyBook from '../../components/UI/AlchymyBook';
 
 const Menu = ({route, navigation}) => {
   const [
@@ -140,63 +141,7 @@ const Menu = ({route, navigation}) => {
           loading={isDataLoading}
           loadingText={'Please wait your data is loading..'}
         />
-        <TouchableOpacity
-          onPress={() => navigation.navigate(RouteName.ViewSop)}
-          style={[Styles.card1, commonStyles.shadowElevation_2]}>
-          <ImageBackground
-            source={require('../../assets/images/bg2.jpg')}
-            style={Styles.bgImg}
-            imageStyle={Styles.bgImg}>
-            <LinearGradient
-              colors={[
-                'rgba(0, 0, 0, 0.9)', // Darker on the left side
-                'rgba(0, 0, 0, 0.6)', // Gradual transition
-                'rgba(0, 0, 0, 0.3)',
-                'transparent',
-              ]}
-              start={{x: 0, y: 0}}
-              end={{x: 1, y: 0}}
-              style={Styles.gradientOverlay}
-            />
-            <View style={Styles.cardContent}>
-              <View>
-                <PrimaryText isWhite size_28 isBold paddingTop={4}>
-                  Alchemy Qbook
-                </PrimaryText>
-                <PrimaryText
-                  isWhite
-                  size_12
-                  isBold
-                  paddingTop={12}
-                  paddingBottom={8}>
-                  Your One Stop Access to {'\n'}CTQs, Checklists & SOP videos.
-                </PrimaryText>
-              </View>
-              <TouchableOpacity
-                style={{
-                  marginTop: 8,
-                  backgroundColor: colors.btn,
-                  width: 160,
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  borderRadius: 4,
-                  marginBottom: 8,
-                }}
-                onPress={() => navigation.navigate(RouteName.ViewSop)}>
-                <Animated.View style={{opacity}}>
-                  <PrimaryText
-                    isWhite
-                    size_12
-                    isBold
-                    paddingTop={8}
-                    paddingBottom={8}>
-                    Access NOW
-                  </PrimaryText>
-                </Animated.View>
-              </TouchableOpacity>
-            </View>
-          </ImageBackground>
-        </TouchableOpacity>
+        <AlcheymyBook navigation={navigation} />
       </ScrollView>
       <View style={[styles.bottomCard, commonStyles.shadowElevation_5]}>
         <TouchableOpacity
