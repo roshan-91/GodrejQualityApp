@@ -109,74 +109,9 @@ const CustomDrawer = ({navigation}) => {
             />
           </View>
 
-          {/* <View style={styles.bottomContainer}>
-            <TouchableOpacity
-              style={{
-                height: 120,
-                marginLeft: 12,
-
-                marginRight: 8,
-                marginBottom: 8,
-                borderRadius: 8,
-                overflow: 'hidden',
-              }}>
-              <ImageBackground
-                source={require('../../assets/images/bg2.jpg')}
-                imageStyle={{
-                  objectFit: 'cover',
-                  borderRadius: 8,
-                  overflow: 'hidden',
-                }}>
-                <View style={{padding: 6}}>
-                  <LinearGradient
-                    colors={[
-                      'rgba(0, 0, 0, 0.9)',
-                      'rgba(0, 0, 0, 0.6)',
-                      'rgba(0, 0, 0, 0.3)',
-                      'transparent',
-                    ]}
-                    start={{x: 0, y: 0}}
-                    end={{x: 1, y: 0}}
-                    style={styles.gradientOverlay}
-                  />
-                  <PrimaryText isWhite isSemiBold size_16>
-                    Alchemy Playbook
-                  </PrimaryText>
-                  <PrimaryText
-                    isWhite
-                    size_12
-                    isBold
-                    paddingTop={12}
-                    paddingBottom={8}>
-                    The Quality Play Book- Your One Stop {'\n'} Access to CTQs,
-                    Checklists & SOP videos.
-                  </PrimaryText>
-
-                  <TouchableOpacity
-                    style={{
-                      marginTop: 8,
-                      backgroundColor: colors.btn,
-                      width: 120,
-                      justifyContent: 'center',
-                      alignItems: 'center',
-                      borderRadius: 4,
-                      marginBottom: 8,
-                      padding: 2,
-                    }}
-                    // onPress={handlePlayBook}
-                  >
-                    <PrimaryText size_12 isWhite>
-                      {' '}
-                      Click Here
-                    </PrimaryText>
-                  </TouchableOpacity>
-                </View>
-              </ImageBackground>
-            </TouchableOpacity>
-
-       
-          </View> */}
-          <View>
+          <TouchableOpacity
+            onLongPress={() => navigation.navigate(RouteName.errorLog)}
+            delayLongPress={3000}>
             <PrimaryText paddingLeft={12} isSemiBold isColor={colors.pri}>
               V2.2.2
             </PrimaryText>
@@ -186,7 +121,7 @@ const CustomDrawer = ({navigation}) => {
                 GPL IT
               </PrimaryText>
             </PrimaryText>
-          </View>
+          </TouchableOpacity>
         </View>
       </View>
     </SafeAreaView>

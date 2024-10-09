@@ -3,7 +3,7 @@ let moment = require('moment')
 export const ConvertToUserFormat = (
   date,
   seprator = '-',
-  defaultValue = ''
+  defaultValue = '',
 ) => {
   let result = moment(date)
 
@@ -30,7 +30,7 @@ export const ConvertToSqlFormat = (date, seprator = '-', defaultValue = '') => {
 export const ConvertToUserFormatWithTime = (
   date,
   seprator = '-',
-  defaultValue = ''
+  defaultValue = '',
 ) => {
   let result = moment(date)
 
@@ -113,7 +113,7 @@ export const convertToISODate = dateString => {
 }
 export const formatTime = dateString => {
   const date = new Date(dateString)
-  const options = { hour: 'numeric', minute: 'numeric', hour12: true }
+  const options = {hour: 'numeric', minute: 'numeric', hour12: true}
 
   return date.toLocaleTimeString('en-US', options)
 }
@@ -159,7 +159,7 @@ export const getWeekNumber = async () => {
   const providedDate = new Date(year, month - 1, day)
   if (providedDate < startDate) {
     const weeksBeforeFirstMonday = Math.ceil(
-      (startDate - providedDate) / (7 * 24 * 60 * 60 * 1000)
+      (startDate - providedDate) / (7 * 24 * 60 * 60 * 1000),
     )
     const weeksInPreviousMonth = getWeeksInMonth(year, month - 1)
     return weeksInPreviousMonth - weeksBeforeFirstMonday + 1
@@ -266,14 +266,14 @@ export const getMonthName = async monthNumber => {
     'September',
     'October',
     'November',
-    'December'
+    'December',
   ]
 
   if (monthNumber >= 1 && monthNumber <= 12) {
     return monthNames[monthNumber - 1]
   } else {
     throw new Error(
-      'Invalid month number. Month number should be between 1 and 12.'
+      'Invalid month number. Month number should be between 1 and 12.',
     )
   }
 }
@@ -349,11 +349,10 @@ export const getCurrentDateTimeISO = () => {
 }
 
 export const convertTimestamp = input => {
-
-  if(input==null || input == '' || input == undefined){
-    return "--/--/----"
+  if (input == null || input == '' || input == undefined) {
+    return '--/--/----'
   }
-  let [date, time] = input.split(' ');
+  let [date, time] = input.split(' ')
   let [month, day, year] = date.split('/')
 
   let [hours, minutes, seconds] = time.split(':')
@@ -378,15 +377,35 @@ export const convertTimestamp = input => {
   return formattedTimestamp
 }
 
-export const  convertToDateOnly =(dateTimeString)=> {
+export const convertToDateOnly = dateTimeString => {
+  const date = new Date(dateTimeString)
 
-  const date = new Date(dateTimeString);
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
 
+  return `${year}-${month}-${day}`
+}
 
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0'); 
-  const day = String(date.getDate()).padStart(2, '0');
+export const getCurrentDateTime = () => {
+  const currentDate = new Date()
 
+  const formattedDate = new Intl.DateTimeFormat('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  }).format(currentDate)
 
-  return `${year}-${month}-${day}`;
+  const formattedTime = new Intl.DateTimeFormat('en-US', {
+    hour: 'numeric',
+    minute: 'numeric',
+    hour12: true,
+  })
+    .format(currentDate)
+    .toLowerCase()
+    .replace(':', '.')
+
+  const formattedDateTime = `${formattedDate} - ${formattedTime}`
+
+  return formattedDateTime // Output: "22 Oct 2024 - 8.22 PM"
 }

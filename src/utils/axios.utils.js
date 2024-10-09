@@ -3,6 +3,8 @@ import Environment from './../constants/Environment'
 import {GetData} from './../store/LocalStorage'
 import {handleError} from './flashMsg'
 import {Alert} from 'react-native'
+import * as AsyncStorage from '../store/LocalStorage'
+import {AsyncStorageKeyName} from '../constants/RouteName'
 
 const opProgress = progressEvent => {
   console.log('REST API Progress : ', progressEvent)
@@ -18,25 +20,30 @@ const AxiosRequest = async ({...options}) => {
     return response
   }
 
-  const onError = error => {
+  const onError = async error => {
     if (error.response) {
-      // The request was made and the server responded with a status code
-      // that falls out of the range of 2xx
       handleError(
         'Error',
         error.response.data.message || 'Something went wrong',
       )
+      await AsyncStorage.storeErrorLog(
+        options.url,
+        error.response.data.message || 'Something went wrong',
+      )
+
       console.log('ERROR at axios: ', JSON.stringify(error.response.data))
     } else if (error.request) {
-      // The request was made but no response was received
       handleError('Error', 'No response received from server')
-      console.log(
-        'ERROR at axios: No response received',
-        JSON.stringify(error.request),
-      )
+
+      await AsyncStorage.storeErrorLog(options.url, 'No internet Connection')
+      // console.log(
+      //   'ERROR at axios: No response received',
+      //   JSON.stringify(error.request),
+      // )
     } else {
       // Something happened in setting up the request that triggered an Error
       handleError('Error', error.message)
+      await AsyncStorage.storeErrorLog(options.url, error.message)
       console.log('ERROR at axios: ', error.message)
     }
     throw error

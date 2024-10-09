@@ -19,6 +19,8 @@ import {GetData} from './../store/LocalStorage'
 import Enums from './../constants/Enums'
 import {DownloadWIRValidationData} from './Downloader.service'
 
+import * as AsyncStorage from '../store/LocalStorage'
+
 export async function UploadTestRepo () {
   const SessionData = await GetData('session')
 

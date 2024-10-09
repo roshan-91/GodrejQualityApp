@@ -13,6 +13,7 @@ export const RouteName = {
   Submenu: 'SubMenu',
   Pdf: 'Pdf',
   PdfShow: 'PdfShow',
+  ErrorLog: 'ErrorLog',
 
   modalScreen: 'modalScreen',
   errorLog: 'errorLog',
@@ -96,4 +97,6 @@ export const AsyncStorageKeyName = {
   wirReject: 'wirReject',
   qhourReject: 'qhourReject',
   snagReject: 'snagReject',
+
+  errorLog: 'ErrorLog',
 }

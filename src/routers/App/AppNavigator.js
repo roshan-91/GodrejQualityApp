@@ -74,6 +74,7 @@ import TestRepoList from '../../screens/TestRepo/TestRepo List/TestRepoList'
 import Profile from '../../screens/profile/Profile'
 import MapScreen from '../../screens/MapScreen/MapScreen'
 import PdfShow from '../../components/UI/PdfShow'
+import ErrorLog from '../../screens/ErrorLog/ErrorLog'
 
 const Stack = createStackNavigator()
 const AppNavigator = () => {
@@ -93,6 +94,7 @@ const AppNavigator = () => {
       <Stack.Screen name={RouteName.Submenu2} component={SubMenu2} />
       <Stack.Screen name={RouteName.Pdf} component={PdfView} />
       <Stack.Screen name={RouteName.PdfShow} component={PdfShow} />
+      <Stack.Screen name={RouteName.errorLog} component={ErrorLog} />
 
       <Stack.Screen name={RouteName.TestRepoNew} component={TestRepoNew} />
       <Stack.Screen name={RouteName.TestRepoList} component={TestRepoList} />
