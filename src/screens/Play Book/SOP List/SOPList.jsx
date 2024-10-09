@@ -37,7 +37,7 @@ const SOPList = ({navigation, route}) => {
   ] = useSOPList(navigation, route);
 
   let mainContent = (
-    <View>
+    <View style={{paddingBottom: 200}}>
       <View>
         {filteredData?.map((item, index) => {
           let bg = colors.white;
@@ -108,7 +108,7 @@ const SOPList = ({navigation, route}) => {
       </View>
 
       <View style={styles.videoCard}>
-        {data.videoList !== undefined ? (
+        {data?.videoList !== undefined ? (
           <YoutubePlayersCardItem data={data?.videoList} />
         ) : (
           <PrimaryText>NO Video Found</PrimaryText>
@@ -256,7 +256,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.white,
   },
   videoCard: {
-    height: 400,
     width: '100%',
   },
   card: {

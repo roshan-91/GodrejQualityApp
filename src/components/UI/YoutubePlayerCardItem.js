@@ -91,6 +91,7 @@ const styles = StyleSheet.create({
     padding: 8,
     borderRadius: 4,
     borderColor: colors.grayDark,
+    paddingVertical: 40,
   },
   carouselItemContainer: {
     width: ITEM_WIDTH,

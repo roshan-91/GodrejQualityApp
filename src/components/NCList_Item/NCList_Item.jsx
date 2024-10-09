@@ -260,14 +260,19 @@ export default function NCList_Item({
           ]}
           onPress={toggleVisibility}>
           <View style={styles.card}>
-            <View>
-              <PrimaryText isSemiBold isSizeMedium paddingBottom={4}>
-                {itemData.ProjectName}
-              </PrimaryText>
-              <PrimaryText paddingBottom={4}>
-                {StringHelper.GetMinifiedString(itemData.ActivityName, 18)}
-              </PrimaryText>
+            <View
+              style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+              <View>
+                <PrimaryText isSemiBold isSizeMedium paddingBottom={4}>
+                  {itemData.ProjectName}
+                </PrimaryText>
+                <PrimaryText paddingBottom={4}>
+                  {StringHelper.GetMinifiedString(itemData.ActivityName, 18)}
+                </PrimaryText>
+              </View>
+              <PrimaryText isSemiBold> {moduleType}</PrimaryText>
             </View>
+
             <View style={{flexDirection: 'row'}}>
               <PrimaryText isSemiBold isSizeMedium paddingBottom={4}>
                 {itemData.OnlineDataId ? itemData.OnlineDataId : itemData.Id}
@@ -321,10 +326,6 @@ export default function NCList_Item({
                 <PrimaryText isSemiBold>
                   Activity : {itemData.ActivityName}
                 </PrimaryText>
-              </View>
-
-              <View style={{...styles.body}}>
-                <PrimaryText isSemiBold>Q hour-type : {moduleType}</PrimaryText>
               </View>
 
               {type === Enums.NC_LIST_TYPE.REJECTED_CONTRACTOR && (

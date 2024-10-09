@@ -303,7 +303,7 @@ export default function Login({navigation}) {
                   </View>
                 )}
                 <PrimaryText isBold isCenter paddingTop={12}>
-                  v2.2.1
+                  v2.2.2
                 </PrimaryText>
               </View>
             </View>

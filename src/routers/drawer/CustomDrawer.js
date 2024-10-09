@@ -178,7 +178,7 @@ const CustomDrawer = ({navigation}) => {
           </View> */}
           <View>
             <PrimaryText paddingLeft={12} isSemiBold isColor={colors.pri}>
-              V2.2.1
+              V2.2.2
             </PrimaryText>
             <PrimaryText paddingLeft={12} isSemiBold paddingBottom={12}>
               Powered By{' '}
