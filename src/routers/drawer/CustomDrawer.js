@@ -113,7 +113,7 @@ const CustomDrawer = ({navigation}) => {
             onLongPress={() => navigation.navigate(RouteName.errorLog)}
             delayLongPress={3000}>
             <PrimaryText paddingLeft={12} isSemiBold isColor={colors.pri}>
-              V2.2.2
+              v2.2.3
             </PrimaryText>
             <PrimaryText paddingLeft={12} isSemiBold paddingBottom={12}>
               Powered By{' '}

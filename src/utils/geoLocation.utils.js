@@ -2,10 +2,10 @@ import Geolocation from '@react-native-community/geolocation'
 import {stringValidator} from './string.utils'
 import {requestLocationPermission} from './permissions'
 import Geocoder from 'react-native-geocoding'
-Geocoder.init('AIzaSyCoZ-fpWn8w3vMYbgbPXmoFzkY4klTnV8E')
+Geocoder.init('AIzaSyD6tHZRohy-YmfuSL_TuvYpLt33w4THz1M')
 
 import {Alert} from 'react-native'
-import { handleError } from './flashMsg'
+import {handleError} from './flashMsg'
 
 const calculateDistance = async (lat1, lon1, lat2, lon2, radius) => {
   const R = 6371e3
@@ -93,14 +93,12 @@ export const getCurrentLocation = async (draftLat, draftLong) => {
       currentLocation.coords.latitude,
       currentLocation.coords.longitude,
     )
-    let draftAddressComp = '---';
-    if(draftLat && draftLong){
+    let draftAddressComp = '---'
+    if (draftLat && draftLong) {
       const draftAddress = await Geocoder.from(draftLat, draftLong)
-       draftAddressComp =
+      draftAddressComp =
         draftAddress?.results[0]?.formatted_address || 'Address not found.'
-
     }
-
 
     const addressComponent =
       geocodeResult?.results[0]?.formatted_address || 'Address not found.'
@@ -113,11 +111,14 @@ export const getCurrentLocation = async (draftLat, draftLong) => {
     }
   } catch (error) {
     console.error('Error fetching location:', error)
-    handleError("Location Unavailable", "We're having trouble accessing your location.");
+    handleError(
+      'Location Unavailable',
+      "We're having trouble accessing your location.",
+    )
 
     return {
-      uploadedLatitude: '--',
-      uploadedLongitude: '--',
+      uploadedLatitude: 0.0,
+      uploadedLongitude: 0.0,
       uploadedUserLocation: '--',
       draftAddress: 'Address not Found',
     }

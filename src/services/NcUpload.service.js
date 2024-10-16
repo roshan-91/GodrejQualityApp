@@ -6,7 +6,8 @@ import * as DateHelper from './../utils/datetime.utils'
 import {getCurrentLocation} from '../utils/geoLocation.utils'
 
 export const UploadNCDetails = async (ncData, SessionData) => {
-  const res = await getCurrentLocation(  ncData?.SubmitLat ,ncData?.SubmitLong )
+  const res = await getCurrentLocation(ncData?.SubmitLat, ncData?.SubmitLong)
+  console.log('==============RES', res)
   const formData = new FormData()
   formData.append('submittedUserLocation', res?.draftAddress)
   formData.append('uploadedUserLocation', res?.uploadedUserLocation)
