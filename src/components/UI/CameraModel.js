@@ -59,14 +59,14 @@ export default function CameraModel ({
     if (image.didCancel !== true) {
       const uri = image.assets[0].uri
       const fileExtension = uri.split('.').pop().toLowerCase()
-      // const result = await ImageCompressor.Image.compress(uri)
+      const result = await ImageCompressor.Image.compress(uri)
 
       if (
         fileExtension === 'jpg' ||
         fileExtension === 'jpeg' ||
         fileExtension === 'png'
       ) {
-        setCapturedImage(uri)
+        setCapturedImage(result)
       } else {
         Alert.alert('Error', 'Only JPG, JPEG, and PNG files are accepted.')
       }
@@ -91,14 +91,14 @@ export default function CameraModel ({
       const uri = image.assets[0].uri
       const fileExtension = uri.split('.').pop().toLowerCase()
 
-      // const result = await ImageCompressor.Image.compress(uri);
+      const result = await ImageCompressor.Image.compress(uri)
 
       if (
         fileExtension === 'jpg' ||
         fileExtension === 'jpeg' ||
         fileExtension === 'png'
       ) {
-        setCapturedImage(uri)
+        setCapturedImage(result)
       } else {
         Alert.alert('Error', 'only .jpg .jpeg and .png are supported')
       }

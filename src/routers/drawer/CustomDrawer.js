@@ -20,6 +20,7 @@ import * as SqliteHelper from '../../utils/sqlite.utils'
 import {sessionActions} from '../../store/session.store'
 import {resetFilterState} from '../../store/filter.store'
 import {LinearGradient} from 'react-native-linear-gradient'
+import {androidVersion} from '../../constants/Enums'
 
 const CustomDrawer = ({navigation}) => {
   const dispatch = useDispatch()
@@ -113,7 +114,7 @@ const CustomDrawer = ({navigation}) => {
             onLongPress={() => navigation.navigate(RouteName.errorLog)}
             delayLongPress={3000}>
             <PrimaryText paddingLeft={12} isSemiBold isColor={colors.pri}>
-              v2.2.3
+              {'v' + androidVersion}
             </PrimaryText>
             <PrimaryText paddingLeft={12} isSemiBold paddingBottom={12}>
               Powered By{' '}

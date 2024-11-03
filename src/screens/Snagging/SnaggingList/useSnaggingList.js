@@ -53,7 +53,7 @@ export default function useSnaggingList (route, navigation) {
     })
   }
 
-  const deleteOldData = async  () => {
+  const deleteOldData = async () => {
     let filters = ''
     let orderBy = ''
 
@@ -105,9 +105,8 @@ export default function useSnaggingList (route, navigation) {
       formValues?.startD,
       formValues?.endD,
     )
-    setIsDataLoading(false) 
+    setIsDataLoading(false)
 
-   
     serRender(!render)
   }
 
@@ -247,6 +246,7 @@ export default function useSnaggingList (route, navigation) {
         index++
       ) {
         _data = snaggingRequestResult.snagData[index]
+
         const snagData = {
           Id: _data.snagId,
           ProjectID: _data.projectId,
@@ -278,6 +278,11 @@ export default function useSnaggingList (route, navigation) {
           CheckListData: [],
         }
         _data.lstchl.forEach(_childData => {
+          let anss = 'FAIL'
+          if (_childData.ans == true) {
+            anss = 'PASS'
+          }
+
           snagData.CheckListData.push({
             Id: _childData.responceId,
             MasterId: _childData.snagId,
@@ -286,7 +291,7 @@ export default function useSnaggingList (route, navigation) {
             GroupName: _childData.groupName,
             ItemId: _childData.checkListId,
             ItemName: _childData.itemName,
-            Answer: _childData.ans,
+            Answer: anss,
             Remarks: _childData.description,
             PMCDescription: _childData.pmcDescription,
             ImagePath1: _childData.attachmentFile1Path,
@@ -308,7 +313,7 @@ export default function useSnaggingList (route, navigation) {
       return
     }
 
-    let filters =` (ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.OFFLINE_ENTRY}'
+    let filters = ` (ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.OFFLINE_ENTRY}'
     OR (ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND ReFixed = 1)
     OR (ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND ReFixed = 1)
     OR (ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_PMC}' AND IsRejected IN (0, 1)))`
@@ -322,7 +327,6 @@ export default function useSnaggingList (route, navigation) {
     if (listType === Enums.SNAGGING_LIST_TYPE.PENDING_VERIFICATION_PMC) {
       filters = ` ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_PMC}'  AND IsRejected NOT IN (0, 1) `
 
-
       orderBy = 'ID DESC'
     }
     if (listType === Enums.SNAGGING_LIST_TYPE.REJECTED_CONTRACTOR) {
@@ -335,7 +339,6 @@ export default function useSnaggingList (route, navigation) {
       .then(async data => {
         //await new Promise((resolve) => setTimeout(resolve, 1000));
         let filteredList = removeItemsAsPerFilter(filtersOffline, data)
-
 
         setSnaggingDataList(filteredList)
         //setSnaggingDataList(data);
