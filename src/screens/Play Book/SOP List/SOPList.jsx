@@ -36,19 +36,24 @@ const SOPList = ({navigation, route}) => {
     formValues,
   ] = useSOPList(navigation, route);
 
+  let fatalColor = '#c10001';
+  let criticalColor = '#fec001';
+  let majorColor = '#9ac3e6';
+
   let mainContent = (
     <View style={{paddingBottom: 200}}>
       <View>
         {filteredData?.map((item, index) => {
           let bg = colors.white;
+          console.log(item.severity);
           if (item.severity == 'Major') {
-            bg = '#FFA500';
+            bg = majorColor;
           }
           if (item.severity == 'Fatal') {
-            bg = '#8B0000';
+            bg = fatalColor;
           }
           if (item.severity == 'Critical') {
-            bg = '#FF0000';
+            bg = criticalColor;
           }
           return (
             <TouchableOpacity
@@ -108,10 +113,12 @@ const SOPList = ({navigation, route}) => {
       </View>
 
       <View style={styles.videoCard}>
-        {data?.videoList !== undefined ? (
+        {data?.videoList !== undefined && data.videoList.length > 0 ? (
           <YoutubePlayersCardItem data={data?.videoList} />
         ) : (
-          <PrimaryText>NO Video Found</PrimaryText>
+          <PrimaryText isSemiBold isCenter paddingTop={12}>
+            No Video Found
+          </PrimaryText>
         )}
       </View>
     </View>
@@ -177,7 +184,19 @@ const SOPList = ({navigation, route}) => {
             <View
               style={[
                 styles.radio,
-                {backgroundColor: '#8B0000'},
+                {backgroundColor: fatalColor},
+                commonStyles.shadowElevation_5,
+              ]}
+            />
+            <PrimaryText size_16 isSemiBold>
+              Fatal
+            </PrimaryText>
+          </View>
+          <View style={styles.radioCard}>
+            <View
+              style={[
+                styles.radio,
+                {backgroundColor: criticalColor},
                 commonStyles.shadowElevation_5,
               ]}
             />
@@ -190,26 +209,13 @@ const SOPList = ({navigation, route}) => {
               style={[
                 styles.radio,
                 {
-                  backgroundColor: '#FFA500',
+                  backgroundColor: majorColor,
                 },
                 commonStyles.shadowElevation_5,
               ]}
             />
             <PrimaryText size_16 isSemiBold>
               Major
-            </PrimaryText>
-          </View>
-
-          <View style={styles.radioCard}>
-            <View
-              style={[
-                styles.radio,
-                {backgroundColor: '#FF0000'},
-                commonStyles.shadowElevation_5,
-              ]}
-            />
-            <PrimaryText size_16 isSemiBold>
-              Fatal
             </PrimaryText>
           </View>
         </View>
