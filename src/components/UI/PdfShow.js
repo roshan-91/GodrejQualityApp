@@ -6,6 +6,7 @@ import PrimaryText from './PrimaryText'
 import Environment from '../../constants/Environment'
 import Pdf from 'react-native-pdf'
 import {fullHeight, fullWidth} from '../../utils/theme'
+import {handleError} from '../../utils/flashMsg'
 
 const PdfShow = ({route}) => {
   const {data} = route.params
