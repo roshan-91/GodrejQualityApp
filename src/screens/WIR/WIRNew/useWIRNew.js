@@ -407,7 +407,7 @@ export default function useWIRNew (route, navigation) {
     }
 
     const pastWirDetails = await SuggestionService.GetWIRValidationData(_flatId)
-    console.log('FINAL -> ', pastWirDetails)
+
     if (pastWirDetails === undefined) {
       if (validationActivitySequence[0].ActivityId === _activityId) {
         console.log('It Is First Activity So Go For It. ', _activityId)
@@ -521,12 +521,12 @@ export default function useWIRNew (route, navigation) {
       const region = await SuggestionService.GetGeoRegionSuggestion(
         formValues.Project.value.Id,
         formValues.Phase.value.Id,
-        formValues.Tower.value.Id
-      );
+        formValues.Tower.value.Id,
+      )
       setFormValues(prevValues => ({
         ...prevValues,
         GeoFenceRegion: region,
-      }));
+      }))
     }
 
     //setIsDataLoading(false);
