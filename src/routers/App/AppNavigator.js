@@ -75,6 +75,7 @@ import Profile from '../../screens/profile/Profile'
 import MapScreen from '../../screens/MapScreen/MapScreen'
 import PdfShow from '../../components/UI/PdfShow'
 import ErrorLog from '../../screens/ErrorLog/ErrorLog'
+import WIRQualityList from '../../screens/WIR/WIRQualityList/WIRQualityList'
 
 const Stack = createStackNavigator()
 const AppNavigator = () => {
@@ -106,6 +107,13 @@ const AppNavigator = () => {
         component={WIRNew}
         options={{
           title: 'WIR Details',
+        }}
+      />
+      <Stack.Screen
+        name={RouteName.WIRQualityList}
+        component={WIRQualityList}
+        options={{
+          title: 'WIR Quality List',
         }}
       />
       <Stack.Screen

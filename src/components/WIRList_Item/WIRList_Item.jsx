@@ -11,7 +11,7 @@ import PrimaryButton from '../UI/PrimaryButton';
 import Enums from '../../constants/Enums';
 import * as StringHelper from './../../utils/string.utils';
 import PrimaryText from '../UI/PrimaryText';
-import { colors, commonStyles } from '../../utils/theme';
+import {colors, commonStyles} from '../../utils/theme';
 
 export default function Demo({itemData, onEditPress, onDeletePress, type}) {
   itemData = itemData.item;
@@ -23,7 +23,7 @@ export default function Demo({itemData, onEditPress, onDeletePress, type}) {
   };
 
   let recordStatus = 'Pending';
-  let headerBorderColor = colors.draft
+  let headerBorderColor = colors.draft;
   if (
     itemData.ENTRY_TYPE === Enums.WIR_ENTRY_TYPE.OFFLINE_ENTRY ||
     itemData.ENTRY_TYPE === Enums.WIR_ENTRY_TYPE.ONLINE_HISTORY
@@ -72,7 +72,7 @@ export default function Demo({itemData, onEditPress, onDeletePress, type}) {
     if (itemData.IsQAApproved != -1) {
       if (itemData.IsQAApproved === 0) {
         recordStatus = 'WIR Rejected';
-        headerBorderColor =colors.rejected;
+        headerBorderColor = colors.rejected;
       }
       if (itemData.IsQAApproved === 1) {
         recordStatus = 'WIR Approved';
@@ -80,8 +80,6 @@ export default function Demo({itemData, onEditPress, onDeletePress, type}) {
       }
     }
   }
-
-
 
   let buttonGroup = (
     <View style={{...styles.body, borderBottomWidth: 0}}>
@@ -162,7 +160,10 @@ export default function Demo({itemData, onEditPress, onDeletePress, type}) {
   return (
     <View style={styles.root}>
       <TouchableOpacity
-        style={[commonStyles.shadowElevation_2,{...styles.header , backgroundColor:headerBorderColor}]}
+        style={[
+          commonStyles.shadowElevation_2,
+          {...styles.header, backgroundColor: headerBorderColor},
+        ]}
         onPress={toggleVisibility}>
         <View style={styles.card}>
           <View>
@@ -184,43 +185,58 @@ export default function Demo({itemData, onEditPress, onDeletePress, type}) {
               </PrimaryText>
             </View>
           </View>
-        
         </View>
       </TouchableOpacity>
       {detailsVisibility && (
-        <TouchableHighlight style={{backgroundColor:colors.white , paddingHorizontal:4}}>
+        <TouchableHighlight
+          style={{backgroundColor: colors.white, paddingHorizontal: 4}}>
           <>
             <View style={styles.body}>
-              <PrimaryText numberOfLines={1} >
-                Phase : <PrimaryText isSemiBold>{StringHelper.GetMinifiedString(itemData.PhaseName, 12)}</PrimaryText>
+              <PrimaryText numberOfLines={1}>
+                Phase :{' '}
+                <PrimaryText isSemiBold>
+                  {StringHelper.GetMinifiedString(itemData.PhaseName, 12)}
+                </PrimaryText>
               </PrimaryText>
 
-              <PrimaryText >
-                Tower : <PrimaryText isSemiBold>{StringHelper.GetMinifiedString(itemData.TowerName, 12)}</PrimaryText>
+              <PrimaryText>
+                Tower :{' '}
+                <PrimaryText isSemiBold>
+                  {StringHelper.GetMinifiedString(itemData.TowerName, 12)}
+                </PrimaryText>
               </PrimaryText>
             </View>
             <View style={styles.body}>
               {/* <Text style={styles.bodyText}>Close: {itemData.ClosureDate}</Text> */}
-              <PrimaryText >
-                Flat: <PrimaryText isSemiBold>{StringHelper.GetMinifiedString(itemData.FlatNo, 14)}</PrimaryText>
+              <PrimaryText>
+                Flat:{' '}
+                <PrimaryText isSemiBold>
+                  {StringHelper.GetMinifiedString(itemData.FlatNo, 14)}
+                </PrimaryText>
               </PrimaryText>
-              <PrimaryText >
-                Status: <PrimaryText isSemiBold>{StringHelper.GetMinifiedString(recordStatus, 14)}</PrimaryText>
+              <PrimaryText>
+                Status:{' '}
+                <PrimaryText isSemiBold>
+                  {StringHelper.GetMinifiedString(recordStatus, 14)}
+                </PrimaryText>
               </PrimaryText>
             </View>
             <View style={styles.body}>
-              <PrimaryText >
-                Location: < PrimaryText isSemiBold>{itemData.MasterLocation}</PrimaryText> 
+              <PrimaryText>
+                Location:{' '}
+                <PrimaryText isSemiBold>{itemData.MasterLocation}</PrimaryText>
               </PrimaryText>
             </View>
             <View style={{...styles.body}}>
-              <PrimaryText >
-                Contractor :<PrimaryText isSemiBold> {itemData.ContractorName}</PrimaryText>
+              <PrimaryText>
+                Contractor :
+                <PrimaryText isSemiBold> {itemData.ContractorName}</PrimaryText>
               </PrimaryText>
             </View>
             <View style={{...styles.body}}>
-              <PrimaryText >
-                Activity : <PrimaryText isSemiBold>{itemData.ActivityName}</PrimaryText>
+              <PrimaryText>
+                Activity :{' '}
+                <PrimaryText isSemiBold>{itemData.ActivityName}</PrimaryText>
               </PrimaryText>
             </View>
             {buttonGroup}
@@ -234,18 +250,15 @@ export default function Demo({itemData, onEditPress, onDeletePress, type}) {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-
-
   },
-  header: {   
-    backgroundColor:colors.white,
+  header: {
+    backgroundColor: colors.white,
     paddingHorizontal: 10,
-    paddingVertical: 8,   
-    justifyContent: 'space-between', 
+    paddingVertical: 8,
+    justifyContent: 'space-between',
     borderRadius: 4,
-
   },
- 
+
   headerTextSecondary: {
     color: GlobalStyle.Colors.Secondary,
     fontFamily: 'open-sans-bold',
@@ -275,7 +288,7 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     width: '48%',
     alignSelf: 'center',
-  
+
     paddingVertical: 8,
 
     marginVertical: 4,
@@ -331,9 +344,9 @@ const styles = StyleSheet.create({
     height: 12,
     width: 12,
     borderWidth: 0.2,
-    position:"absolute",
-    top:0,
-    right:0,
-    borderRadius:18
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    borderRadius: 18,
   },
 });

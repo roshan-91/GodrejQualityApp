@@ -63,17 +63,17 @@ const MenuItems = [
       },
       {
         Id: 8,
-        Path: 'WIRList',
+        Path: RouteName.WIRQualityList,
         Icon: require('../assets/Icons/reject.png'),
         Module: 'reject',
         Title: 'WIR Quality List',
-        AdditionalData: Enums.WIR_LIST_TYPE.REJECTED_CONTRACTOR,
+        AdditionalData: Enums.WIR_LIST_TYPE.QUALITY_VERIFICATION_PMC,
         Access: [
           Enums.USER_TYPE.Employee,
           Enums.USER_TYPE.PMC,
           Enums.USER_TYPE.Employee,
         ],
-        FunctionName: 'WIRRejectedCount',
+        FunctionName: 'WIRPendingInspectionCount',
       },
       {
         Id: 4,

@@ -25,7 +25,6 @@ import {androidVersion} from '../../constants/Enums'
 const CustomDrawer = ({navigation}) => {
   const dispatch = useDispatch()
   const SessionData = useSelector(state => state.Session)
-  console.log(SessionData)
 
   const handleLogout = async () => {
     dispatch(resetFilterState())

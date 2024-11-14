@@ -1,19 +1,31 @@
-import React, {useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {
   StyleSheet,
   Text,
   View,
   TouchableHighlight,
   TouchableOpacity,
+  Image,
+  Alert,
 } from 'react-native';
 import GlobalStyle, {neoFontFamily} from '../../constants/GlobalStyle';
 import PrimaryButton from '../UI/PrimaryButton';
 import Enums from '../../constants/Enums';
 import * as StringHelper from './../../utils/string.utils';
 import PrimaryText from '../UI/PrimaryText';
-import { colors, commonStyles } from '../../utils/theme';
+import {colors, commonStyles} from '../../utils/theme';
+import {Swipeable} from 'react-native-gesture-handler';
+import {} from 'react-native-vector-icons/';
 
-export default function Demo({itemData, onEditPress, onDeletePress, type}) {
+export default function Demo({
+  itemData,
+  index,
+  onItemOpen,
+  onEditPress,
+  onDeletePress,
+  type,
+}) {
+  let ref = useRef();
   itemData = itemData.item;
   const [detailsVisibility, setDetailsVisibility] = useState(false);
   const toggleVisibility = () => {
@@ -23,211 +35,163 @@ export default function Demo({itemData, onEditPress, onDeletePress, type}) {
   };
 
   let recordStatus = 'Pending';
-  let headerBorderColor = colors.draft
-  if (
-    itemData.ENTRY_TYPE === Enums.WIR_ENTRY_TYPE.OFFLINE_ENTRY ||
-    itemData.ENTRY_TYPE === Enums.WIR_ENTRY_TYPE.ONLINE_HISTORY
-  ) {
-    headerBorderColor = colors.approved;
-  }
-  if (itemData.ENTRY_TYPE === Enums.WIR_ENTRY_TYPE.ONLINE_HISTORY) {
-    recordStatus = 'ADDED';
-    /*        
-        ADDED: 1,
-        APPROVED: 2,
-        REJECTED: 3,
-        */
-    if (itemData.ONLINE_STATUS === 2) {
-      recordStatus = 'APPROVED';
-    }
-    if (itemData.ONLINE_STATUS === 3) {
-      recordStatus = 'REJECTED';
-    } 
-  }
-  if (
-    itemData.ENTRY_TYPE === Enums.WIR_ENTRY_TYPE.DOWNLOADED_PMC &&
-    itemData.IsRejected === 0
-  ) {
-    recordStatus = 'Approved';
-    headerBorderColor = colors.approved;
-  }
-  if (
-    itemData.ENTRY_TYPE === Enums.WIR_ENTRY_TYPE.DOWNLOADED_PMC &&
-    itemData.IsRejected === 1
-  ) {
-    recordStatus = 'Rejected';
-    headerBorderColor = colors.rejected;
-  }
+  let headerBorderColor = colors.info;
 
-  if (
-    itemData.ENTRY_TYPE === Enums.WIR_ENTRY_TYPE.REJECTED_CONTRACTOR &&
-    itemData.RejectionSolved === 1
-  ) {
-    recordStatus = 'Re-Fixed';
-    headerBorderColor = colors.approved;
-  }
+  const confirmIgnore = () => {
+    Alert.alert(
+      'Confirm Ignore',
+      'Are you sure you want to ignore this WIR?',
+      [
+        {
+          text: 'Cancel',
+          style: 'cancel',
+        },
+        {
+          text: 'Ignore',
+          onPress: () => {
+            console.log('WIR ignored');
+          },
+          style: 'destructive',
+        },
+      ],
+      {cancelable: true},
+    );
+  };
 
-  if (itemData.ENTRY_TYPE === Enums.WIR_ENTRY_TYPE.QA_APPROVAL_PENDING) {
-    recordStatus = 'Review Pending';
-    if (itemData.IsQAApproved != -1) {
-      if (itemData.IsQAApproved === 0) {
-        recordStatus = 'WIR Rejected';
-        headerBorderColor =colors.rejected;
-      }
-      if (itemData.IsQAApproved === 1) {
-        recordStatus = 'WIR Approved';
-        headerBorderColor = colors.approved;
-      }
-    }
-  }
-
-
-
-  let buttonGroup = (
-    <View style={{...styles.body, borderBottomWidth: 0}}>
-      <PrimaryButton
-        title="Delete"
-        buttonStyles={styles.buttonDelete}
-        textStyles={styles.buttonTextDelete}
-        onPress={onDeletePress.bind(this, itemData)}
-      />
-      <PrimaryButton
-        title="Edit"
-        buttonStyles={styles.button}
-        textStyles={styles.buttonText}
-        onPress={onEditPress.bind(this, itemData)}
-      />
-    </View>
-  );
-
-  if (
-    type === Enums.WIR_LIST_TYPE.PENDING_VERIFICATION_PMC ||
-    type === Enums.WIR_LIST_TYPE.REJECTED_CONTRACTOR
-  ) {
-    buttonGroup = (
-      <View
-        style={{
-          ...styles.body,
-          borderBottomWidth: 0,
-          justifyContent: 'center',
-        }}>
-        <PrimaryButton
-          title="Inspection"
-          buttonStyles={styles.button}
-          textStyles={styles.buttonText}
-          onPress={onEditPress.bind(this, itemData)}
+  const handleLeftAction = () => {
+    return (
+      <TouchableOpacity style={styles.leftCard} onPress={confirmIgnore}>
+        <Image
+          source={require('../../assets/images/trash.png')}
+          style={styles.img}
         />
-      </View>
+        <PrimaryText isSemiBold>Ignore</PrimaryText>
+      </TouchableOpacity>
     );
-  }
+  };
 
-  if (type === Enums.WIR_LIST_TYPE.ONLINE_HISTORY) {
-    buttonGroup = (
-      <View
-        style={{
-          ...styles.body,
-          borderBottomWidth: 0,
-          justifyContent: 'center',
-        }}>
-        <PrimaryButton
-          title="View Details"
-          buttonStyles={styles.button}
-          textStyles={styles.buttonText}
-          onPress={onEditPress.bind(this, itemData)}
-        />
-      </View>
-    );
-  }
+  useEffect(() => {
+    if (itemData.isOpen == false) {
+      ref.current.close();
+    }
+  });
 
-  if (type === Enums.WIR_LIST_TYPE.QA_APPROVAL_PENDING) {
-    buttonGroup = (
-      <>
-        <View
-          style={{
-            ...styles.body,
-            borderBottomWidth: 0,
-            justifyContent: 'center',
-          }}>
-          <PrimaryButton
-            title="Approve Fixed WIR"
-            buttonStyles={{...styles.button, width: '80%'}}
-            textStyles={{...styles.buttonText}}
-            onPress={onEditPress.bind(this, itemData)}
-          />
-        </View>
-      </>
-    );
-  }
+  const onSwipeableWillOpen = () => {
+    onItemOpen();
+  };
 
   return (
-    <View style={styles.root}>
-      <TouchableOpacity
-        style={[commonStyles.shadowElevation_2,{...styles.header , backgroundColor:headerBorderColor}]}
-        onPress={toggleVisibility}>
-        <View style={styles.card}>
-          <View>
+    <Swipeable
+      ref={ref}
+      renderLeftActions={handleLeftAction}
+      onSwipeableWillOpen={onSwipeableWillOpen}>
+      <View style={styles.root}>
+        <View
+          style={[
+            commonStyles.shadowElevation_2,
+            {...styles.header, borderLeftColor: headerBorderColor},
+          ]}>
+          <View style={styles.card}>
             <View>
-              <PrimaryText isBold isSizeMedium paddingBottom={4}>
-                {itemData.ProjectName}
-              </PrimaryText>
+              {/* check box view */}
+              <View style={styles.checkBox}>
+                <View>
+                  <TouchableOpacity onPress={toggleVisibility}>
+                    <PrimaryText isBold isSizeMedium paddingBottom={4}>
+                      {itemData.ProjectName}
+                    </PrimaryText>
 
-              <PrimaryText isSemiBold paddingBottom={4}>
-                {StringHelper.GetMinifiedString(itemData.ActivityName, 32)}
-              </PrimaryText>
+                    <PrimaryText isSemiBold paddingBottom={4}>
+                      {StringHelper.GetMinifiedString(
+                        itemData.ActivityName,
+                        32,
+                      )}
+                    </PrimaryText>
+                  </TouchableOpacity>
+                  <TouchableOpacity></TouchableOpacity>
+                </View>
+                <TouchableOpacity>
+                  <Image
+                    source={require('../../assets/images/check.png')}
+                    style={styles.check}
+                  />
+                </TouchableOpacity>
+              </View>
+              <View style={{flexDirection: 'row'}}>
+                <PrimaryText isSizeMedium paddingBottom={4}>
+                  {itemData.OnlineDataId ? itemData.OnlineDataId : itemData.Id}
+                </PrimaryText>
+                <PrimaryText paddingBottom={4}>
+                  | {itemData.EntryDate}
+                </PrimaryText>
+              </View>
             </View>
-            <View style={{flexDirection: 'row'}}>
-              <PrimaryText isSizeMedium paddingBottom={4}>
-                {itemData.OnlineDataId ? itemData.OnlineDataId : itemData.Id}
-              </PrimaryText>
-              <PrimaryText paddingBottom={4}>
-                | {itemData.EntryDate}
-              </PrimaryText>
-            </View>
+            {/* <TouchableOpacity style={[styles.radio , {backgroundColor:headerBorderColor }]} /> */}
           </View>
-          {/* <TouchableOpacity style={[styles.radio , {backgroundColor:headerBorderColor }]} /> */}
         </View>
-      </TouchableOpacity>
-      {detailsVisibility && (
-        <TouchableHighlight style={{backgroundColor:colors.white , paddingHorizontal:4}}>
-          <>
-            <View style={styles.body}>
-              <PrimaryText numberOfLines={1} >
-                Phase : <PrimaryText isSemiBold>{StringHelper.GetMinifiedString(itemData.PhaseName, 12)}</PrimaryText>
-              </PrimaryText>
+        {detailsVisibility && (
+          <TouchableHighlight
+            style={{backgroundColor: colors.white, paddingHorizontal: 4}}>
+            <>
+              <View style={styles.body}>
+                <PrimaryText numberOfLines={1}>
+                  Phase :{' '}
+                  <PrimaryText isSemiBold>
+                    {StringHelper.GetMinifiedString(itemData.PhaseName, 12)}
+                  </PrimaryText>
+                </PrimaryText>
 
-              <PrimaryText >
-                Tower : <PrimaryText isSemiBold>{StringHelper.GetMinifiedString(itemData.TowerName, 12)}</PrimaryText>
-              </PrimaryText>
-            </View>
-            <View style={styles.body}>
-              {/* <Text style={styles.bodyText}>Close: {itemData.ClosureDate}</Text> */}
-              <PrimaryText >
-                Flat: <PrimaryText isSemiBold>{StringHelper.GetMinifiedString(itemData.FlatNo, 14)}</PrimaryText>
-              </PrimaryText>
-              <PrimaryText >
-                Status: <PrimaryText isSemiBold>{StringHelper.GetMinifiedString(recordStatus, 14)}</PrimaryText>
-              </PrimaryText>
-            </View>
-            <View style={styles.body}>
-              <PrimaryText >
-                Location: < PrimaryText isSemiBold>{itemData.MasterLocation}</PrimaryText> 
-              </PrimaryText>
-            </View>
-            <View style={{...styles.body}}>
-              <PrimaryText >
-                Contractor :<PrimaryText isSemiBold> {itemData.ContractorName}</PrimaryText>
-              </PrimaryText>
-            </View>
-            <View style={{...styles.body}}>
-              <PrimaryText >
-                Activity : <PrimaryText isSemiBold>{itemData.ActivityName}</PrimaryText>
-              </PrimaryText>
-            </View>
-            {buttonGroup}
-          </>
-        </TouchableHighlight>
-      )}
-    </View>
+                <PrimaryText>
+                  Tower :{' '}
+                  <PrimaryText isSemiBold>
+                    {StringHelper.GetMinifiedString(itemData.TowerName, 12)}
+                  </PrimaryText>
+                </PrimaryText>
+              </View>
+              <View style={styles.body}>
+                {/* <Text style={styles.bodyText}>Close: {itemData.ClosureDate}</Text> */}
+                <PrimaryText>
+                  Flat:{' '}
+                  <PrimaryText isSemiBold>
+                    {StringHelper.GetMinifiedString(itemData.FlatNo, 14)}
+                  </PrimaryText>
+                </PrimaryText>
+                <PrimaryText>
+                  Status:{' '}
+                  <PrimaryText isSemiBold>
+                    {StringHelper.GetMinifiedString(recordStatus, 14)}
+                  </PrimaryText>
+                </PrimaryText>
+              </View>
+              <View style={styles.body}>
+                <PrimaryText>
+                  Location:{' '}
+                  <PrimaryText isSemiBold>
+                    {itemData.MasterLocation}
+                  </PrimaryText>
+                </PrimaryText>
+              </View>
+              <View style={{...styles.body}}>
+                <PrimaryText>
+                  Contractor :
+                  <PrimaryText isSemiBold>
+                    {' '}
+                    {itemData.ContractorName}
+                  </PrimaryText>
+                </PrimaryText>
+              </View>
+              <View style={{...styles.body}}>
+                <PrimaryText>
+                  Activity :{' '}
+                  <PrimaryText isSemiBold>{itemData.ActivityName}</PrimaryText>
+                </PrimaryText>
+              </View>
+              {/* {buttonGroup} */}
+            </>
+          </TouchableHighlight>
+        )}
+      </View>
+    </Swipeable>
   );
 }
 
@@ -235,17 +199,17 @@ const styles = StyleSheet.create({
   root: {
     flex: 1,
 
-
-  },
-  header: {   
-    backgroundColor:colors.white,
-    paddingHorizontal: 10,
-    paddingVertical: 8,   
-    justifyContent: 'space-between', 
     borderRadius: 4,
-
   },
- 
+  header: {
+    backgroundColor: colors.white,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    justifyContent: 'space-between',
+    borderRadius: 4,
+    borderLeftWidth: 6,
+  },
+
   headerTextSecondary: {
     color: GlobalStyle.Colors.Secondary,
     fontFamily: 'open-sans-bold',
@@ -275,7 +239,7 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     width: '48%',
     alignSelf: 'center',
-  
+
     paddingVertical: 8,
 
     marginVertical: 4,
@@ -331,9 +295,29 @@ const styles = StyleSheet.create({
     height: 12,
     width: 12,
     borderWidth: 0.2,
-    position:"absolute",
-    top:0,
-    right:0,
-    borderRadius:18
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    borderRadius: 18,
+  },
+  leftCard: {
+    width: 100,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  img: {
+    objectFit: 'contain',
+    height: 24,
+    width: 24,
+  },
+  check: {
+    height: 24,
+    width: 24,
+  },
+  checkBox: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+
+    width: '100%',
   },
 });
