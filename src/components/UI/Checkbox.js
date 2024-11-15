@@ -58,7 +58,6 @@ const Checkbox = ({
     }
   }
 
-  console.log('valueee', value)
   const handleSelectAll = () => {
     if (selectAll) {
       setSelectedItems([])

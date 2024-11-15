@@ -24,6 +24,7 @@ export default function Demo({
   onEditPress,
   onDeletePress,
   type,
+  onCheckBoxPress,
 }) {
   let ref = useRef();
   itemData = itemData.item;
@@ -110,11 +111,18 @@ export default function Demo({
                   </TouchableOpacity>
                   <TouchableOpacity></TouchableOpacity>
                 </View>
-                <TouchableOpacity>
-                  <Image
-                    source={require('../../assets/images/check.png')}
-                    style={styles.check}
-                  />
+                <TouchableOpacity onPress={onCheckBoxPress}>
+                  {itemData.isSelected ? (
+                    <Image
+                      source={require('../../assets/images/check.png')}
+                      style={styles.check}
+                    />
+                  ) : (
+                    <Image
+                      source={require('../../assets/images/empty.png')}
+                      style={styles.check}
+                    />
+                  )}
                 </TouchableOpacity>
               </View>
               <View style={{flexDirection: 'row'}}>
@@ -313,6 +321,7 @@ const styles = StyleSheet.create({
   check: {
     height: 24,
     width: 24,
+    objectFit: 'contain',
   },
   checkBox: {
     flexDirection: 'row',

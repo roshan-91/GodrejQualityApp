@@ -109,6 +109,7 @@ const AppNavigator = () => {
           title: 'WIR Details',
         }}
       />
+
       <Stack.Screen
         name={RouteName.WIRQualityList}
         component={WIRQualityList}
