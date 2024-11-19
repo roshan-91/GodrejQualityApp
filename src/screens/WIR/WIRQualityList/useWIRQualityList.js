@@ -1,8 +1,8 @@
-import {useEffect, useState} from 'react'
-import * as SqliteHelper from '../../../utils/sqlite.utils'
-import Enums from '../../../constants/Enums'
+import {useEffect, useState} from 'react';
+import * as SqliteHelper from '../../../utils/sqlite.utils';
+import Enums from '../../../constants/Enums';
 
-export default function useWIRQualityList () {
+export default function useWIRQualityList(route, navigation) {
   let activitiesData = [
     {id: 2282, title: 'MASS CONCRETING - PRE POUR', isSelected: false},
     {id: 2283, title: 'MASS CONCRETING - DURING POUR', isSelected: false},
@@ -31,82 +31,139 @@ export default function useWIRQualityList () {
     {id: 3314, title: 'Backfilling & compaction', isSelected: false},
     {id: 3348, title: 'Concrete Road', isSelected: false},
     {id: 3608, title: 'GSB & WMM PREPARATION', isSelected: false},
-  ]
+  ];
 
-  const [wirDataList, setWirDataList] = useState([])
-  const [selectAll, setSelectAll] = useState(false)
-  const [activitiesList, setActivitiesList] = useState(activitiesData)
+  const {type} = route.params;
+  const listType = type;
+
+  const [wirDataList, setWirDataList] = useState([]);
+  const [originalWirDataList, setOriginalWirDataList] = useState([]);
+  const [selectAll, setSelectAll] = useState(false);
+  const [activitiesList, setActivitiesList] = useState(activitiesData);
 
   const onTapCheckBox = val => {
     const updatedData = activitiesList.map(item =>
       item.id === val.id ? {...item, isSelected: !item.isSelected} : item,
-    )
+    );
 
-    setActivitiesList(updatedData)
-  }
+    setActivitiesList(updatedData);
+
+    const selectedActivityIds = updatedData
+      .filter(item => item.isSelected)
+      .map(item => item.id);
+
+    if (selectedActivityIds.length === 0) {
+      setWirDataList(originalWirDataList);
+    } else {
+      const filteredWirData = originalWirDataList.filter(wir =>
+        selectedActivityIds.includes(wir.ActivityId),
+      );
+      setWirDataList(filteredWirData);
+    }
+  };
 
   const onItemOpen = ind => {
-    let tempData = wirDataList
+    let tempData = wirDataList;
     tempData.map((item, index) => {
       if (index == ind) {
-        item.isOpen = true
+        item.isOpen = true;
       } else {
-        item.isOpen = false
+        item.isOpen = false;
       }
-      let temp = []
+      let temp = [];
       tempData.map(item => {
-        temp.push(item)
-      })
+        temp.push(item);
+      });
 
-      setWirDataList(temp)
-    })
-  }
+      setWirDataList(temp);
+    });
+  };
 
   const onCheckBoxPress = ind => {
-    let tempData = wirDataList
+    let tempData = wirDataList;
     tempData.map((item, index) => {
       if (index == ind) {
-        item.isSelected = !item.isSelected
+        item.isSelected = !item.isSelected;
       }
-      let temp = []
+      let temp = [];
       tempData.map(item => {
-        temp.push(item)
-      })
-      const allSelected = tempData.every(item => item.isSelected)
-      setSelectAll(allSelected)
-      setWirDataList(temp)
-    })
-  }
+        temp.push(item);
+      });
+      const allSelected = tempData.every(item => item.isSelected);
+      setSelectAll(allSelected);
+      setWirDataList(temp);
+    });
+  };
 
   const handleSelectAll = () => {
-    const newSelectAll = !selectAll
-    setSelectAll(newSelectAll)
+    const newSelectAll = !selectAll;
+    setSelectAll(newSelectAll);
 
-    let tempData = wirDataList
+    let tempData = wirDataList;
     tempData.map((item, index) => {
-      item.isSelected = newSelectAll
+      item.isSelected = newSelectAll;
 
-      let temp = []
+      let temp = [];
       tempData.map(item => {
-        temp.push(item)
-      })
+        temp.push(item);
+      });
 
-      setWirDataList(temp)
-    })
-  }
+      setWirDataList(temp);
+    });
+  };
+
+  const onEditPress = async itemData => {
+    let historicData = undefined;
+
+    navigation.navigate('WIRNew', {
+      wirData: {...itemData, HistoricData: historicData},
+      type: listType,
+    });
+  };
+
+  const handleIgonre = async () => {
+    const selectedIgnoreWir = wirDataList.filter(item => item.isSelected);
+
+    if (selectedIgnoreWir.length === 0) {
+      return; // Exit if no items are selected
+    }
+
+    try {
+      for (let i = 0; i < selectedIgnoreWir.length; i++) {
+        try {
+          await SqliteHelper.updateWIRRejectionData(
+            -2,
+            selectedIgnoreWir[i].Id,
+          );
+          console.log('Approval Data Updated for ID:', selectedIgnoreWir[i].Id);
+        } catch (error) {
+          console.error('Error updating rejection data:', error);
+          setError(error);
+        }
+      }
+    } catch (masterError) {
+      console.error('Master Save Error:', masterError);
+      setError(masterError);
+    } finally {
+      await getWIRListFromDatabase();
+    }
+  };
 
   const getWIRListFromDatabase = async () => {
-    filters = `ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.DOWNLOADED_PMC}' AND IsRejected NOT IN (0, 1)`
+    filters = `ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.DOWNLOADED_SQH}' AND IsRejected NOT IN (0, 1,-2)`;
 
-    const data = await SqliteHelper.getWirList(filters)
+    const data = await SqliteHelper.getWirList(filters);
     setWirDataList(
       data.map(item => ({...item, isOpen: false, isSelected: false})),
-    )
-  }
+    );
+    setOriginalWirDataList(
+      data.map(item => ({...item, isOpen: false, isSelected: false})),
+    );
+  };
 
   useEffect(() => {
-    getWIRListFromDatabase()
-  }, [])
+    getWIRListFromDatabase();
+  }, []);
   return [
     activitiesList,
     wirDataList,
@@ -115,5 +172,7 @@ export default function useWIRQualityList () {
     handleSelectAll,
     selectAll,
     onTapCheckBox,
-  ]
+    onEditPress,
+    handleIgonre,
+  ];
 }

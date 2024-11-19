@@ -19,7 +19,7 @@ import PrimaryButton from '../../../components/UI/PrimaryButton';
 import {colors, commonStyles, fullHeight} from '../../../utils/theme';
 import PrimaryCheckBox from '../../../components/UI/PrimaryCheckBox';
 
-const WIRQualityList = ({navigation}) => {
+const WIRQualityList = ({route , navigation}) => {
   const [
     activitiesList,
     wirDataList,
@@ -28,7 +28,9 @@ const WIRQualityList = ({navigation}) => {
     handleSelectAll,
     selectAll,
     onTapCheckBox,
-  ] = useWIRQualityList();
+    onEditPress,
+    handleIgonre
+  ] = useWIRQualityList(route , navigation);
   return (
     <SafeView style={styles.root}>
       <Header title={'WIR Quality List'} />
@@ -77,6 +79,7 @@ const WIRQualityList = ({navigation}) => {
                       itemData={{item}}
                       onItemOpen={() => onItemOpen(index)}
                       onCheckBoxPress={() => onCheckBoxPress(index)}
+                      onEditPress={onEditPress}
                     />
                   </View>
                 );
@@ -85,7 +88,7 @@ const WIRQualityList = ({navigation}) => {
           </View>
         </View>
       </ScrollView>
-      <TouchableOpacity style={styles.btn}>
+      <TouchableOpacity style={styles.btn} onPress={handleIgonre}>
         <PrimaryText isWhite isSemiBold>
           Ignore Selected WIR
         </PrimaryText>

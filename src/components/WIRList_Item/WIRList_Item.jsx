@@ -52,6 +52,13 @@ export default function Demo({itemData, onEditPress, onDeletePress, type}) {
     headerBorderColor = colors.approved;
   }
   if (
+    itemData.ENTRY_TYPE === Enums.WIR_ENTRY_TYPE.DOWNLOADED_SQH &&
+    itemData.IsRejected === -2
+  ) {
+    recordStatus = 'Ignore';
+    headerBorderColor = '#ffe3c0';
+  }
+  if (
     itemData.ENTRY_TYPE === Enums.WIR_ENTRY_TYPE.DOWNLOADED_PMC &&
     itemData.IsRejected === 1
   ) {

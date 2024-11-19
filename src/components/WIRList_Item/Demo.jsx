@@ -4,7 +4,7 @@ import {
   Text,
   View,
   TouchableHighlight,
-  TouchableOpacity,
+  TouchableOpacity, 
   Image,
   Alert,
 } from 'react-native';
@@ -80,6 +80,22 @@ export default function Demo({
   const onSwipeableWillOpen = () => {
     onItemOpen();
   };
+
+  let buttonGroup = (
+    <View
+      style={{
+        ...styles.body,
+        borderBottomWidth: 0,
+        justifyContent: 'center',
+      }}>
+      <PrimaryButton
+        title="Inspection"
+        buttonStyles={styles.button}
+        textStyles={styles.buttonText}
+        onPress={()=>onEditPress(itemData)}
+      />
+    </View>
+  );
 
   return (
     <Swipeable
@@ -194,7 +210,7 @@ export default function Demo({
                   <PrimaryText isSemiBold>{itemData.ActivityName}</PrimaryText>
                 </PrimaryText>
               </View>
-              {/* {buttonGroup} */}
+              {buttonGroup}
             </>
           </TouchableHighlight>
         )}

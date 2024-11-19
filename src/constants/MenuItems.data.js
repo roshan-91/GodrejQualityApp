@@ -1,11 +1,11 @@
-import Enums from './Enums'
-import {RouteName} from './RouteName'
+import Enums from './Enums';
+import {RouteName} from './RouteName';
 const allRole = [
   Enums.USER_TYPE.CONTRACTOR,
   Enums.USER_TYPE.Employee,
   Enums.USER_TYPE.PMC,
   Enums.USER_TYPE.QualityTeam,
-]
+];
 const allEmployeeRole = [
   Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
   Enums.EMPLOYEE_ROlE.USER_ADMIN,
@@ -22,7 +22,7 @@ const allEmployeeRole = [
   Enums.EMPLOYEE_ROlE.PM,
   Enums.EMPLOYEE_ROlE.SQH,
   Enums.EMPLOYEE_ROlE.EXTERNAL_AUDIT_ADMIN,
-]
+];
 
 const MenuItems = [
   {
@@ -73,7 +73,7 @@ const MenuItems = [
           Enums.USER_TYPE.PMC,
           Enums.USER_TYPE.Employee,
         ],
-        FunctionName: 'WIRPendingInspectionCount',
+        FunctionName: 'WIRSQHPendingInspectionCount',
       },
       {
         Id: 4,
@@ -1290,6 +1290,6 @@ const MenuItems = [
   //     },
   //   ],
   // },
-]
+];
 
-export default MenuItems
+export default MenuItems;

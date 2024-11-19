@@ -1,52 +1,50 @@
-import {useState, useEffect} from 'react'
-import {Pressable, Text, StyleSheet, View, Image} from 'react-native'
+import {useState, useEffect} from 'react';
+import {Pressable, Text, StyleSheet, View, Image} from 'react-native';
 import GlobalStyle, {
   neoFontFamily,
   size,
-} from './../../constants/GlobalStyle.js'
-import * as SqliteHelper from './../../utils/sqlite.utils'
-import PrimaryText from './PrimaryText.js'
-import {colors} from '../../utils/theme.js'
+} from './../../constants/GlobalStyle.js';
+import * as SqliteHelper from './../../utils/sqlite.utils';
+import PrimaryText from './PrimaryText.js';
+import {colors} from '../../utils/theme.js';
 
-export default function MenuItem ({menuData, onPressHandler, navigation, temp , isDataLoading}) {
-  const [pendingCount, setPendingCount] = useState('')
-  const [render , setRender]= useState(false)
-
+export default function MenuItem({
+  menuData,
+  onPressHandler,
+  navigation,
+  temp,
+  isDataLoading,
+}) {
+  const [pendingCount, setPendingCount] = useState('');
+  const [render, setRender] = useState(false);
 
   useEffect(() => {
     const unsubscribe = navigation.addListener('focus', () => {
-      getListCount(temp)
-    })
-    getListCount(temp)
-   
-    return unsubscribe
-  }, [navigation, menuData?.FunctionName , temp  ])
+      getListCount(temp);
+    });
+    getListCount(temp);
 
+    return unsubscribe;
+  }, [navigation, menuData?.FunctionName, temp]);
 
-  function getListCount () {
+  function getListCount() {
     if (menuData.FunctionName != undefined) {
       SqliteHelper.GetListCount(menuData.FunctionName).then(counts => {
-        if(counts == undefined || counts == false){
-        
-         
-          return
+        if (counts == undefined || counts == false) {
+          return;
         }
 
-    
-
-        setPendingCount(counts )
-      })
+        setPendingCount(counts);
+      });
     }
   }
 
-
-  const  handlePress = ()=>{
+  const handlePress = () => {
     setRender(prev => !prev);
 
-    onPressHandler()
-
-  }
-  let bgColor = colors.transparent
+    onPressHandler();
+  };
+  let bgColor = colors.transparent;
 
   const moduleColors = {
     wir: '#DBF3FE', // Light blue
@@ -70,15 +68,15 @@ export default function MenuItem ({menuData, onPressHandler, navigation, temp , 
     upload: '#FFF6DB', // Light yellow
     download: '#FFDEAD',
     old: '#b1fcb1',
-  }
+  };
 
-  bgColor = moduleColors[menuData?.Module] || '#DBF3FE'
+  bgColor = moduleColors[menuData?.Module] || '#DBF3FE';
 
   return (
     <Pressable
       style={styles.container}
       android_ripple={{color: GlobalStyle.Colors.Accent}}
-      onPress={()=>handlePress()}>
+      onPress={() => handlePress()}>
       <View style={{flexDirection: 'row'}}>
         {menuData.Icon && (
           <View style={[styles.imgContainer, {backgroundColor: bgColor}]}>
@@ -90,13 +88,13 @@ export default function MenuItem ({menuData, onPressHandler, navigation, temp , 
           <PrimaryText style={styles.text}>{menuData?.Title}</PrimaryText>
         </View>
       </View>
-      {pendingCount  && (
+      {pendingCount && (
         <View style={styles.bubbleContainer}>
           <Text style={styles.bubbleText}>{pendingCount + ''}</Text>
         </View>
       )}
     </Pressable>
-  )
+  );
 }
 
 const styles = StyleSheet.create({
@@ -152,4 +150,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     height: 28,
   },
-})
+});
