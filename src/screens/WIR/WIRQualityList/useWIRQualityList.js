@@ -121,6 +121,17 @@ export default function useWIRQualityList(route, navigation) {
     });
   };
 
+  const onTapSwipeIgonre = async item => {
+    try {
+      await SqliteHelper.updateWIRRejectionData(-2, item.Id);
+      console.log('Approval Data Updated for ID:', item.Id);
+    } catch (error) {
+      console.error('Error updating rejection data:', error);
+    } finally {
+      await getWIRListFromDatabase();
+    }
+  };
+
   const handleIgonre = async () => {
     const selectedIgnoreWir = wirDataList.filter(item => item.isSelected);
 
@@ -138,12 +149,10 @@ export default function useWIRQualityList(route, navigation) {
           console.log('Approval Data Updated for ID:', selectedIgnoreWir[i].Id);
         } catch (error) {
           console.error('Error updating rejection data:', error);
-          setError(error);
         }
       }
     } catch (masterError) {
       console.error('Master Save Error:', masterError);
-      setError(masterError);
     } finally {
       await getWIRListFromDatabase();
     }
@@ -174,5 +183,6 @@ export default function useWIRQualityList(route, navigation) {
     onTapCheckBox,
     onEditPress,
     handleIgonre,
+    onTapSwipeIgonre,
   ];
 }

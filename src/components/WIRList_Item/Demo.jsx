@@ -25,6 +25,7 @@ export default function Demo({
   onDeletePress,
   type,
   onCheckBoxPress,
+  onTapSwipeIgonre,
 }) {
   let ref = useRef();
   itemData = itemData.item;
@@ -50,7 +51,7 @@ export default function Demo({
         {
           text: 'Ignore',
           onPress: () => {
-            console.log('WIR ignored');
+            onTapSwipeIgonre(itemData)
           },
           style: 'destructive',
         },

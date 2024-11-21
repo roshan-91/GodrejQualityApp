@@ -107,6 +107,7 @@ export default function useSubMenu(route, navigation) {
         setIsDataLoading(true);
         setLoadingDataText(`Uploading Required Data \n \n Please Wait...`);
         await UploaderService.UploadWIRData(SessionData);
+
         setIsDataLoading(false);
         Alert.alert('Upload complete', 'Data Upload Process Completed.');
       }

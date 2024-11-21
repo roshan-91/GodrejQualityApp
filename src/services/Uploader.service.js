@@ -214,6 +214,7 @@ export async function UploadCHCheckData() {
 
 export async function UploadWIRData() {
   const SessionData = await GetData('session');
+  console.log(SessionData);
 
   /* =========  If Contractor   ========= */
   if (SessionData.Category === Enums.USER_TYPE.CONTRACTOR) {
@@ -231,8 +232,10 @@ export async function UploadWIRData() {
     SessionData.Category === Enums.USER_TYPE.Employee ||
     SessionData.Category === Enums.USER_TYPE.PMC
   ) {
-    // await UploadWIRApprovals(SessionData);
-    // await UploadWIRApprovalsSQH(SessionData);
+    await UploadWIRApprovals(SessionData);
+  }
+  if (SessionData.UserRole === Enums.EMPLOYEE_ROlE.SQH) {
+    await UploadWIRApprovalsSQH(SessionData);
     await UploadWIRIgnoreSQH(SessionData);
   }
 
@@ -806,48 +809,46 @@ async function UploadWIRApprovalsSQH(SessionData) {
 }
 
 async function UploadWIRIgnoreSQH(SessionData) {
-  const tempData = await SqliteHelper.getWirList(
-    ` ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.DOWNLOADED_SQH}' AND IsRejected == -2 `,
-  );
-  console.log(tempData);
-  return;
-  then(async data => {
-    for (const wirData of data) {
-      let uploadResult = await WirUploadService.UploadRejectedWIRDetails(
-        wirData,
-        SessionData,
-        'reject',
-      );
-      if (uploadResult.success) {
-        console.log(
-          `WIR ID : ${wirData.Id} Success (REJECT DATA UPDATE) NEW ID : ${uploadResult.data}`,
-        );
-      } else {
-        Alert.alert(
-          'WIR Upload Error',
-          `ID : ${wirData.Id} Failed To Upload (Fresh Entry)`,
-        );
-      }
+  try {
+    const tempData = await SqliteHelper.getWirList(
+      `ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.DOWNLOADED_SQH}' AND IsRejected == -2`,
+    );
 
-      uploadResult = await WirUploadService.UploadWIRApprovalSQH(
-        wirData,
-        SessionData,
-      );
-      if (uploadResult.success) {
-        console.log(
-          `WIR ID : ${wirData.Id} Success (Approval WIR Entry) NEW ID : ${uploadResult.data}`,
-        );
-        let deleteResult = await SqliteHelper.deleteWIR(wirData.Id);
-      } else {
-        Alert.alert(
-          'Upload Error',
-          `ID : ${wirData.Id} Failed To Upload (Fresh Entry)`,
-        );
-      }
+    const onlineDataIds = tempData.map(item => item.OnlineDataId);
+
+    if (onlineDataIds?.length === 0) {
+      return;
     }
-  }).catch(error => {
-    Alert.alert('Upload Error', `${error.message.toString()}`);
-  });
+
+    const uploadResult = await WirUploadService.UploadIgonreWIRSQH(
+      onlineDataIds,
+    );
+
+    if (uploadResult.success) {
+      for (const wirData of tempData) {
+        await SqliteHelper.deleteWIR(wirData.Id);
+      }
+      console.log(
+        `WIR IDs: ${onlineDataIds.join(
+          ', ',
+        )} Success (Ignore WIR updated) NEW ID: ${uploadResult.data}`,
+      );
+    } else {
+      Alert.alert(
+        'WIR Ignore Upload Error',
+        `IDs: ${onlineDataIds.join(', ')} Failed To Upload (Fresh Entry)`,
+      );
+    }
+
+    return true;
+  } catch (error) {
+    console.error('An error occurred during WIR upload:', error);
+    Alert.alert(
+      'Error',
+      'An unexpected error occurred. Please try again later.',
+    );
+    return false;
+  }
 }
 
 //  Uploading Fresh Entry BY PMC User

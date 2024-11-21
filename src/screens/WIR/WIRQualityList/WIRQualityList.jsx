@@ -29,7 +29,8 @@ const WIRQualityList = ({route , navigation}) => {
     selectAll,
     onTapCheckBox,
     onEditPress,
-    handleIgonre
+    handleIgonre,
+    onTapSwipeIgonre
   ] = useWIRQualityList(route , navigation);
   return (
     <SafeView style={styles.root}>
@@ -41,6 +42,7 @@ const WIRQualityList = ({route , navigation}) => {
             may choose to ignore them, or if necessary, you can reject them from
             the list below.
           </PrimaryText>
+          <PrimaryText isSemiBold paddingTop={12} isRight isColor={colors.pri}>Total Count : {wirDataList.length}</PrimaryText>
           <PrimaryCheckBox
             data={activitiesList}
             onSelectActivity={() => console.log('sdlfakj')}
@@ -54,6 +56,7 @@ const WIRQualityList = ({route , navigation}) => {
             <PrimaryText isSemiBold paddingRight={12}>
               {selectAll ? 'Deselect All' : 'Select All'}
             </PrimaryText>
+          
             <View style={styles.checkboxContainer} onPress={handleSelectAll}>
               {selectAll ? (
                 <Image
@@ -69,7 +72,7 @@ const WIRQualityList = ({route , navigation}) => {
             </View>
           </TouchableOpacity>
           <View style={styles.flatList}>
-            <FlatList
+            {wirDataList.length> 0 ?<FlatList
               scrollEnabled={false}
               data={wirDataList}
               renderItem={({item, index}) => {
@@ -80,11 +83,13 @@ const WIRQualityList = ({route , navigation}) => {
                       onItemOpen={() => onItemOpen(index)}
                       onCheckBoxPress={() => onCheckBoxPress(index)}
                       onEditPress={onEditPress}
+                      onTapSwipeIgonre={onTapSwipeIgonre}
                     />
                   </View>
                 );
               }}
-            />
+            />:<PrimaryText isSemiBold paddingTop={24} isCenter>No Data Found</PrimaryText>  }
+            
           </View>
         </View>
       </ScrollView>

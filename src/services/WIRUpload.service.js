@@ -38,9 +38,6 @@ export const UploadWIRDetails = async (wirData, SessionData) => {
     distance: wirData?.Distance,
   });
 
-  console.log(wirData);
-  console.log(requestBody);
-
   let apiResult = await AxiosRequest({
     url: '/WIR/Save',
     method: 'POST',
@@ -192,6 +189,46 @@ export const UploadRejectedWIRDetails = async (
     operationType,
     SessionData.UserId,
   );
+};
+
+export const UploadIgonreWIRSQH = async ids => {
+  try {
+    const response = await AxiosRequest({
+      url: '/WIR/IgnoreWir',
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      data: ids,
+    });
+
+    const returnData = {
+      success: true,
+      errorMessage: '',
+      data: {},
+    };
+
+    if (response.status !== 200) {
+      returnData.success = false;
+      returnData.errorMessage =
+        'Something Went Wrong (Unable To Communicate With Server)';
+      return returnData;
+    }
+
+    if (response.data.status === false) {
+      returnData.success = false;
+      returnData.errorMessage = 'Some Error Occurred At Server Side.';
+      return returnData;
+    }
+
+    returnData.data = response.data.data;
+    return returnData;
+  } catch (error) {
+    console.log('Error:', JSON.stringify(error));
+    return {
+      success: false,
+      errorMessage: error.message,
+      data: {},
+    };
+  }
 };
 
 const UploadWIRDetails_Child = async (

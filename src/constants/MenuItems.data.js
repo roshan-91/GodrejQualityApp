@@ -58,6 +58,7 @@ const MenuItems = [
         Module: 'reject',
         Title: 'Rejected WIR List',
         AdditionalData: Enums.WIR_LIST_TYPE.REJECTED_CONTRACTOR,
+
         Access: [Enums.USER_TYPE.CONTRACTOR],
         FunctionName: 'WIRRejectedCount',
       },
@@ -68,6 +69,7 @@ const MenuItems = [
         Module: 'reject',
         Title: 'WIR Quality List',
         AdditionalData: Enums.WIR_LIST_TYPE.QUALITY_VERIFICATION_PMC,
+        EmployeeRole: [Enums.EMPLOYEE_ROlE.SQH],
         Access: [
           Enums.USER_TYPE.Employee,
           Enums.USER_TYPE.PMC,

@@ -54,8 +54,22 @@ export default function SubMenu({route, navigation}) {
       </Modal> */}
 
       <View style={styles.menuItemContainer}>
-        {menuItems.map((menuItem, index) => {
-          const jsxData = (
+      {menuItems
+          .filter((menuItem) => {
+            // If EmployeeRole is defined, check if it includes the current user's role
+            if (menuItem.EmployeeRole) {
+              return menuItem.EmployeeRole.includes(SessionData.UserRole);
+            }
+
+            // If no EmployeeRole is specified, fall back to the Access check
+            if (!menuItem?.Access) {
+              return true;
+            }
+
+            // Check if the user's category is in the Access list
+            return menuItem.Access.includes(SessionData.Category);
+          })
+          .map((menuItem) => (
             <MenuItem
               temp={isDataLoading}
               navigation={navigation}
@@ -64,15 +78,8 @@ export default function SubMenu({route, navigation}) {
               onPressHandler={onMenuPress.bind(this, menuItem)}
               isDataLoading={isDataLoading}
             />
-          );
+          ))}
 
-          if (!menuItem?.Access) {
-            return jsxData;
-          }
-          if (menuItem.Access.includes(SessionData.Category)) {
-            return jsxData;
-          }
-        })}
       </View>
       <Loader
         loading={isDataLoading}
