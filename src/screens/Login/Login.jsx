@@ -54,6 +54,8 @@ export default function Login({navigation}) {
     onGplLoginPress,
     onGplForgotPasswordPress,
     handlePlayBook,
+    micorsoftLogin ,
+    logout
   ] = UseLogin(navigation);
   const opacity = useRef(new Animated.Value(1)).current;
   const [showPassword, setShowPassword] = useState(false);
@@ -78,6 +80,8 @@ export default function Login({navigation}) {
     return () => blink.stop();
   }, [opacity]);
 
+   
+
   return (
     <View style={Styles.root}>
       <DismissKeyBoard>
@@ -88,6 +92,7 @@ export default function Login({navigation}) {
           />
 
           <View style={Styles.safeArea}>
+          
             <View>
               <PrimaryText isSemiBold size_24 paddingTop={28}>
                 Let's
@@ -285,6 +290,10 @@ export default function Login({navigation}) {
                         onPress={onGplLoginPress}
                       />
                     )}
+                    <TouchableOpacity onPress={micorsoftLogin} style={Styles.microsoftLogin}>
+                      <Image source={require('../../assets/Icons/micro.png')} height={24} width={24} style={Styles.imgMicro}/>
+                      <PrimaryText>Login With Microsoft</PrimaryText>
+                    </TouchableOpacity>
                     <View style={Styles.passwordChangeContainer}>
                       <PrimaryText
                         isSemiBold
@@ -309,66 +318,7 @@ export default function Login({navigation}) {
               </View>
             </View>
 
-            {/* <TouchableOpacity
-              onPress={handlePlayBook}
-              style={[Styles.card1, commonStyles.shadowElevation_2]}>
-              <ImageBackground
-                source={require('../../assets/images/bg2.jpg')}
-                style={Styles.bgImg}
-                imageStyle={Styles.bgImg}>
-                <LinearGradient
-                  colors={[
-                    'rgba(0, 0, 0, 0.9)', // Darker on the left side
-                    'rgba(0, 0, 0, 0.6)', // Gradual transition
-                    'rgba(0, 0, 0, 0.3)',
-                    'transparent',
-                  ]}
-                  start={{x: 0, y: 0}}
-                  end={{x: 1, y: 0}}
-                  style={Styles.gradientOverlay}
-                />
-                <View style={Styles.cardContent}>
-                  <View>
-                    <PrimaryText isWhite size_28 isBold paddingTop={4}>
-                      Alchemy Playbook
-                    </PrimaryText>
-                    <PrimaryText
-                      isWhite
-                      size_12
-                      isBold
-                      paddingTop={12}
-                      paddingBottom={8}>
-                      The Quality Play Book- Your One Stop {'\n'} Access to
-                      CTQs, Checklists & SOP videos.
-                    </PrimaryText>
-                  </View>
-                  <TouchableOpacity
-                    style={{
-                      marginTop: 8,
-                      backgroundColor: colors.btn,
-                      width: 160,
-                      justifyContent: 'center',
-                      alignItems: 'center',
-                      borderRadius: 4,
-                      marginBottom: 8,
-                    }}
-                    // onPress={handlePlayBook}
-                  >
-                    <Animated.View style={{opacity}}>
-                      <PrimaryText
-                        isWhite
-                        size_12
-                        isBold
-                        paddingTop={8}
-                        paddingBottom={8}>
-                        Login to access
-                      </PrimaryText>
-                    </Animated.View>
-                  </TouchableOpacity>
-                </View>
-              </ImageBackground>
-            </TouchableOpacity> */}
-
+            
             <View style={{paddingBottom: 72}}>
               <Image
                 source={require('../../assets/images/logc.png')}

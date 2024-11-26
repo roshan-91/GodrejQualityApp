@@ -1,10 +1,10 @@
-import {StyleSheet} from 'react-native'
+import {StyleSheet} from 'react-native';
 import GlobalStyle, {
   fullHeight,
   neoFontFamily,
   size,
-} from './../../constants/GlobalStyle.js'
-import {colors, fullWidth, platformIos} from '../../utils/theme.js'
+} from './../../constants/GlobalStyle.js';
+import {colors, fullWidth, platformIos} from '../../utils/theme.js';
 
 const Styles = StyleSheet.create({
   gplLoginGod: {
@@ -200,6 +200,17 @@ const Styles = StyleSheet.create({
     alignSelf: 'center',
     marginVertical: 12,
   },
-})
+  microsoftLogin: {
+    width: '72%',
+    borderWidth: 1.2,
+    alignSelf: 'center',
+    padding: 8,
+    borderRadius: 4,
+    margin: 12,
+    // alignItems: 'center',
+    flexDirection: 'row',
+  },
+  imgMicro: {objectFit: 'contain', height: 20, width: 20, marginRight: 12},
+});
 
-export default Styles
+export default Styles;
