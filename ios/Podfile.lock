@@ -3,6 +3,9 @@ PODS:
   - BVLinearGradient (2.8.3):
     - React-Core
   - DoubleConversion (1.1.6)
+  - Dynatrace (8.303.1.1004):
+    - Dynatrace/xcframework (= 8.303.1.1004)
+  - Dynatrace/xcframework (8.303.1.1004)
   - FBLazyVector (0.74.1)
   - fmt (9.1.0)
   - glog (0.3.5)
@@ -962,6 +965,29 @@ PODS:
     - Yoga
   - react-native-document-picker (9.3.0):
     - React-Core
+  - react-native-dynatrace (2.303.2):
+    - DoubleConversion
+    - Dynatrace (~> 8.303.1.1004)
+    - glog
+    - hermes-engine
+    - RCT-Folly (= 2024.01.01.00)
+    - RCTRequired
+    - RCTTypeSafety
+    - React
+    - React-Codegen
+    - React-Core
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-rendererdebug
+    - React-utils
+    - ReactCommon/turbomodule/bridging
+    - ReactCommon/turbomodule/core
+    - Yoga
   - react-native-geolocation (3.3.0):
     - DoubleConversion
     - glog
@@ -1403,6 +1429,7 @@ DEPENDENCIES:
   - react-native-blob-util (from `../node_modules/react-native-blob-util`)
   - react-native-compressor (from `../node_modules/react-native-compressor`)
   - react-native-document-picker (from `../node_modules/react-native-document-picker`)
+  - "react-native-dynatrace (from `../node_modules/@dynatrace/react-native-plugin`)"
   - "react-native-geolocation (from `../node_modules/@react-native-community/geolocation`)"
   - react-native-image-picker (from `../node_modules/react-native-image-picker`)
   - react-native-maps (from `../node_modules/react-native-maps`)
@@ -1449,6 +1476,7 @@ DEPENDENCIES:
 
 SPEC REPOS:
   trunk:
+    - Dynatrace
     - SocketRocket
 
 EXTERNAL SOURCES:
@@ -1521,6 +1549,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-compressor"
   react-native-document-picker:
     :path: "../node_modules/react-native-document-picker"
+  react-native-dynatrace:
+    :path: "../node_modules/@dynatrace/react-native-plugin"
   react-native-geolocation:
     :path: "../node_modules/@react-native-community/geolocation"
   react-native-image-picker:
@@ -1612,6 +1642,7 @@ SPEC CHECKSUMS:
   boost: d3f49c53809116a5d38da093a8aa78bf551aed09
   BVLinearGradient: 880f91a7854faff2df62518f0281afb1c60d49a3
   DoubleConversion: 76ab83afb40bddeeee456813d9c04f67f78771b5
+  Dynatrace: 23f119ae4f0e955cf118ea62c94ee3a16a9607c6
   FBLazyVector: 898d14d17bf19e2435cafd9ea2a1033efe445709
   fmt: 4c2741a687cc09f0634a2e2c72a838b99f1ff120
   glog: c5d68082e772fa1c511173d6b30a9de2c05a69a2
@@ -1643,6 +1674,7 @@ SPEC CHECKSUMS:
   react-native-blob-util: 18b510205c080a453574a7d2344d64673d0ad9af
   react-native-compressor: 1517d0a055c73d4e29d5840deb24a345dcae9df0
   react-native-document-picker: 5b97e24a7f1a1e4a50a72c540a043f32d29a70a2
+  react-native-dynatrace: 4ffbbff8f3a609f69f9dd9af0bbf3822d712649e
   react-native-geolocation: 3d05370e569784e95cd8a4f75713c9ab42b0f038
   react-native-image-picker: 8b791a2bec6da84ca7d8cbcad30da159d6dd6da4
   react-native-maps: 7b2c2cee95271592a92ba485eea1dec66a363a6e
