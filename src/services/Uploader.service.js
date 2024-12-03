@@ -516,7 +516,7 @@ async function UploadAuditList(SessionData) {
           console.log(
             `Audit ID : ${auditData.Id} Success (Fresh Audit Entry) NEW ID : ${uploadResult.data}`,
           );
-          let deleteResult = await SqliteHelper.deleteAudit(auditData.Id);
+          // let deleteResult = await SqliteHelper.deleteAudit(auditData.Id);
         } else {
           Alert.alert(
             'Audit Upload Error',

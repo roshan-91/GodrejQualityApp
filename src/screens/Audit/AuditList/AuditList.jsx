@@ -60,15 +60,16 @@ export default function AuditList({ route, navigation }) {
       </View>
     );
   }
-console.log(listType)
+
   let mainContent = ( 
     <>
-    {listType == Enums.AUDIT_LIST_TYPE.OFFLINE_ENTRY && <View
+    {listType == Enums.AUDIT_LIST_TYPE.OFFLINE_ENTRY &&
+     <View
     style={{flexDirection:'row'}}
     >
 
-<PrimaryButton  title="Upload" transparent={true}  buttonStyles={[styles.btn ,]}  />
-      <PrimaryButton textColor={colors.black} buttonStyles={styles.btn}  title="Draft Checklist" onPress={()=>navigation.navigate(RouteName.AuditDraftCheckList)}/>
+<PrimaryButton textStyles={styles.btnText} title="Upload" transparent={true}  buttonStyles={styles.btn }  />
+      <PrimaryButton textStyles={styles.btnText} textColor={colors.black} buttonStyles={styles.btn}  title="Draft Checklist" onPress={()=>navigation.navigate(RouteName.AuditDraftCheckList)}/>
       </View>}
       <FlatList
         style={styles.list}
@@ -96,6 +97,7 @@ console.log(listType)
   if (auditDataList.length === 0 && isDataLoading==false) {
     mainContent = (
       <View style={styles.loader}>
+        
         <PrimaryText style={styles.loaderText}>No Details Available.</PrimaryText>
       </View>
     );
@@ -177,7 +179,7 @@ const styles = StyleSheet.create({
   },
   btn:{
     margin:16 , 
-    width:'auto',
+    width:'40%',
     alignSelf:"flex-end",
     backgroundColor:colors.transparent,
     borderWidth:1.2 , 
@@ -186,5 +188,8 @@ const styles = StyleSheet.create({
 
 
 
+},
+btnText:{
+  fontSize:14
 }
 });
