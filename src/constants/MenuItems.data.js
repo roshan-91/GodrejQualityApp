@@ -1,11 +1,11 @@
-import Enums from './Enums'
-import {RouteName} from './RouteName'
+import Enums from './Enums';
+import {RouteName} from './RouteName';
 const allRole = [
   Enums.USER_TYPE.CONTRACTOR,
   Enums.USER_TYPE.Employee,
   Enums.USER_TYPE.PMC,
   Enums.USER_TYPE.QualityTeam,
-]
+];
 const allEmployeeRole = [
   Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
   Enums.EMPLOYEE_ROlE.USER_ADMIN,
@@ -22,7 +22,7 @@ const allEmployeeRole = [
   Enums.EMPLOYEE_ROlE.PM,
   Enums.EMPLOYEE_ROlE.SQH,
   Enums.EMPLOYEE_ROlE.EXTERNAL_AUDIT_ADMIN,
-]
+];
 
 const MenuItems = [
   {
@@ -182,37 +182,7 @@ const MenuItems = [
           Enums.USER_TYPE.AuditTeam,
         ],
       },
-      // {
-      //   Id: 3,
-      //   Path: "AUDITList",
-      //   Icon: "",
-      //   Title: "Audit pending List",
-      //   AdditionalData: Enums.AUDIT_LIST_TYPE.DOWNLOADED_CONTRACTOR,
-      //   Access: [Enums.USER_TYPE.CONTRACTOR],
-      //   FunctionName: "AuditPendingCount",
-      // },
-      // {
-      //   Id: 4,
-      //   Path: "AUDITList",
-      //   Icon: "",
-      //   Title: "Rejected Audit List",
-      //   AdditionalData: Enums.AUDIT_LIST_TYPE.REJECTED_CONTRACTOR,
-      //   Access: [Enums.USER_TYPE.CONTRACTOR],
-      //   FunctionName: "AuditRejectedCount",
-      // },
-      // {
-      //   Id: 5,
-      //   Path: "AUDITList",
-      //   Icon: "",
-      //   Title: "Pending Inspection List",
-      //   AdditionalData: Enums.AUDIT_LIST_TYPE.PENDING_VERIFICATION_PMC,
-      //   Access: [
-      //     Enums.USER_TYPE.Employee,
-      //     Enums.USER_TYPE.PMC,
-      //     Enums.USER_TYPE.AuditTeam,
-      //   ],
-      //   FunctionName: "AuditPendingInspectionCount",
-      // },
+
       {
         Id: 6,
         Path: 'AUDITList',
@@ -1276,6 +1246,6 @@ const MenuItems = [
   //     },
   //   ],
   // },
-]
+];
 
-export default MenuItems
+export default MenuItems;

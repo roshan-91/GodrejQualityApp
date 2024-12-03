@@ -1,47 +1,47 @@
-import {Alert} from 'react-native'
-import {useState, useEffect} from 'react'
-import * as SqliteHelper from '../../../utils/sqlite.utils'
-import * as DateTimeHelper from '../../../utils/datetime.utils'
-import * as SnaggingDownloader from '../../../services/SnaggingDownload.service'
-import * as SuggestionService from '../../../services/Suggestion.service'
-import Enums from '../../../constants/Enums'
-import * as DownloaderService from '../../../services/Downloader.service'
-import {openDatabase} from 'react-native-sqlite-storage'
+import {Alert} from 'react-native';
+import {useState, useEffect} from 'react';
+import * as SqliteHelper from '../../../utils/sqlite.utils';
+import * as DateTimeHelper from '../../../utils/datetime.utils';
+import * as SnaggingDownloader from '../../../services/SnaggingDownload.service';
+import * as SuggestionService from '../../../services/Suggestion.service';
+import Enums from '../../../constants/Enums';
+import * as DownloaderService from '../../../services/Downloader.service';
+import {openDatabase} from 'react-native-sqlite-storage';
 
-var database = openDatabase('primary_v29.db')
+var database = openDatabase('primary_v29.db');
 
-export default function useSnaggingList (route, navigation) {
-  const [snaggingDataList, setSnaggingDataList] = useState([])
-  const [isDataLoading, setIsDataLoading] = useState(false)
-  const [error, setError] = useState('')
-  const [activityComboData, setActivityComboData] = useState([])
-  const [filterParams, setFilterParams] = useState('')
-  const [filterData, setFilterData] = useState('')
-  const [render, serRender] = useState(false)
+export default function useSnaggingList(route, navigation) {
+  const [snaggingDataList, setSnaggingDataList] = useState([]);
+  const [isDataLoading, setIsDataLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [activityComboData, setActivityComboData] = useState([]);
+  const [filterParams, setFilterParams] = useState('');
+  const [filterData, setFilterData] = useState('');
+  const [render, serRender] = useState(false);
   const [formValues, setFormValues] = useState({
     startD: '',
     endD: '',
-  })
-  const [dateValidationModal, setDateValidationModal] = useState(false)
+  });
+  const [dateValidationModal, setDateValidationModal] = useState(false);
 
-  const listType = route.params.type
+  const listType = route.params.type;
 
   const handleDate = e => {
     setFormValues(curInputs => {
       return {
         ...curInputs,
         startD: e,
-      }
-    })
-  }
+      };
+    });
+  };
   const handleEndDates = e => {
     setFormValues(curInputs => {
       return {
         ...curInputs,
         endD: e,
-      }
-    })
-  }
+      };
+    });
+  };
 
   const handleClear = () => {
     setFormValues(curInputs => {
@@ -49,28 +49,28 @@ export default function useSnaggingList (route, navigation) {
         ...curInputs,
         endD: '',
         startD: '',
-      }
-    })
-  }
+      };
+    });
+  };
 
   const deleteOldData = async () => {
-    let filters = ''
-    let orderBy = ''
+    let filters = '';
+    let orderBy = '';
 
     if (listType === Enums.SNAGGING_LIST_TYPE.DOWNLOADED_CONTRACTOR) {
-      filters = `ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND NOT ReFixed = 1`
-      orderBy = 'RootCause'
+      filters = `ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND NOT ReFixed = 1`;
+      orderBy = 'RootCause';
     } else if (listType === Enums.SNAGGING_LIST_TYPE.PENDING_VERIFICATION_PMC) {
-      filters = `ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_PMC}'`
-      orderBy = 'ID DESC'
+      filters = `ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_PMC}'`;
+      orderBy = 'ID DESC';
     } else if (listType === Enums.SNAGGING_LIST_TYPE.REJECTED_CONTRACTOR) {
-      filters = `ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND NOT ReFixed = 1`
-      orderBy = 'ID DESC'
+      filters = `ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND NOT ReFixed = 1`;
+      orderBy = 'ID DESC';
     }
 
     const query = `DELETE FROM Snagging_Master WHERE Id > 0 ${
       filters ? 'AND ' + filters : ''
-    }`
+    }`;
 
     new Promise((resolve, reject) => {
       database.transaction(tx => {
@@ -78,44 +78,44 @@ export default function useSnaggingList (route, navigation) {
           query,
           [],
           (_, result) => {
-            console.log('Cleared Snagging_Master Table')
-            resolve(result)
+            console.log('Cleared Snagging_Master Table');
+            resolve(result);
           },
           (_, error) => {
-            console.log('ERR - Snagging_Master Clear Table', error)
-            reject(error)
+            console.log('ERR - Snagging_Master Clear Table', error);
+            reject(error);
           },
-        )
-      })
-    })
-  }
+        );
+      });
+    });
+  };
 
   const handleDownLoadSnag = async () => {
     if (!formValues?.startD || !formValues?.endD) {
       Alert.alert(
         'Error',
         'Both start date and end date fields are required. Please enter the dates.',
-      )
-      return
+      );
+      return;
     }
-    await deleteOldData()
-    setDateValidationModal(false)
-    setIsDataLoading(true)
+    await deleteOldData();
+    setDateValidationModal(false);
+    setIsDataLoading(true);
     await DownloaderService.DownloadSnaggingData(
       formValues?.startD,
       formValues?.endD,
-    )
-    setIsDataLoading(false)
+    );
+    setIsDataLoading(false);
 
-    serRender(!render)
-  }
+    serRender(!render);
+  };
 
   const downLoadSnag = async () => {
-    setDateValidationModal(true)
-  }
+    setDateValidationModal(true);
+  };
 
   const onEditPress = async itemData => {
-    let historicData = undefined
+    let historicData = undefined;
     /*if (itemData.OnlineDataId > 0) {
             const snaggingRequestResult = await getHistoricData(itemData.OnlineDataId);
             if (snaggingRequestResult.success === false) {
@@ -130,11 +130,11 @@ export default function useSnaggingList (route, navigation) {
     navigation.navigate('SNAGGINGNew', {
       snaggingData: {...itemData, HistoricData: historicData},
       type: listType,
-    })
-  }
+    });
+  };
 
-  async function getHistoricData (snaggingData) {
-    return await SnaggingDownloader.downloadHistoricalSnagData(snaggingData)
+  async function getHistoricData(snaggingData) {
+    return await SnaggingDownloader.downloadHistoricalSnagData(snaggingData);
   }
 
   const onDeletePress = async itemData => {
@@ -142,110 +142,110 @@ export default function useSnaggingList (route, navigation) {
       {
         text: 'Yes',
         onPress: async () => {
-          setIsDataLoading(true)
+          setIsDataLoading(true);
           await SqliteHelper.deleteSnagging(itemData.Id)
             .then(async result => {
               //console.log(result);
               //await new Promise((resolve) => setTimeout(resolve, 1000));
             })
             .catch(error => {
-              setError(error.toString())
+              setError(error.toString());
             })
             .finally(() => {
-              setIsDataLoading(false)
-              getSnaggingListFromDatabase()
-            })
+              setIsDataLoading(false);
+              getSnaggingListFromDatabase();
+            });
         },
       },
       {
         text: 'No',
       },
-    ])
-  }
+    ]);
+  };
 
   const handleRefresh = () => {
     if (filterData) {
-      getSnaggingListFromDatabase(filterData)
+      getSnaggingListFromDatabase(filterData);
     } else {
-      getSnaggingListFromDatabase()
+      getSnaggingListFromDatabase();
     }
-  }
+  };
 
   const filterList = filters => {
-    setFilterData(filters)
-    setFilterParams(filters.FilterStatus)
-    getSnaggingListFromDatabase(filters)
-  }
+    setFilterData(filters);
+    setFilterParams(filters.FilterStatus);
+    getSnaggingListFromDatabase(filters);
+  };
 
-  function removeItemsAsPerFilter (filters, mainDataList) {
+  function removeItemsAsPerFilter(filters, mainDataList) {
     if (filters === undefined) {
-      return mainDataList
+      return mainDataList;
     }
 
-    let returnData = []
+    let returnData = [];
     for (let index = 0; index < mainDataList.length; index++) {
-      let _singleDataItem = mainDataList[index]
+      let _singleDataItem = mainDataList[index];
       if (
         filters.ProjectId > 0 &&
         _singleDataItem.ProjectID != filters.ProjectId
       ) {
-        continue
+        continue;
       }
       if (filters.PhaseId > 0 && _singleDataItem.PhaseId != filters.PhaseId) {
-        continue
+        continue;
       }
       if (filters.TowerId > 0 && _singleDataItem.TowerId != filters.TowerId) {
-        continue
+        continue;
       }
       if (filters.FloorId > 0 && _singleDataItem.FloorId != filters.FloorId) {
-        continue
+        continue;
       }
       if (filters.FlatId > 0 && _singleDataItem.FlatId != filters.FlatId) {
-        continue
+        continue;
       }
       if (
         filters.ContractorId > 0 &&
         _singleDataItem.ContractorId != filters.ContractorId
       ) {
-        continue
+        continue;
       }
       if (
         filters.ActivityId > 0 &&
         _singleDataItem.ActivityId != filters.ActivityId
       ) {
-        continue
+        continue;
       }
-      returnData.push(_singleDataItem)
+      returnData.push(_singleDataItem);
     }
 
-    setIsDataLoading(false)
+    setIsDataLoading(false);
 
-    return returnData
+    return returnData;
   }
 
   const getSnaggingListFromDatabase = async filtersOffline => {
-    setIsDataLoading(true)
+    setIsDataLoading(true);
 
     if (listType === Enums.SNAGGING_LIST_TYPE.ONLINE_HISTORY) {
-      let dataList = []
+      let dataList = [];
       let snaggingRequestResult =
-        await SnaggingDownloader.downloadPastSnagDetailsForDisplay()
+        await SnaggingDownloader.downloadPastSnagDetailsForDisplay();
 
       if (snaggingRequestResult.success === false) {
-        setIsDataLoading(false)
+        setIsDataLoading(false);
         Alert.alert(
           'Snagging Download Failed',
           'Failed TO Download Snagging Details : ' +
             snaggingRequestResult.errorMessage,
-        )
-        return
+        );
+        return;
       }
       for (
         let index = 0;
         index < snaggingRequestResult.snagData.length;
         index++
       ) {
-        _data = snaggingRequestResult.snagData[index]
+        _data = snaggingRequestResult.snagData[index];
 
         const snagData = {
           Id: _data.snagId,
@@ -276,11 +276,11 @@ export default function useSnaggingList (route, navigation) {
           EntryDate: DateTimeHelper.ConvertToUserFormat(_data.insertedOn),
           ENTRY_TYPE: Enums.SNAGGING_ENTRY_TYPE.ONLINE_HISTORY,
           CheckListData: [],
-        }
+        };
         _data.lstchl.forEach(_childData => {
-          let anss = 'FAIL'
+          let anss = 'FAIL';
           if (_childData.ans == true) {
-            anss = 'PASS'
+            anss = 'PASS';
           }
 
           snagData.CheckListData.push({
@@ -297,71 +297,71 @@ export default function useSnaggingList (route, navigation) {
             ImagePath1: _childData.attachmentFile1Path,
             ImagePath2: _childData.attachmentFile2Path,
             ImagePath3: _childData.attachmentFile3Path,
-          })
-        })
-        dataList.push(snagData)
+          });
+        });
+        dataList.push(snagData);
       }
 
-      let filteredList = removeItemsAsPerFilter(filtersOffline, dataList)
+      let filteredList = removeItemsAsPerFilter(filtersOffline, dataList);
 
-      setIsDataLoading(false)
+      setIsDataLoading(false);
 
-      setSnaggingDataList(filteredList)
+      setSnaggingDataList(filteredList);
 
       //setSnaggingDataList(dataList);
 
-      return
+      return;
     }
 
     let filters = ` (ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.OFFLINE_ENTRY}'
     OR (ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND ReFixed = 1)
     OR (ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND ReFixed = 1)
-    OR (ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_PMC}' AND IsRejected IN (0, 1)))`
+    OR (ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_PMC}' AND IsRejected IN (0, 1)))`;
 
-    let orderBy = 'ID DESC'
+    let orderBy = 'ID DESC';
 
     if (listType === Enums.SNAGGING_LIST_TYPE.DOWNLOADED_CONTRACTOR) {
-      filters = ` ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND NOT ReFixed = 1 `
-      orderBy = 'RootCause'
+      filters = ` ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' AND NOT ReFixed = 1 `;
+      orderBy = 'RootCause';
     }
     if (listType === Enums.SNAGGING_LIST_TYPE.PENDING_VERIFICATION_PMC) {
-      filters = ` ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_PMC}'  AND IsRejected NOT IN (0, 1) `
+      filters = ` ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.DOWNLOADED_PMC}'  AND IsRejected NOT IN (0, 1) `;
 
-      orderBy = 'ID DESC'
+      orderBy = 'ID DESC';
     }
     if (listType === Enums.SNAGGING_LIST_TYPE.REJECTED_CONTRACTOR) {
-      filters = ` ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND NOT ReFixed = 1 `
+      filters = ` ENTRY_TYPE = '${Enums.SNAGGING_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND NOT ReFixed = 1 `;
 
-      orderBy = 'ID DESC'
+      orderBy = 'ID DESC';
     }
 
     await SqliteHelper.getSnaggingList(filters, orderBy)
       .then(async data => {
         //await new Promise((resolve) => setTimeout(resolve, 1000));
-        let filteredList = removeItemsAsPerFilter(filtersOffline, data)
+        let filteredList = removeItemsAsPerFilter(filtersOffline, data);
 
-        setSnaggingDataList(filteredList)
+        setSnaggingDataList(filteredList);
         //setSnaggingDataList(data);
       })
       .catch(error => {
-        setError(error.toString())
+        setError(error.toString());
       })
       .finally(() => {
-        setIsDataLoading(false)
-      })
-  }
+        setIsDataLoading(false);
+      });
+  };
 
   useEffect(() => {
-    async function getSnaggingData () {
-      setIsDataLoading(true)
-      await getSnaggingListFromDatabase()
+    async function getSnaggingData() {
+      setIsDataLoading(true);
+      await getSnaggingListFromDatabase();
       setActivityComboData(
         await SuggestionService.GetActivitySuggestionForSnagging(),
-      )
-      setIsDataLoading(false)
+      );
+      setIsDataLoading(false);
     }
-    getSnaggingData()
-  }, [render])
+    getSnaggingData();
+  }, [render]);
 
   return [
     snaggingDataList,
@@ -383,5 +383,5 @@ export default function useSnaggingList (route, navigation) {
     setDateValidationModal,
     handleDownLoadSnag,
     handleClear,
-  ]
+  ];
 }

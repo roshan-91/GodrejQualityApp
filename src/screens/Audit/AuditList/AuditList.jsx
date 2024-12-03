@@ -18,7 +18,9 @@ import PrimaryText from "../../../components/UI/PrimaryText";
 import Header from "../../../components/UI/Header";
 import SafeView from "../../../components/UI/SafeView";
 import Loader from "../../../components/UI/Loader";
-import { colors } from "../../../utils/theme";
+import { colors, commonStyles } from "../../../utils/theme";
+import Enums from "../../../constants/Enums";
+import { RouteName } from "../../../constants/RouteName";
 
 export default function AuditList({ route, navigation }) {
   const [
@@ -58,9 +60,16 @@ export default function AuditList({ route, navigation }) {
       </View>
     );
   }
-
+console.log(listType)
   let mainContent = ( 
     <>
+    {listType == Enums.AUDIT_LIST_TYPE.OFFLINE_ENTRY && <View
+    style={{flexDirection:'row'}}
+    >
+
+<PrimaryButton  title="Upload" transparent={true}  buttonStyles={[styles.btn ,]}  />
+      <PrimaryButton textColor={colors.black} buttonStyles={styles.btn}  title="Draft Checklist" onPress={()=>navigation.navigate(RouteName.AuditDraftCheckList)}/>
+      </View>}
       <FlatList
         style={styles.list}
         data={auditDataList}
@@ -166,4 +175,16 @@ const styles = StyleSheet.create({
     width: "80%",
     flex: 1,
   },
+  btn:{
+    margin:16 , 
+    width:'auto',
+    alignSelf:"flex-end",
+    backgroundColor:colors.transparent,
+    borderWidth:1.2 , 
+    borderColor:colors.pri,
+    paddingHorizontal:16
+
+
+
+}
 });

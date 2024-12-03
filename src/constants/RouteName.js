@@ -21,6 +21,9 @@ export const RouteName = {
 
   QStart: 'QStart',
 
+  // audit
+  AuditDraftCheckList: 'AuditDraftCheckList',
+
   //  PD Q hour
   PDCheckStart: 'PDCheckStart',
   PDCheckNew: 'PDCheckNew',
@@ -82,7 +85,7 @@ export const RouteName = {
   ViewSop: 'ViewSop',
   SOPList: 'SOPList',
   SOPCheckList: 'SOPCheckList',
-}
+};
 
 export const AsyncStorageKeyName = {
   pending: 'pending',
@@ -99,4 +102,4 @@ export const AsyncStorageKeyName = {
   snagReject: 'snagReject',
 
   errorLog: 'ErrorLog',
-}
+};

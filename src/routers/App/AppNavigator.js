@@ -1,82 +1,83 @@
-import {StyleSheet, Text, View} from 'react-native'
-import React from 'react'
-import {createStackNavigator} from '@react-navigation/stack'
+import {StyleSheet, Text, View} from 'react-native';
+import React from 'react';
+import {createStackNavigator} from '@react-navigation/stack';
 
-import Parent from '../root/RootNavigation'
-import Splash from '../../screens/splash/Splash'
-import {RouteName} from '../../constants/RouteName'
-import SubMenu from '../../screens/SubMenu/SubMenu'
-import DrawerNavigator from '../drawer/DrawerNavigator'
-import Menu from '../../screens/Menu/Menu'
-import Enums from '../../constants/Enums'
-import WIRNew from '../../screens/WIR/WIRNew/WIRNew'
-import WIRNewStep2 from '../../screens/WIR/WIRNew/WIRStep2/WIRNewStep2'
-import WIRList from '../../screens/WIR/WIRList/WIRList'
-import NCNew from '../../screens/NonCompliance/NCNew/NCNew'
-import NCRemarks from '../../screens/NonCompliance/NCNew/NCRemarks/NCRemarks'
-import NCNewStep2 from '../../screens/NonCompliance/NCNew/NCStep2/NCNewStep2'
-import NCFaitAccompli from '../../screens/NonCompliance/NCFaitAccompli/NCFaitAccompli'
-import NCList from '../../screens/NonCompliance/NCList/NCList'
-import AuditNew from '../../screens/Audit/AuditNew/AuditNew'
-import AuditPlanner from '../../screens/Audit/AuditNew/AuditPlanner/AuditPlanner'
-import AuditList from '../../screens/Audit/AuditList/AuditList'
-import AuditNewStep2 from '../../screens/Audit/AuditNew/AuditStep2/AuditNewStep2'
-import AuditRemarks from '../../screens/Audit/AuditNew/AuditRemarks/AuditRemarks'
-import PMCheckFailedNew from '../../screens/PMCheckFailed/PMCheckFailedNew/PMCheckFailedNew'
-import PMCheckFailedRemarks from '../../screens/PMCheckFailed/PMCheckFailedNew/PMCheckFailedRemarks/PMCheckFailedRemarks'
-import PMCheckFailedNewStep2 from '../../screens/PMCheckFailed/PMCheckFailedNew/PMCheckFailedStep2/PMCheckFailedNewStep2'
-import PMCheckFailedList from '../../screens/PMCheckFailed/PMCheckFailedList/PMCheckFailedList'
-import SnaggingNew from '../../screens/Snagging/SnaggingNew/SnaggingNew'
-import SnaggingList from '../../screens/Snagging/SnaggingList/SnaggingList'
-import SnaggingNewStep2 from '../../screens/Snagging/SnaggingNew/SnaggingStep2/SnaggingNewStep2'
-import SnaggingRemarks from '../../screens/Snagging/SnaggingNew/SnaggingRemarks/SnaggingRemarks'
-import PMCheckNew from '../../screens/PMCheck/PMCheckNew/PMCheckNew'
-import PMCheckList from '../../screens/PMCheck/PMCheckList/usePMCheckList'
-import PMCheckStep2 from '../../screens/PMCheck/PMCheckNew/PMCheckStep2/PMCheckNewStep2'
-import ArchitectQHourNew from '../../screens/ArchitectQHour/ArchitectQHourNew/ArchitectQHourNew'
-import ArchitectQHourList from '../../screens/ArchitectQHour/ArchitectQHourList/ArchitectQHourList'
-import ArchitectQHourStep2 from '../../screens/ArchitectQHour/ArchitectQHourNew/ArchitectQHourStep2/ArchitectQHourStep2'
-import CHCheckNew from '../../screens/CHCheck/CHCheckNew/CHCheckNew'
-import CHCheckList from '../../screens/CHCheck/CHCheckList/CHCheckList'
-import CHCheckNewStep2 from '../../screens/CHCheck/CHCheckNew/CHCheckStep2/CHCheckNewStep2'
-import OHCheckNew from '../../screens/OHCheck/OHCheckNew/OHCheckNew'
-import OHCheckList from '../../screens/OHCheck/OHCheckList/OHCheckList'
-import OHCheckNewStep2 from '../../screens/OHCheck/OHCheckNew/OHCheckStep2/OHCheckNewStep2'
-import CCCheckNew from '../../screens/CCCheck/CCCheckNew/CCCheckNew'
-import CCCheckList from '../../screens/CCCheck/CCCheckList/CCCheckList'
-import CCCheckStep2 from '../../screens/CCCheck/CCCheckNew/CCCheckStep2/CCCheckNewStep2'
-import PDCheckNew from '../../screens/PD/PDCheckNew/PDCheckNew'
-import PDCheckList from '../../screens/PD/PDCheckList/PDCheckList'
-import PDCheckStep2 from '../../screens/PD/PDCheckNew/PDCheckStep2/PDCheckNewStep2'
-import RHCheckNew from '../../screens/RH/RHCheckNew/RHCheckNew'
+import Parent from '../root/RootNavigation';
+import Splash from '../../screens/splash/Splash';
+import {RouteName} from '../../constants/RouteName';
+import SubMenu from '../../screens/SubMenu/SubMenu';
+import DrawerNavigator from '../drawer/DrawerNavigator';
+import Menu from '../../screens/Menu/Menu';
+import Enums from '../../constants/Enums';
+import WIRNew from '../../screens/WIR/WIRNew/WIRNew';
+import WIRNewStep2 from '../../screens/WIR/WIRNew/WIRStep2/WIRNewStep2';
+import WIRList from '../../screens/WIR/WIRList/WIRList';
+import NCNew from '../../screens/NonCompliance/NCNew/NCNew';
+import NCRemarks from '../../screens/NonCompliance/NCNew/NCRemarks/NCRemarks';
+import NCNewStep2 from '../../screens/NonCompliance/NCNew/NCStep2/NCNewStep2';
+import NCFaitAccompli from '../../screens/NonCompliance/NCFaitAccompli/NCFaitAccompli';
+import NCList from '../../screens/NonCompliance/NCList/NCList';
+import AuditNew from '../../screens/Audit/AuditNew/AuditNew';
+import AuditPlanner from '../../screens/Audit/AuditNew/AuditPlanner/AuditPlanner';
+import AuditList from '../../screens/Audit/AuditList/AuditList';
+import AuditNewStep2 from '../../screens/Audit/AuditNew/AuditStep2/AuditNewStep2';
+import AuditRemarks from '../../screens/Audit/AuditNew/AuditRemarks/AuditRemarks';
+import PMCheckFailedNew from '../../screens/PMCheckFailed/PMCheckFailedNew/PMCheckFailedNew';
+import PMCheckFailedRemarks from '../../screens/PMCheckFailed/PMCheckFailedNew/PMCheckFailedRemarks/PMCheckFailedRemarks';
+import PMCheckFailedNewStep2 from '../../screens/PMCheckFailed/PMCheckFailedNew/PMCheckFailedStep2/PMCheckFailedNewStep2';
+import PMCheckFailedList from '../../screens/PMCheckFailed/PMCheckFailedList/PMCheckFailedList';
+import SnaggingNew from '../../screens/Snagging/SnaggingNew/SnaggingNew';
+import SnaggingList from '../../screens/Snagging/SnaggingList/SnaggingList';
+import SnaggingNewStep2 from '../../screens/Snagging/SnaggingNew/SnaggingStep2/SnaggingNewStep2';
+import SnaggingRemarks from '../../screens/Snagging/SnaggingNew/SnaggingRemarks/SnaggingRemarks';
+import PMCheckNew from '../../screens/PMCheck/PMCheckNew/PMCheckNew';
+import PMCheckList from '../../screens/PMCheck/PMCheckList/usePMCheckList';
+import PMCheckStep2 from '../../screens/PMCheck/PMCheckNew/PMCheckStep2/PMCheckNewStep2';
+import ArchitectQHourNew from '../../screens/ArchitectQHour/ArchitectQHourNew/ArchitectQHourNew';
+import ArchitectQHourList from '../../screens/ArchitectQHour/ArchitectQHourList/ArchitectQHourList';
+import ArchitectQHourStep2 from '../../screens/ArchitectQHour/ArchitectQHourNew/ArchitectQHourStep2/ArchitectQHourStep2';
+import CHCheckNew from '../../screens/CHCheck/CHCheckNew/CHCheckNew';
+import CHCheckList from '../../screens/CHCheck/CHCheckList/CHCheckList';
+import CHCheckNewStep2 from '../../screens/CHCheck/CHCheckNew/CHCheckStep2/CHCheckNewStep2';
+import OHCheckNew from '../../screens/OHCheck/OHCheckNew/OHCheckNew';
+import OHCheckList from '../../screens/OHCheck/OHCheckList/OHCheckList';
+import OHCheckNewStep2 from '../../screens/OHCheck/OHCheckNew/OHCheckStep2/OHCheckNewStep2';
+import CCCheckNew from '../../screens/CCCheck/CCCheckNew/CCCheckNew';
+import CCCheckList from '../../screens/CCCheck/CCCheckList/CCCheckList';
+import CCCheckStep2 from '../../screens/CCCheck/CCCheckNew/CCCheckStep2/CCCheckNewStep2';
+import PDCheckNew from '../../screens/PD/PDCheckNew/PDCheckNew';
+import PDCheckList from '../../screens/PD/PDCheckList/PDCheckList';
+import PDCheckStep2 from '../../screens/PD/PDCheckNew/PDCheckStep2/PDCheckNewStep2';
+import RHCheckNew from '../../screens/RH/RHCheckNew/RHCheckNew';
 
-import RHCheckList from '../../screens/RH/RHCheckList/RHCheckList'
-import RHCheckStep2 from '../../screens/RH/RHCheckNew/RHCheckStep2/RHCheckNewStep2'
-import ZCEOCheckNew from '../../screens/ZCEO/ZCEOCheckNew/ZCEOCheckNew'
-import ZCEOCheckList from '../../screens/ZCEO/ZCEOCheckList/ZCEOCheckLIst'
-import ZCEOCheckStep2 from '../../screens/ZCEO/ZCEOCheckNew/ZCEOCheckStep2/ZCEOCheckNewStep2'
-import PDReviewsNew from '../../screens/PD Reviews/PDReviewsNew/PDReviewsNew'
-import PDReviewsList from '../../screens/PD Reviews/PDReviewsList/PDReviewsList'
-import PDReviewsNewStep2 from '../../screens/PD Reviews/PDReviewsNew/PDReviewsStep2/PDReviewsNewStep2'
-import PDProjectList from '../../screens/PD Reviews/PDReviewsNew/PDProjectList/PDProjectList'
-import GeoFenceNew from '../../screens/GeoFence/GeoFenceNew/GeoFenceNew'
-import Map from '../../components/UI/Map'
-import GeoFenceList from '../../screens/GeoFence/GeoFenceList/GeoFenceList'
-import ViewSop from '../../screens/Play Book/ViewSop/ViewSop'
-import SOPList from '../../screens/Play Book/SOP List/SOPList'
-import {colors} from '../../utils/theme'
-import SubMenu2 from '../../screens/Sub Menu 2/SubMenu2'
-import PdfView from '../../components/UI/PdfView'
-import SOPCheckList from '../../screens/Play Book/ViewSop/SOPChecklist/SOPCheckList'
-import Dashboard from '../../screens/Dashboard/Dashboard'
-import TestRepoNew from '../../screens/TestRepo/TestRepo New/TestRepoNew'
-import TestRepoList from '../../screens/TestRepo/TestRepo List/TestRepoList'
-import Profile from '../../screens/profile/Profile'
-import MapScreen from '../../screens/MapScreen/MapScreen'
-import PdfShow from '../../components/UI/PdfShow'
-import ErrorLog from '../../screens/ErrorLog/ErrorLog'
+import RHCheckList from '../../screens/RH/RHCheckList/RHCheckList';
+import RHCheckStep2 from '../../screens/RH/RHCheckNew/RHCheckStep2/RHCheckNewStep2';
+import ZCEOCheckNew from '../../screens/ZCEO/ZCEOCheckNew/ZCEOCheckNew';
+import ZCEOCheckList from '../../screens/ZCEO/ZCEOCheckList/ZCEOCheckLIst';
+import ZCEOCheckStep2 from '../../screens/ZCEO/ZCEOCheckNew/ZCEOCheckStep2/ZCEOCheckNewStep2';
+import PDReviewsNew from '../../screens/PD Reviews/PDReviewsNew/PDReviewsNew';
+import PDReviewsList from '../../screens/PD Reviews/PDReviewsList/PDReviewsList';
+import PDReviewsNewStep2 from '../../screens/PD Reviews/PDReviewsNew/PDReviewsStep2/PDReviewsNewStep2';
+import PDProjectList from '../../screens/PD Reviews/PDReviewsNew/PDProjectList/PDProjectList';
+import GeoFenceNew from '../../screens/GeoFence/GeoFenceNew/GeoFenceNew';
+import Map from '../../components/UI/Map';
+import GeoFenceList from '../../screens/GeoFence/GeoFenceList/GeoFenceList';
+import ViewSop from '../../screens/Play Book/ViewSop/ViewSop';
+import SOPList from '../../screens/Play Book/SOP List/SOPList';
+import {colors} from '../../utils/theme';
+import SubMenu2 from '../../screens/Sub Menu 2/SubMenu2';
+import PdfView from '../../components/UI/PdfView';
+import SOPCheckList from '../../screens/Play Book/ViewSop/SOPChecklist/SOPCheckList';
+import Dashboard from '../../screens/Dashboard/Dashboard';
+import TestRepoNew from '../../screens/TestRepo/TestRepo New/TestRepoNew';
+import TestRepoList from '../../screens/TestRepo/TestRepo List/TestRepoList';
+import Profile from '../../screens/profile/Profile';
+import MapScreen from '../../screens/MapScreen/MapScreen';
+import PdfShow from '../../components/UI/PdfShow';
+import ErrorLog from '../../screens/ErrorLog/ErrorLog';
+import AuditDraftCheckList from '../../screens/Audit/AuditList/Draft Checklist/AuditDraftCheckList';
 
-const Stack = createStackNavigator()
+const Stack = createStackNavigator();
 const AppNavigator = () => {
   return (
     <Stack.Navigator
@@ -84,7 +85,7 @@ const AppNavigator = () => {
         header: () => null,
         cardStyle: {backgroundColor: colors.bg},
       }}>
-      <Stack.Screen name='parent' component={DrawerNavigator} />
+      <Stack.Screen name="parent" component={DrawerNavigator} />
 
       <Stack.Screen name={RouteName.DashBoard} component={Dashboard} />
       <Stack.Screen name={RouteName.Profile} component={Profile} />
@@ -102,14 +103,14 @@ const AppNavigator = () => {
       {/* wir */}
 
       <Stack.Screen
-        name='WIRNew'
+        name="WIRNew"
         component={WIRNew}
         options={{
           title: 'WIR Details',
         }}
       />
       <Stack.Screen
-        name='WIRList'
+        name="WIRList"
         component={WIRList}
         // options={({route, navigation}) => {
         //   let MenuTitle = 'WIR List'
@@ -136,7 +137,7 @@ const AppNavigator = () => {
         // }}
       />
       <Stack.Screen
-        name='WIRNew_Step2'
+        name="WIRNew_Step2"
         component={WIRNewStep2}
         options={{
           title: 'WIR Details',
@@ -145,74 +146,74 @@ const AppNavigator = () => {
 
       {/* ==== NC ==== */}
       <Stack.Screen
-        name='NCNew'
+        name="NCNew"
         component={NCNew}
         options={{
           title: 'NC Details',
         }}
       />
       <Stack.Screen
-        name='NCRemarks'
+        name="NCRemarks"
         component={NCRemarks}
         options={{
           title: 'NC Details',
         }}
       />
       <Stack.Screen
-        name='NCNew_Step2'
+        name="NCNew_Step2"
         component={NCNewStep2}
         options={{
           title: 'NC Details',
         }}
       />
       <Stack.Screen
-        name='NCFaitAccompli'
+        name="NCFaitAccompli"
         component={NCFaitAccompli}
         options={{
           title: 'NC Fait Accompli',
         }}
       />
       <Stack.Screen
-        name='NCList'
+        name="NCList"
         component={NCList}
         options={({route, navigation}) => {
-          let MenuTitle = 'NC List'
+          let MenuTitle = 'NC List';
           switch (route.params?.type) {
             case Enums.NC_LIST_TYPE.OFFLINE_ENTRY:
-              MenuTitle = 'Draft NC'
-              break
+              MenuTitle = 'Draft NC';
+              break;
             case Enums.NC_LIST_TYPE.PENDING_ENTRY_CONTRACTOR:
-              MenuTitle = 'Pending NC List'
-              break
+              MenuTitle = 'Pending NC List';
+              break;
             case Enums.NC_LIST_TYPE.PENDING_VERIFICATION_PMC:
-              MenuTitle = 'Pending Compliance List'
-              break
+              MenuTitle = 'Pending Compliance List';
+              break;
             case Enums.NC_LIST_TYPE.REJECTED_CONTRACTOR:
-              MenuTitle = 'Rejected NC List'
-              break
+              MenuTitle = 'Rejected NC List';
+              break;
             case Enums.NC_LIST_TYPE.QA_APPROVAL_PENDING:
-              MenuTitle = 'Quality Pending NC List'
-              break
+              MenuTitle = 'Quality Pending NC List';
+              break;
             case Enums.NC_LIST_TYPE.ONLINE_HISTORY:
-              MenuTitle = 'My Old NC'
-              break
+              MenuTitle = 'My Old NC';
+              break;
           }
           return {
             title: MenuTitle,
-          }
+          };
         }}
       />
 
       {/* ==== AUDIT ==== */}
       <Stack.Screen
-        name='AUDITNew'
+        name="AUDITNew"
         component={AuditNew}
         options={{
           title: 'Audit Details',
         }}
       />
       <Stack.Screen
-        name='UPCOMINGAudit'
+        name="UPCOMINGAudit"
         component={AuditPlanner}
         options={{
           title: 'Audit Planner',
@@ -220,39 +221,47 @@ const AppNavigator = () => {
       />
 
       <Stack.Screen
-        name='AUDITList'
+        name="AUDITList"
         component={AuditList}
         options={({route, navigation}) => {
-          let MenuTitle = 'Audit List'
+          let MenuTitle = 'Audit List';
           switch (route.params?.type) {
             case Enums.AUDIT_LIST_TYPE.OFFLINE_ENTRY:
-              MenuTitle = 'Draft Audit'
-              break
+              MenuTitle = 'Draft Audit';
+              break;
             case Enums.AUDIT_LIST_TYPE.PENDING_VERIFICATION_PMC:
-              MenuTitle = 'Pending Audit Approval List'
-              break
+              MenuTitle = 'Pending Audit Approval List';
+              break;
             case Enums.AUDIT_LIST_TYPE.REJECTED_CONTRACTOR:
-              MenuTitle = 'Rejected Audit List'
-              break
+              MenuTitle = 'Rejected Audit List';
+              break;
             case Enums.AUDIT_LIST_TYPE.ONLINE_HISTORY:
-              MenuTitle = 'My Old Audit'
-              break
+              MenuTitle = 'My Old Audit';
+              break;
           }
           return {
             title: MenuTitle,
-          }
+          };
         }}
       />
       <Stack.Screen
-        name='AUDITNew_Step2'
+        name="AUDITNew_Step2"
         component={AuditNewStep2}
         options={{
           title: 'Audit Details',
         }}
       />
       <Stack.Screen
-        name='AUDITRemarks'
+        name="AUDITRemarks"
         component={AuditRemarks}
+        options={{
+          title: 'Audit Details',
+        }}
+      />
+
+      <Stack.Screen
+        name={RouteName.AuditDraftCheckList}
+        component={AuditDraftCheckList}
         options={{
           title: 'Audit Details',
         }}
@@ -260,91 +269,91 @@ const AppNavigator = () => {
 
       {/* ==== PM Check Failed ==== */}
       <Stack.Screen
-        name='PMCheckFailedNew'
+        name="PMCheckFailedNew"
         component={PMCheckFailedNew}
         options={{
           title: 'Q-Hour Failed Details',
         }}
       />
       <Stack.Screen
-        name='PMCheckFailedRemarks'
+        name="PMCheckFailedRemarks"
         component={PMCheckFailedRemarks}
         options={{
           title: 'Q-Hour Failed Details',
         }}
       />
       <Stack.Screen
-        name='PMCheckFailedNew_Step2'
+        name="PMCheckFailedNew_Step2"
         component={PMCheckFailedNewStep2}
         options={{
           title: 'PMCheck Failed Details',
         }}
       />
       <Stack.Screen
-        name='PMCheckFailedList'
+        name="PMCheckFailedList"
         component={PMCheckFailedList}
         options={({route, navigation}) => {
-          let MenuTitle = 'Q-Hour Failed List'
+          let MenuTitle = 'Q-Hour Failed List';
           switch (route.params?.type) {
             case Enums.PMCHECKFAIL_LIST_TYPE.OFFLINE_ENTRY:
-              MenuTitle = 'Draft Q-Hour Failed'
-              break
+              MenuTitle = 'Draft Q-Hour Failed';
+              break;
             case Enums.PMCHECKFAIL_LIST_TYPE.PENDING_ENTRY_CONTRACTOR:
-              MenuTitle = 'Pending Q-Hour Failed List'
-              break
+              MenuTitle = 'Pending Q-Hour Failed List';
+              break;
             case Enums.PMCHECKFAIL_LIST_TYPE.PENDING_VERIFICATION_PMC:
-              MenuTitle = 'Pending Q-Hour List'
-              break
+              MenuTitle = 'Pending Q-Hour List';
+              break;
             case Enums.PMCHECKFAIL_LIST_TYPE.REJECTED_CONTRACTOR:
-              MenuTitle = 'Rejected Q-Hour NC List'
-              break
+              MenuTitle = 'Rejected Q-Hour NC List';
+              break;
             case Enums.PMCHECKFAIL_LIST_TYPE.ONLINE_HISTORY:
-              MenuTitle = 'My Old Q-Hour Failed'
-              break
+              MenuTitle = 'My Old Q-Hour Failed';
+              break;
           }
           return {
             title: MenuTitle,
-          }
+          };
         }}
       />
       {/* snagg  */}
       <Stack.Screen
-        name='SNAGGINGNew'
+        name="SNAGGINGNew"
         component={SnaggingNew}
         options={{
           title: 'Snagging Details',
         }}
       />
       <Stack.Screen
-        name='SNAGGINGList'
+        name="SNAGGINGList"
         component={SnaggingList}
         options={({route, navigation}) => {
-          let MenuTitle = 'Snagging List'
+          let MenuTitle = 'Snagging List';
           switch (route.params?.type) {
             case Enums.SNAGGING_LIST_TYPE.OFFLINE_ENTRY:
-              MenuTitle = 'Draft Snagging'
-              break
+              MenuTitle = 'Draft Snagging';
+              break;
             case Enums.SNAGGING_LIST_TYPE.PENDING_VERIFICATION_PMC:
-              MenuTitle = 'Pending Snagging Approval List'
-              break
+              MenuTitle = 'Pending Snagging Approval List';
+              break;
             case Enums.SNAGGING_LIST_TYPE.REJECTED_CONTRACTOR:
-              MenuTitle = 'Rejected Snagging List'
-              break
+              MenuTitle = 'Rejected Snagging List';
+              break;
           }
           return {
             title: MenuTitle,
-          }
+          };
         }}
       />
       <Stack.Screen
-        name='SNAGGINGNew_Step2'
+        name="SNAGGINGNew_Step2"
         component={SnaggingNewStep2}
         options={{
           title: 'Snagging Details',
         }}
       />
       <Stack.Screen
-        name='SNAGGINGRemarks'
+        name="SNAGGINGRemarks"
         component={SnaggingRemarks}
         options={{
           title: 'Snagging Details',
@@ -353,29 +362,29 @@ const AppNavigator = () => {
 
       {/* ==== PM Check ==== */}
       <Stack.Screen
-        name='PMCHECKNew'
+        name="PMCHECKNew"
         component={PMCheckNew}
         options={{
           title: 'PM Check Details',
         }}
       />
       <Stack.Screen
-        name='PMCHECKList'
+        name="PMCHECKList"
         component={PMCheckList}
         options={({route, navigation}) => {
-          let MenuTitle = 'PM Check List'
+          let MenuTitle = 'PM Check List';
           switch (route.params?.type) {
             case Enums.PMCHECK_LIST_TYPE.OFFLINE_ENTRY:
-              MenuTitle = 'Draft PM Check'
-              break
+              MenuTitle = 'Draft PM Check';
+              break;
           }
           return {
             title: MenuTitle,
-          }
+          };
         }}
       />
       <Stack.Screen
-        name='PMCHECKNew_Step2'
+        name="PMCHECKNew_Step2"
         component={PMCheckStep2}
         options={{
           title: 'PM Check Details',
@@ -384,29 +393,29 @@ const AppNavigator = () => {
       {/* ==== Architect Q-Hour ==== */}
 
       <Stack.Screen
-        name='ArchitectQHourNew'
+        name="ArchitectQHourNew"
         component={ArchitectQHourNew}
         options={{
           title: 'Design Q-Hour Details',
         }}
       />
       <Stack.Screen
-        name='ArchitectQHourList'
+        name="ArchitectQHourList"
         component={ArchitectQHourList}
         options={({route, navigation}) => {
-          let MenuTitle = 'Design Q-Hour List'
+          let MenuTitle = 'Design Q-Hour List';
           switch (route.params?.type) {
             case Enums.PMCHECK_LIST_TYPE.OFFLINE_ENTRY:
-              MenuTitle = 'Draft Design Q-Hour'
-              break
+              MenuTitle = 'Draft Design Q-Hour';
+              break;
           }
           return {
             title: MenuTitle,
-          }
+          };
         }}
       />
       <Stack.Screen
-        name='ArchitectQHourNew_Step2'
+        name="ArchitectQHourNew_Step2"
         component={ArchitectQHourStep2}
         options={{
           title: 'Design Q-Hour Details',
@@ -416,29 +425,29 @@ const AppNavigator = () => {
       {/* ==== CH Check ==== */}
 
       <Stack.Screen
-        name='CHCHECKNew'
+        name="CHCHECKNew"
         component={CHCheckNew}
         options={{
           title: 'CH Check Details',
         }}
       />
       <Stack.Screen
-        name='CHCHECKList'
+        name="CHCHECKList"
         component={CHCheckList}
         options={({route, navigation}) => {
-          let MenuTitle = 'CH Check List'
+          let MenuTitle = 'CH Check List';
           switch (route.params?.type) {
             case Enums.CHCHECK_LIST_TYPE.OFFLINE_ENTRY:
-              MenuTitle = 'Draft CH Check'
-              break
+              MenuTitle = 'Draft CH Check';
+              break;
           }
           return {
             title: MenuTitle,
-          }
+          };
         }}
       />
       <Stack.Screen
-        name='CHCHECKNew_Step2'
+        name="CHCHECKNew_Step2"
         component={CHCheckNewStep2}
         options={{
           title: 'CH Check Details',
@@ -447,29 +456,29 @@ const AppNavigator = () => {
 
       {/* ==== OH Check ==== */}
       <Stack.Screen
-        name='OHCHECKNew'
+        name="OHCHECKNew"
         component={OHCheckNew}
         options={{
           title: 'OH Check Details',
         }}
       />
       <Stack.Screen
-        name='OHCHECKList'
+        name="OHCHECKList"
         component={OHCheckList}
         options={({route, navigation}) => {
-          let MenuTitle = 'OH Check List'
+          let MenuTitle = 'OH Check List';
           switch (route.params?.type) {
             case Enums.OHCHECK_LIST_TYPE.OFFLINE_ENTRY:
-              MenuTitle = 'Draft OH Check'
-              break
+              MenuTitle = 'Draft OH Check';
+              break;
           }
           return {
             title: MenuTitle,
-          }
+          };
         }}
       />
       <Stack.Screen
-        name='OHCHECKNew_Step2'
+        name="OHCHECKNew_Step2"
         component={OHCheckNewStep2}
         options={{
           title: 'OH Check Details',
@@ -477,29 +486,29 @@ const AppNavigator = () => {
       />
 
       <Stack.Screen
-        name='CCCHECKNew'
+        name="CCCHECKNew"
         component={CCCheckNew}
         options={{
           title: 'CC Check Details',
         }}
       />
       <Stack.Screen
-        name='CCCHECKList'
+        name="CCCHECKList"
         component={CCCheckList}
         options={({route, navigation}) => {
-          let MenuTitle = 'CC Check List'
+          let MenuTitle = 'CC Check List';
           switch (route.params?.type) {
             case Enums.CCCHECK_LIST_TYPE.OFFLINE_ENTRY:
-              MenuTitle = 'Draft CC Check'
-              break
+              MenuTitle = 'Draft CC Check';
+              break;
           }
           return {
             title: MenuTitle,
-          }
+          };
         }}
       />
       <Stack.Screen
-        name='CCCHECKNew_Step2'
+        name="CCCHECKNew_Step2"
         component={CCCheckStep2}
         options={{
           title: 'CC Check Details',
@@ -519,15 +528,15 @@ const AppNavigator = () => {
         name={RouteName.PDCheckList}
         component={PDCheckList}
         options={({route, navigation}) => {
-          let MenuTitle = 'PD Check List'
+          let MenuTitle = 'PD Check List';
           switch (route.params?.type) {
             case Enums.PDCHECK_LIST_TYPE.OFFLINE_ENTRY:
-              MenuTitle = 'Draft PD Check'
-              break
+              MenuTitle = 'Draft PD Check';
+              break;
           }
           return {
             title: MenuTitle,
-          }
+          };
         }}
       />
       <Stack.Screen
@@ -549,15 +558,15 @@ const AppNavigator = () => {
         name={RouteName.RHCheckList}
         component={RHCheckList}
         options={({route, navigation}) => {
-          let MenuTitle = 'RH Check List'
+          let MenuTitle = 'RH Check List';
           switch (route.params?.type) {
             case Enums.RHCHECK_LIST_TYPE.OFFLINE_ENTRY:
-              MenuTitle = 'Draft RH Check'
-              break
+              MenuTitle = 'Draft RH Check';
+              break;
           }
           return {
             title: MenuTitle,
-          }
+          };
         }}
       />
       <Stack.Screen
@@ -581,15 +590,15 @@ const AppNavigator = () => {
         name={RouteName.ZCEOCheckList}
         component={ZCEOCheckList}
         options={({route, navigation}) => {
-          let MenuTitle = 'ZCEO Check List'
+          let MenuTitle = 'ZCEO Check List';
           switch (route.params?.type) {
             case Enums.ZCEOCHECK_LIST_TYPE.OFFLINE_ENTRY:
-              MenuTitle = 'Draft ZCEO Check'
-              break
+              MenuTitle = 'Draft ZCEO Check';
+              break;
           }
           return {
             title: MenuTitle,
-          }
+          };
         }}
       />
       <Stack.Screen
@@ -621,21 +630,21 @@ const AppNavigator = () => {
         name={RouteName.PDReviewsList}
         component={PDReviewsList}
         options={({route, navigation}) => {
-          let MenuTitle = 'PD Review List'
+          let MenuTitle = 'PD Review List';
           switch (route.params?.type) {
             case Enums.PDREVIEW_LIST_TYPE.NEW_ENTRY:
-              MenuTitle = 'New PD Review'
-              break
+              MenuTitle = 'New PD Review';
+              break;
             case Enums.PDREVIEW_LIST_TYPE.PENDING_PDREVIEW:
-              MenuTitle = 'Pending PD Review list'
-              break
+              MenuTitle = 'Pending PD Review list';
+              break;
             case Enums.PDREVIEW_LIST_TYPE.PDREVIEW_HISTORY:
-              MenuTitle = 'PD Review History'
-              break
+              MenuTitle = 'PD Review History';
+              break;
           }
           return {
             title: MenuTitle,
-          }
+          };
         }}
       />
       <Stack.Screen
@@ -686,9 +695,9 @@ const AppNavigator = () => {
       />
       <Stack.Screen name={RouteName.SOPCheckList} component={SOPCheckList} />
     </Stack.Navigator>
-  )
-}
+  );
+};
 
-export default AppNavigator
+export default AppNavigator;
 
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({});
