@@ -101,7 +101,7 @@ const Menu = ({route, navigation}) => {
                 key={menuItem.Id}
                 menuData={menuItem}
                 onPressHandler={() =>
-                  onMenuPress(menuItem.SubItems, menuItem.Title)
+                  onMenuPress(menuItem.SubItems, menuItem.Title) 
                 }
               />
             );

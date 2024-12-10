@@ -136,7 +136,7 @@ export default function WIC_Activity_Item({ checkListData, historicData, onDataC
                 />
             )}
 
-            {type === Enums.WIR_LIST_TYPE.PENDING_VERIFICATION_PMC && (
+            {type === Enums.WIR_LIST_TYPE.PENDING_VERIFICATION_PMC || type === Enums.WIR_LIST_TYPE.QUALITY_VERIFICATION_PMC && (
                 <TextInput
                     placeholder="Remarks"
                     autoCapitalize="sentences"

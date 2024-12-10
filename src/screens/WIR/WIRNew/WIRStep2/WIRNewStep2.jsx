@@ -84,7 +84,7 @@ export default function WIRNewStep2({route, navigation}) {
       />
     </>
   );
-  if (type === Enums.WIR_LIST_TYPE.PENDING_VERIFICATION_PMC) {
+  if (type === Enums.WIR_LIST_TYPE.PENDING_VERIFICATION_PMC ||type === Enums.WIR_LIST_TYPE.QUALITY_VERIFICATION_PMC ) {
     buttonGroup = (
       <>
         <PrimaryButton

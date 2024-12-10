@@ -1,11 +1,11 @@
-import AxiosRequest from '../utils/axios.utils'
-import axios from 'axios'
-import mime from 'mime'
-import {getCurrentLocation} from '../utils/geoLocation.utils'
-import {Alert} from 'react-native'
+import AxiosRequest from '../utils/axios.utils';
+import axios from 'axios';
+import mime from 'mime';
+import {getCurrentLocation} from '../utils/geoLocation.utils';
+import {Alert} from 'react-native';
 
 export const UploadWIRDetails = async (wirData, SessionData) => {
-  const res = await getCurrentLocation(wirData?.SubmitLat, wirData?.SubmitLong)
+  const res = await getCurrentLocation(wirData?.SubmitLat, wirData?.SubmitLong);
   let requestBody = JSON.stringify({
     projectId: wirData.ProjectID,
     projectName: wirData.ProjectName,
@@ -36,10 +36,7 @@ export const UploadWIRDetails = async (wirData, SessionData) => {
     uploadedLatitude: res.uploadedLatitude,
     uploadedLongitude: res.uploadedLongitude,
     distance: wirData?.Distance,
-  })
-
-  console.log(wirData)
-  console.log(requestBody)
+  });
 
   let apiResult = await AxiosRequest({
     url: '/WIR/Save',
@@ -52,38 +49,38 @@ export const UploadWIRDetails = async (wirData, SessionData) => {
         success: true,
         errorMessage: '',
         data: {},
-      }
+      };
 
       if (response.status !== 200) {
         //Alert.alert('Error', 'Something Went Wrong At Server Side.');
-        returnData.success = false
+        returnData.success = false;
         returnData.errorMessage =
-          'Something Went Wrong (Unable To Communicate With Server)'
-        return returnData
+          'Something Went Wrong (Unable To Communicate With Server)';
+        return returnData;
       }
       if (response.data.status === false) {
-        returnData.success = false
-        returnData.errorMessage = 'Some Error Occurred At Server Side.'
-        return returnData
+        returnData.success = false;
+        returnData.errorMessage = 'Some Error Occurred At Server Side.';
+        return returnData;
       }
-      returnData.data = response.data.data
-      return returnData
+      returnData.data = response.data.data;
+      return returnData;
     })
     .catch(errorDetails => {
-      console.log('Error : ', JSON.stringify(errorDetails))
+      console.log('Error : ', JSON.stringify(errorDetails));
       return {
         success: false,
         errorMessage: errorDetails.message,
         data: {},
-      }
-    })
+      };
+    });
   return await UploadWIRDetails_Child(
     wirData.CheckListData,
     apiResult,
     'insert',
     SessionData.UserId,
-  )
-}
+  );
+};
 
 export const UploadRejectedWIRDetails = async (
   wirData,
@@ -112,7 +109,7 @@ export const UploadRejectedWIRDetails = async (
     updatedBy: SessionData.UserId,
     status: 1,
     oprationPerformed: operationType,
-  })
+  });
 
   let apiResult = await AxiosRequest({
     url: '/WIR/Save',
@@ -125,31 +122,31 @@ export const UploadRejectedWIRDetails = async (
         success: true,
         errorMessage: '',
         data: {},
-      }
+      };
 
       if (response.status !== 200) {
         //Alert.alert('Error', 'Something Went Wrong At Server Side.');
-        returnData.success = false
+        returnData.success = false;
         returnData.errorMessage =
-          'Something Went Wrong (Unable To Communicate With Server)'
-        return returnData
+          'Something Went Wrong (Unable To Communicate With Server)';
+        return returnData;
       }
       if (response.data.status === false) {
-        returnData.success = false
-        returnData.errorMessage = 'Some Error Occurred At Server Side.'
-        return returnData
+        returnData.success = false;
+        returnData.errorMessage = 'Some Error Occurred At Server Side.';
+        return returnData;
       }
-      returnData.data = response.data.data
-      return returnData
+      returnData.data = response.data.data;
+      return returnData;
     })
     .catch(errorDetails => {
-      console.log('Error : ', JSON.stringify(errorDetails))
+      console.log('Error : ', JSON.stringify(errorDetails));
       return {
         success: false,
         errorMessage: errorDetails.message,
         data: {},
-      }
-    })
+      };
+    });
 
   let deleteChildResult = await AxiosRequest({
     url: `/WIR/DeleteWir?WIRId=${wirData.OnlineDataId}`,
@@ -160,39 +157,79 @@ export const UploadRejectedWIRDetails = async (
         success: true,
         errorMessage: '',
         data: {},
-      }
+      };
 
       if (response.status !== 200) {
         //Alert.alert('Error', 'Something Went Wrong At Server Side.');
-        returnData.success = false
+        returnData.success = false;
         returnData.errorMessage =
-          'Something Went Wrong (Unable To Communicate With Server)'
-        return returnData
+          'Something Went Wrong (Unable To Communicate With Server)';
+        return returnData;
       }
       if (response.data.status === false) {
-        returnData.success = false
-        returnData.errorMessage = 'Some Error Occurred At Server Side.'
-        return returnData
+        returnData.success = false;
+        returnData.errorMessage = 'Some Error Occurred At Server Side.';
+        return returnData;
       }
-      returnData.data = response.data.data
-      return returnData
+      returnData.data = response.data.data;
+      return returnData;
     })
     .catch(errorDetails => {
-      console.log('Error : ', JSON.stringify(errorDetails))
+      console.log('Error : ', JSON.stringify(errorDetails));
       return {
         success: false,
         errorMessage: errorDetails.message,
         data: {},
-      }
-    })
-  console.log('Deleted Old Child : ', deleteChildResult)
+      };
+    });
+  console.log('Deleted Old Child : ', deleteChildResult);
   return await UploadWIRDetails_Child(
     wirData.CheckListData,
     apiResult,
     operationType,
     SessionData.UserId,
-  )
-}
+  );
+};
+
+export const UploadIgonreWIRSQH = async ids => {
+  try {
+    const response = await AxiosRequest({
+      url: '/WIR/IgnoreWir',
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      data: ids,
+    });
+
+    const returnData = {
+      success: true,
+      errorMessage: '',
+      data: {},
+    };
+
+    if (response.status !== 200) {
+      returnData.success = false;
+      returnData.errorMessage =
+        'Something Went Wrong (Unable To Communicate With Server)';
+      return returnData;
+    }
+
+    if (response.data.status === false) {
+      returnData.success = false;
+      returnData.errorMessage = 'Some Error Occurred At Server Side.';
+      return returnData;
+    }
+
+    returnData.data = response.data.data;
+    return returnData;
+  } catch (error) {
+    console.log('Error:', JSON.stringify(error));
+    return {
+      success: false,
+      errorMessage: error.message,
+      data: {},
+    };
+  }
+};
 
 const UploadWIRDetails_Child = async (
   CheckListData,
@@ -200,48 +237,48 @@ const UploadWIRDetails_Child = async (
   operationPerformed,
   userId,
 ) => {
-  let masterId = apiResult.data
+  let masterId = apiResult.data;
   for (let i = 0; i < CheckListData.length; i++) {
-    let singleCheckListItem = CheckListData[i]
+    let singleCheckListItem = CheckListData[i];
 
-    let answer = null
+    let answer = null;
     if (
       singleCheckListItem.Answer.trim().toLowerCase() === 'yes' ||
       singleCheckListItem.Answer.trim().toLowerCase() === 'pass'
     ) {
-      answer = true
+      answer = true;
       if (operationPerformed === 'reject') {
-        operationPerformed = 'approve'
+        operationPerformed = 'approve';
       }
     }
     if (
       singleCheckListItem.Answer.trim().toLowerCase() === 'no' ||
       singleCheckListItem.Answer.trim().toLowerCase() === 'fail'
     ) {
-      answer = false
+      answer = false;
     }
 
-    const formData = new FormData()
-    formData.append('WIRId', masterId)
-    formData.append('CheckListId', singleCheckListItem.ItemId)
-    formData.append('ItemName', singleCheckListItem.ItemName)
+    const formData = new FormData();
+    formData.append('WIRId', masterId);
+    formData.append('CheckListId', singleCheckListItem.ItemId);
+    formData.append('ItemName', singleCheckListItem.ItemName);
     if (answer != null) {
-      formData.append('Ans', answer)
+      formData.append('Ans', answer);
     }
-    formData.append('Description', singleCheckListItem.Remarks)
-    formData.append('PMCDescription', singleCheckListItem.PMCDescription)
-    formData.append('GroupId', singleCheckListItem.GroupId)
-    formData.append('GroupName', singleCheckListItem.GroupName)
+    formData.append('Description', singleCheckListItem.Remarks);
+    formData.append('PMCDescription', singleCheckListItem.PMCDescription);
+    formData.append('GroupId', singleCheckListItem.GroupId);
+    formData.append('GroupName', singleCheckListItem.GroupName);
 
     if (singleCheckListItem?.ImagePath1?.length > 0) {
       const imageFilePath =
         Platform.OS === 'android'
           ? singleCheckListItem.ImagePath1
-          : singleCheckListItem.ImagePath1.replace('file://', '')
+          : singleCheckListItem.ImagePath1.replace('file://', '');
       const imageFileName = imageFilePath.substring(
         imageFilePath.lastIndexOf('/') + 1,
         imageFilePath.length,
-      )
+      );
 
       // let imageBlob = await FileSystem.readAsStringAsync(imageFilePath, { encoding: FileSystem.EncodingType.Base64 });
       // let imgExtension = imageFileName.substring(imageFileName.lastIndexOf('.')).replace('.', '');
@@ -252,18 +289,18 @@ const UploadWIRDetails_Child = async (
         uri: imageFilePath,
         type: mime.getType(imageFilePath), // 'image/jpg',
         name: imageFileName,
-      })
+      });
     }
 
     if (singleCheckListItem?.ImagePath2?.length > 0) {
       const imageFilePath =
         Platform.OS === 'android'
           ? singleCheckListItem.ImagePath2
-          : singleCheckListItem.ImagePath2.replace('file://', '')
+          : singleCheckListItem.ImagePath2.replace('file://', '');
       const imageFileName = imageFilePath.substring(
         imageFilePath.lastIndexOf('/') + 1,
         imageFilePath.length,
-      )
+      );
 
       // let imageBlob = await FileSystem.readAsStringAsync(imageFilePath, { encoding: FileSystem.EncodingType.Base64 });
       // let imgExtension = imageFileName.substring(imageFileName.lastIndexOf('.')).replace('.', '');
@@ -274,18 +311,18 @@ const UploadWIRDetails_Child = async (
         uri: imageFilePath,
         type: mime.getType(imageFilePath), // 'image/jpg',
         name: imageFileName,
-      })
+      });
     }
 
     if (singleCheckListItem?.ImagePath3?.length > 0) {
       const imageFilePath =
         Platform.OS === 'android'
           ? singleCheckListItem.ImagePath3
-          : singleCheckListItem.ImagePath3.replace('file://', '')
+          : singleCheckListItem.ImagePath3.replace('file://', '');
       const imageFileName = imageFilePath.substring(
         imageFilePath.lastIndexOf('/') + 1,
         imageFilePath.length,
-      )
+      );
 
       // let imageBlob = await FileSystem.readAsStringAsync(imageFilePath, { encoding: FileSystem.EncodingType.Base64 });
       // let imgExtension = imageFileName.substring(imageFileName.lastIndexOf('.')).replace('.', '');
@@ -296,11 +333,11 @@ const UploadWIRDetails_Child = async (
         uri: imageFilePath,
         type: mime.getType(imageFilePath), // 'image/jpg',
         name: imageFileName,
-      })
+      });
     }
 
-    formData.append('OprationPerformed', operationPerformed)
-    formData.append('OprationByUserId', userId)
+    formData.append('OprationPerformed', operationPerformed);
+    formData.append('OprationByUserId', userId);
 
     let childApiResult = await AxiosRequest({
       url: '/WIR/SaveWIRCL',
@@ -313,32 +350,32 @@ const UploadWIRDetails_Child = async (
           success: true,
           errorMessage: '',
           data: {},
-        }
+        };
 
         if (response.status !== 200) {
           //Alert.alert('Error', 'Something Went Wrong At Server Side.');
-          returnData.success = false
+          returnData.success = false;
           returnData.errorMessage =
-            'Something Went Wrong (Unable To Communicate With Server)'
-          return returnData
+            'Something Went Wrong (Unable To Communicate With Server)';
+          return returnData;
         }
         if (response.data.status === false) {
-          returnData.success = false
-          returnData.errorMessage = 'Some Error Occurred At Server Side.'
-          return returnData
+          returnData.success = false;
+          returnData.errorMessage = 'Some Error Occurred At Server Side.';
+          return returnData;
         }
-        returnData.data = response.data.data
-        return returnData
+        returnData.data = response.data.data;
+        return returnData;
       })
       .catch(errorDetails => {
-        console.log('Error : ', JSON.stringify(errorDetails))
+        console.log('Error : ', JSON.stringify(errorDetails));
         //console.log('Error : ', errorDetails);
         return {
           success: false,
           errorMessage: errorDetails.message,
           data: {},
-        }
-      })
+        };
+      });
   }
 
   // Calling Generate PDF As Per Requirement
@@ -351,35 +388,35 @@ const UploadWIRDetails_Child = async (
         success: true,
         errorMessage: '',
         data: {},
-      }
+      };
 
       if (response.status !== 200) {
         //Alert.alert('Error', 'Something Went Wrong At Server Side.');
-        returnData.success = false
+        returnData.success = false;
         returnData.errorMessage =
-          'Something Went Wrong (Unable To Communicate With Server)'
-        return returnData
+          'Something Went Wrong (Unable To Communicate With Server)';
+        return returnData;
       }
       if (response.data.status === false) {
-        returnData.success = false
-        returnData.errorMessage = 'Some Error Occurred At Server Side.'
-        return returnData
+        returnData.success = false;
+        returnData.errorMessage = 'Some Error Occurred At Server Side.';
+        return returnData;
       }
-      returnData.data = response.data.data
-      return returnData
+      returnData.data = response.data.data;
+      return returnData;
     })
     .catch(errorDetails => {
-      console.log('Error [GENERATE WIR PDF] : ', JSON.stringify(errorDetails))
+      console.log('Error [GENERATE WIR PDF] : ', JSON.stringify(errorDetails));
       return {
         success: false,
         errorMessage: errorDetails.message,
         data: {},
-      }
-    })
-  console.log('GENERATE WIR PDF (', masterId, ') : ', generatePDFResult)
+      };
+    });
+  console.log('GENERATE WIR PDF (', masterId, ') : ', generatePDFResult);
 
-  return apiResult
-}
+  return apiResult;
+};
 
 export const UploadWIRApproval = async (wirData, SessionData) => {
   let requestBody = JSON.stringify({
@@ -388,7 +425,7 @@ export const UploadWIRApproval = async (wirData, SessionData) => {
     oprationPerformed: wirData.IsRejected === 1 ? 'reject' : 'approve',
     insertedBy: SessionData.UserId,
     updatedBy: SessionData.UserId,
-  })
+  });
 
   let apiResult = await AxiosRequest({
     url: '/WIR/Approve',
@@ -401,42 +438,88 @@ export const UploadWIRApproval = async (wirData, SessionData) => {
         success: true,
         errorMessage: '',
         data: {},
-      }
-
-      console.log('rea=======', response)
+      };
 
       if (response.status !== 200) {
         //Alert.alert('Error', 'Something Went Wrong At Server Side.');
-        returnData.success = false
+        returnData.success = false;
         returnData.errorMessage =
-          'Something Went Wrong (Unable To Communicate With Server)'
-        return returnData
+          'Something Went Wrong (Unable To Communicate With Server)';
+        return returnData;
       }
       if (response.data.status === false) {
-        returnData.success = false
-        returnData.errorMessage = 'Some Error Occurred At Server Side.'
-        return returnData
+        returnData.success = false;
+        returnData.errorMessage = 'Some Error Occurred At Server Side.';
+        return returnData;
       }
-      returnData.data = response.data.data
-      return returnData
+      returnData.data = response.data.data;
+      return returnData;
     })
     .catch(errorDetails => {
-      console.log('Error : ', JSON.stringify(errorDetails))
+      console.log('Error : ', JSON.stringify(errorDetails));
       return {
         success: false,
         errorMessage: errorDetails.message,
         data: {},
+      };
+    });
+  return apiResult;
+};
+
+export const UploadWIRApprovalSQH = async (wirData, SessionData) => {
+  let requestBody = JSON.stringify({
+    wirId: wirData.OnlineDataId,
+    isApproved: wirData.IsRejected === 1 ? false : true,
+    oprationPerformed: wirData.IsRejected === 1 ? 'reject' : 'approve',
+    insertedBy: SessionData.UserId,
+    updatedBy: SessionData.UserId,
+  });
+
+  let apiResult = await AxiosRequest({
+    url: '/WIR/SqhApproveReject',
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    data: requestBody,
+  })
+    .then(async response => {
+      const returnData = {
+        success: true,
+        errorMessage: '',
+        data: {},
+      };
+
+      if (response.status !== 200) {
+        //Alert.alert('Error', 'Something Went Wrong At Server Side.');
+        returnData.success = false;
+        returnData.errorMessage =
+          'Something Went Wrong (Unable To Communicate With Server)';
+        return returnData;
       }
+      if (response.data.status === false) {
+        returnData.success = false;
+        returnData.errorMessage = 'Some Error Occurred At Server Side.';
+        return returnData;
+      }
+      returnData.data = response.data.data;
+      return returnData;
     })
-  return apiResult
-}
+    .catch(errorDetails => {
+      console.log('Error : ', JSON.stringify(errorDetails));
+      return {
+        success: false,
+        errorMessage: errorDetails.message,
+        data: {},
+      };
+    });
+  return apiResult;
+};
 
 export const UploadQualityApproval = async (wirData, SessionData) => {
   let requestBody = JSON.stringify({
     WIRId: wirData.OnlineDataId,
     IsApproved: wirData.IsQAApproved === 1 ? true : false,
     InsertedBy: SessionData.UserId,
-  })
+  });
 
   let apiResult = await AxiosRequest({
     url: '/WIR/ApprovebyQA',
@@ -449,30 +532,30 @@ export const UploadQualityApproval = async (wirData, SessionData) => {
         success: true,
         errorMessage: '',
         data: {},
-      }
+      };
 
       if (response.status !== 200) {
         //Alert.alert('Error', 'Something Went Wrong At Server Side.');
-        returnData.success = false
+        returnData.success = false;
         returnData.errorMessage =
-          'Something Went Wrong (Unable To Communicate With Server)'
-        return returnData
+          'Something Went Wrong (Unable To Communicate With Server)';
+        return returnData;
       }
       if (response.data.status === false) {
-        returnData.success = false
-        returnData.errorMessage = 'Some Error Occurred At Server Side.'
-        return returnData
+        returnData.success = false;
+        returnData.errorMessage = 'Some Error Occurred At Server Side.';
+        return returnData;
       }
-      returnData.data = response.data.data
-      return returnData
+      returnData.data = response.data.data;
+      return returnData;
     })
     .catch(errorDetails => {
-      console.log('Error : ', JSON.stringify(errorDetails))
+      console.log('Error : ', JSON.stringify(errorDetails));
       return {
         success: false,
         errorMessage: errorDetails.message,
         data: {},
-      }
-    })
-  return apiResult
-}
+      };
+    });
+  return apiResult;
+};

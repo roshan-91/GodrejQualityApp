@@ -208,7 +208,7 @@ export default function useNCList (route, navigation) {
 
       return
     }
-
+ 
 
     let filters = ''
     let orderBy = 'ID DESC'

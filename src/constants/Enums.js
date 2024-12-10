@@ -1,5 +1,5 @@
-export const androidVersion = '2.2.5'
-export const iosVersion = '2.2.5'
+export const androidVersion = '2.2.5';
+export const iosVersion = '2.2.5';
 
 const Enums = {
   USER_TYPE: {
@@ -75,6 +75,7 @@ const Enums = {
     REJECTED_CONTRACTOR: 3,
     ONLINE_HISTORY: 4,
     QA_APPROVAL_PENDING: 7,
+    QUALITY_VERIFICATION_PMC: 8,
   },
   WIR_ENTRY_TYPE: {
     OFFLINE_ENTRY: 'OFFLINE_ENTRY',
@@ -82,6 +83,7 @@ const Enums = {
     REJECTED_CONTRACTOR: 'REJECTED_CONTRACTOR',
     ONLINE_HISTORY: 'ONLINE_HISTORY',
     QA_APPROVAL_PENDING: 'QA_APPROVAL_PENDING',
+    DOWNLOADED_SQH: 'DOWNLOADED_SQH',
   },
   AUDIT_LIST_TYPE: {
     OFFLINE_ENTRY: 1,
@@ -174,7 +176,7 @@ const Enums = {
   CHCHECK_ENTRY_TYPE: {
     OFFLINE_ENTRY: 'OFFLINE_ENTRY',
   },
-}
-Object.freeze(Enums)
+};
+Object.freeze(Enums);
 
-export default Enums
+export default Enums;
