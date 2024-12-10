@@ -7,47 +7,47 @@ import {
   StyleSheet,
   TouchableOpacity,
   ImageBackground,
-} from 'react-native'
-import React from 'react'
-import CommonCard from '../../screens/common/CommonCard'
-import {colors} from '../../utils/theme'
-import PrimaryText from '../../components/UI/PrimaryText'
-import {RouteName} from '../../constants/RouteName'
-import * as LocalStorage from '../../store/LocalStorage'
-import {useDispatch, useSelector} from 'react-redux'
-import {StackActions} from '@react-navigation/native'
-import * as SqliteHelper from '../../utils/sqlite.utils'
-import {sessionActions} from '../../store/session.store'
-import {resetFilterState} from '../../store/filter.store'
-import {LinearGradient} from 'react-native-linear-gradient'
-import {androidVersion} from '../../constants/Enums'
+} from 'react-native';
+import React from 'react';
+import CommonCard from '../../screens/common/CommonCard';
+import {colors} from '../../utils/theme';
+import PrimaryText from '../../components/UI/PrimaryText';
+import {RouteName} from '../../constants/RouteName';
+import * as LocalStorage from '../../store/LocalStorage';
+import {useDispatch, useSelector} from 'react-redux';
+import {StackActions} from '@react-navigation/native';
+import * as SqliteHelper from '../../utils/sqlite.utils';
+import {sessionActions} from '../../store/session.store';
+import {resetFilterState} from '../../store/filter.store';
+import {LinearGradient} from 'react-native-linear-gradient';
+import {androidVersion} from '../../constants/Enums';
 
 const CustomDrawer = ({navigation}) => {
   const dispatch = useDispatch()
   const SessionData = useSelector(state => state.Session)
 
   const handleLogout = async () => {
-    dispatch(resetFilterState())
-    dispatch(sessionActions.Logout())
+    dispatch(resetFilterState());
+    dispatch(sessionActions.Logout());
 
     //  Remove From Local Storage
-    await LocalStorage.clearAsyncStorage()
+    await LocalStorage.clearAsyncStorage();
 
     //  Clear Sqlite Database
-    await SqliteHelper.clearEntireDatabase()
-    console.log('Sqlite Database Clear')
+    await SqliteHelper.clearEntireDatabase();
+    console.log('Sqlite Database Clear');
 
     //  Navigate Back To Login
-    navigation.dispatch(StackActions.replace(RouteName.Auth))
-  }
+    navigation.dispatch(StackActions.replace(RouteName.Auth));
+  };
   return (
     <SafeAreaView style={{flex: 1}}>
       <View style={styles.root}>
         <TouchableOpacity
           style={styles.main}
           onPress={() => {
-            navigation.closeDrawer()
-            navigation.navigate(RouteName.Profile)
+            navigation.closeDrawer();
+            navigation.navigate(RouteName.Profile);
           }}>
           <Image
             source={require('../../assets/images/profile.png')}
@@ -76,8 +76,8 @@ const CustomDrawer = ({navigation}) => {
               count={''}
               title={'Home'}
               onClick={() => {
-                navigation.closeDrawer()
-                navigation.navigate(RouteName.Menu)
+                navigation.closeDrawer();
+                navigation.navigate(RouteName.Menu);
               }}
             />
             <CommonCard
@@ -85,8 +85,17 @@ const CustomDrawer = ({navigation}) => {
               count={''}
               title={'Dashboard'}
               onClick={() => {
-                navigation.closeDrawer()
-                navigation.navigate(RouteName.DashBoard)
+                navigation.closeDrawer();
+                navigation.navigate(RouteName.DashBoard);
+              }}
+            />
+            <CommonCard
+              icon={require('../../assets/images/Dhruv.png')}
+              count={''}
+              title={'Ask Dhruv'}
+              onClick={() => {
+                navigation.closeDrawer();
+                navigation.navigate(RouteName.ChatBotHome);
               }}
             />
             <CommonCard
@@ -94,8 +103,8 @@ const CustomDrawer = ({navigation}) => {
               count={''}
               title={'Tower Location'}
               onClick={() => {
-                navigation.closeDrawer()
-                navigation.navigate(RouteName.Map)
+                navigation.closeDrawer();
+                navigation.navigate(RouteName.Map);
               }}
             />
 
@@ -104,7 +113,7 @@ const CustomDrawer = ({navigation}) => {
               count={''}
               title={'Logout'}
               onClick={() => {
-                handleLogout()
+                handleLogout();
               }}
             />
           </View>
@@ -125,10 +134,10 @@ const CustomDrawer = ({navigation}) => {
         </View>
       </View>
     </SafeAreaView>
-  )
-}
+  );
+};
 
-export default CustomDrawer
+export default CustomDrawer;
 
 const styles = StyleSheet.create({
   root: {
@@ -160,4 +169,4 @@ const styles = StyleSheet.create({
   gradientOverlay: {
     ...StyleSheet.absoluteFillObject,
   },
-})
+});

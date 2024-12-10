@@ -6,6 +6,9 @@ export const RouteName = {
   DashBoard: 'Dashboard',
   OTP: 'OTP',
 
+  ChatBot: 'ChatBot',
+  ChatBotHome: 'ChatBotHome',
+
   Profile: 'Profile',
   Map: 'Map',
   Menu: 'Menu',
@@ -84,7 +87,7 @@ export const RouteName = {
   ViewSop: 'ViewSop',
   SOPList: 'SOPList',
   SOPCheckList: 'SOPCheckList',
-}
+};
 
 export const AsyncStorageKeyName = {
   pending: 'pending',
@@ -101,4 +104,4 @@ export const AsyncStorageKeyName = {
   snagReject: 'snagReject',
 
   errorLog: 'ErrorLog',
-}
+};

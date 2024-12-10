@@ -321,6 +321,16 @@ const Dashboard = ({route, navigation}) => {
             />
           </View>
 
+          <View style={[styles.bottomCard1, commonStyles.shadowElevation_5]}>
+            <TouchableOpacity
+              onPress={() => navigation.navigate(RouteName.ChatBotHome)}>
+              <Image
+                source={require('../../assets/images/Dhruv.png')}
+                style={{width: 30, height: 30}}
+              />
+            </TouchableOpacity>
+          </View>
+
           <View style={[styles.bottomCard, commonStyles.shadowElevation_5]}>
             <TouchableOpacity
               onPress={() => navigation.navigate(RouteName.Menu)}>
@@ -333,7 +343,6 @@ const Dashboard = ({route, navigation}) => {
           <View
             style={{
               flex: 1,
-
               alignSelf: 'center',
               position: 'absolute',
               bottom: 0,
@@ -405,6 +414,18 @@ const styles = StyleSheet.create({
     position: 'absolute',
     backgroundColor: colors.white,
     bottom: 80,
+    right: 20,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 10,
+    borderRadius: 8,
+  },
+  bottomCard1: {
+    position: 'absolute',
+    backgroundColor: colors.white,
+    bottom: 120,
+    marginBottom: 20,
     right: 20,
     flexDirection: 'row',
     justifyContent: 'center',
