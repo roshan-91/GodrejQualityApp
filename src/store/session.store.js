@@ -10,7 +10,8 @@ const initialState = {
   UserId: "",
   LastLogOn: "",
   UserRole: "",
-  PdId:''
+  PdId:'',
+  IsBetaUser:false
 };
 
 const sessionSlice = createSlice({
@@ -26,6 +27,7 @@ const sessionSlice = createSlice({
       state.UserId = action.payload.UserId;
       state.LastLogOn = action.payload.LastLogOn;
       state.UserRole = action.payload.UserRole;
+      state.IsBetaUser = action.payload.IsBetaUser;
     },
   
     Logout(state, action) {

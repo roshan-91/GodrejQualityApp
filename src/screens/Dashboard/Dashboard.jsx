@@ -8,19 +8,19 @@ import {
   ImageBackground,
   ActivityIndicator,
 } from 'react-native';
-import React, {useState, useEffect, useRef} from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import PrimaryText from '../../components/UI/PrimaryText';
-import {useDashboard} from './useDashboard';
+import { useDashboard } from './useDashboard';
 import DashboardItem from '../../components/UI/DashboardItem';
-import {fullWidth, neoFontFamily} from '../../constants/GlobalStyle';
+import { fullWidth, neoFontFamily } from '../../constants/GlobalStyle';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import SafeView from '../../components/UI/SafeView';
-import {colors, commonStyles, fullHeight} from '../../utils/theme';
+import { colors, commonStyles, fullHeight } from '../../utils/theme';
 import Loader from '../../components/UI/Loader';
 import HomeProfile from '../../components/UI/HomeProfile';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import {RouteName} from '../../constants/RouteName';
+import { RouteName } from '../../constants/RouteName';
 import SwipeButton from '../../components/UI/SwipeButton';
 
 import ForceUpdateModal from '../../components/UI/ForceUpdateModal';
@@ -29,7 +29,7 @@ import Styles from '../Login/Login.style';
 import YoutubePlayers from '../../components/UI/YoutubePlayerCardItem';
 import AlcheymyBook from '../../components/UI/AlchymyBook';
 
-const Dashboard = ({route, navigation}) => {
+const Dashboard = ({ route, navigation }) => {
   const [
     dataList,
     SessionData,
@@ -50,6 +50,7 @@ const Dashboard = ({route, navigation}) => {
     handleMasterData,
   ] = useDashboard(route, navigation);
 
+
   const [toggleState, setToggleState] = useState(false);
   const [showPendingRefresh, setShowPendingRefresh] = useState(false);
   const [showRejectedRefresh, setShowRejectedRefresh] = useState(false);
@@ -69,7 +70,7 @@ const Dashboard = ({route, navigation}) => {
     <FlatList
       numColumns={2}
       data={data}
-      renderItem={({item, index}) => {
+      renderItem={({ item, index }) => {
         const colors = [
           '#DBF3FE',
           '#EAE5FC',
@@ -123,7 +124,7 @@ const Dashboard = ({route, navigation}) => {
       <HomeProfile navigation={navigation} SessionData={SessionData} />
 
       {isDataLoading ? (
-        <View style={{paddingTop: 60}}>
+        <View style={{ paddingTop: 60 }}>
           <ActivityIndicator size={22} color={colors.pri} />
           <PrimaryText isSemiBold isCenter paddingTop={20}>
             Data is loading please wait.
@@ -137,11 +138,11 @@ const Dashboard = ({route, navigation}) => {
               data={[1, 2, 3]}
               showsVerticalScrollIndicator={false}
               style={styles.container}
-              renderItem={({index}) => {
+              renderItem={({ index }) => {
                 return (
                   <View>
                     {index == 0 && (
-                      <View style={{marginVertical: 8}}>
+                      <View style={{ marginVertical: 8 }}>
                         <SwipeButton
                           onToggle={handleToggle}
                           showDraftRefresh={showDraftRefresh}
@@ -149,7 +150,7 @@ const Dashboard = ({route, navigation}) => {
                       </View>
                     )}
                     {index == 1 && !toggleState && (
-                      <View style={{alignSelf: 'center'}}>
+                      <View style={{ alignSelf: 'center' }}>
                         <TouchableOpacity
                           onPress={handleMasterData}
                           style={[
@@ -228,7 +229,7 @@ const Dashboard = ({route, navigation}) => {
                                   No pending tasks found.
                                 </PrimaryText>
                                 <TouchableOpacity
-                                  style={{marginVertical: 12}}
+                                  style={{ marginVertical: 12 }}
                                   onPress={syncAllData}>
                                   <AntDesign
                                     name="download"
@@ -242,7 +243,7 @@ const Dashboard = ({route, navigation}) => {
                               <>
                                 {renderDashboardItems(DashboardData)}
                                 {rejectedList.length > 0 && (
-                                  <View style={{paddingBottom: 80}}>
+                                  <View style={{ paddingBottom: 80 }}>
                                     <PrimaryText
                                       isBold
                                       size_12
@@ -320,23 +321,24 @@ const Dashboard = ({route, navigation}) => {
               }}
             />
           </View>
+          {SessionData.IsBetaUser &&
+            <View style={[styles.bottomCard1, commonStyles.shadowElevation_5]}>
+              <TouchableOpacity
+                onPress={() => navigation.navigate(RouteName.ChatBotHome)}>
+                <Image
+                  source={require('../../assets/images/Dhruv.png')}
+                  style={{ width: 30, height: 30 }}
+                />
+              </TouchableOpacity>
+            </View>}
 
-          <View style={[styles.bottomCard1, commonStyles.shadowElevation_5]}>
-            <TouchableOpacity
-              onPress={() => navigation.navigate(RouteName.ChatBotHome)}>
-              <Image
-                source={require('../../assets/images/Dhruv.png')}
-                style={{width: 30, height: 30}}
-              />
-            </TouchableOpacity>
-          </View>
 
           <View style={[styles.bottomCard, commonStyles.shadowElevation_5]}>
             <TouchableOpacity
               onPress={() => navigation.navigate(RouteName.Menu)}>
               <Image
                 source={require('../../assets/images/homed.png')}
-                style={{width: 30, height: 30}}
+                style={{ width: 30, height: 30 }}
               />
             </TouchableOpacity>
           </View>

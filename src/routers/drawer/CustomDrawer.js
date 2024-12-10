@@ -10,21 +10,22 @@ import {
 } from 'react-native';
 import React from 'react';
 import CommonCard from '../../screens/common/CommonCard';
-import {colors} from '../../utils/theme';
+import { colors } from '../../utils/theme';
 import PrimaryText from '../../components/UI/PrimaryText';
-import {RouteName} from '../../constants/RouteName';
+import { RouteName } from '../../constants/RouteName';
 import * as LocalStorage from '../../store/LocalStorage';
-import {useDispatch, useSelector} from 'react-redux';
-import {StackActions} from '@react-navigation/native';
+import { useDispatch, useSelector } from 'react-redux';
+import { StackActions } from '@react-navigation/native';
 import * as SqliteHelper from '../../utils/sqlite.utils';
-import {sessionActions} from '../../store/session.store';
-import {resetFilterState} from '../../store/filter.store';
-import {LinearGradient} from 'react-native-linear-gradient';
-import {androidVersion} from '../../constants/Enums';
+import { sessionActions } from '../../store/session.store';
+import { resetFilterState } from '../../store/filter.store';
+import { LinearGradient } from 'react-native-linear-gradient';
+import { androidVersion } from '../../constants/Enums';
 
-const CustomDrawer = ({navigation}) => {
+const CustomDrawer = ({ navigation }) => {
   const dispatch = useDispatch()
   const SessionData = useSelector(state => state.Session)
+
 
   const handleLogout = async () => {
     dispatch(resetFilterState());
@@ -41,7 +42,7 @@ const CustomDrawer = ({navigation}) => {
     navigation.dispatch(StackActions.replace(RouteName.Auth));
   };
   return (
-    <SafeAreaView style={{flex: 1}}>
+    <SafeAreaView style={{ flex: 1 }}>
       <View style={styles.root}>
         <TouchableOpacity
           style={styles.main}
@@ -89,15 +90,19 @@ const CustomDrawer = ({navigation}) => {
                 navigation.navigate(RouteName.DashBoard);
               }}
             />
-            <CommonCard
-              icon={require('../../assets/images/Dhruv.png')}
-              count={''}
-              title={'Ask Dhruv'}
-              onClick={() => {
-                navigation.closeDrawer();
-                navigation.navigate(RouteName.ChatBotHome);
-              }}
-            />
+            {SessionData.IsBetaUser &&
+              <CommonCard
+                icon={require('../../assets/images/Dhruv.png')}
+                count={''}
+                title={'Ask Dhruv'}
+                onClick={() => {
+                  navigation.closeDrawer();
+                  navigation.navigate(RouteName.ChatBotHome);
+                }}
+              />
+
+            }
+
             <CommonCard
               icon={require('../../assets/images/map.png')}
               count={''}
@@ -160,7 +165,7 @@ const styles = StyleSheet.create({
     borderTopColor: colors.grayDark,
     paddingLeft: 12,
   },
-  img: {width: 68, height: 68, borderRadius: 40},
+  img: { width: 68, height: 68, borderRadius: 40 },
   bottomContainer: {
     borderTopWidth: 1,
     paddingVertical: 8,

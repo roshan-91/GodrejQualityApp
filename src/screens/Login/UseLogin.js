@@ -126,6 +126,7 @@ export default function useLogin (navigation) {
             UserId: loginResponse.userData.UserId,
             LastLogOn: loginResponse.userData.LastLogOn,
             UserRole: loginResponse.userData.UserRole,
+            IsBetaUser:loginResponse?.userData?.IsBetaUser ?? false
           }
           if (SessionData.Category === 3) {
             SessionData.Category = 2
@@ -209,6 +210,7 @@ export default function useLogin (navigation) {
             UserId: loginResponse.userData.UserId,
             LastLogOn: loginResponse.userData.LastLogOn,
             UserRole: loginResponse.userData.UserRole,
+            IsBetaUser:loginResponse?.userData?.IsBetaUser ?? false
           }
           if (SessionData.Category === 3) {
             SessionData.Category = 2
