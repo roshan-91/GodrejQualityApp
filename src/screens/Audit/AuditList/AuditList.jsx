@@ -35,10 +35,11 @@ export default function AuditList({ route, navigation }) {
     filterParams,
     filterData,
     handleRefresh,
+    handleUploadAudit,
   ] = useAuditList(route, navigation);
 
   const [isModelOpen, setIsModelOpen] = useState(false);
-  
+
 
   const closeModal = () => {
     setIsModelOpen(false);
@@ -50,7 +51,7 @@ export default function AuditList({ route, navigation }) {
   }
 
 
- 
+
   if (error) {
     return (
       <View style={styles.loader}>
@@ -61,22 +62,22 @@ export default function AuditList({ route, navigation }) {
     );
   }
 
-  let mainContent = ( 
+  let mainContent = (
     <>
-    {listType == Enums.AUDIT_LIST_TYPE.OFFLINE_ENTRY &&
-     <View
-    style={{flexDirection:'row'}}
-    >
+      {listType == Enums.AUDIT_LIST_TYPE.OFFLINE_ENTRY &&
+        <View
+          style={{ flexDirection: 'row' }}
+        >
 
-<PrimaryButton textStyles={styles.btnText} title="Upload" transparent={true}  buttonStyles={styles.btn }  />
-      <PrimaryButton textStyles={styles.btnText} textColor={colors.black} buttonStyles={styles.btn}  title="Draft Checklist" onPress={()=>navigation.navigate(RouteName.AuditDraftCheckList)}/>
-      </View>}
+          <PrimaryButton textStyles={styles.btnText} title="Upload" transparent={true} buttonStyles={styles.btn} onPress={handleUploadAudit} />
+          <PrimaryButton textStyles={styles.btnText} textColor={colors.black} buttonStyles={styles.btn} title="Draft Checklist" onPress={() => navigation.navigate(RouteName.AuditDraftCheckList)} />
+        </View>}
       <FlatList
         style={styles.list}
         data={auditDataList}
         keyExtractor={(auditData) => auditData.Id}
         renderItem={({ item }) => {
-         
+
           return (
             <View style={styles.listItem}>
               <AuditList_Item
@@ -85,31 +86,41 @@ export default function AuditList({ route, navigation }) {
                 itemData={{ item }}
                 type={listType}
                 planItem={true}
-                
+
               />
-            </View> 
+            </View>
           );
         }}
       />
     </>
   );
 
-  if (auditDataList.length === 0 && isDataLoading==false) {
+  if (auditDataList.length === 0 && isDataLoading == false) {
     mainContent = (
+      <>
+      {listType == Enums.AUDIT_LIST_TYPE.OFFLINE_ENTRY &&
+        <View
+          style={{ flexDirection: 'row' }}
+        >
+
+          <PrimaryButton textStyles={styles.btnText} title="Upload" transparent={true} buttonStyles={styles.btn} onPress={handleUploadAudit} />
+          <PrimaryButton textStyles={styles.btnText} textColor={colors.black} buttonStyles={styles.btn} title="Draft Checklist" onPress={() => navigation.navigate(RouteName.AuditDraftCheckList)} />
+        </View>}
       <View style={styles.loader}>
-        
+
         <PrimaryText style={styles.loaderText}>No Details Available.</PrimaryText>
       </View>
+      </>
     );
   }
 
 
   return (
     <SafeView style={styles.root}>
-      <Header title={'Audit List'}  refreshBtn={true}
+      <Header title={'Audit List'} refreshBtn={true}
         onTapRefresh={handleRefresh}
-        onTapFilter={() => setIsModelOpen(true)}/>
-    
+        onTapFilter={() => setIsModelOpen(true)} />
+
       <FilterModel
         isVisible={isModelOpen}
         onClosePressed={() => {
@@ -120,15 +131,17 @@ export default function AuditList({ route, navigation }) {
         afterSelectData={filterData}
         closeModal={closeModal}
       />
-     
-     {isDataLoading ? (
-          <View style={styles.loader}>
-            <ActivityIndicator size={80} color={colors.pri} />
-          </View>
-        ) : (
-          <View style={styles.container}>{mainContent}</View>
-        )}
-      
+
+      {isDataLoading ? (
+        <View style={styles.loader}>
+          <ActivityIndicator size={24} color={colors.pri} />
+          <PrimaryText isCenter isSemiBold paddingTop={20}>Your data is loading please wait...</PrimaryText>
+
+        </View>
+      ) : (
+        <View style={styles.container}>{mainContent}</View>
+      )}
+
     </SafeView>
   );
 }
@@ -148,14 +161,14 @@ const styles = StyleSheet.create({
   listItem: {
     marginBottom: 20,
   },
-  loader: {   
+  loader: {
     alignContent: "center",
     justifyContent: "center",
     minHeight: "100%",
-    paddingBottom:100
-   
+    paddingBottom: 100
+
   },
-  buttonContainer:{
+  buttonContainer: {
     marginTop: 20,
     flexDirection: "row",
     justifyContent: "space-evenly",
@@ -168,7 +181,7 @@ const styles = StyleSheet.create({
     fontFamily: "open-sans",
     fontSize: 20,
     marginTop: 20,
-    color:colors.black
+    color: colors.black
   },
   cameraButton: {
     backgroundColor: GlobalStyle.Colors.Success,
@@ -177,19 +190,19 @@ const styles = StyleSheet.create({
     width: "80%",
     flex: 1,
   },
-  btn:{
-    margin:16 , 
-    width:'40%',
-    alignSelf:"flex-end",
-    backgroundColor:colors.transparent,
-    borderWidth:1.2 , 
-    borderColor:colors.pri,
-    paddingHorizontal:16
+  btn: {
+    margin: 16,
+    width: '40%',
+    alignSelf: "flex-end",
+    backgroundColor: colors.transparent,
+    borderWidth: 1.2,
+    borderColor: colors.pri,
+    paddingHorizontal: 16
 
 
 
-},
-btnText:{
-  fontSize:14
-}
+  },
+  btnText: {
+    fontSize: 14
+  }
 });

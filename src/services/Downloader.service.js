@@ -650,121 +650,8 @@ export async function DownloadSnaggingData(startD, endD) {
 export async function DownloadAuditData() {
   const sessionData = await GetData('session');
   console.log('Downloading Audit Data Started');
-  /* =========  Download Data If Contractor User   ========= */
-  if (sessionData.Category === Enums.USER_TYPE.CONTRACTOR) {
-    //not needed for contractor
-    return;
-    /* DOWNLOAD Fresh Audit Details For Contractor */
-    auditRequestResult =
-      await AuditDownloader.downloadAuditDetailsForContractor();
-    if (auditRequestResult.success === false) {
-      Alert.alert(
-        'Audit Download Failed',
-        'Failed TO Download WIR Fresh Details : ' +
-          auditRequestResult.errorMessage,
-      );
-      return;
-    }
 
-    for (let index = 0; index < auditRequestResult.auditData.length; index++) {
-      _data = auditRequestResult.auditData[index];
-      const auditData = {
-        ProjectID: _data.projectId,
-        ProjectName: _data.projectName,
-        PhaseId: _data.phaseId,
-        PhaseName: _data.phaseName,
-        TowerId: _data.towerId,
-        TowerName: _data.towerName,
-        FloorId: _data.floorId,
-        FloorName: _data.floorName,
-        FlatId: _data.flatId,
-        FlatNo: _data.flatName,
-        MasterLocationId: 0, //_data.locationId,
-        MasterLocation: _data.locationDesc + '',
-        ContractorId: _data.contractorId,
-        ContractorName: _data.contractorName,
-        ActivityId: _data.activityId,
-        ActivityName: _data.activityName,
-        RootCause: _data.rootCause,
-        CorrectiveAction: _data.correctiveAction,
-        PreventiveAction: _data.preventiveAction,
-        ImagePathContractor: _data.auditImgPath,
-        EntryDate: _data.insertedOn,
-        OnlineId: _data.auditId,
-        CheckListData: _data.lstchl,
-        EntryDate: DateHelper.ConvertToUserFormat(_data.insertedOn),
-        AuditPlannerId: _data.auditPlannerId,
-      };
-
-      await SqliteHelper.saveOnlineAuditForContractor(auditData)
-        .then(result => {
-          console.log(
-            'Saved Audit [For Approval] : ',
-            auditData.OnlineId,
-            result.insertId,
-          );
-        })
-        .catch(error => {
-          Alert.alert('Audit Save Error', error.toString());
-        });
-    }
-
-    // DOWNLOAD Rejected Audit Details For Contractor
-    let auditRequestResult =
-      await AuditDownloader.downloadRejectedAuditForContractor();
-    if (auditRequestResult.success === false) {
-      Alert.alert(
-        'Audit Download Failed',
-        'Failed TO Download WIR Rejection Details : ' +
-          auditRequestResult.errorMessage,
-      );
-      return;
-    }
-    for (let index = 0; index < auditRequestResult.auditData.length; index++) {
-      _data = auditRequestResult.auditData[index];
-      const auditData = {
-        ProjectID: _data.projectId,
-        ProjectName: _data.projectName,
-        PhaseId: _data.phaseId,
-        PhaseName: _data.phaseName,
-        TowerId: _data.towerId,
-        TowerName: _data.towerName,
-        FloorId: _data.floorId,
-        FloorName: _data.floorName,
-        FlatId: _data.flatId,
-        FlatNo: _data.flatName,
-        MasterLocationId: 0, //_data.locationId,
-        MasterLocation: _data.locationDesc + '',
-        ContractorId: _data.contractorId,
-        ContractorName: _data.contractorName,
-        ActivityId: _data.activityId,
-        ActivityName: _data.activityName,
-        RootCause: _data.rootCause,
-        CorrectiveAction: _data.correctiveAction,
-        PreventiveAction: _data.preventiveAction,
-        ImagePathContractor: _data.auditImgPath,
-        EntryDate: _data.insertedOn,
-        OnlineId: _data.auditId,
-        OnlineId: _data.auditId,
-        RejectionReason: _data.rejectReason,
-        EntryDate: DateHelper.ConvertToUserFormat(_data.insertedOn),
-        CheckListData: _data.lstchl,
-        AuditPlannerId: _data.auditPlannerId,
-      };
-      await SqliteHelper.saveRejectedAUDITForContractor(auditData)
-        .then(result => {
-          console.log(
-            'Saved Audit [Rejected] : ',
-            auditData.OnlineId,
-            result.insertId,
-          );
-        })
-        .catch(error => {
-          console.log('ERROR Saved Audit [Rejected] : ', error);
-          Alert.alert('Audit Save Error', error.toString());
-        });
-    }
-  }
+ 
 
   /* =========  Download Data If PMC User   ========= */
   if (
@@ -783,6 +670,7 @@ export async function DownloadAuditData() {
       return;
     }
 
+   
     for (let index = 0; index < auditRequestResult.auditData.length; index++) {
       _data = auditRequestResult.auditData[index];
 
@@ -982,6 +870,7 @@ export async function DownloadWIRValidationData() {
   const wirValidationData = await SuggestionService.FetchWIRValidationData(
     sessionData.UserId,
   );
+
   await SuggestionService.LoadWIRValidationData(wirValidationData.data);
 }
 

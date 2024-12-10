@@ -16,9 +16,9 @@ const Loader = ({ loading = false, loadingText, onClose }) => {
         const backAction = () => {
             if (loading) {
                 onClose();
-                return true; // Prevent default behavior (exit app)
+                return true; 
             }
-            return false; // Default behavior (exit app)
+            return false; 
         };
 
         const backHandler = BackHandler.addEventListener(
@@ -34,7 +34,7 @@ const Loader = ({ loading = false, loadingText, onClose }) => {
             transparent={true}
             animationType="none"
             visible={loading}
-            onRequestClose={onClose} 
+            // onRequestClose={onClose} 
         >
             <View style={styles.modalBackground}>
                 <View style={styles.activityIndicatorWrapper}>

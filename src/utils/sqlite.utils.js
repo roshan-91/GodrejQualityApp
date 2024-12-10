@@ -1920,6 +1920,7 @@ export async function saveAUDITForPMC(auditData) {
           resolve(result);
         },
         (_, error) => {
+          console.log('errrrr at sq lite audit ', error)
           reject(error);
         },
       );
@@ -2042,44 +2043,25 @@ export async function saveAudit_Master(auditData) {
   return promise;
 }
 
-export async function saveAudit_Child(
-  auditData,
-  masterId,
-  clearImages = false,
-) {
-  // if (auditData.ImagePath1 != null && auditData.ImagePath1.includes('ContentFiles')) {
-  //     auditData.ImagePath1 = await ImageDownloader.DownloadFileFromURL(auditData.ImagePath1);
-  //     console.log('Downloaded Audit 1 : ', auditData.ImagePath1);
-  // }
-
-  // if (auditData.ImagePath2 != null && auditData.ImagePath2.includes('ContentFiles')) {
-  //     auditData.ImagePath2 = await ImageDownloader.DownloadFileFromURL(auditData.ImagePath2);
-  //     console.log('Downloaded Audit 2 : ', auditData.ImagePath2);
-  // }
-
-  // if (auditData.ImagePath3 != null && auditData.ImagePath3.includes('ContentFiles')) {
-  //     auditData.ImagePath3 = await ImageDownloader.DownloadFileFromURL(auditData.ImagePath3);
-  //     console.log('Downloaded Audit 3 : ', auditData.ImagePath3);
-  // }
-
+export async function saveAudit_Child(auditData, masterId, clearImages = false) {
   if (clearImages) {
     auditData.ImagePath1 = '';
     auditData.ImagePath2 = '';
     auditData.ImagePath3 = '';
   }
 
-  let sqlQuery = ` INSERT INTO Audit_Child (Status , MasterId, ActivityId, GroupId, GroupName, ItemId, ItemName, Answer, Remarks,
-          ImagePath1, ImagePath2, ImagePath3, PMCDescription) VALUES (1 , ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `;
+  let sqlQuery = `INSERT INTO Audit_Child (Status, MasterId, ActivityId, GroupId, GroupName, ItemId, ItemName, Answer, Remarks, ImagePath1, ImagePath2, ImagePath3, PMCDescription)
+    VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
   if (auditData.Id > 0) {
-    sqlQuery = `UPDATE Audit_Child SET Status=? ,  MasterId=?, ActivityId=?, GroupId=?, GroupName=?, ItemId=?, ItemName=?, 
-          Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, PMCDescription=? WHERE Id=${auditData.Id}`;
+    sqlQuery = `UPDATE Audit_Child SET Status=?, MasterId=?, ActivityId=?, GroupId=?, GroupName=?, ItemId=?, ItemName=?, Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, PMCDescription=? WHERE Id=${auditData.Id}`;
   }
-  promise = new Promise((resolve, reject) => {
-    database.transaction(tx => {
+
+
+  return new Promise((resolve, reject) => {
+    database.transaction((tx) => {
       tx.executeSql(
         sqlQuery,
         [
-          1,
           masterId,
           auditData.ActivityId,
           auditData.GroupId,
@@ -2097,14 +2079,15 @@ export async function saveAudit_Child(
           resolve(result);
         },
         (_, error) => {
-          reject(error);
-        },
+        ;
+          reject(error || "Unknown SQL error");
+        }
       );
     });
   });
-
-  return promise;
 }
+
+
 
 function getAuditList_Child(masterId) {
   let sqlQuery = ` SELECT * FROM Audit_Child WHERE MasterId=${masterId} `;
@@ -2196,26 +2179,29 @@ export async function getAuditChecklist_child_all(
   return promise;
 }
 
-export function updateAuditChildStatus(masterId, status) {
-  const sqlQuery = `UPDATE Audit_Child SET Status = ${status} WHERE MasterId = ${masterId}`;
+export function updateAuditChildStatus(id, masterId, status) {
+  const sqlQuery = `UPDATE Audit_Child SET Status = ?, MasterId = ?  WHERE Id = ${id}`;
+  console.log('data update ==========',id , masterId , status)
 
-  const promise = new Promise((resolve, reject) => {
+  return new Promise((resolve, reject) => {
     database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
-        [],
+        [ status , masterId], 
         (_, result) => {
-          resolve(result);
+          
+          resolve(result); 
         },
         (_, error) => {
-          reject(error);
-        },
+          
+          
+          reject(error); 
+        }
       );
     });
   });
-
-  return promise;
 }
+
 
 export function getAuditList(filters = '', orderBy = 'Id DESC') {
   let sqlQuery = ` SELECT * FROM Audit_Master `;
@@ -2285,6 +2271,29 @@ export function getAuditList(filters = '', orderBy = 'Id DESC') {
 
   return promise;
 }
+
+export function deleteAuditChild(Id) {
+  let sqlQuery = `DELETE FROM Audit_Child WHERE Id=${Id}`;
+
+  const promise = new Promise((resolve, reject) => {
+    database.transaction(tx => {
+      tx.executeSql(
+        sqlQuery,
+        [],
+        (_, result) => {
+          resolve(result);
+        },
+        (_, error) => {
+          reject(error);
+        },
+      );
+    });
+  });
+
+  return promise;
+}
+
+
 // audit planner check
 export function getAuditPlannerList(filters = '', orderBy = 'OnlineId DESC') {
   let sqlQuery = ` SELECT * FROM Audit_Planner `;

@@ -6,6 +6,7 @@ import * as DownloaderService from '../../services/Downloader.service'
 import * as UploaderService from '../../services/Uploader.service'
 import {handleError} from '../../utils/flashMsg'
 import * as SqliteHelper from '../../utils/sqlite.utils'
+import { RouteName } from '../../constants/RouteName'
 
 export default function useSubMenu (route, navigation) {
   const SessionData = useSelector(state => state.Session)
@@ -119,8 +120,27 @@ export default function useSubMenu (route, navigation) {
         setIsDataLoading(true)
         setLoadingDataText(`Uploading Required Data \n \n Please Wait...`)
         await UploaderService.UploadAuditData(SessionData)
+  
         setIsDataLoading(false)
-        Alert.alert('Upload complete', 'Data Upload Process Completed.')
+        Alert.alert(
+          'Upload Complete',
+          'Data upload process is completed. Please check the draft checklist to verify if all items were successfully uploaded.',
+          [
+            {
+              text: 'View Draft Checklist',
+              onPress: () => {
+                console.log('Navigating to Draft Checklist');
+                navigation.navigate(RouteName.AuditDraftCheckList)
+                
+              },
+            },
+            { 
+              text: 'OK', 
+              onPress: () => console.log('Alert closed') 
+            },
+          ]
+        );
+        
       }
       if (functionName.includes('UploadSnaggingData')) {
         setIsDataLoading(true)
