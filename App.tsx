@@ -26,10 +26,22 @@ import {Provider} from 'react-redux';
 import store from './src/store';
 import Toast from 'react-native-toast-message';
 import {colors, platformIos} from './src/utils/theme';
+import {
+  Dynatrace,
+  DataCollectionLevel,
+  UserPrivacyOptions,
+} from '@dynatrace/react-native-plugin';
+
 
 const App = () => {
   LogBox.ignoreLogs(['Warning: ...']);
   LogBox.ignoreAllLogs();
+  let privacyConfig = new UserPrivacyOptions(
+    DataCollectionLevel.UserBehavior,
+    true,
+  );
+
+  Dynatrace.applyUserPrivacyOptions(privacyConfig);
 
   return (
     <Provider store={store}>

@@ -11,6 +11,7 @@
     "test": "jest"
   },
   "dependencies": {
+    "@dynatrace/react-native-plugin": "^2.303.2",
     "@native-base/react-native-template": "^1.3.0",
     "@openspacelabs/react-native-zoomable-view": "^2.1.6",
     "@react-native-async-storage/async-storage": "^1.23.1",
