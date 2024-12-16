@@ -51,6 +51,7 @@ const Dashboard = ({ route, navigation }) => {
   ] = useDashboard(route, navigation);
 
 
+
   const [toggleState, setToggleState] = useState(false);
   const [showPendingRefresh, setShowPendingRefresh] = useState(false);
   const [showRejectedRefresh, setShowRejectedRefresh] = useState(false);
@@ -326,7 +327,7 @@ const Dashboard = ({ route, navigation }) => {
               <TouchableOpacity
                 onPress={() => navigation.navigate(RouteName.ChatBotHome)}>
                 <Image
-                  source={require('../../assets/images/Dhruv.png')}
+                  source={require('../../assets/images/dhruv.jpg')}
                   style={{ width: 30, height: 30 }}
                 />
               </TouchableOpacity>

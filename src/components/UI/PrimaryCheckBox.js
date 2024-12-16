@@ -22,6 +22,7 @@ const PrimaryCheckBox = ({
   onSelectName,
   invalid,
   onTapCheckBox,
+  onSearchInputChange,
 }) => {
   const [dropDown, setDropDown] = useState(false)
 
@@ -77,7 +78,7 @@ const PrimaryCheckBox = ({
             <TextInput
               placeholder='Search Here'
               style={styles.searchInput}
-              onChangeText={e => setSearchInput(e)}
+              onChangeText={e => onSearchInputChange(e)}
             />
           </View>
 

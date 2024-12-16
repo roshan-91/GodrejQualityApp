@@ -43,6 +43,7 @@ export const Login = async (emailAddress, password) => {
           response.data.data.lastLoginOn,
         ),
         UserRole: response.data.data.roleId,
+        IsBetaUser:response.data.data.isBetaUser,
       }
 
       return returnData
@@ -103,6 +104,7 @@ export const GPLLogin = async (emailAddress, password) => {
           response.data.data.lastLoginOn,
         ),
         UserRole: response.data.data.roleId,
+        IsBetaUser:response.data.data.isBetaUser,
       }
 
       return returnData

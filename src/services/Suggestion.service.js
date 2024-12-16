@@ -363,6 +363,7 @@ export const GetActivitySuggestionForAudit = async () => {
 
 export const LoadActivitySuggestionForAudit = data => {
   LocalStorage.StoreData(SUGGESTION_ACTIVITY_AUDIT, data)
+
   return {
     success: true,
     errorMessage: '',

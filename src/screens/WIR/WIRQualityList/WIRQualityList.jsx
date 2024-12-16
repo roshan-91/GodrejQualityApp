@@ -30,7 +30,8 @@ const WIRQualityList = ({route , navigation}) => {
     onTapCheckBox,
     onEditPress,
     handleIgonre,
-    onTapSwipeIgonre
+    onTapSwipeIgonre,
+    handleSearch
   ] = useWIRQualityList(route , navigation);
   return (
     <SafeView style={styles.root}>
@@ -49,6 +50,7 @@ const WIRQualityList = ({route , navigation}) => {
             onSelectName={() => console.log('sdflkj')}
             label={'Filter Activities'}
             onTapCheckBox={onTapCheckBox}
+            onSearchInputChange= {handleSearch}
           />
           <TouchableOpacity
             style={[styles.selectAllContainer, commonStyles.shadowElevation_5]}

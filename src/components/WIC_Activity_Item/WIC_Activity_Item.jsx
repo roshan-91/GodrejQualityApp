@@ -15,7 +15,7 @@ import PrimaryRadioList from '../UI/PrimaryRadioList';
 import Enums from './../../constants/Enums';
 import MultipleImageModel from './../UI/MultipleImageModel';
 import WIRHistoryModel from '../WIRHistory/WIRHistoryModel';
-import { colors } from '../../utils/theme'; 
+import { colors } from '../../utils/theme';
 import YesNoModal from '../UI/YesNoModal';
 
 export default function WIC_Activity_Item({ checkListData, historicData, onDataChange, freezeControls = false, type }) {
@@ -50,7 +50,7 @@ export default function WIC_Activity_Item({ checkListData, historicData, onDataC
         onRemarksChange,
         onRadioValueChange,
         onPMCDescriptionChange,
-        yesNoModal, 
+        yesNoModal,
         setYesNoModal
     ] = useWIC_Activity_Item(checkListData, onDataChange);
 
@@ -80,6 +80,7 @@ export default function WIC_Activity_Item({ checkListData, historicData, onDataC
         textColor = GlobalStyle.Colors.Error;
     }
 
+
     return (
         <View style={styles.root}>
             <View style={styles.titleContainer}>
@@ -91,7 +92,7 @@ export default function WIC_Activity_Item({ checkListData, historicData, onDataC
                 {/* <View>{rejectionHighlight}</View> */}
             </View>
 
-            <View style={{ flexDirection: 'row'  }}>
+            <View style={{ flexDirection: 'row' }}>
                 <PrimaryRadioList options={options} onRadioValueChange={onRadioValueChange} radioValue={radioValue} />
             </View>
             <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
@@ -108,7 +109,7 @@ export default function WIC_Activity_Item({ checkListData, historicData, onDataC
                     buttonStyles={{ ...styles.historyButton }}
                     iconName="documents-outline"
                     title="History"
-                    textStyles={{ fontSize: 14 , color:colors.black }}
+                    textStyles={{ fontSize: 14, color: colors.black }}
                     onPress={() => setIsHistoryModelOpen(true)}
                 />
             </View>
@@ -117,26 +118,26 @@ export default function WIC_Activity_Item({ checkListData, historicData, onDataC
                 type === Enums.WIR_LIST_TYPE.OFFLINE_ENTRY ||
                 type === Enums.WIR_LIST_TYPE.REJECTED_CONTRACTOR ||
                 type === Enums.WIR_LIST_TYPE.ONLINE_HISTORY) && (
-                <TextInput
-                    placeholder="Remarks"
-                    autoCapitalize="sentences"
-                    //autoComplete= 'email'
-                    autoCorrect={true}
-                    keyboardType="default"
-                    selectionColor="#AAA"
-                    editable={
-                        type === 0 ||
-                        type === Enums.WIR_LIST_TYPE.OFFLINE_ENTRY ||
-                        type === Enums.WIR_LIST_TYPE.REJECTED_CONTRACTOR
-                    }
-                    style={styles.inputTextBox}
-                    defaultValue={checkListData.Remarks}
-                    onChangeText={onRemarksChange}
-                    placeholderTextColor={colors.textGrey}
-                />
-            )}
+                    <TextInput
+                        placeholder="Remarks"
+                        autoCapitalize="sentences"
+                        //autoComplete= 'email'
+                        autoCorrect={true}
+                        keyboardType="default"
+                        selectionColor="#AAA"
+                        editable={
+                            type === 0 ||
+                            type === Enums.WIR_LIST_TYPE.OFFLINE_ENTRY ||
+                            type === Enums.WIR_LIST_TYPE.REJECTED_CONTRACTOR
+                        }
+                        style={styles.inputTextBox}
+                        defaultValue={checkListData.Remarks}
+                        onChangeText={onRemarksChange}
+                        placeholderTextColor={colors.textGrey}
+                    />
+                )}
 
-            {type === Enums.WIR_LIST_TYPE.PENDING_VERIFICATION_PMC || type === Enums.WIR_LIST_TYPE.QUALITY_VERIFICATION_PMC && (
+            {type == Enums.WIR_LIST_TYPE.PENDING_VERIFICATION_PMC && (
                 <TextInput
                     placeholder="Remarks"
                     autoCapitalize="sentences"
@@ -151,6 +152,22 @@ export default function WIC_Activity_Item({ checkListData, historicData, onDataC
                     placeholderTextColor={colors.textGrey}
                 />
             )}
+            {type == Enums.WIR_LIST_TYPE.QUALITY_VERIFICATION_PMC
+                && (
+                    <TextInput
+                        placeholder="Remarks"
+                        autoCapitalize="sentences"
+                        //autoComplete= 'email'
+                        autoCorrect={true}
+                        keyboardType="default"
+                        selectionColor="#AAA"
+                        editable={type === Enums.WIR_LIST_TYPE.PENDING_VERIFICATION_PMC}
+                        style={styles.inputTextBox}
+                        defaultValue={checkListData.PMCDescription}
+                        onChangeText={onPMCDescriptionChange}
+                        placeholderTextColor={colors.textGrey}
+                    />
+                )}
 
             <MultipleImageModel
                 isVisible={isImageModel1Open}
@@ -169,7 +186,7 @@ export default function WIC_Activity_Item({ checkListData, historicData, onDataC
                 }}
                 HistoricData={historyDetails}
             />
-           
+
         </View>
     );
 }
@@ -188,7 +205,7 @@ const styles = StyleSheet.create({
     title: {
         textAlign: 'justify',
         fontSize: size.size_14,
-        fontFamily:neoFontFamily.semibold
+        fontFamily: neoFontFamily.semibold
     },
     cameraButton: {
         backgroundColor: colors.black,
@@ -198,8 +215,8 @@ const styles = StyleSheet.create({
     },
     historyButton: {
         backgroundColor: colors.transparent,
-        borderWidth:2,
-        borderColor:colors.historyBtn,
+        borderWidth: 2,
+        borderColor: colors.historyBtn,
         height: 40,
         borderRadius: 4,
         width: '45%',
@@ -208,12 +225,12 @@ const styles = StyleSheet.create({
         borderBottomColor: GlobalStyle.Colors.Primary,
         // borderBottomWidth: 1,
         color: GlobalStyle.Colors.Primary,
-      paddingVertical:8,
-      paddingHorizontal:12,
-      borderRadius:4,
+        paddingVertical: 8,
+        paddingHorizontal: 12,
+        borderRadius: 4,
         marginTop: 10,
         fontSize: 14,
-        backgroundColor:colors.white
+        backgroundColor: colors.white
     },
     rejectedTag: {
         padding: 5,

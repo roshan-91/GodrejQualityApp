@@ -1,6 +1,6 @@
 import * as SuggestionService from './Suggestion.service';
-import {Alert} from 'react-native';
-import {GetData} from './../store/LocalStorage';
+import { Alert } from 'react-native';
+import { GetData } from './../store/LocalStorage';
 import Enums from './../constants/Enums';
 import * as NcDownloader from './NcDownload.service';
 import * as PMCheckFailedDownloader from './PMCheckFailedDownload.service';
@@ -10,7 +10,7 @@ import * as SnaggingDownloader from './SnaggingDownload.service';
 import * as SqliteHelper from './../utils/sqlite.utils';
 import * as DateHelper from './../utils/datetime.utils';
 import * as TestRepoMaterial from '../services/TestRepoDownload.services';
-import {handleError} from '../utils/flashMsg';
+import { handleError } from '../utils/flashMsg';
 
 export async function DownloadNCData() {
   const sessionData = await GetData('session');
@@ -292,7 +292,7 @@ export async function DownloadWIRData() {
       Alert.alert(
         'WIR Download Failed',
         'Failed TO Download WIR Rejection Details : ' +
-          wirRequestResult.errorMessage,
+        wirRequestResult.errorMessage,
       );
       return;
     }
@@ -347,7 +347,7 @@ export async function DownloadWIRData() {
       Alert.alert(
         'WIR Download Failed',
         'Failed TO Download WIR Quality Details : ' +
-          wirRequestResult.errorMessage,
+        wirRequestResult.errorMessage,
       );
       return;
     }
@@ -398,7 +398,11 @@ export async function DownloadWIRData() {
     sessionData.Category === Enums.USER_TYPE.Employee ||
     sessionData.Category === Enums.USER_TYPE.PMC
   ) {
-    /* DOWNLOAD WIR Details */
+
+    if (sessionData.UserRole == Enums.EMPLOYEE_ROlE.SQH) {
+      await getWirListForSqh()
+    }
+
 
     const wirRequestResult = await WirDownloader.downloadWIRDetailsForPMC();
 
@@ -406,7 +410,7 @@ export async function DownloadWIRData() {
       Alert.alert(
         'WIR Download Failed',
         'Failed TO Download WIR Fresh Details : ' +
-          wirRequestResult.errorMessage,
+        wirRequestResult.errorMessage,
       );
       return;
     }
@@ -453,61 +457,68 @@ export async function DownloadWIRData() {
         });
     }
 
-    const wirSqhListResult = await WirDownloader.downloadWIRDetailsForSQH();
 
-    if (wirSqhListResult.success === false) {
-      Alert.alert(
-        'WIR Download Failed',
-        'Failed TO Download WIR Fresh Details : ' +
-          wirSqhListResult.errorMessage,
-      );
-      return;
-    }
-    //wirSqhListResult.wirData.forEach(async (_data) => {
-    for (let index = 0; index < wirSqhListResult.wirData.length; index++) {
-      _data = wirSqhListResult.wirData[index];
-      const wirData = {
-        ProjectID: _data.projectId,
-        ProjectName: _data.projectName,
-        PhaseId: _data.phaseId,
-        PhaseName: _data.phaseName,
-        TowerId: _data.towerId,
-        TowerName: _data.towerName,
-        FloorId: _data.floorId,
-        FloorName: _data.floorName,
-        FlatId: _data.flatId,
-        FlatNo: _data.flatName,
-        MasterLocationId: 0, //_data.locationId,
-        MasterLocation: _data.locationDesc + '',
-        ContractorId: _data.contractorId,
-        ContractorName: _data.contractorName,
-        ActivityId: _data.activityId,
-        ActivityName: _data.activityName,
-        EntryDate: _data.insertedOn,
-        OnlineId: _data.wirId,
-        CheckListData: _data.lstchl,
-        TowerInchargeId: _data.towerInchargeId,
-        TowerInchargeName: _data.towerIncharge,
-        EntryDate: DateHelper.ConvertToUserFormat(_data.insertedOn),
-      };
-      await SqliteHelper.saveOnlineWIRForPMC(
-        wirData,
-        Enums.WIR_ENTRY_TYPE.DOWNLOADED_SQH,
-      )
-        .then(result => {
-          console.log(
-            'Saved WIR [For Approval] : ',
-            wirData.OnlineId,
-            result.insertId,
-          );
-        })
-        .catch(error => {
-          // Alert.alert('Error', 'WIR Save SQH Error');
-        });
-    }
   }
   console.log('Downloading WIR Data Complete.');
 }
+
+
+const getWirListForSqh = async () => {
+  const wirSqhListResult = await WirDownloader.downloadWIRDetailsForSQH();
+
+  if (wirSqhListResult.success === false) {
+    Alert.alert(
+      'WIR Download Failed',
+      'Failed TO Download WIR Fresh Details : ' +
+      wirSqhListResult.errorMessage,
+    );
+    return;
+  }
+  //wirSqhListResult.wirData.forEach(async (_data) => {
+  for (let index = 0; index < wirSqhListResult.wirData.length; index++) {
+    _data = wirSqhListResult.wirData[index];
+    const wirData = {
+      ProjectID: _data.projectId,
+      ProjectName: _data.projectName,
+      PhaseId: _data.phaseId,
+      PhaseName: _data.phaseName,
+      TowerId: _data.towerId,
+      TowerName: _data.towerName,
+      FloorId: _data.floorId,
+      FloorName: _data.floorName,
+      FlatId: _data.flatId,
+      FlatNo: _data.flatName,
+      MasterLocationId: 0, //_data.locationId,
+      MasterLocation: _data.locationDesc + '',
+      ContractorId: _data.contractorId,
+      ContractorName: _data.contractorName,
+      ActivityId: _data.activityId,
+      ActivityName: _data.activityName,
+      EntryDate: _data.insertedOn,
+      OnlineId: _data.wirId,
+      CheckListData: _data.lstchl,
+      TowerInchargeId: _data.towerInchargeId,
+      TowerInchargeName: _data.towerIncharge,
+      EntryDate: DateHelper.ConvertToUserFormat(_data.insertedOn),
+    };
+    await SqliteHelper.saveOnlineWIRForPMC(
+      wirData,
+      Enums.WIR_ENTRY_TYPE.DOWNLOADED_SQH,
+    )
+      .then(result => {
+        console.log(
+          'Saved WIR [For Approval] : ',
+          wirData.OnlineId,
+          result.insertId,
+        );
+      })
+      .catch(error => {
+        // Alert.alert('Error', 'WIR Save SQH Error');
+      });
+  }
+}
+
+
 
 export async function DownloadSnaggingData(startD, endD) {
   const sessionData = await GetData('session');
@@ -525,7 +536,7 @@ export async function DownloadSnaggingData(startD, endD) {
       Alert.alert(
         'Snagging Download Failed',
         'Failed TO Download Snagging Fresh Details : ' +
-          snaggingRequestResult.errorMessage,
+        snaggingRequestResult.errorMessage,
       );
       return;
     }
@@ -584,7 +595,7 @@ export async function DownloadSnaggingData(startD, endD) {
       Alert.alert(
         'Snagging Download Failed',
         'Failed TO Download Snagging Rejection Details : ' +
-          snaggingRequestResult.errorMessage,
+        snaggingRequestResult.errorMessage,
       );
       return;
     }
@@ -649,7 +660,7 @@ export async function DownloadSnaggingData(startD, endD) {
       Alert.alert(
         'Snagging Download Failed',
         'Failed TO Download Snagging PMC Details : ' +
-          snaggingRequestResult.errorMessage,
+        snaggingRequestResult.errorMessage,
       );
       return;
     }
@@ -717,7 +728,7 @@ export async function DownloadAuditData() {
       Alert.alert(
         'Audit Download Failed',
         'Failed TO Download WIR Fresh Details : ' +
-          auditRequestResult.errorMessage,
+        auditRequestResult.errorMessage,
       );
       return;
     }
@@ -772,7 +783,7 @@ export async function DownloadAuditData() {
       Alert.alert(
         'Audit Download Failed',
         'Failed TO Download WIR Rejection Details : ' +
-          auditRequestResult.errorMessage,
+        auditRequestResult.errorMessage,
       );
       return;
     }
@@ -834,7 +845,7 @@ export async function DownloadAuditData() {
       Alert.alert(
         'Audit Download Failed',
         'Failed TO Download Audit PMC Details : ' +
-          auditRequestResult.errorMessage,
+        auditRequestResult.errorMessage,
       );
       return;
     }
@@ -894,7 +905,7 @@ export async function DownloadAuditData() {
       Alert.alert(
         'Audit Planner Download Failed',
         'Failed TO Download Audit Planner PMC Details : ' +
-          auditPlannerResponse.errorMessage,
+        auditPlannerResponse.errorMessage,
       );
       return;
     }
@@ -945,7 +956,7 @@ export async function DownloadAuditData() {
         Alert.alert(
           'Audit Planner Download Failed',
           'Failed TO Download Audit Planner PMC Details : ' +
-            auditPlannerResponse.errorMessage,
+          auditPlannerResponse.errorMessage,
         );
         return;
       }
@@ -1009,6 +1020,7 @@ export async function DownloadSuggestionData() {
     sessionData.UserId,
   );
   await SuggestionService.LoadWIRValidationData(wirValidationData.data);
+ 
 
   if (data.data) {
     await SuggestionService.LoadActivitySuggestion(data.data[0]);
@@ -1069,7 +1081,7 @@ export async function DownloadPMCheckFailedData() {
       Alert.alert(
         'PMCheck_Failed Download Failed',
         'Failed TO Download PMCheck Failed Details : ' +
-          apiRequestResult.errorMessage,
+        apiRequestResult.errorMessage,
       );
       return;
     }
@@ -1148,7 +1160,7 @@ export async function DownloadPMCheckFailedData() {
       Alert.alert(
         'PMCheck Failed Download Failed',
         'Failed TO Download PMCheck Failed Rejected Details : ' +
-          apiRequestResult.errorMessage,
+        apiRequestResult.errorMessage,
       );
       return;
     }
@@ -1228,7 +1240,7 @@ export async function DownloadPMCheckFailedData() {
       Alert.alert(
         'PMCHECK_FAILED Download Failed',
         'Failed TO Download PMCHECK_FAILED Details : ' +
-          apiRequestResult.errorMessage,
+        apiRequestResult.errorMessage,
       );
       return;
     }

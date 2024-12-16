@@ -34,10 +34,11 @@ module.exports = {
                 defaultConfig {
                     autoStart {
                         applicationId 'f47607ac-7b27-4d83-b7f7-2386b876f07b'
-                        beaconUrl 'https://godrejcag.godrejagrovet.com:9999/mbeacon/4612ca72-99ee-4b9f-ab6b-89389191760c'
+                         beaconUrl 'https://nmc622.dynatrace-managed.com:9999/mbeacon/4612ca72-99ee-4b9f-ab6b-89389191760c'
                     }
-                    userOptIn false
+                    userOptIn true
                     agentBehavior.startupLoadBalancing true
+                    debug.agentLogging true
                 }
             }
         }

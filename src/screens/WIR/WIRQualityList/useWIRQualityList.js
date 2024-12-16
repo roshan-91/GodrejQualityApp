@@ -1,39 +1,40 @@
-import {useEffect, useState} from 'react';
+import { useEffect, useState } from 'react';
 import * as SqliteHelper from '../../../utils/sqlite.utils';
 import Enums from '../../../constants/Enums';
+import { Alert } from 'react-native';
 
 export default function useWIRQualityList(route, navigation) {
   let activitiesData = [
-    {id: 2282, title: 'MASS CONCRETING - PRE POUR', isSelected: false},
-    {id: 2283, title: 'MASS CONCRETING - DURING POUR', isSelected: false},
-    {id: 2303, title: 'STRUCTURAL CONCRETE - PRE CHECKS', isSelected: false},
-    {id: 2301, title: 'STRUCTURAL CONCRETE - POST POUR', isSelected: false},
-    {id: 3319, title: 'Piling Work - Post concreting check', isSelected: false},
-    {id: 3347, title: 'Chemical Re-Baring', isSelected: false},
+    { id: 2282, title: 'MASS CONCRETING - PRE POUR', isSelected: false },
+    { id: 2283, title: 'MASS CONCRETING - DURING POUR', isSelected: false },
+    { id: 2303, title: 'STRUCTURAL CONCRETE - PRE CHECKS', isSelected: false },
+    { id: 2301, title: 'STRUCTURAL CONCRETE - POST POUR', isSelected: false },
+    { id: 3319, title: 'Piling Work - Post concreting check', isSelected: false },
+    { id: 3347, title: 'Chemical Re-Baring', isSelected: false },
     {
       id: 2239,
       title: 'PRECAST CONCRETE ERECTION - POST CHECK',
       isSelected: false,
     },
-    {id: 2261, title: 'EXTERNAL PLASTERING - PRE CHECKS', isSelected: false},
+    { id: 2261, title: 'EXTERNAL PLASTERING - PRE CHECKS', isSelected: false },
     {
       id: 2233,
       title: 'ALUMINIUM WINDOW WORKS - POST-CHECKS',
       isSelected: false,
     },
-    {id: 2256, title: 'EPOXY FLOORING - PRE CHECK', isSelected: false},
-    {id: 2259, title: 'EXTERNAL PAINTING - PRE CHECKS', isSelected: false},
-    {id: 3282, title: 'Marble Flooring - Post Checks', isSelected: false},
-    {id: 2316, title: 'WOODEN FLOORING - POST CHECKS', isSelected: false},
-    {id: 2307, title: 'TILE FLOORING - POST CHECKS', isSelected: false},
-    {id: 3370, title: 'VERTICAL EXPANSION JOINT', isSelected: false},
-    {id: 3343, title: 'Bitumen road works', isSelected: false},
-    {id: 3314, title: 'Backfilling & compaction', isSelected: false},
-    {id: 3348, title: 'Concrete Road', isSelected: false},
-    {id: 3608, title: 'GSB & WMM PREPARATION', isSelected: false},
+    { id: 2256, title: 'EPOXY FLOORING - PRE CHECK', isSelected: false },
+    { id: 2259, title: 'EXTERNAL PAINTING - PRE CHECKS', isSelected: false },
+    { id: 3282, title: 'Marble Flooring - Post Checks', isSelected: false },
+    { id: 2316, title: 'WOODEN FLOORING - POST CHECKS', isSelected: false },
+    { id: 2307, title: 'TILE FLOORING - POST CHECKS', isSelected: false },
+    { id: 3370, title: 'VERTICAL EXPANSION JOINT', isSelected: false },
+    { id: 3343, title: 'Bitumen road works', isSelected: false },
+    { id: 3314, title: 'Backfilling & compaction', isSelected: false },
+    { id: 3348, title: 'Concrete Road', isSelected: false },
+    { id: 3608, title: 'GSB & WMM PREPARATION', isSelected: false },
   ];
 
-  const {type} = route.params;
+  const { type } = route.params;
   const listType = type;
 
   const [wirDataList, setWirDataList] = useState([]);
@@ -43,7 +44,7 @@ export default function useWIRQualityList(route, navigation) {
 
   const onTapCheckBox = val => {
     const updatedData = activitiesList.map(item =>
-      item.id === val.id ? {...item, isSelected: !item.isSelected} : item,
+      item.id === val.id ? { ...item, isSelected: !item.isSelected } : item,
     );
 
     setActivitiesList(updatedData);
@@ -61,6 +62,18 @@ export default function useWIRQualityList(route, navigation) {
       setWirDataList(filteredWirData);
     }
   };
+
+
+  const handleSearch = (e) => {
+
+    const query = e.toLowerCase();
+    const filteredActivities = activitiesData.filter((activity) =>
+      activity.title.toLowerCase().includes(query)
+    );
+    setActivitiesList(filteredActivities);
+  };
+
+
 
   const onItemOpen = ind => {
     let tempData = wirDataList;
@@ -116,7 +129,7 @@ export default function useWIRQualityList(route, navigation) {
     let historicData = undefined;
 
     navigation.navigate('WIRNew', {
-      wirData: {...itemData, HistoricData: historicData},
+      wirData: { ...itemData, HistoricData: historicData },
       type: listType,
     });
   };
@@ -133,29 +146,50 @@ export default function useWIRQualityList(route, navigation) {
   };
 
   const handleIgonre = async () => {
+
     const selectedIgnoreWir = wirDataList.filter(item => item.isSelected);
 
     if (selectedIgnoreWir.length === 0) {
-      return; // Exit if no items are selected
+      return;
     }
 
-    try {
-      for (let i = 0; i < selectedIgnoreWir.length; i++) {
-        try {
-          await SqliteHelper.updateWIRRejectionData(
-            -2,
-            selectedIgnoreWir[i].Id,
-          );
-          console.log('Approval Data Updated for ID:', selectedIgnoreWir[i].Id);
-        } catch (error) {
-          console.error('Error updating rejection data:', error);
-        }
-      }
-    } catch (masterError) {
-      console.error('Master Save Error:', masterError);
-    } finally {
-      await getWIRListFromDatabase();
-    }
+    Alert.alert(
+      'Confirm Ignore',
+      'Are you sure you want to ignore this WIR?',
+      [
+        {
+          text: 'Cancel',
+          style: 'cancel',
+        },
+        {
+          text: 'Ignore',
+          onPress: async () => {
+            try {
+              for (let i = 0; i < selectedIgnoreWir.length; i++) {
+                try {
+                  await SqliteHelper.updateWIRRejectionData(
+                    -2,
+                    selectedIgnoreWir[i].Id,
+                  );
+                
+                } catch (error) {
+                  console.error('Error updating rejection data:', error);
+                }
+              }
+            } catch (masterError) {
+             
+            } finally {
+              await getWIRListFromDatabase();
+            }
+          },
+          style: 'destructive',
+        },
+      ],
+      {cancelable: true},
+    );
+
+
+   
   };
 
   const getWIRListFromDatabase = async () => {
@@ -163,10 +197,10 @@ export default function useWIRQualityList(route, navigation) {
 
     const data = await SqliteHelper.getWirList(filters);
     setWirDataList(
-      data.map(item => ({...item, isOpen: false, isSelected: false})),
+      data.map(item => ({ ...item, isOpen: false, isSelected: false })),
     );
     setOriginalWirDataList(
-      data.map(item => ({...item, isOpen: false, isSelected: false})),
+      data.map(item => ({ ...item, isOpen: false, isSelected: false })),
     );
   };
 
@@ -184,5 +218,6 @@ export default function useWIRQualityList(route, navigation) {
     onEditPress,
     handleIgonre,
     onTapSwipeIgonre,
+    handleSearch
   ];
 }

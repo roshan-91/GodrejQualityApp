@@ -33,13 +33,14 @@ export default function useAuditNewStep2 (route, navigation) {
     setIsDataLoading(true)
     let a = await SuggestionService.GetCheckListGroupSuggestion(
       formDataStep1.Activity.value.Id,
-      'auditQT',
+      'auditQT_V2',
     )
+  
 
     setCheckListGroupData(
       await SuggestionService.GetCheckListGroupSuggestion(
         formDataStep1.Activity.value.Id,
-        'auditQT',
+        'auditQT_V2',
       ),
     )
     setIsDataLoading(false)
@@ -287,7 +288,7 @@ export default function useAuditNewStep2 (route, navigation) {
         const data = await SuggestionService.GetAuditCheckListSuggestion(
           checkListGroupData[i].id,
           counter,
-          'auditQT',
+          'auditQT_V2',
         )
      
 

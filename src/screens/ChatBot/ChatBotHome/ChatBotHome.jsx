@@ -16,7 +16,7 @@ import SafeView from '../../../components/UI/SafeView';
 import PrimaryText from '../../../components/UI/PrimaryText';
 import {colors, commonStyles} from '../../../utils/theme';
 import {GiftedChat} from 'react-native-gifted-chat';
-import DhruvImage from '../../../assets/images/Dhruv.png';
+import dhruvImage from '../../../assets/images/dhruv.jpg';
 import * as chatBotServices from '../../../services/ChatBot.service';
 import HomeProfile from '../../../components/UI/HomeProfile';
 import {useSelector} from 'react-redux';
@@ -40,7 +40,7 @@ const ChatBotHome = ({navigation}) => {
           _id: 2,
           name: 'React Native',
 
-          avatar: DhruvImage,
+          avatar: dhruvImage,
         },
       },
     ]);
@@ -156,7 +156,7 @@ const ChatBotHome = ({navigation}) => {
       user: {
         _id: 2,
         name: 'Dhruv',
-        avatar: DhruvImage,
+        avatar: dhruvImage,
       },
     };
 
@@ -203,7 +203,7 @@ const ChatBotHome = ({navigation}) => {
       <View style={[styles.header, commonStyles.shadowElevation_5]}>
         <Image
           style={styles.img}
-          source={require('../../../assets/images/Dhruv.png')}
+          source={require('../../../assets/images/dhruv.jpg')}
         />
 
         <View>
@@ -235,7 +235,7 @@ const ChatBotHome = ({navigation}) => {
         </View>
 
         <GiftedChat
-          // renderTime={() => null}
+        
           scrollToBottom
           isTyping={isLoading}
           messages={messages}
@@ -249,6 +249,7 @@ const ChatBotHome = ({navigation}) => {
               style={[styles.bottomContainer, commonStyles.shadowElevation_5]}
               keyboardVerticalOffset={12}>
               <TextInput
+              placeholderTextColor={colors.grayDark}
                 placeholder="Message"
                 style={styles.input}
                 value={inputText}
@@ -291,10 +292,10 @@ const styles = StyleSheet.create({
     paddingBottom: 20,
   },
   img: {
-    height: 52,
-    width: 52,
-    borderRadius: 32,
-    objectFit: 'contain',
+    height: 48,
+    width: 48,
+    borderRadius: 56,
+    // objectFit: 'contain',
     marginRight: 16,
   },
   bottomContainer: {
@@ -311,6 +312,7 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
+    color:colors.black
   },
   bottomImg: {
     height: 24,

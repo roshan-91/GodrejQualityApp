@@ -36,9 +36,10 @@ const YoutubePlayersCardItem = ({data}) => {
         <YoutubePlayer
           style={styles.player}
           height={200}
-          initialPlayerParams={{start: 0}}
+          initialPlayerParams={{start: 0  }}
           videoId={videoId}
           onError={onError}
+          
         />
       </View>
     )

@@ -92,7 +92,7 @@ const CustomDrawer = ({ navigation }) => {
             />
             {SessionData.IsBetaUser &&
               <CommonCard
-                icon={require('../../assets/images/Dhruv.png')}
+                icon={require('../../assets/images/dhruv.jpg')}
                 count={''}
                 title={'Ask Dhruv'}
                 onClick={() => {
