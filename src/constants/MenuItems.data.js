@@ -198,37 +198,7 @@ const MenuItems = [
           Enums.USER_TYPE.AuditTeam,
         ],
       },
-      // {
-      //   Id: 3,
-      //   Path: "AUDITList",
-      //   Icon: "",
-      //   Title: "Audit pending List",
-      //   AdditionalData: Enums.AUDIT_LIST_TYPE.DOWNLOADED_CONTRACTOR,
-      //   Access: [Enums.USER_TYPE.CONTRACTOR],
-      //   FunctionName: "AuditPendingCount",
-      // },
-      // {
-      //   Id: 4,
-      //   Path: "AUDITList",
-      //   Icon: "",
-      //   Title: "Rejected Audit List",
-      //   AdditionalData: Enums.AUDIT_LIST_TYPE.REJECTED_CONTRACTOR,
-      //   Access: [Enums.USER_TYPE.CONTRACTOR],
-      //   FunctionName: "AuditRejectedCount",
-      // },
-      // {
-      //   Id: 5,
-      //   Path: "AUDITList",
-      //   Icon: "",
-      //   Title: "Pending Inspection List",
-      //   AdditionalData: Enums.AUDIT_LIST_TYPE.PENDING_VERIFICATION_PMC,
-      //   Access: [
-      //     Enums.USER_TYPE.Employee,
-      //     Enums.USER_TYPE.PMC,
-      //     Enums.USER_TYPE.AuditTeam,
-      //   ],
-      //   FunctionName: "AuditPendingInspectionCount",
-      // },
+
       {
         Id: 6,
         Path: 'AUDITList',

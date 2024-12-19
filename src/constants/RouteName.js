@@ -24,6 +24,9 @@ export const RouteName = {
 
   QStart: 'QStart',
 
+  // audit
+  AuditDraftCheckList: 'AuditDraftCheckList',
+
   WIRQualityList: 'WIRQualityList',
 
   //  PD Q hour

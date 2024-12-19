@@ -75,14 +75,11 @@ import Profile from '../../screens/profile/Profile';
 import MapScreen from '../../screens/MapScreen/MapScreen';
 import PdfShow from '../../components/UI/PdfShow';
 import ErrorLog from '../../screens/ErrorLog/ErrorLog';
+import AuditDraftCheckList from '../../screens/Audit/AuditList/Draft Checklist/AuditDraftCheckList';
 import ChatBot from '../../screens/ChatBot/ChatBot';
 import ChatBotHome from '../../screens/ChatBot/ChatBotHome/ChatBotHome';
 import WIRQualityList from '../../screens/WIR/WIRQualityList/WIRQualityList'
-
-
-
-
-const Stack = createStackNavigator()
+const Stack = createStackNavigator();
 const AppNavigator = () => {
   return (
     <Stack.Navigator
@@ -269,6 +266,14 @@ const AppNavigator = () => {
       <Stack.Screen
         name="AUDITRemarks"
         component={AuditRemarks}
+        options={{
+          title: 'Audit Details',
+        }}
+      />
+
+      <Stack.Screen
+        name={RouteName.AuditDraftCheckList}
+        component={AuditDraftCheckList}
         options={{
           title: 'Audit Details',
         }}

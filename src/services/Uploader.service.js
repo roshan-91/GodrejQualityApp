@@ -209,12 +209,12 @@ export async function UploadCHCheckData() {
     SessionData.Category === Enums.USER_TYPE.PMC
   ) {
     await UploadCHCheckList(SessionData);
+    await UploadCHCheckList(SessionData);
   }
 }
 
 export async function UploadWIRData() {
   const SessionData = await GetData('session');
-  console.log(SessionData);
 
   /* =========  If Contractor   ========= */
   if (SessionData.Category === Enums.USER_TYPE.CONTRACTOR) {
@@ -517,17 +517,18 @@ async function UploadAuditList(SessionData) {
           SessionData,
         );
 
-        if (uploadResult.success) {
-          console.log(
-            `Audit ID : ${auditData.Id} Success (Fresh Audit Entry) NEW ID : ${uploadResult.data}`,
-          );
-          let deleteResult = await SqliteHelper.deleteAudit(auditData.Id);
-        } else {
-          Alert.alert(
-            'Audit Upload Error',
-            `ID : ${auditData.Id} Failed To Upload (Fresh Entry)`,
-          );
-        }
+        // if (uploadResult.success) {
+        //   console.log(
+        //     `Audit ID : ${auditData.Id} Success (Fresh Audit Entry) NEW ID : ${uploadResult.data}`,
+        //   );
+        // Alert.alert('success' , 'Audit uploaded')
+         
+        // } else {
+        //   Alert.alert(
+        //     'Audit Upload Error',
+        //     `ID : ${auditData.Id} Failed To Upload (Fresh Entry)`,
+        //   );
+        // }
       }
     })
     .catch(error => {

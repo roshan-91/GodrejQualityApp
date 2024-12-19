@@ -210,6 +210,7 @@ const SqlStatements = {
   Create_Table_AUDIT_CHILD: `
     CREATE TABLE IF NOT EXISTS Audit_Child (
         Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+        Status INTEGER,
         MasterId	INTEGER,
         ActivityId	INTEGER,
         GroupId	INTEGER,
@@ -783,7 +784,7 @@ const SqlStatements = {
         ImagePath3	TEXT
     );
     `,
-}
-Object.freeze(SqlStatements)
+};
+Object.freeze(SqlStatements);
 
-export default SqlStatements
+export default SqlStatements;

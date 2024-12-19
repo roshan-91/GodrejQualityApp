@@ -1,6 +1,6 @@
 import * as SuggestionService from './Suggestion.service';
-import { Alert } from 'react-native';
-import { GetData } from './../store/LocalStorage';
+import {Alert} from 'react-native';
+import {GetData} from './../store/LocalStorage';
 import Enums from './../constants/Enums';
 import * as NcDownloader from './NcDownload.service';
 import * as PMCheckFailedDownloader from './PMCheckFailedDownload.service';
@@ -10,7 +10,7 @@ import * as SnaggingDownloader from './SnaggingDownload.service';
 import * as SqliteHelper from './../utils/sqlite.utils';
 import * as DateHelper from './../utils/datetime.utils';
 import * as TestRepoMaterial from '../services/TestRepoDownload.services';
-import { handleError } from '../utils/flashMsg';
+import {handleError} from '../utils/flashMsg';
 
 export async function DownloadNCData() {
   const sessionData = await GetData('session');
@@ -292,7 +292,7 @@ export async function DownloadWIRData() {
       Alert.alert(
         'WIR Download Failed',
         'Failed TO Download WIR Rejection Details : ' +
-        wirRequestResult.errorMessage,
+          wirRequestResult.errorMessage,
       );
       return;
     }
@@ -347,7 +347,7 @@ export async function DownloadWIRData() {
       Alert.alert(
         'WIR Download Failed',
         'Failed TO Download WIR Quality Details : ' +
-        wirRequestResult.errorMessage,
+          wirRequestResult.errorMessage,
       );
       return;
     }
@@ -410,7 +410,7 @@ export async function DownloadWIRData() {
       Alert.alert(
         'WIR Download Failed',
         'Failed TO Download WIR Fresh Details : ' +
-        wirRequestResult.errorMessage,
+          wirRequestResult.errorMessage,
       );
       return;
     }
@@ -536,7 +536,7 @@ export async function DownloadSnaggingData(startD, endD) {
       Alert.alert(
         'Snagging Download Failed',
         'Failed TO Download Snagging Fresh Details : ' +
-        snaggingRequestResult.errorMessage,
+          snaggingRequestResult.errorMessage,
       );
       return;
     }
@@ -595,7 +595,7 @@ export async function DownloadSnaggingData(startD, endD) {
       Alert.alert(
         'Snagging Download Failed',
         'Failed TO Download Snagging Rejection Details : ' +
-        snaggingRequestResult.errorMessage,
+          snaggingRequestResult.errorMessage,
       );
       return;
     }
@@ -660,7 +660,7 @@ export async function DownloadSnaggingData(startD, endD) {
       Alert.alert(
         'Snagging Download Failed',
         'Failed TO Download Snagging PMC Details : ' +
-        snaggingRequestResult.errorMessage,
+          snaggingRequestResult.errorMessage,
       );
       return;
     }
@@ -850,6 +850,7 @@ export async function DownloadAuditData() {
       return;
     }
 
+   
     for (let index = 0; index < auditRequestResult.auditData.length; index++) {
       _data = auditRequestResult.auditData[index];
 

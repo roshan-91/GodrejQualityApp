@@ -1,23 +1,38 @@
-import { Alert } from "react-native";
-import { useState, useEffect } from "react";
-import * as SqliteHelper from "../../../utils/sqlite.utils";
-import * as AuditDownloader from "../../../services/AuditDownload.service";
-import * as SuggestionService from "../../../services/Suggestion.service";
-import * as DateTimeHelper from "./../../../utils/datetime.utils";
-import Enums from "../../../constants/Enums";
+import { Alert } from 'react-native';
+import { useState, useEffect } from 'react';
+import * as SqliteHelper from '../../../utils/sqlite.utils';
+import * as AuditDownloader from '../../../services/AuditDownload.service';
+import * as UploaderService from '../../../services/Uploader.service';
+import * as SuggestionService from '../../../services/Suggestion.service';
+import * as DateTimeHelper from './../../../utils/datetime.utils';
+import Enums from '../../../constants/Enums';
+import { useSelector } from 'react-redux';
 
 export default function useAuditList(route, navigation) {
   const [auditDataList, setAuditDataList] = useState([]);
   const [isDataLoading, setIsDataLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const [activityComboData, setActivityComboData] = useState([]);
-  const [filterParams, setFilterParams] = useState("");
-  const [filterData, setFilterData] = useState("");
+  const [filterParams, setFilterParams] = useState('');
+  const [filterData, setFilterData] = useState('');
+
+
 
   const listType = route.params.type;
+  const handleUploadAudit = async () => {
+    setIsDataLoading(true)
+    await UploaderService.UploadAuditData()
+    getAuditListFromDatabase()
 
-  const onEditPress = async (itemData) => {
-    let historicData = "";
+    setIsDataLoading(false)
+
+
+
+
+  }
+
+  const onEditPress = async itemData => {
+    let historicData = '';
 
     /*
         if (itemData.OnlineDataId > 0) {
@@ -32,7 +47,7 @@ export default function useAuditList(route, navigation) {
             historicData = auditRequestResult.auditData;
         }
         */
-    navigation.navigate("AUDITNew", {
+    navigation.navigate('AUDITNew', {
       auditData: { ...itemData, HistoricData: historicData },
       type: listType,
     });
@@ -42,18 +57,18 @@ export default function useAuditList(route, navigation) {
     return await AuditDownloader.downloadHistoricalAuditData(auditData);
   }
 
-  const onDeletePress = async (itemData) => {
-    Alert.alert("Are your sure?", "Are you sure you want to Delete ?", [
+  const onDeletePress = async itemData => {
+    Alert.alert('Are your sure?', 'Are you sure you want to Delete ?', [
       {
-        text: "Yes",
+        text: 'Yes',
         onPress: async () => {
           setIsDataLoading(true);
           await SqliteHelper.deleteAudit(itemData.Id)
-            .then(async (result) => {
+            .then(async result => {
               //console.log(result);
               //await new Promise((resolve) => setTimeout(resolve, 1000));
             })
-            .catch((error) => {
+            .catch(error => {
               setError(error.toString());
             })
             .finally(() => {
@@ -63,7 +78,7 @@ export default function useAuditList(route, navigation) {
         },
       },
       {
-        text: "No",
+        text: 'No',
       },
     ]);
   };
@@ -75,7 +90,7 @@ export default function useAuditList(route, navigation) {
     }
   };
 
-  const filterList = (filters) => {
+  const filterList = filters => {
     setFilterData(filters);
     setFilterParams(filters.FilterStatus);
     getAuditListFromDatabase(filters);
@@ -120,11 +135,11 @@ export default function useAuditList(route, navigation) {
         continue;
       }
       returnData.push(_singleDataItem);
-    } 
-    return returnData; 
+    }
+    return returnData;
   }
 
-  const getAuditListFromDatabase = async (filtersOffline) => {
+  const getAuditListFromDatabase = async filtersOffline => {
     setIsDataLoading(true);
 
     if (listType === Enums.AUDIT_LIST_TYPE.ONLINE_HISTORY) {
@@ -132,13 +147,12 @@ export default function useAuditList(route, navigation) {
       let auditRequestResult =
         await AuditDownloader.downloadPastAuditDetailsForDisplay();
 
-      
       if (auditRequestResult.success === false) {
         setIsDataLoading(false);
         Alert.alert(
-          "Audit Download Failed",
-          "Failed TO Download Audit Details : " +
-            auditRequestResult.errorMessage
+          'Audit Download Failed',
+          'Failed TO Download Audit Details : ' +
+          auditRequestResult.errorMessage,
         );
         return;
       }
@@ -174,13 +188,13 @@ export default function useAuditList(route, navigation) {
           ImagePathContractor: _data.auditImgPath,
           IsRejected: false,
           OnlineDataId: _data.auditId,
-          RejectionSolved: "",
+          RejectionSolved: '',
           EntryDate: DateTimeHelper.ConvertToUserFormat(_data.insertedOn),
           ENTRY_TYPE: Enums.AUDIT_ENTRY_TYPE.ONLINE_HISTORY,
           CheckListData: [],
           PlannerId: _data.auditPlannerId,
         };
-        _data.lstchl.forEach((_childData) => {
+        _data.lstchl.forEach(_childData => {
           auditData.CheckListData.push({
             Id: _childData.responceId,
             MasterId: _childData.auditId,
@@ -209,43 +223,41 @@ export default function useAuditList(route, navigation) {
     }
 
     let filters = ` ENTRY_TYPE = '${Enums.AUDIT_ENTRY_TYPE.OFFLINE_ENTRY}' `;
-    let orderBy = "ID DESC";
+    let orderBy = 'ID DESC';
 
     if (listType === Enums.AUDIT_LIST_TYPE.DOWNLOADED_CONTRACTOR) {
       filters = ` ENTRY_TYPE = '${Enums.AUDIT_ENTRY_TYPE.DOWNLOADED_CONTRACTOR}' `;
-      orderBy = "RootCause";
+      orderBy = 'RootCause';
     }
     if (listType === Enums.AUDIT_LIST_TYPE.PENDING_VERIFICATION_PMC) {
       filters = ` ENTRY_TYPE = '${Enums.AUDIT_ENTRY_TYPE.DOWNLOADED_PMC}' `;
-      orderBy = "IsRejected";
+      orderBy = 'IsRejected';
     }
     if (listType === Enums.AUDIT_LIST_TYPE.REJECTED_CONTRACTOR) {
       filters = ` ENTRY_TYPE = '${Enums.AUDIT_ENTRY_TYPE.REJECTED_CONTRACTOR}' `;
-      orderBy = "RejectionSolved";
+      orderBy = 'RejectionSolved';
     }
     await SqliteHelper.getAuditList(filters, orderBy)
-      .then(async (data) => {
+      .then(async data => {
         //await new Promise((resolve) => setTimeout(resolve, 1000));
         //setAuditDataList(data);
         let filteredList = removeItemsAsPerFilter(filtersOffline, data);
 
         setAuditDataList(filteredList);
       })
-      .catch((error) => {
+      .catch(error => {
         setError(error.toString());
       })
       .finally(() => {
         setIsDataLoading(false);
       });
   };
-  
-  
 
   useEffect(() => {
     async function getAuditData() {
       await getAuditListFromDatabase();
       setActivityComboData(
-        await SuggestionService.GetActivitySuggestionForAudit()
+        await SuggestionService.GetActivitySuggestionForAudit(),
       );
     }
 
@@ -264,5 +276,6 @@ export default function useAuditList(route, navigation) {
     filterParams,
     filterData,
     handleRefresh,
+    handleUploadAudit,
   ];
 }

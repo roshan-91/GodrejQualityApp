@@ -1,6 +1,7 @@
 import Toast from 'react-native-toast-message';
 
 export const handleError = (title, message) => {
+
   Toast.show({
     type: 'error',
     text1: title,
@@ -10,6 +11,7 @@ export const handleError = (title, message) => {
 };
 
 export const handleSuccess = (title, message) => {
+
   Toast.show({
     type: 'success',
     text1: title,
