@@ -54,7 +54,7 @@ module.exports = {
         <key>DTXLogLevel</key>
         <string>ALL</string>
         <key>DTXUserOptIn</key>
-        <false/>
+        <true/>
         <key>DTXStartupLoadBalancing</key>
         <true/>
         `

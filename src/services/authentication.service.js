@@ -3,6 +3,7 @@ import AxiosRequest from './../utils/axios.utils'
 import * as DateHelper from './../utils/datetime.utils'
 
 export const Login = async (emailAddress, password) => {
+
   return AxiosRequest({
     url: '/Login/Authenticate',
     method: 'POST',
@@ -18,6 +19,7 @@ export const Login = async (emailAddress, password) => {
         errorMessage: '',
         userData: {},
       }
+  
 
       if (response?.status !== 200) {
         returnData.success = false
@@ -60,6 +62,7 @@ export const Login = async (emailAddress, password) => {
 
 export const GPLLogin = async (emailAddress, password) => {
   let email = emailAddress + '@godrejproperties.com'
+  
 
   return AxiosRequest({
     url: `/Login/GPLMobileSsoLogin?emailId=${email}&password=${password}`,

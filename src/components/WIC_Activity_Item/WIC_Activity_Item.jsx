@@ -161,7 +161,7 @@ export default function WIC_Activity_Item({ checkListData, historicData, onDataC
                         autoCorrect={true}
                         keyboardType="default"
                         selectionColor="#AAA"
-                        editable={type === Enums.WIR_LIST_TYPE.PENDING_VERIFICATION_PMC}
+                        editable={type === Enums.WIR_LIST_TYPE.QUALITY_VERIFICATION_PMC}
                         style={styles.inputTextBox}
                         defaultValue={checkListData.PMCDescription}
                         onChangeText={onPMCDescriptionChange}

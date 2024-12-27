@@ -2,7 +2,20 @@
 
 #import <React/RCTBundleURLProvider.h>
 
+#import <MSAL/MSAL.h>
+
+
+
 @implementation AppDelegate
+
+- (BOOL)application:(UIApplication *)application
+            openURL:(NSURL *)url
+            options:(NSDictionary<UIApplicationOpenURLOptionsKey, id> *)options {
+    if ([MSALPublicClientApplication handleMSALResponse:url]) {
+        return YES;
+    }
+    return NO;
+}
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {

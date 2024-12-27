@@ -12,6 +12,9 @@ PODS:
   - hermes-engine (0.74.1):
     - hermes-engine/Pre-built (= 0.74.1)
   - hermes-engine/Pre-built (0.74.1)
+  - MSAL (1.2.5):
+    - MSAL/app-lib (= 1.2.5)
+  - MSAL/app-lib (1.2.5)
   - RCT-Folly (2024.01.01.00):
     - boost
     - DoubleConversion
@@ -1034,6 +1037,9 @@ PODS:
     - Yoga
   - react-native-maps (1.15.6):
     - React-Core
+  - react-native-msal (4.0.4):
+    - MSAL
+    - React-Core
   - react-native-netinfo (11.3.2):
     - React-Core
   - react-native-pdf (6.7.5):
@@ -1502,6 +1508,7 @@ DEPENDENCIES:
   - react-native-get-random-values (from `../node_modules/react-native-get-random-values`)
   - react-native-image-picker (from `../node_modules/react-native-image-picker`)
   - react-native-maps (from `../node_modules/react-native-maps`)
+  - react-native-msal (from `../node_modules/react-native-msal`)
   - "react-native-netinfo (from `../node_modules/@react-native-community/netinfo`)"
   - react-native-pdf (from `../node_modules/react-native-pdf`)
   - react-native-safe-area-context (from `../node_modules/react-native-safe-area-context`)
@@ -1546,6 +1553,7 @@ DEPENDENCIES:
 SPEC REPOS:
   trunk:
     - Dynatrace
+    - MSAL
     - SocketRocket
 
 EXTERNAL SOURCES:
@@ -1628,6 +1636,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-image-picker"
   react-native-maps:
     :path: "../node_modules/react-native-maps"
+  react-native-msal:
+    :path: "../node_modules/react-native-msal"
   react-native-netinfo:
     :path: "../node_modules/@react-native-community/netinfo"
   react-native-pdf:
@@ -1718,6 +1728,7 @@ SPEC CHECKSUMS:
   fmt: 4c2741a687cc09f0634a2e2c72a838b99f1ff120
   glog: c5d68082e772fa1c511173d6b30a9de2c05a69a2
   hermes-engine: 16b8530de1b383cdada1476cf52d1b52f0692cbc
+  MSAL: 5149daaa19228c2c27d81987634da15b50981cef
   RCT-Folly: 02617c592a293bd6d418e0a88ff4ee1f88329b47
   RCTDeprecation: efb313d8126259e9294dc4ee0002f44a6f676aba
   RCTRequired: f49ea29cece52aee20db633ae7edc4b271435562
@@ -1750,6 +1761,7 @@ SPEC CHECKSUMS:
   react-native-get-random-values: 21325b2244dfa6b58878f51f9aa42821e7ba3d06
   react-native-image-picker: 8b791a2bec6da84ca7d8cbcad30da159d6dd6da4
   react-native-maps: 7b2c2cee95271592a92ba485eea1dec66a363a6e
+  react-native-msal: 86c1cbbb0fa78b18af95dc54cbc620d3e4ba74e6
   react-native-netinfo: 076df4f9b07f6670acf4ce9a75aac8d34c2e2ccc
   react-native-pdf: 103940c90d62adfd259f63cca99c7c0c306b514c
   react-native-safe-area-context: 4532f1a0c5d34a46b9324ccaaedcb5582a302b7d

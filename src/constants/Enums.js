@@ -1,5 +1,5 @@
-export const androidVersion = '3.0.1';
-export const iosVersion = '3.0.1';
+export const androidVersion = '3.0.2';
+export const iosVersion = '3.0.2';
 
 const Enums = {
   USER_TYPE: {

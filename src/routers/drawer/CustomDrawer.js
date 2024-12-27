@@ -21,13 +21,25 @@ import { sessionActions } from '../../store/session.store';
 import { resetFilterState } from '../../store/filter.store';
 import { LinearGradient } from 'react-native-linear-gradient';
 import { androidVersion } from '../../constants/Enums';
+import { msalConfig } from '../../../msalConfig';
+import PublicClientApplication from 'react-native-msal';
 
 const CustomDrawer = ({ navigation }) => {
+  const PCA = new PublicClientApplication(msalConfig);
   const dispatch = useDispatch()
   const SessionData = useSelector(state => state.Session)
-
+  const logout = async () => {
+    try {
+      PCA.signOut;
+    } catch (error) {
+      console.error('Logout failed:', error);
+    }
+  };
+ 
 
   const handleLogout = async () => {
+    await PCA.init();
+
     dispatch(resetFilterState());
     dispatch(sessionActions.Logout());
 

@@ -52,10 +52,10 @@ export default function PMCheckFailedRemarks({route, navigation}) {
   ] = usePMCheckFailedRemarks(route, navigation);
 
   let uploadButtonText = '';
-  let uploadButtonIcon = 'camera';
+  let uploadButtonIcon = 'camera-sharp';
   if (freezeControls) {
     uploadButtonText = '';
-    uploadButtonIcon = 'ios-image-outline';
+    uploadButtonIcon = 'camera-sharp';
   }
 
   let moduleType = '';

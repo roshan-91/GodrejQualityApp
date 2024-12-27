@@ -37,6 +37,7 @@ export default function PrimaryButton({
     ...textStyles,
   });
 
+
   return (
     <TouchableOpacity
       activeOpacity={0.4}

@@ -53,7 +53,7 @@
 		84C1D00C74C5CE41E46BD1D8 /* Pods_GodrejQuality_GodrejQualityTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_GodrejQuality_GodrejQualityTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		9F6534BE41FE4E765DDAB6FE /* Pods_GodrejQuality.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_GodrejQuality.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		A54E46194D34E8FF1EE876AF /* Pods-GodrejQuality-GodrejQualityTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GodrejQuality-GodrejQualityTests.release.xcconfig"; path = "Target Support Files/Pods-GodrejQuality-GodrejQualityTests/Pods-GodrejQuality-GodrejQualityTests.release.xcconfig"; sourceTree = "<group>"; };
-		BA090BF72D01A800005B4A38 /* GodrejQuality.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = GodrejQuality.entitlements; path = GodrejQuality/GodrejQuality.entitlements; sourceTree = "<group>"; };
+		BA7B25882CF448B600076B3F /* GodrejQuality.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = GodrejQuality.entitlements; path = GodrejQuality/GodrejQuality.entitlements; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		F070C13D8E52E90AF0DF313D /* Pods-GodrejQuality-GodrejQualityTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GodrejQuality-GodrejQualityTests.debug.xcconfig"; path = "Target Support Files/Pods-GodrejQuality-GodrejQualityTests/Pods-GodrejQuality-GodrejQualityTests.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -98,7 +98,7 @@
 		13B07FAE1A68108700A75B9A /* GodrejQuality */ = {
 			isa = PBXGroup;
 			children = (
-				BA090BF72D01A800005B4A38 /* GodrejQuality.entitlements */,
+				BA7B25882CF448B600076B3F /* GodrejQuality.entitlements */,
 				4503E3672C00B19B00681F9F /* Fonts */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				13B07FB01A68108700A75B9A /* AppDelegate.mm */,
@@ -512,7 +512,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 46.0.1;
+				MARKETING_VERSION = 46.0.2;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -548,7 +548,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 46.0.1;
+				MARKETING_VERSION = 46.0.2;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -649,7 +649,10 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = "$(inherited)  ";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
@@ -732,7 +735,10 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = "$(inherited)  ";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;

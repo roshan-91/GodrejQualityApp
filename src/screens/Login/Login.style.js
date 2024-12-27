@@ -1,10 +1,10 @@
-import {StyleSheet} from 'react-native'
+import { StyleSheet } from 'react-native';
 import GlobalStyle, {
   fullHeight,
   neoFontFamily,
   size,
-} from './../../constants/GlobalStyle.js'
-import {colors, fullWidth, platformIos} from '../../utils/theme.js'
+} from './../../constants/GlobalStyle.js';
+import { colors, fullWidth, platformIos } from '../../utils/theme.js';
 
 const Styles = StyleSheet.create({
   gplLoginGod: {
@@ -75,7 +75,7 @@ const Styles = StyleSheet.create({
   loginButton: {
     // backgroundColor: GlobalStyle.Colors.white,
     marginTop: 20,
-    borderRadius: 8,
+    borderRadius: 4,
     width: '60%',
     alignSelf: 'center',
     paddingVertical: 8,
@@ -120,7 +120,7 @@ const Styles = StyleSheet.create({
       borderColor: GlobalStyle.Colors.Transparent,
       backgroundColor: colors.transparent,
       shadowColor: colors.transparent,
-      shadowOffset: {width: 0, height: 0},
+      shadowOffset: { width: 0, height: 0 },
       shadowOpacity: 0.0,
       shadowRadius: 0,
 
@@ -200,6 +200,22 @@ const Styles = StyleSheet.create({
     alignSelf: 'center',
     marginVertical: 12,
   },
-})
+  microsoftLogin: {
+    width: '60%',
 
-export default Styles
+    alignSelf: 'center',
+    padding: 8,
+    borderRadius: 4,
+    margin: 12,
+
+    flexDirection: 'row',
+
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: colors.btn
+
+  },
+  imgMicro: { objectFit: 'contain', height: 20, width: 20, marginRight: 12 },
+});
+
+export default Styles;
