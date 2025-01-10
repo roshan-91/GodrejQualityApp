@@ -1,9 +1,12 @@
 import AxiosRequest from '../utils/axios.utils';
 import axios from 'axios';
 import mime from 'mime';
-import { deleteAuditChild, updateAuditChildStatus } from '../utils/sqlite.utils';
-import { handleError, handleSuccess } from '../utils/flashMsg';
-import * as SqliteHelper from '../utils/sqlite.utils'
+import {
+  deleteAuditChild,
+  updateAuditChildStatus,
+} from '../utils/localStorage/sqlite.utils';
+import {handleError, handleSuccess} from '../utils/flashMsg';
+import * as SqliteHelper from '../utils/localStorage/sqlite.utils';
 
 export const UploadContractorDetails = async (auditData, SessionData) => {
   const formData = new FormData();
@@ -35,7 +38,7 @@ export const UploadContractorDetails = async (auditData, SessionData) => {
   let apiResult = await AxiosRequest({
     url: '/AuditQT/FixAudit',
     method: 'POST',
-    headers: { 'Content-Type': 'multipart/form-data' },
+    headers: {'Content-Type': 'multipart/form-data'},
     data: formData,
   })
     .then(response => {
@@ -142,55 +145,56 @@ export const UploadAuditDetails = async (auditData, SessionData) => {
     const response = await AxiosRequest({
       url: '/AuditQT/Save',
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {'Content-Type': 'application/json'},
       data: requestBody,
     });
-
 
     const returnData = {
       success: true,
       errorMessage: '',
       data: {},
     };
-    console.log('============== data =======', response.status, response.data.status)
-
+    console.log(
+      '============== data =======',
+      response.status,
+      response.data.status,
+    );
 
     if (response?.status != 200) {
       handleError(
         'Failed to upload Audit Master',
-        'Server error occurred. Please try again later.'
+        'Server error occurred. Please try again later.',
       );
       return;
     }
-
 
     if (response?.data?.status == false) {
       handleError(
         'Failed to upload Audit Master',
-        'Server returned an error. Please contact support if the issue persists.'
+        'Server returned an error. Please contact support if the issue persists.',
       );
       return;
     }
 
-    handleSuccess("Success", `Audit master upload successful id ${auditData.Id}`)
-    returnData.data = response.data.data
-
-
-
+    handleSuccess(
+      'Success',
+      `Audit master upload successful id ${auditData.Id}`,
+    );
+    returnData.data = response.data.data;
 
     await SqliteHelper.deleteAudit(auditData.Id);
     return await UploadAuditDetails_Child(
       auditData.CheckListData,
       returnData,
       'insert',
-      SessionData.UserId
+      SessionData.UserId,
     );
   } catch (errorDetails) {
-    console.log(errorDetails)
+    console.log(errorDetails);
 
     handleError(
       'Failed to upload Audit Master',
-      'Please check your internet connection and try again.'
+      'Please check your internet connection and try again.',
     );
     return {
       success: false,
@@ -199,7 +203,6 @@ export const UploadAuditDetails = async (auditData, SessionData) => {
     };
   }
 };
-
 
 export const UploadRejectedAuditDetails = async (auditData, SessionData) => {
   let requestBody = JSON.stringify({
@@ -228,7 +231,7 @@ export const UploadRejectedAuditDetails = async (auditData, SessionData) => {
   let apiResult = await AxiosRequest({
     url: '/AuditQT/Save',
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {'Content-Type': 'application/json'},
     data: requestBody,
   })
     .then(async response => {
@@ -297,7 +300,6 @@ export const UploadRejectedAuditDetails = async (auditData, SessionData) => {
       };
     });
 
-
   return await UploadAuditDetails_Child(
     auditData.CheckListData,
     apiResult,
@@ -312,8 +314,7 @@ const UploadAuditDetails_Child = async (
   operationPerformed,
   userId,
 ) => {
-  let masterId = apiResult.data
-
+  let masterId = apiResult.data;
 
   for (let i = 0; i < CheckListData.length; i++) {
     let singleCheckListItem = CheckListData[i];
@@ -399,14 +400,10 @@ const UploadAuditDetails_Child = async (
       });
     }
 
-
-
-
-
     let childApiResult = await AxiosRequest({
       url: '/AuditQT/SaveAuditQTCL',
       method: 'POST',
-      headers: { 'Content-Type': 'multipart/form-data' },
+      headers: {'Content-Type': 'multipart/form-data'},
       data: formData,
     })
       .then(async response => {
@@ -417,7 +414,6 @@ const UploadAuditDetails_Child = async (
         };
 
         if (response.status !== 200) {
-
           await updateAuditChildStatus(singleCheckListItem.Id, masterId, 0);
           returnData.success = false;
           returnData.errorMessage =
@@ -431,8 +427,7 @@ const UploadAuditDetails_Child = async (
           return returnData;
         }
         returnData.data = response.data.data;
-        await deleteAuditChild(singleCheckListItem.Id)
-
+        await deleteAuditChild(singleCheckListItem.Id);
 
         return returnData;
       })
@@ -456,10 +451,6 @@ export const UploadAuditDetails_single_child = async (
   operationPerformed,
   userId,
 ) => {
-  
-
-
-
   let answer = null;
   if (
     singleCheckListItem.Answer.trim().toLowerCase() === 'yes' ||
@@ -542,11 +533,10 @@ export const UploadAuditDetails_single_child = async (
     });
   }
 
-
   let childApiResult = await AxiosRequest({
     url: '/AuditQT/SaveAuditQTCL',
     method: 'POST',
-    headers: { 'Content-Type': 'multipart/form-data' },
+    headers: {'Content-Type': 'multipart/form-data'},
     data: formData,
   })
     .then(async response => {
@@ -557,25 +547,21 @@ export const UploadAuditDetails_single_child = async (
       };
 
       if (response.status !== 200) {
-
         returnData.success = false;
         returnData.errorMessage =
           'Something Went Wrong (Unable To Communicate With Server)';
         return returnData;
       }
       if (response.data.status === false) {
-
         returnData.success = false;
         returnData.errorMessage = 'Some Error Occurred At Server Side.';
         return returnData;
       }
       returnData.data = response.data.data;
 
-
       return returnData;
     })
     .catch(async errorDetails => {
-
       console.log('Error : ', JSON.stringify(errorDetails));
 
       return {
@@ -585,10 +571,8 @@ export const UploadAuditDetails_single_child = async (
       };
     });
 
-
   return childApiResult;
 };
-
 
 export const UploadAuditApproval = async (auditData, SessionData) => {
   let requestBody = JSON.stringify({
@@ -602,7 +586,7 @@ export const UploadAuditApproval = async (auditData, SessionData) => {
   let apiResult = await AxiosRequest({
     url: '/AuditQT/Approve',
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {'Content-Type': 'application/json'},
     data: requestBody,
   })
     .then(async response => {

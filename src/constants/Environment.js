@@ -23,7 +23,7 @@ const Environment = {
 
   Backend_URL: 'https://quality.godrejproperties.com:8092/api/api',
   Backend_URL_IMAGE: 'https://quality.godrejproperties.com:8092/api/',
-}
-Object.freeze(Environment)
+};
+Object.freeze(Environment);
 
-export default Environment
+export default Environment;

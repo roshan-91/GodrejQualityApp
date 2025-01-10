@@ -1,17 +1,17 @@
 /* eslint-disable no-undef */
-import {StyleSheet, Dimensions, Platform} from 'react-native'
-import MaterialColors from '../utils/material-colors.json'
-let windowSize = ({height, width} = Dimensions.get('window'))
+import {StyleSheet, Dimensions, Platform} from 'react-native';
+import MaterialColors from '../utils/material-colors.json';
+let windowSize = ({height, width} = Dimensions.get('window'));
 
 //400 equals one point
-const baseRatioDefine = 400
+const baseRatioDefine = 400;
 
 //size ratio value
-export const sizeRatio = windowSize.width / baseRatioDefine
-export const platformIos = Platform.OS == 'ios'
-export const platformAndroid = Platform.OS == 'android'
-export const fullHeight = windowSize.height
-export const fullWidth = windowSize.width
+export const sizeRatio = windowSize.width / baseRatioDefine;
+export const platformIos = Platform.OS == 'ios';
+export const platformAndroid = Platform.OS == 'android';
+export const fullHeight = windowSize.height;
+export const fullWidth = windowSize.width;
 
 //color
 export const colors = {
@@ -109,7 +109,15 @@ export const colors = {
   rejected: '#ff3860', //'#ffebee', //'#ff3860', //#e9504b
   btn: '#57A8E0',
   historyBtn: '#847BC9',
-}
+
+  STATUS_COLORS: {
+    DRAFT: '#D3D3D3', // Light Grey
+    COMPLIANCE: '#007BFF', // Blue
+    APPROVED: '#28A745', // Green
+    REJECT: '#DC3545', // Red
+    FIX: '#FFC107', // Yellow
+  },
+};
 
 export const sizes = {
   spaceMd: 20 * sizeRatio,
@@ -140,7 +148,7 @@ export const sizes = {
 
   wW: windowSize.width,
   wH: windowSize.height,
-}
+};
 
 export const customFont = {
   black: 'Poppins-Black',
@@ -155,7 +163,7 @@ export const customFont = {
   regular: 'Poppins-Regular',
   thin: 'Poppins-Thin',
   thinItalic: 'Poppins-ThinItalic',
-}
+};
 
 //general stylesheet rules
 export const commonStyles = StyleSheet.create({
@@ -245,4 +253,4 @@ export const commonStyles = StyleSheet.create({
     color: colors.material.red[500],
     fontFamily: customFont.regular,
   },
-})
+});

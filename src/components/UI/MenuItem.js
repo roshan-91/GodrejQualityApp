@@ -4,7 +4,7 @@ import GlobalStyle, {
   neoFontFamily,
   size,
 } from './../../constants/GlobalStyle.js';
-import * as SqliteHelper from './../../utils/sqlite.utils';
+import * as SqliteHelper from '../../utils/localStorage/sqlite.utils.js';
 import PrimaryText from './PrimaryText.js';
 import {colors} from '../../utils/theme.js';
 

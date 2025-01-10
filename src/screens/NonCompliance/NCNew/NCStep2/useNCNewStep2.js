@@ -1,41 +1,43 @@
-import {Alert} from 'react-native'
-import {useState, useEffect} from 'react'
-import {StackActions} from '@react-navigation/native'
+import {Alert} from 'react-native';
+import {useState, useEffect} from 'react';
+import {StackActions} from '@react-navigation/native';
 
-import * as SqliteHelper from './../../../../utils/sqlite.utils'
-import * as SuggestionService from './../../../../services/Suggestion.service'
-import * as NcDownloader from './../../../../services/NcDownload.service'
-import * as NcUploader from './../../../../services/NcUpload.service'
-import Enums from './../../../../constants/Enums'
-import {handleError} from '../../../../utils/flashMsg'
-import * as GeoLocations from '../../../../utils/geoLocation.utils'
+import * as SqliteHelper from '../../../../utils/localStorage/sqlite.utils';
+import * as SuggestionService from './../../../../services/Suggestion.service';
+import * as NcDownloader from './../../../../services/NcDownload.service';
+import * as NcUploader from './../../../../services/NcUpload.service';
+import Enums from './../../../../constants/Enums';
+import {handleError} from '../../../../utils/flashMsg';
+import * as GeoLocations from '../../../../utils/geoLocation.utils';
 
-export default function useNCNewStep2 (route, navigation) {
-  const [isDataLoading, setIsDataLoading] = useState(false)
-  const [isHistoryModelOpen, setIsHistoryModelOpen] = useState(false)
-  const [error, setError] = useState('')
-  const [historicalData, setHistoricalData] = useState(undefined)
-  const [saveLoading, setSaveLoading] = useState(false)
+export default function useNCNewStep2(route, navigation) {
+  const [isDataLoading, setIsDataLoading] = useState(false);
+  const [isHistoryModelOpen, setIsHistoryModelOpen] = useState(false);
+  const [error, setError] = useState('');
+  const [historicalData, setHistoricalData] = useState(undefined);
+  const [saveLoading, setSaveLoading] = useState(false);
 
   //  To Store All The Combo Suggestion Data
-  const [NcComboData, setNCComboData] = useState([])
-  const [severityComboData, setSeverityComboData] = useState([])
-  const [natureOccurrenceComboData, setNatureOccurrenceComboData] = useState([])
+  const [NcComboData, setNCComboData] = useState([]);
+  const [severityComboData, setSeverityComboData] = useState([]);
+  const [natureOccurrenceComboData, setNatureOccurrenceComboData] = useState(
+    [],
+  );
 
-  const {formDataStep1, type} = route.params
+  const {formDataStep1, type} = route.params;
 
-  const [isImageModelOpen, setIsImageModelOpen] = useState(false)
+  const [isImageModelOpen, setIsImageModelOpen] = useState(false);
 
-  let freezeControls = true
+  let freezeControls = true;
   if (type === 0 || type === Enums.NC_LIST_TYPE.OFFLINE_ENTRY) {
-    freezeControls = false
+    freezeControls = false;
   }
 
   const [formValues, setFormValues] = useState({
     ...formDataStep1,
-  })
+  });
 
-  function onItemSelected (inputIdentifier, enteredValue) {
+  function onItemSelected(inputIdentifier, enteredValue) {
     setFormValues(curInputs => {
       return {
         ...curInputs,
@@ -46,11 +48,11 @@ export default function useNCNewStep2 (route, navigation) {
           },
           isValid: true,
         },
-      }
-    })
+      };
+    });
   }
 
-  function onTextChanged (inputIdentifier, enteredValue) {
+  function onTextChanged(inputIdentifier, enteredValue) {
     setFormValues(curInputs => {
       return {
         ...curInputs,
@@ -58,8 +60,8 @@ export default function useNCNewStep2 (route, navigation) {
           value: enteredValue,
           isValid: true,
         },
-      }
-    })
+      };
+    });
   }
 
   const onImageSelected = async (number, imageData) => {
@@ -71,8 +73,8 @@ export default function useNCNewStep2 (route, navigation) {
             value: imageData,
             isValid: true,
           },
-        }
-      })
+        };
+      });
     }
     if (number == 2) {
       setFormValues(curInputs => {
@@ -82,8 +84,8 @@ export default function useNCNewStep2 (route, navigation) {
             value: imageData,
             isValid: true,
           },
-        }
-      })
+        };
+      });
     }
     if (number == 3) {
       setFormValues(curInputs => {
@@ -93,10 +95,10 @@ export default function useNCNewStep2 (route, navigation) {
             value: imageData,
             isValid: true,
           },
-        }
-      })
+        };
+      });
     }
-  }
+  };
 
   const onContractorRemarksPress = () => {
     let ncData = {
@@ -104,19 +106,19 @@ export default function useNCNewStep2 (route, navigation) {
       // ImagePathApproval: formValues.ImagePathApproval.value,
       // ImagePathApproval2: formValues.ImagePathApproval2.value,
       // ImagePathApproval3: formValues.ImagePathApproval3.value,
-    }
-    navigation.navigate('NCRemarks', {ncData: ncData, type: type})
-  }
+    };
+    navigation.navigate('NCRemarks', {ncData: ncData, type: type});
+  };
 
   const onSavePress = async actionType => {
     // Validation
-    const ncIsValid = formValues.NC.value.Name.trim().length > 1
-    const severityOfNCIsValid = '0'
+    const ncIsValid = formValues.NC.value.Name.trim().length > 1;
+    const severityOfNCIsValid = '0';
     // formValues.SeverityOfNC.value.Name.trim().length > 1;
     const natureOfOccurrenceIsValid =
-      formValues.NatureOfOccurrence.value.Name.trim().length > 1
-    const commentsIsValid = formValues.Comments.value.trim().length > 1
-    const closureDateIsValid = formValues.ClosureDate.value.trim().length > 1
+      formValues.NatureOfOccurrence.value.Name.trim().length > 1;
+    const commentsIsValid = formValues.Comments.value.trim().length > 1;
+    const closureDateIsValid = formValues.ClosureDate.value.trim().length > 1;
 
     if (
       !ncIsValid ||
@@ -161,37 +163,37 @@ export default function useNCNewStep2 (route, navigation) {
             value: curInputs.ImagePath3.value,
             isValid: true,
           },
-        }
-      })
+        };
+      });
 
-      return
+      return;
     }
     if (formValues?.ImagePath?.value == '') {
-      handleError('Error', 'Image 1 is mandatory. Kindly upload an image')
-      return
+      handleError('Error', 'Image 1 is mandatory. Kindly upload an image');
+      return;
     }
 
-    setSaveLoading(true)
+    setSaveLoading(true);
 
     const geofenceRegion = {
       latitude: formDataStep1?.GeoFenceRegion?.geoFenceRegionLatitude,
       longitude: formDataStep1?.GeoFenceRegion?.geoFenceRegionLongitude,
       radius: formDataStep1?.GeoFenceRegion?.geoFenceRegionRadius,
-    }
+    };
 
-    const res = await GeoLocations.useLocation(geofenceRegion)
-    console.log('resssss============', res)
+    const res = await GeoLocations.useLocation(geofenceRegion);
+    console.log('resssss============', res);
 
     if (!res.userWithinFence) {
       Alert.alert(
         'Warning',
         `Your current location is far from the tower selected ${res?.distance} meter`,
-      )
+      );
     }
 
     if (!res.success) {
-      setSaveLoading(false)
-      return
+      setSaveLoading(false);
+      return;
     }
 
     const ncData = {
@@ -233,25 +235,25 @@ export default function useNCNewStep2 (route, navigation) {
       UserWithinFence: res?.userWithinFence,
       Address: res?.address,
       Distance: res?.distance,
-    }
+    };
 
     //  Saving Data To Sqlite Database
-    setIsDataLoading(true)
+    setIsDataLoading(true);
     await SqliteHelper.saveNC(ncData)
       .then(result => {
         //console.log(result);
       })
       .catch(error => {
-        setError(error)
+        setError(error);
       })
       .finally(() => {
-        setSaveLoading(false)
-        setIsDataLoading(false)
-      })
+        setSaveLoading(false);
+        setIsDataLoading(false);
+      });
 
     if (actionType === 'SAVE_AND_NEW') {
-      const popAction = StackActions.pop(2)
-      navigation.dispatch(popAction)
+      const popAction = StackActions.pop(2);
+      navigation.dispatch(popAction);
 
       const itemData = {
         Id: 0,
@@ -273,122 +275,122 @@ export default function useNCNewStep2 (route, navigation) {
         ActivityName: ncData.ActivityName,
         TowerInchargeId: ncData.TowerInchargeId,
         TowerInchargeName: ncData.TowerInchargeName,
-      }
+      };
 
-      navigation.navigate('NCNew', {ncData: itemData, type: type})
+      navigation.navigate('NCNew', {ncData: itemData, type: type});
     }
     if (actionType === 'SAVE_ONLY') {
-      const popAction = StackActions.pop(2)
-      navigation.dispatch(popAction)
-      navigation.navigate('NCList', {type: Enums.NC_LIST_TYPE.OFFLINE_ENTRY})
+      const popAction = StackActions.pop(2);
+      navigation.dispatch(popAction);
+      navigation.navigate('NCList', {type: Enums.NC_LIST_TYPE.OFFLINE_ENTRY});
     }
-  }
+  };
 
   const onHistoryPress = async () => {
     if (+formValues.OnlineDataId > 0) {
-      setIsDataLoading(true)
-      const ncRequestResult = await getHistoricData(formValues.OnlineDataId)
-      setIsDataLoading(false)
+      setIsDataLoading(true);
+      const ncRequestResult = await getHistoricData(formValues.OnlineDataId);
+      setIsDataLoading(false);
       if (ncRequestResult.success === false) {
         Alert.alert(
           'NC Historic Data',
           'Failed TO Download NC Historic Details : ' +
             ncRequestResult.errorMessage,
-        )
-        return
+        );
+        return;
       }
       //formValues.historicData = ncRequestResult.ncData;
-      setHistoricalData(ncRequestResult.ncData)
+      setHistoricalData(ncRequestResult.ncData);
     }
-    setIsHistoryModelOpen(true)
-  }
+    setIsHistoryModelOpen(true);
+  };
 
   const onFaitAccompliPress = async () => {
     if (+formValues.OnlineDataId <= 0) {
-      Alert.alert('Invalid', 'Online Data Id Not Valid')
-      return
+      Alert.alert('Invalid', 'Online Data Id Not Valid');
+      return;
     }
     Alert.alert('Are your sure?', 'Are you sure you want to Close It?', [
       {
         text: 'Yes',
         onPress: async () => {
-          setIsDataLoading(true)
+          setIsDataLoading(true);
           await NcUploader.UploadFaitAccompli(+formValues.OnlineDataId)
             .then(async result => {
-              Alert.alert('Success', 'Details Saved Successfully.')
-              navigation.navigate('NCFaitAccompli')
+              Alert.alert('Success', 'Details Saved Successfully.');
+              navigation.navigate('NCFaitAccompli');
               //await new Promise((resolve) => setTimeout(resolve, 1000));
             })
             .catch(error => {
-              setError(error.toString())
+              setError(error.toString());
             })
             .finally(() => {
-              setIsDataLoading(false)
-            })
+              setIsDataLoading(false);
+            });
         },
       },
       {
         text: 'No',
       },
-    ])
-  }
+    ]);
+  };
 
   const onApproveRejectPress = async isApproved => {
     if (+formValues.Id <= 0) {
-      Alert.alert('Invalid', 'Online Data Id Not Valid')
-      return
+      Alert.alert('Invalid', 'Online Data Id Not Valid');
+      return;
     }
     Alert.alert('Are your sure?', 'Are you sure?', [
       {
         text: 'Yes',
         onPress: async () => {
-          setIsDataLoading(true)
+          setIsDataLoading(true);
           await SqliteHelper.updateQAApprovalStatus(formValues.Id, isApproved)
             .then(result => {
-              Alert.alert('Success', 'Details Saved Successfully.')
-              const popAction = StackActions.pop(3)
-              navigation.dispatch(popAction)
+              Alert.alert('Success', 'Details Saved Successfully.');
+              const popAction = StackActions.pop(3);
+              navigation.dispatch(popAction);
               navigation.navigate('NCList', {
                 type: Enums.NC_LIST_TYPE.QA_APPROVAL_PENDING,
-              })
+              });
             })
             .catch(error => {
-              setError(error)
+              setError(error);
             })
             .finally(() => {
-              setIsDataLoading(false)
-            })
+              setIsDataLoading(false);
+            });
         },
       },
       {
         text: 'No',
       },
-    ])
-  }
+    ]);
+  };
 
-  async function getHistoricData (ncId) {
-    return await NcDownloader.downloadHistoricalNCData(ncId)
+  async function getHistoricData(ncId) {
+    return await NcDownloader.downloadHistoricalNCData(ncId);
   }
 
   const getInitialComboSuggestions = async () => {
-    setIsDataLoading(true)
+    setIsDataLoading(true);
     setNCComboData(
       await SuggestionService.GetNCSuggestion(formValues.Activity.value.Id),
-    )
-    setSeverityComboData(await SuggestionService.GetSeveritySuggestion())
+    );
+    setSeverityComboData(await SuggestionService.GetSeveritySuggestion());
     setNatureOccurrenceComboData(
       await SuggestionService.GetNatureOccurrenceSuggestion(),
-    )
-    setIsDataLoading(false)
-  }
+    );
+    setIsDataLoading(false);
+  };
 
   // Initially Get All The Suggestions
   useEffect(() => {
-    async function getAsyncDetails () {
-      await getInitialComboSuggestions()
+    async function getAsyncDetails() {
+      await getInitialComboSuggestions();
     }
-    getAsyncDetails()
-  }, [])
+    getAsyncDetails();
+  }, []);
 
   return [
     formValues,
@@ -412,5 +414,5 @@ export default function useNCNewStep2 (route, navigation) {
     historicalData,
     onFaitAccompliPress,
     onApproveRejectPress,
-  ]
+  ];
 }

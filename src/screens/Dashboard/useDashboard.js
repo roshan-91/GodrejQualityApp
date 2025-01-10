@@ -8,7 +8,7 @@ import * as DownloaderService from '../../services/Downloader.service';
 import * as DashboardService from '../../services/DashBoard.services';
 import * as UploaderService from '../../services/Uploader.service';
 import {useCallback, useEffect, useState} from 'react';
-import * as SqliteHelper from '../../utils/sqlite.utils';
+import * as SqliteHelper from '../../utils/localStorage/sqlite.utils';
 import {GetData} from '../../store/LocalStorage';
 import Enums from '../../constants/Enums';
 import {updateDashboardState} from '../../store/dashboard.store';
@@ -326,8 +326,8 @@ export const useDashboard = (route, navigation) => {
           (platformIos && appVersion !== '3.0.2') ||
           (platformAndroid && appVersion !== '3.0.2')
         ) {
-          setIsVisible(true);
-          setForceUpdate(response?.data?.isForceUpdate);
+          // setIsVisible(true);
+          // setForceUpdate(response?.data?.isForceUpdate);
         }
       }
 

@@ -2,7 +2,7 @@ import React, {useState, useEffect} from 'react';
 import {Alert} from 'react-native';
 import {StackActions} from '@react-navigation/native';
 
-import * as SqliteHelper from './../../../../utils/sqlite.utils';
+import * as SqliteHelper from '../../../../utils/localStorage/sqlite.utils';
 import * as SuggestionService from './../../../../services/Suggestion.service';
 import Enums from './../../../../constants/Enums';
 import * as WirDownloader from './../../../../services/WirDownload.service';

@@ -24,13 +24,19 @@ export const RouteName = {
 
   QStart: 'QStart',
 
+  //  PD Q hour
+
+  StrRepoNew: 'StrRepoNew',
+  StrRepoList: 'StrRepoList',
+  StrRepoNew_Step2: 'StrRepoNew_Step2',
+
   // audit
   AuditDraftCheckList: 'AuditDraftCheckList',
 
   WIRQualityList: 'WIRQualityList',
 
   //  PD Q hour
-  PDCheckStart: 'PDCheckStart',
+  Start: 'Start',
   PDCheckNew: 'PDCheckNew',
   PDCheckList: 'PDCheckList',
   PDCheckNew_Step2: 'PDCheckNew_Step2',

@@ -1,80 +1,75 @@
-import React, {useState, useEffect} from 'react'
-import {Alert} from 'react-native'
-import {StackActions} from '@react-navigation/native'
+import React, {useState, useEffect} from 'react';
+import {Alert} from 'react-native';
+import {StackActions} from '@react-navigation/native';
 
-import * as SqliteHelper from '../../../../utils/sqlite.utils'
-import * as SuggestionService from '../../../../services/Suggestion.service'
-import * as AuditDownloader from '../../../../services/AuditDownload.service'
-import Enums from '../../../../constants/Enums'
-import { handleError } from '../../../../utils/flashMsg'
+import * as SqliteHelper from '../../../../utils/localStorage/sqlite.utils';
+import * as SuggestionService from '../../../../services/Suggestion.service';
+import * as AuditDownloader from '../../../../services/AuditDownload.service';
+import Enums from '../../../../constants/Enums';
+import {handleError} from '../../../../utils/flashMsg';
 
-export default function useAuditNewStep2 (route, navigation) {
-  const [isDataLoading, setIsDataLoading] = useState(false)
-  const [error, setError] = useState('')
-  const [historicData, setHistoricData] = useState([])
+export default function useAuditNewStep2(route, navigation) {
+  const [isDataLoading, setIsDataLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [historicData, setHistoricData] = useState([]);
 
   //  To Store All The Combo Suggestion Data
-  const [checkListDisplayData, setCheckListDisplayData] = useState([])
-  const [checkListData, setCheckListData] = useState([])
-  const [checkListGroupData, setCheckListGroupData] = useState([])
+  const [checkListDisplayData, setCheckListDisplayData] = useState([]);
+  const [checkListData, setCheckListData] = useState([]);
+  const [checkListGroupData, setCheckListGroupData] = useState([]);
 
-  const {formDataStep1, type} = route.params
+  const {formDataStep1, type} = route.params;
 
-  let freezeControls = true
+  let freezeControls = true;
   if (type === 0 || type === Enums.AUDIT_LIST_TYPE.OFFLINE_ENTRY) {
-    freezeControls = false
+    freezeControls = false;
   }
 
   const [formValues, setFormValues] = useState({
     ...formDataStep1,
-  })
+  });
 
   const getCheckListGroupSuggestion = async () => {
-    setIsDataLoading(true)
+    setIsDataLoading(true);
     let a = await SuggestionService.GetCheckListGroupSuggestion(
       formDataStep1.Activity.value.Id,
       'auditQT_V2',
-    )
-  
+    );
 
     setCheckListGroupData(
       await SuggestionService.GetCheckListGroupSuggestion(
         formDataStep1.Activity.value.Id,
         'auditQT_V2',
       ),
-    )
-    setIsDataLoading(false)
-  }
+    );
+    setIsDataLoading(false);
+  };
 
   const onDownloadHistoricalDataPress = async () => {
-
-
     if (formValues.OnlineDataId > 0) {
-      setIsDataLoading(true)
-      const auditRequestResult = await getHistoricData(formValues.OnlineDataId)
+      setIsDataLoading(true);
+      const auditRequestResult = await getHistoricData(formValues.OnlineDataId);
 
-      setIsDataLoading(false)
+      setIsDataLoading(false);
       if (auditRequestResult.success === false) {
         Alert.alert(
           'Audit Historic Data',
           'Failed TO Download Audit Historic Details : ' +
             auditRequestResult.errorMessage,
-        )
-        return
+        );
+        return;
       }
-      formValues.historicData = auditRequestResult.auditData
-      setHistoricData(auditRequestResult.auditData)
-      console.log('Downloaded Historic Data')
+      formValues.historicData = auditRequestResult.auditData;
+      setHistoricData(auditRequestResult.auditData);
+      console.log('Downloaded Historic Data');
     }
-  }
+  };
 
-  async function getHistoricData (auditData) {
-
-    return await AuditDownloader.downloadHistoricalAuditData(auditData)
+  async function getHistoricData(auditData) {
+    return await AuditDownloader.downloadHistoricalAuditData(auditData);
   }
 
   const updateCheckListData = itemData => {
-   
     // const newCheckList = [...checkListData];
     // for (var i = 0; i < newCheckList.length; i++) {
     //     if (newCheckList[i].ItemId === itemData.ItemId) {
@@ -85,28 +80,28 @@ export default function useAuditNewStep2 (route, navigation) {
     // }
     // setCheckListData(newCheckList);
 
-    const newCheckList = [...checkListData]
+    const newCheckList = [...checkListData];
 
-    let index = -1
+    let index = -1;
     const oldData = newCheckList.filter((element, _index) => {
       if (element.ItemId === itemData.ItemId) {
-        index = _index
-        return element
+        index = _index;
+        return element;
       }
-    })
+    });
 
     if (index != -1) {
       setCheckListData(prevData => {
-        prevData[index] = itemData
+        prevData[index] = itemData;
         //console.log(prevData[index]);
-        return prevData
-      })
+        return prevData;
+      });
     } else {
-      console.log('====================================')
-      console.log('QUESTION NOT FOUND AUDIT')
-      console.log('====================================')
+      console.log('====================================');
+      console.log('QUESTION NOT FOUND AUDIT');
+      console.log('====================================');
     }
-  }
+  };
 
   const onSavePress = async actionType => {
     // Validation
@@ -120,8 +115,8 @@ export default function useAuditNewStep2 (route, navigation) {
         Alert.alert(
           'Missing Details',
           `Please Select Data At Question Number ${singleItem.SerialNo}`,
-        )
-        return
+        );
+        return;
       }
       if (
         singleItem.Answer === 'FAIL' &&
@@ -131,25 +126,24 @@ export default function useAuditNewStep2 (route, navigation) {
         Alert.alert(
           'Missing Details',
           `Can Not Select 'FAIL' At Question Number ${singleItem.SerialNo}`,
-        )
-        return
+        );
+        return;
       }
-      if(singleItem.Answer == "FAIL" && singleItem.ImagePath1 == ''){
-       handleError( "Missing Information",
-       `Image 1 is mandatory. Please upload the required image. At Question Number ${singleItem.SerialNo}`)
-       return
-        
+      if (singleItem.Answer == 'FAIL' && singleItem.ImagePath1 == '') {
+        handleError(
+          'Missing Information',
+          `Image 1 is mandatory. Please upload the required image. At Question Number ${singleItem.SerialNo}`,
+        );
+        return;
       }
-
-   
     }
 
     setFormValues(curInputs => {
       return {
         ...curInputs,
         checkListData: {...checkListData},
-      }
-    })
+      };
+    });
 
     const auditData = {
       // Id: formValues.Id,
@@ -173,15 +167,15 @@ export default function useAuditNewStep2 (route, navigation) {
       ActivityId: formValues.Activity.value.Id,
       ActivityName: formValues.Activity.value.Name,
       CheckListData: checkListData,
-    }
+    };
 
     //  Saving Data To Sqlite Database
-    setIsDataLoading(true)
+    setIsDataLoading(true);
     await SqliteHelper.saveAudit_Master(auditData)
       .then(async result => {
-        let masterId = result.insertId
+        let masterId = result.insertId;
         if (formValues.Id > 0) {
-          masterId = formValues.Id
+          masterId = formValues.Id;
         }
         for (let i = 0; i < auditData.CheckListData.length; i++) {
           await SqliteHelper.saveAudit_Child(
@@ -190,19 +184,19 @@ export default function useAuditNewStep2 (route, navigation) {
           )
             .then(async result => {})
             .catch(error => {
-              console.log('ERROR : ', error)
-              setError(error)
-            })
+              console.log('ERROR : ', error);
+              setError(error);
+            });
         }
       })
       .catch(error => {
-        console.log(error)
-        setError(error)
+        console.log(error);
+        setError(error);
       })
       .finally(data => {
-        setIsDataLoading(false)
-        console.log('All Data Saved')
-      })
+        setIsDataLoading(false);
+        console.log('All Data Saved');
+      });
     if (actionType === 'SAVE_AND_NEW') {
       const itemData = {
         Id: 0,
@@ -224,27 +218,27 @@ export default function useAuditNewStep2 (route, navigation) {
         ActivityId: auditData.ActivityId,
         ActivityName: auditData.ActivityName,
         CheckListData: [],
-      }
+      };
 
       for (let i = 0; i < auditData.CheckListData.length; i++) {
-        itemData.CheckListData.push({...auditData.CheckListData[i], Id: 0})
+        itemData.CheckListData.push({...auditData.CheckListData[i], Id: 0});
       }
-      const popAction = StackActions.pop(2)
-      navigation.dispatch(popAction)
-      navigation.navigate('AUDITNew', {auditData: itemData, type: type})
+      const popAction = StackActions.pop(2);
+      navigation.dispatch(popAction);
+      navigation.navigate('AUDITNew', {auditData: itemData, type: type});
     }
     if (actionType === 'SAVE_ONLY') {
-      const popAction = StackActions.pop(2)
-      navigation.dispatch(popAction)
-      navigation.navigate('AUDITList', {type: type})
+      const popAction = StackActions.pop(2);
+      navigation.dispatch(popAction);
+      navigation.navigate('AUDITList', {type: type});
     }
-  }
+  };
 
   const onContractorRemarksPress = () => {
     let _auditData = {
       ...formValues,
       CheckListData: [],
-    }
+    };
 
     for (const singleItem of checkListData) {
       if (
@@ -255,10 +249,10 @@ export default function useAuditNewStep2 (route, navigation) {
         Alert.alert(
           'Missing Details',
           `Please Select Data At Question Number ${singleItem.SerialNo}`,
-        )
-        return
+        );
+        return;
       }
-      _auditData.CheckListData.push(singleItem)
+      _auditData.CheckListData.push(singleItem);
 
       if (
         singleItem.Answer === 'FAIL' &&
@@ -268,63 +262,58 @@ export default function useAuditNewStep2 (route, navigation) {
         Alert.alert(
           'Missing Details',
           `Can Not Select 'FAIL' At Question Number ${singleItem.SerialNo}`,
-        )
-        return
+        );
+        return;
       }
     }
 
-    navigation.navigate('AUDITRemarks', {auditData: _auditData, type: type})
-  }
+    navigation.navigate('AUDITRemarks', {auditData: _auditData, type: type});
+  };
 
   const getCheckListSuggestion = async () => {
-    
-    setIsDataLoading(true)
-    const displayData = []
-    const finalData = []
+    setIsDataLoading(true);
+    const displayData = [];
+    const finalData = [];
 
     if (formValues.CheckListData === undefined || formValues.Id === 0) {
-      let counter = 1
+      let counter = 1;
       for (let i = 0; i < checkListGroupData.length; i++) {
         const data = await SuggestionService.GetAuditCheckListSuggestion(
           checkListGroupData[i].id,
           counter,
           'auditQT_V2',
-        )
-     
+        );
 
         displayData.push({
           title: checkListGroupData[i].title,
           data: [...data],
-        })
+        });
         data.forEach(element => {
           finalData.push({
             ...element,
             Id: 0,
-          })
-        })
-        counter = counter + data.length
-
+          });
+        });
+        counter = counter + data.length;
       }
 
-
-      setCheckListDisplayData(displayData)
-      setCheckListData(finalData)
+      setCheckListDisplayData(displayData);
+      setCheckListData(finalData);
     } else {
       //  Get Checklist From Old Data
-      let counter = 1
+      let counter = 1;
       for (let i = 0; i < checkListGroupData.length; i++) {
         const checklistArray = formValues.CheckListData.filter(data => {
-          return data.GroupId === checkListGroupData[i].id
+          return data.GroupId === checkListGroupData[i].id;
         })
           .map(data => {
-
-            let _answer = data.Answer
-            if(data.Answer == true){
-              _answer = "PASS"
-            }else if(data.Answer == false){
-              _answer = "FAIL"
-            }else if(data.Answer == null){
-              _answer = "NA"
+            let _answer = data.Answer;
+            if (data.Answer == true) {
+              _answer = 'PASS';
+            } else if (data.Answer == false) {
+              _answer = 'FAIL';
+            } else if (data.Answer == null) {
+              _answer = 'NA';
             }
             return {
               Id: data.Id,
@@ -340,39 +329,39 @@ export default function useAuditNewStep2 (route, navigation) {
               ImagePath1: data.ImagePath1,
               ImagePath2: data.ImagePath2,
               ImagePath3: data.ImagePath3,
-            }
+            };
           })
           .sort((a, b) => {
-            return a.Id - b.Id
-          })
+            return a.Id - b.Id;
+          });
         displayData.push({
           title: checkListGroupData[i].title,
           data: [...checklistArray],
-        })
+        });
       }
 
-      setCheckListDisplayData(displayData)
-      setCheckListData(formValues.CheckListData)
+      setCheckListDisplayData(displayData);
+      setCheckListData(formValues.CheckListData);
     }
 
-    setIsDataLoading(false)
-  }
+    setIsDataLoading(false);
+  };
 
   // Initially Get All The Suggestions
   useEffect(() => {
-    async function getAsyncDetails () {
-      await getCheckListGroupSuggestion()
+    async function getAsyncDetails() {
+      await getCheckListGroupSuggestion();
     }
-    getAsyncDetails()
-  }, [])
+    getAsyncDetails();
+  }, []);
 
   //Initially Get All The Suggestions
   useEffect(() => {
-    async function getAsyncDetails () {
-      await getCheckListSuggestion()
+    async function getAsyncDetails() {
+      await getCheckListSuggestion();
     }
-    getAsyncDetails()
-  }, [checkListGroupData])
+    getAsyncDetails();
+  }, [checkListGroupData]);
 
   return [
     formValues,
@@ -386,5 +375,5 @@ export default function useAuditNewStep2 (route, navigation) {
     onContractorRemarksPress,
     onDownloadHistoricalDataPress,
     historicData,
-  ]
+  ];
 }

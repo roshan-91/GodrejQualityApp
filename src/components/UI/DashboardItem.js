@@ -5,11 +5,11 @@ import {
   Image,
   Dimensions,
   ImageBackground,
-} from 'react-native'
-import React, {useCallback, useEffect, useState} from 'react'
-import PrimaryText from './PrimaryText'
-import {colors, commonStyles} from '../../utils/theme'
-import * as SqliteHelper from '../../utils/sqlite.utils'
+} from 'react-native';
+import React, {useCallback, useEffect, useState} from 'react';
+import PrimaryText from './PrimaryText';
+import {colors, commonStyles} from '../../utils/theme';
+import * as SqliteHelper from '../../utils/localStorage/sqlite.utils';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 
 const DashboardItem = ({
@@ -20,13 +20,7 @@ const DashboardItem = ({
   navigation,
   isDataLoading,
 }) => {
-
-
-
- 
-
   return (
-   
     <TouchableOpacity
       onPress={onPress}
       style={[styles.card, commonStyles.shadowElevation_5, style]}>
@@ -41,26 +35,19 @@ const DashboardItem = ({
         <PrimaryText size_12>Draft <PrimaryText isSemiBold size_12 isColor={colors.pri}>{itemData.workDoneCount}</PrimaryText></PrimaryText>
       </View> */}
       <View style={styles.arrow}>
-      <AntDesign
-                  name="arrowright"
-                  color={colors.black}
-                  size={16}
-                />
-       
+        <AntDesign name="arrowright" color={colors.black} size={16} />
       </View>
     </TouchableOpacity>
+  );
+};
 
-  )
-}
-
-export default DashboardItem
+export default DashboardItem;
 
 const styles = StyleSheet.create({
   card: {
     flex: 1,
     justifyContent: 'center',
     alignSelf: 'center',
-   
   },
   img: {
     height: 18,
@@ -75,18 +62,15 @@ const styles = StyleSheet.create({
     backgroundColor: colors.grayLight,
     padding: 4,
     borderRadius: 4,
-    bottom:0,
+    bottom: 0,
     left: 0,
-  
   },
   arrow: {
     position: 'absolute',
 
-  
     padding: 2,
     borderRadius: 4,
-    bottom:0,
+    bottom: 0,
     right: 0,
-  
   },
-})
+});

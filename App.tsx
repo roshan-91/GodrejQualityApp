@@ -43,6 +43,9 @@ const App = () => {
 
   Dynatrace.applyUserPrivacyOptions(privacyConfig);
 
+
+
+
   return (
     <Provider store={store}>
       <StatusBar

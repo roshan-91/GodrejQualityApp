@@ -14,7 +14,7 @@ import MenuItems from '../../constants/MenuItems.data';
 import MenuItem from '../../components/UI/MenuItem';
 import useMenu from './UseMenu';
 
-import * as SqliteHelper from '../../utils/sqlite.utils';
+import * as SqliteHelper from '../../utils/localStorage/sqlite.utils';
 import Loader from '../../components/UI/Loader';
 import {colors, commonStyles} from '../../utils/theme';
 
@@ -101,7 +101,7 @@ const Menu = ({route, navigation}) => {
                 key={menuItem.Id}
                 menuData={menuItem}
                 onPressHandler={() =>
-                  onMenuPress(menuItem.SubItems, menuItem.Title) 
+                  onMenuPress(menuItem.SubItems, menuItem.Title)
                 }
               />
             );

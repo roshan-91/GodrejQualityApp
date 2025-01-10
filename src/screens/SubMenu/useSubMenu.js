@@ -2,11 +2,11 @@ import {BackHandler, Alert} from 'react-native';
 import React, {useCallback, useEffect, useState} from 'react';
 import {useSelector} from 'react-redux';
 
-import * as DownloaderService from '../../services/Downloader.service'
-import * as UploaderService from '../../services/Uploader.service'
-import {handleError} from '../../utils/flashMsg'
-import * as SqliteHelper from '../../utils/sqlite.utils'
-import { RouteName } from '../../constants/RouteName'
+import * as DownloaderService from '../../services/Downloader.service';
+import * as UploaderService from '../../services/Uploader.service';
+import {handleError} from '../../utils/flashMsg';
+import * as SqliteHelper from '../../utils/localStorage/sqlite.utils';
+import {RouteName} from '../../constants/RouteName';
 
 export default function useSubMenu(route, navigation) {
   const SessionData = useSelector(state => state.Session);
@@ -89,9 +89,15 @@ export default function useSubMenu(route, navigation) {
 
   const FunctionCallHelper = async functionName => {
     if (functionName.includes('Upload')) {
+      if (functionName.includes('UploadStrRepoData')) {
+        setIsDataLoading(true);
+        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`);
+        await UploaderService.UploadStrRepoData(SessionData);
+        setIsDataLoading(false);
+        Alert.alert('Upload complete', 'Data Upload Process Completed.');
+      }
       if (functionName.includes('UploadTestRepoData')) {
         setIsDataLoading(true);
-
         setLoadingDataText(`Uploading Required Data \n \n Please Wait...`);
         await UploaderService.UploadTestRepo(SessionData);
         setIsDataLoading(false);
@@ -113,11 +119,11 @@ export default function useSubMenu(route, navigation) {
         Alert.alert('Upload complete', 'Data Upload Process Completed.');
       }
       if (functionName.includes('UploadAuditData')) {
-        setIsDataLoading(true)
-        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`)
-        await UploaderService.UploadAuditData(SessionData)
-  
-        setIsDataLoading(false)
+        setIsDataLoading(true);
+        setLoadingDataText(`Uploading Required Data \n \n Please Wait...`);
+        await UploaderService.UploadAuditData(SessionData);
+
+        setIsDataLoading(false);
         Alert.alert(
           'Upload Complete',
           'Data upload process is completed. Please check the draft checklist to verify if all items were successfully uploaded.',
@@ -126,17 +132,15 @@ export default function useSubMenu(route, navigation) {
               text: 'View Draft Checklist',
               onPress: () => {
                 console.log('Navigating to Draft Checklist');
-                navigation.navigate(RouteName.AuditDraftCheckList)
-                
+                navigation.navigate(RouteName.AuditDraftCheckList);
               },
             },
-            { 
-              text: 'OK', 
-              onPress: () => console.log('Alert closed') 
+            {
+              text: 'OK',
+              onPress: () => console.log('Alert closed'),
             },
-          ]
+          ],
         );
-        
       }
       if (functionName.includes('UploadSnaggingData')) {
         setIsDataLoading(true);
@@ -244,6 +248,16 @@ export default function useSubMenu(route, navigation) {
           'Data Upload Geo Fence Process Completed.',
         );
       }
+    }
+
+    if (functionName.includes('DownloadStruRepoData')) {
+      setIsDataLoading(true);
+      setLoadingDataText(`Downloading Required Data \n \n Please Wait...`);
+
+      await DownloaderService.DownloadStruRepoData();
+
+      setIsDataLoading(false);
+      Alert.alert('Download complete', 'Data Download Process Completed.');
     }
     if (functionName.includes('Download')) {
       if (functionName.includes('DownloadNCData')) {

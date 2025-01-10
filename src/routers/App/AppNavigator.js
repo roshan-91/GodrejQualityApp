@@ -78,7 +78,10 @@ import ErrorLog from '../../screens/ErrorLog/ErrorLog';
 import AuditDraftCheckList from '../../screens/Audit/AuditList/Draft Checklist/AuditDraftCheckList';
 import ChatBot from '../../screens/ChatBot/ChatBot';
 import ChatBotHome from '../../screens/ChatBot/ChatBotHome/ChatBotHome';
-import WIRQualityList from '../../screens/WIR/WIRQualityList/WIRQualityList'
+import WIRQualityList from '../../screens/WIR/WIRQualityList/WIRQualityList';
+import StrRepoNew from '../../screens/Str Repo/StrRepo New/StrRepoNew';
+import StrRepoNewStep2 from '../../screens/Str Repo/StrRepo New/StrRepoStep2/StrRepoNewStep2';
+import StrRepoList from '../../screens/Str Repo/Str List/StrRepoList';
 const Stack = createStackNavigator();
 const AppNavigator = () => {
   return (
@@ -103,6 +106,54 @@ const AppNavigator = () => {
       <Stack.Screen name={RouteName.TestRepoList} component={TestRepoList} />
       <Stack.Screen name={RouteName.ChatBot} component={ChatBot} />
       <Stack.Screen name={RouteName.ChatBotHome} component={ChatBotHome} />
+
+      {/* ==== Structural Report ==== */}
+      <Stack.Screen
+        name={RouteName.StrRepoNew}
+        component={StrRepoNew}
+        options={{
+          title: 'NC Details',
+        }}
+      />
+
+      <Stack.Screen
+        name={RouteName.StrRepoNew_Step2}
+        component={StrRepoNewStep2}
+        options={{
+          title: 'NC Details',
+        }}
+      />
+
+      <Stack.Screen
+        name={RouteName.StrRepoList}
+        component={StrRepoList}
+        options={({route, navigation}) => {
+          let MenuTitle = 'NC List';
+          switch (route.params?.type) {
+            case Enums.NC_LIST_TYPE.OFFLINE_ENTRY:
+              MenuTitle = 'Draft NC';
+              break;
+            case Enums.NC_LIST_TYPE.PENDING_ENTRY_CONTRACTOR:
+              MenuTitle = 'Pending NC List';
+              break;
+            case Enums.NC_LIST_TYPE.PENDING_VERIFICATION_PMC:
+              MenuTitle = 'Pending Compliance List';
+              break;
+            case Enums.NC_LIST_TYPE.REJECTED_CONTRACTOR:
+              MenuTitle = 'Rejected NC List';
+              break;
+            case Enums.NC_LIST_TYPE.QA_APPROVAL_PENDING:
+              MenuTitle = 'Quality Pending NC List';
+              break;
+            case Enums.NC_LIST_TYPE.ONLINE_HISTORY:
+              MenuTitle = 'My Old NC';
+              break;
+          }
+          return {
+            title: MenuTitle,
+          };
+        }}
+      />
 
       {/* wir */}
 

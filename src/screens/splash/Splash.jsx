@@ -1,4 +1,11 @@
-import {StyleSheet, Image, View, Animated, ImageBackground, TouchableOpacity} from 'react-native';
+import {
+  StyleSheet,
+  Image,
+  View,
+  Animated,
+  ImageBackground,
+  TouchableOpacity,
+} from 'react-native';
 import React, {useEffect, useRef, useState} from 'react';
 import {useDispatch} from 'react-redux';
 import {LinearGradient} from 'react-native-linear-gradient';
@@ -11,6 +18,11 @@ import PrimaryButton from '../../components/UI/PrimaryButton';
 import {neoFontFamily, size} from '../../constants/GlobalStyle';
 import PrimaryText from '../../components/UI/PrimaryText';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import {
+  Dynatrace,
+  DataCollectionLevel,
+  UserPrivacyOptions,
+} from '@dynatrace/react-native-plugin';
 
 const AppIcon = require('../../assets/images/logo.png');
 
@@ -86,6 +98,8 @@ const Splash = ({navigation}) => {
   useEffect(() => {
     const asyncFunction = async () => {
       const sessionData = await LocalStorage.GetData('session');
+
+      Dynatrace.identifyUser(sessionData.UserId);
       if (sessionData?.IsLoggedIn === true) {
         dispatch(sessionActions.Login(sessionData));
         navigation.replace(RouteName.App);
@@ -97,16 +111,14 @@ const Splash = ({navigation}) => {
     const timer = setTimeout(() => {
       asyncFunction();
     }, 2000);
-    return () => clearTimeout(timer); 
+    return () => clearTimeout(timer);
   }, [dispatch, navigation]);
-
 
   return (
     <View style={styles.container}>
       <FadeInView duration={3000}>
         <View>
           <Image source={AppIcon} style={styles.appIcon} />
-          
         </View>
       </FadeInView>
 
@@ -217,7 +229,6 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     padding: 12,
     justifyContent: 'space-between',
-
   },
 
   appIcon: {

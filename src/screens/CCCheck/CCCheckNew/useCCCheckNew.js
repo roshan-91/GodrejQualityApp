@@ -1,37 +1,37 @@
-import {useState, useEffect} from 'react'
-import {Alert} from 'react-native'
-import {StackActions} from '@react-navigation/native'
-import * as SqliteHelper from '../../../utils/sqlite.utils'
-import * as SuggestionService from '../../../services/Suggestion.service'
-import Enums from '../../../constants/Enums'
+import {useState, useEffect} from 'react';
+import {Alert} from 'react-native';
+import {StackActions} from '@react-navigation/native';
+import * as SqliteHelper from '../../../utils/localStorage/sqlite.utils';
+import * as SuggestionService from '../../../services/Suggestion.service';
+import Enums from '../../../constants/Enums';
 
-export default function useCCCheckNew (route, navigation) {
-  const [isDataLoading, setIsDataLoading] = useState(false)
-  const [error, setError] = useState('')
+export default function useCCCheckNew(route, navigation) {
+  const [isDataLoading, setIsDataLoading] = useState(false);
+  const [error, setError] = useState('');
 
   //  To Store All The Combo Suggestion Data
-  const [projectComboData, setProjectComboData] = useState([])
-  const [phaseComboData, setPhaseComboData] = useState([])
-  const [towerComboData, setTowerComboData] = useState([])
-  const [floorComboData, setFloorComboData] = useState([])
-  const [flatComboData, setFlatComboData] = useState([])
-  const [masterLocationComboData, setMasterLocationComboData] = useState([])
-  const [contractorComboData, setContractorComboData] = useState([])
-  const [activityComboData, setActivityComboData] = useState([])
+  const [projectComboData, setProjectComboData] = useState([]);
+  const [phaseComboData, setPhaseComboData] = useState([]);
+  const [towerComboData, setTowerComboData] = useState([]);
+  const [floorComboData, setFloorComboData] = useState([]);
+  const [flatComboData, setFlatComboData] = useState([]);
+  const [masterLocationComboData, setMasterLocationComboData] = useState([]);
+  const [contractorComboData, setContractorComboData] = useState([]);
+  const [activityComboData, setActivityComboData] = useState([]);
 
   //  Getting Data From Navigation Parameters For Edit Form And Form Type
-  const routeParams = route.params
-  let defaultValues = null
+  const routeParams = route.params;
+  let defaultValues = null;
 
-  let type = 0
+  let type = 0;
   if (routeParams) {
-    defaultValues = routeParams.cccheckData
-    type = routeParams.type || 0
+    defaultValues = routeParams.cccheckData;
+    type = routeParams.type || 0;
   }
 
-  let freezeControls = true
+  let freezeControls = true;
   if (type === 0 || type === Enums.CCCHECK_LIST_TYPE.OFFLINE_ENTRY) {
-    freezeControls = false
+    freezeControls = false;
   }
 
   const [formValues, setFormValues] = useState({
@@ -90,9 +90,9 @@ export default function useCCCheckNew (route, navigation) {
       },
       isValid: true,
     },
-  })
+  });
 
-  async function onItemSelected (inputIdentifier, enteredValue) {
+  async function onItemSelected(inputIdentifier, enteredValue) {
     setFormValues(curInputs => {
       return {
         ...curInputs,
@@ -103,12 +103,12 @@ export default function useCCCheckNew (route, navigation) {
           },
           isValid: true,
         },
-      }
-    })
+      };
+    });
 
     // reset other inputs
     if (inputIdentifier === 'Project') {
-      console.log('Project So Phase Reset.')
+      console.log('Project So Phase Reset.');
       setFormValues(curInputs => {
         return {
           ...curInputs,
@@ -119,13 +119,13 @@ export default function useCCCheckNew (route, navigation) {
             },
             isValid: false,
           },
-        }
-      })
-      inputIdentifier = 'Phase'
+        };
+      });
+      inputIdentifier = 'Phase';
     }
 
     if (inputIdentifier === 'Phase') {
-      console.log('Phase So Tower Reset.')
+      console.log('Phase So Tower Reset.');
       setFormValues(curInputs => {
         return {
           ...curInputs,
@@ -136,13 +136,13 @@ export default function useCCCheckNew (route, navigation) {
             },
             isValid: false,
           },
-        }
-      })
-      inputIdentifier = 'Tower'
+        };
+      });
+      inputIdentifier = 'Tower';
     }
 
     if (inputIdentifier === 'Tower') {
-      console.log('Tower So Floor Reset.')
+      console.log('Tower So Floor Reset.');
       setFormValues(curInputs => {
         return {
           ...curInputs,
@@ -153,13 +153,13 @@ export default function useCCCheckNew (route, navigation) {
             },
             isValid: false,
           },
-        }
-      })
-      inputIdentifier = 'Floor'
+        };
+      });
+      inputIdentifier = 'Floor';
     }
 
     if (inputIdentifier === 'Floor') {
-      console.log('Floor So Flat Reset.')
+      console.log('Floor So Flat Reset.');
       setFormValues(curInputs => {
         return {
           ...curInputs,
@@ -170,13 +170,13 @@ export default function useCCCheckNew (route, navigation) {
             },
             isValid: false,
           },
-        }
-      })
-      inputIdentifier = 'Flat'
+        };
+      });
+      inputIdentifier = 'Flat';
     }
   }
 
-  function onTextChanged (inputIdentifier, enteredValue) {
+  function onTextChanged(inputIdentifier, enteredValue) {
     setFormValues(curInputs => {
       return {
         ...curInputs,
@@ -184,21 +184,22 @@ export default function useCCCheckNew (route, navigation) {
           value: enteredValue,
           isValid: true,
         },
-      }
-    })
+      };
+    });
   }
 
   const onNextPress = async actionType => {
     // Validation
-    const projectIsValid = formValues.Project.value.Name.trim().length > 1
-    const phaseIsValid = formValues.Phase.value.Name.trim().length > 1
-    const towerIsValid = formValues.Tower.value.Name.trim().length > 1
-    const floorIsValid = formValues.Floor.value.Name.trim().length > 1
-    const flatIsValid = formValues.Flat.value.Name.trim().length > 1
+    const projectIsValid = formValues.Project.value.Name.trim().length > 1;
+    const phaseIsValid = formValues.Phase.value.Name.trim().length > 1;
+    const towerIsValid = formValues.Tower.value.Name.trim().length > 1;
+    const floorIsValid = formValues.Floor.value.Name.trim().length > 1;
+    const flatIsValid = formValues.Flat.value.Name.trim().length > 1;
     const masterLocationIsValid =
-      formValues.MasterLocation.value.trim().length > 1
-    const contractorIsValid = formValues.Contractor.value.Name.trim().length > 1
-    const activityIsValid = formValues.Activity.value.Name.trim().length > 1
+      formValues.MasterLocation.value.trim().length > 1;
+    const contractorIsValid =
+      formValues.Contractor.value.Name.trim().length > 1;
+    const activityIsValid = formValues.Activity.value.Name.trim().length > 1;
 
     if (
       !projectIsValid ||
@@ -245,68 +246,68 @@ export default function useCCCheckNew (route, navigation) {
             value: curInputs.Activity.value,
             isValid: activityIsValid,
           },
-        }
-      })
-      return
+        };
+      });
+      return;
     }
 
     navigation.navigate('CCCHECKNew_Step2', {
       formDataStep1: formValues,
       type: type,
-    })
-  }
+    });
+  };
 
   const getInitialComboSuggestions = async () => {
-    setIsDataLoading(true)
+    setIsDataLoading(true);
 
-    const _projectData = []
-    let tempData = await SuggestionService.GetProjectSuggestion()
+    const _projectData = [];
+    let tempData = await SuggestionService.GetProjectSuggestion();
     tempData.forEach(element => {
       _projectData.push({
         id: element.id,
         title: element.title.trim(),
-      })
-    })
-    setProjectComboData(_projectData)
+      });
+    });
+    setProjectComboData(_projectData);
 
     //setProjectComboData(await SuggestionService.GetProjectSuggestion());
-    setMasterLocationComboData(await SuggestionService.GetLocationSuggestion())
+    setMasterLocationComboData(await SuggestionService.GetLocationSuggestion());
     setActivityComboData(
       await SuggestionService.GetActivitySuggestionForCCCheck(),
-    )
-    setIsDataLoading(false)
-  }
+    );
+    setIsDataLoading(false);
+  };
 
   const getDependingComboSuggestions = async () => {
     //setIsDataLoading(true);
     let phaseFilter = await SuggestionService?.GetPhaseSuggestion(
       formValues?.Project?.value?.Id,
-    )
-    phaseFilter = phaseFilter.filter(data => data.discipline == false)
+    );
+    phaseFilter = phaseFilter.filter(data => data.discipline == false);
 
     if (phaseFilter.length == 0) {
-      setPhaseComboData([])
+      setPhaseComboData([]);
     } else {
-      setPhaseComboData(phaseFilter)
+      setPhaseComboData(phaseFilter);
     }
     setContractorComboData(
       await SuggestionService.GetContractorSuggestion_WIR(
         formValues.Project.value.Id,
       ),
-    )
+    );
     setTowerComboData(
       await SuggestionService.GetTowerSuggestion(
         formValues.Project.value.Id,
         formValues.Phase.value.Id,
       ),
-    )
+    );
     setFloorComboData(
       await SuggestionService.GetFloorSuggestion(
         formValues.Project.value.Id,
         formValues.Phase.value.Id,
         formValues.Tower.value.Id,
       ),
-    )
+    );
     setFlatComboData(
       await SuggestionService.GetFlatSuggestion(
         formValues.Project.value.Id,
@@ -314,38 +315,43 @@ export default function useCCCheckNew (route, navigation) {
         formValues.Tower.value.Id,
         formValues.Floor.value.Id,
       ),
-    )
+    );
     if (
-        formValues.Project.value.Id &&
-        formValues.Phase.value.Id &&
-        formValues.Tower.value.Id
-      ) {
-        const region = await SuggestionService.GetGeoRegionSuggestion(
-          formValues.Project.value.Id,
-          formValues.Phase.value.Id,
-          formValues.Tower.value.Id
-        );
-        setFormValues(prevValues => ({
-          ...prevValues,
-          GeoFenceRegion: region,
-        }));
-      }
+      formValues.Project.value.Id &&
+      formValues.Phase.value.Id &&
+      formValues.Tower.value.Id
+    ) {
+      const region = await SuggestionService.GetGeoRegionSuggestion(
+        formValues.Project.value.Id,
+        formValues.Phase.value.Id,
+        formValues.Tower.value.Id,
+      );
+      setFormValues(prevValues => ({
+        ...prevValues,
+        GeoFenceRegion: region,
+      }));
+    }
     //setIsDataLoading(false);
-  }
+  };
 
   // Getting Combo Box Suggestion As Per Selection
   useEffect(() => {
-    getDependingComboSuggestions()
-}, [formValues.Project , formValues.Phase, formValues.Tower , formValues.Floor]);
+    getDependingComboSuggestions();
+  }, [
+    formValues.Project,
+    formValues.Phase,
+    formValues.Tower,
+    formValues.Floor,
+  ]);
 
   // Initially Get All The Suggestions
   useEffect(() => {
-    async function getAsyncDetails () {
-      await getInitialComboSuggestions()
-      await getDependingComboSuggestions()
+    async function getAsyncDetails() {
+      await getInitialComboSuggestions();
+      await getDependingComboSuggestions();
     }
-    getAsyncDetails() 
-  }, [])
+    getAsyncDetails();
+  }, []);
 
   return [
     onNextPress,
@@ -364,5 +370,5 @@ export default function useCCCheckNew (route, navigation) {
     freezeControls,
     onTextChanged,
     type,
-  ]
+  ];
 }

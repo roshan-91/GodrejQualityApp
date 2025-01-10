@@ -1,72 +1,72 @@
-import {BackHandler, Alert, Linking, Platform} from 'react-native'
-import React, {useEffect, useState} from 'react'
-import {useSelector} from 'react-redux'
+import {BackHandler, Alert, Linking, Platform} from 'react-native';
+import React, {useEffect, useState} from 'react';
+import {useSelector} from 'react-redux';
 
-import * as DownloaderService from '../../services/Downloader.service'
-import * as SqliteHelper from './../../utils/sqlite.utils'
-import * as AsyncStorageHelper from './../../store/LocalStorage'
-import {AsyncStorageKeyName, RouteName} from '../../constants/RouteName'
-import * as AuthenticateServices from '../../services/authentication.service'
-import {platformAndroid, platformIos} from '../../utils/theme'
+import * as DownloaderService from '../../services/Downloader.service';
+import * as SqliteHelper from '../../utils/localStorage/sqlite.utils';
+import * as AsyncStorageHelper from './../../store/LocalStorage';
+import {AsyncStorageKeyName, RouteName} from '../../constants/RouteName';
+import * as AuthenticateServices from '../../services/authentication.service';
+import {platformAndroid, platformIos} from '../../utils/theme';
 
-export default function useMenu (route, navigation) {
-  const SessionData = useSelector(state => state.Session)
+export default function useMenu(route, navigation) {
+  const SessionData = useSelector(state => state.Session);
 
-  const [isDataLoading, setIsDataLoading] = useState(false)
-  const [isVisible, setIsVisible] = useState(false)
-  const [forceUpdate, setForceUpdate] = useState(false)
-  const [deleteModal, setDeleteModal] = useState(false)
+  const [isDataLoading, setIsDataLoading] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const [forceUpdate, setForceUpdate] = useState(false);
+  const [deleteModal, setDeleteModal] = useState(false);
 
   const onYesPress = () => {
     if (Platform.OS === 'android') {
       Linking.openURL(
         'http://play.google.com/store/apps/details?id=com.godrejproperties.quality',
-      )
+      );
     } else {
       Linking.openURL(
         'https://apps.apple.com/in/app/godrej-quality/id6444148566',
-      )
+      );
     }
-  }
+  };
 
   const handleMasterData = async () => {
-    setIsDataLoading(true)
+    setIsDataLoading(true);
 
-    await DownloaderService.DownloadAllRequiredDetails()
+    await DownloaderService.DownloadAllRequiredDetails();
 
-    setIsDataLoading(false)
-  }
+    setIsDataLoading(false);
+  };
 
   const onNoPress = () => {
-    setIsVisible(false)
-  }
+    setIsVisible(false);
+  };
 
   const onMenuPress = (subItemsItems, menuTitle) => {
     navigation.navigate(RouteName.Submenu, {
       menuItems: subItemsItems,
       menuTitle: menuTitle,
-    })
-  }
+    });
+  };
 
   const onFolderMenuPress = (item, title) => {
     navigation.navigate('SubMenu2', {
       menuItems: item,
       MenuTitle: title,
-    })
-  }
+    });
+  };
 
   const onDownloadDataPress = () => {
-    DownloadData()
-  }
+    DownloadData();
+  };
 
   const DownloadData = async () => {
-    await SqliteHelper.clearEntireDatabase()
-    console.log('Sqlite Database Clear')
-    await AsyncStorageHelper.RemoveData(AsyncStorageKeyName.pending)
-    await AsyncStorageHelper.RemoveData(AsyncStorageKeyName.rejected)
+    await SqliteHelper.clearEntireDatabase();
+    console.log('Sqlite Database Clear');
+    await AsyncStorageHelper.RemoveData(AsyncStorageKeyName.pending);
+    await AsyncStorageHelper.RemoveData(AsyncStorageKeyName.rejected);
 
-    setDeleteModal(false)
-  }
+    setDeleteModal(false);
+  };
 
   // useEffect(() => {
   //   const getInitialData = async () => {
@@ -97,5 +97,5 @@ export default function useMenu (route, navigation) {
     handleMasterData,
     deleteModal,
     setDeleteModal,
-  ]
+  ];
 }

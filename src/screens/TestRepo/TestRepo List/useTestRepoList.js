@@ -1,71 +1,67 @@
-import { Alert } from "react-native";
-import { useState, useEffect } from "react";
-import * as SqliteHelper from "../../../utils/sqlite.utils";
-import * as AuditDownloader from "../../../services/AuditDownload.service";
-import * as SuggestionService from "../../../services/Suggestion.service";
-import * as DateTimeHelper from "./../../../utils/datetime.utils";
-import Enums from "../../../constants/Enums";
-import { RouteName } from "../../../constants/RouteName";
+import {Alert} from 'react-native';
+import {useState, useEffect} from 'react';
+import * as SqliteHelper from '../../../utils/localStorage/sqlite.utils';
+import * as AuditDownloader from '../../../services/AuditDownload.service';
+import * as SuggestionService from '../../../services/Suggestion.service';
+import * as DateTimeHelper from './../../../utils/datetime.utils';
+import Enums from '../../../constants/Enums';
+import {RouteName} from '../../../constants/RouteName';
 
 export default function useTestRepoNew(route, navigation) {
   const [testRepoList, setTestRepoList] = useState([]);
   const [isDataLoading, setIsDataLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
 
-  const handleDelete = async (Id) => {
-    const confirmed = await new Promise((resolve) => {
+  const handleDelete = async Id => {
+    const confirmed = await new Promise(resolve => {
       Alert.alert(
-        "Delete GeoFens Data",
-        "Are you sure you want to delete?",
+        'Delete GeoFens Data',
+        'Are you sure you want to delete?',
         [
           {
-            text: "Cancel",
+            text: 'Cancel',
             onPress: () => resolve(false),
-            style: "cancel",
+            style: 'cancel',
           },
           {
-            text: "OK",
+            text: 'OK',
             onPress: () => resolve(true),
           },
         ],
-        { cancelable: false }
+        {cancelable: false},
       );
     });
 
     if (confirmed) {
       try {
         await SqliteHelper.deleteTestRepo(Id);
-        await getGeoFenceListFromDatabase()
-    
+        await getGeoFenceListFromDatabase();
       } catch (error) {
-        console.error("Error deleting GeoFence data:", error);
+        console.error('Error deleting GeoFence data:', error);
       }
     } else {
-      console.log("Deletion cancelled by user.");
+      console.log('Deletion cancelled by user.');
     }
   };
 
-  const handleEdit = (item)=>{
-    navigation.navigate(RouteName.TestRepoNew, {testRepoData:item})
-  }
+  const handleEdit = item => {
+    navigation.navigate(RouteName.TestRepoNew, {testRepoData: item});
+  };
 
-  const handleRefresh  = async()=>{
-    getGeoFenceListFromDatabase()
-
-  }
+  const handleRefresh = async () => {
+    getGeoFenceListFromDatabase();
+  };
 
   const getGeoFenceListFromDatabase = async () => {
-
     setIsDataLoading(true);
-    let orderBy = "Id DESC";
-    let filters = "";
+    let orderBy = 'Id DESC';
+    let filters = '';
 
     await SqliteHelper.getTestRepoList(filters, orderBy)
-      .then(async (data) => {
-    
+      .then(async data => {
         setTestRepoList(data);
       })
-      .catch((error) => {
+      .catch(error => {
         setError(error.toString());
       })
       .finally(() => {
@@ -81,5 +77,12 @@ export default function useTestRepoNew(route, navigation) {
     getGeoFensList();
   }, []);
 
-  return [testRepoList, isDataLoading, error, handleDelete , handleEdit , handleRefresh];
+  return [
+    testRepoList,
+    isDataLoading,
+    error,
+    handleDelete,
+    handleEdit,
+    handleRefresh,
+  ];
 }
