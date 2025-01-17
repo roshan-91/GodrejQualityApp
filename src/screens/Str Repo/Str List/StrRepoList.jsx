@@ -33,6 +33,7 @@ export default function StrRepoList({route, navigation}) {
     handleRefresh,
     title,
   ] = useStrRepoList(route, navigation);
+  console.log(wirDataList);
 
   const [isModelOpen, setIsModelOpen] = useState(false);
 

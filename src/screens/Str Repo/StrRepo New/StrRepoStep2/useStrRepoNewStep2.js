@@ -223,7 +223,10 @@ export default function useStrRepoNewStep2(route, navigation) {
         itemData.CheckListData.push({...wirData.CheckListData[i], Id: 0});
       }
 
-      navigation.navigate('WIRNew', {wirData: itemData, type: type});
+      navigation.navigate(RouteName.StrRepoNew, {
+        wirData: itemData,
+        type: type,
+      });
     }
   };
 
@@ -239,8 +242,9 @@ export default function useStrRepoNewStep2(route, navigation) {
           setIsDataLoading(true);
           try {
             const result = await SqliteHelper.updateStruRepoApproveStatus(
-              formValues.OnlineDataId,
+              formValues,
               isApproved,
+              checkListData,
             );
 
             handleSuccess('Success', 'Details Saved Successfully.');
@@ -420,6 +424,7 @@ export default function useStrRepoNewStep2(route, navigation) {
         Enums.LIST_STATUS.COMPLIANCE,
         checkListData,
       );
+      setSaveLoading(false);
 
       navigation.navigate(RouteName.StrRepoList, {
         type: Enums.STRUCTURAL_REPO_LIST_TYPE.PENDING_ENTRY_GPL,

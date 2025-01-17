@@ -194,6 +194,8 @@ export default function useStrRepoNew(route, navigation) {
     const phaseIsValid = formValues.Phase.value.Name.trim().length > 1;
     const towerIsValid = formValues.Tower.value.Name.trim().length > 1;
     const floorIsValid = formValues.Floor.value.Name.trim().length > 1;
+    const masterLocationIsValid =
+      formValues.MasterLocation.value.trim().length > 1;
 
     const activityIsValid = formValues.Activity.value.Name.trim().length > 1;
     const contractorIsValid =
@@ -205,6 +207,7 @@ export default function useStrRepoNew(route, navigation) {
       !towerIsValid ||
       !floorIsValid ||
       !activityIsValid ||
+      !masterLocationIsValid ||
       !contractorIsValid
     ) {
       setFormValues(curInputs => {
@@ -225,6 +228,10 @@ export default function useStrRepoNew(route, navigation) {
           Floor: {
             value: curInputs.Floor.value,
             isValid: floorIsValid,
+          },
+          MasterLocation: {
+            value: curInputs.MasterLocation.value,
+            isValid: masterLocationIsValid,
           },
 
           Activity: {

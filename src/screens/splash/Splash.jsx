@@ -18,11 +18,6 @@ import PrimaryButton from '../../components/UI/PrimaryButton';
 import {neoFontFamily, size} from '../../constants/GlobalStyle';
 import PrimaryText from '../../components/UI/PrimaryText';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import {
-  Dynatrace,
-  DataCollectionLevel,
-  UserPrivacyOptions,
-} from '@dynatrace/react-native-plugin';
 
 const AppIcon = require('../../assets/images/logo.png');
 
@@ -99,7 +94,6 @@ const Splash = ({navigation}) => {
     const asyncFunction = async () => {
       const sessionData = await LocalStorage.GetData('session');
 
-      Dynatrace.identifyUser(sessionData.UserId);
       if (sessionData?.IsLoggedIn === true) {
         dispatch(sessionActions.Login(sessionData));
         navigation.replace(RouteName.App);

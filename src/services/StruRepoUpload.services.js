@@ -48,6 +48,7 @@ export const UploadComplinaceStrRepoGPL = async (data, SessionData) => {
       data.OnlineDataId,
       'insert',
       SessionData.UserId,
+      (status = 4),
     );
   } catch (error) {
     console.error('Unexpected Error:', error);
@@ -97,6 +98,7 @@ export const UploadRejectedComplinaceStrRepoGPL = async (data, SessionData) => {
     apiResult.data,
     'insert',
     SessionData.UserId,
+    (status = 4),
   );
 };
 
@@ -111,7 +113,7 @@ export const UploadStrRepoDetails = async (data, SessionData) => {
       towerId: data.TowerId,
       floorId: data.FloorId,
       flatId: data.FlatId,
-      locationDesc: '--',
+      locationName: data.MasterLocation,
       consultantId: data.ContractorId,
       activityId: data.ActivityId,
       insertedBy: SessionData.UserId,
@@ -166,11 +168,66 @@ export const UploadStrRepoDetails = async (data, SessionData) => {
   }
 };
 
+export const UploadApproveRejectConsultant = async (data, SessionData) => {
+  try {
+    const requestBody = JSON.stringify({
+      structuralId: data.OnlineDataId,
+      updatedBy: SessionData.UserId,
+      isApproved: data.MasterListStatus == Enums.LIST_STATUS.APPROVED ? 1 : 0,
+    });
+
+    // API Request
+    const apiResult = await AxiosRequest({
+      url: '/StructuralReport/ApproveRejectSave',
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      data: requestBody,
+    });
+
+    // Check API Response
+    if (apiResult.status !== 200 || apiResult.data.status === false) {
+      console.error(
+        'API Error:',
+        apiResult.data?.message || 'Error at server side.',
+      );
+      return {
+        success: false,
+        errorMessage: apiResult.data?.message || 'Error at server side.',
+        data: {},
+      };
+    }
+
+    let status = 2;
+    if (data.MasterListStatus == Enums.LIST_STATUS.APPROVED) {
+      status = 3;
+    }
+
+    // Call child function with API result
+    const uploadChildResult = await UploadStrRepo_Child(
+      data.CheckListData,
+      apiResult.data?.data, // Pass only the relevant `data` from the API response
+      'insert',
+      SessionData.UserId,
+      (status = status),
+    );
+
+    return uploadChildResult; // Return the result of child upload
+  } catch (error) {
+    console.error('Unexpected Error:', error);
+    return {
+      success: false,
+      errorMessage: 'An unexpected error occurred.',
+      data: {},
+    };
+  }
+};
+
 const UploadStrRepo_Child = async (
   CheckListData,
   apiResult,
   operationPerformed,
   userId,
+  status,
 ) => {
   let masterId = apiResult;
 
@@ -203,6 +260,10 @@ const UploadStrRepo_Child = async (
     const formData = new FormData();
 
     formData.append('StructuralId', masterId);
+    if (status) {
+      formData.append('Status', status);
+    }
+
     formData.append(
       'responseId',
       singleCheckListItem?.OnlineCheklistId
@@ -304,46 +365,4 @@ const UploadStrRepo_Child = async (
   }
 
   return returnData;
-};
-
-export const UploadApproveRejectConsultant = async (data, SessionData) => {
-  try {
-    const requestBody = JSON.stringify({
-      structuralId: data.OnlineDataId,
-      updatedBy: SessionData.UserId,
-      isApproved: data.MasterListStatus == Enums.LIST_STATUS.APPROVED ? 1 : 0,
-    });
-
-    const apiResult = await AxiosRequest({
-      url: '/StructuralReport/ApproveRejectSave',
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      data: requestBody,
-    });
-
-    if (apiResult.status !== 200 || apiResult.data.status === false) {
-      console.error(
-        'API Error:',
-        apiResult.data?.message || 'Error at server side.',
-      );
-      return {
-        success: false,
-        errorMessage: apiResult.data?.message || 'Error at server side.',
-        data: {},
-      };
-    }
-
-    return {
-      success: true,
-      errorMessage: '',
-      data: apiResult.data?.data || {},
-    };
-  } catch (error) {
-    console.error('Unexpected Error:', error);
-    return {
-      success: false,
-      errorMessage: 'An unexpected error occurred.',
-      data: {},
-    };
-  }
 };

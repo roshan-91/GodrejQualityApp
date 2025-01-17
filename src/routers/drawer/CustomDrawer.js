@@ -23,6 +23,7 @@ import {LinearGradient} from 'react-native-linear-gradient';
 import {androidVersion} from '../../constants/Enums';
 import {msalConfig} from '../../../msalConfig';
 import PublicClientApplication from 'react-native-msal';
+import {Dynatrace} from '@dynatrace/react-native-plugin';
 
 const CustomDrawer = ({navigation}) => {
   const PCA = new PublicClientApplication(msalConfig);
@@ -37,21 +38,22 @@ const CustomDrawer = ({navigation}) => {
   };
 
   const handleLogout = async () => {
-    await PCA.init();
+    try {
+      await PCA.init();
 
-    dispatch(resetFilterState());
-    dispatch(sessionActions.Logout());
+      dispatch(resetFilterState());
+      dispatch(sessionActions.Logout());
 
-    //  Remove From Local Storage
-    await LocalStorage.clearAsyncStorage();
-
-    //  Clear Sqlite Database
-    await SqliteHelper.clearEntireDatabase();
-    console.log('Sqlite Database Clear');
-
-    //  Navigate Back To Login
-    navigation.dispatch(StackActions.replace(RouteName.Auth));
+      await LocalStorage.clearAsyncStorage();
+      await SqliteHelper.clearEntireDatabase();
+      console.log('Sqlite Database Clear');
+      Dynatrace.endSession();
+      navigation.dispatch(StackActions.replace(RouteName.Auth));
+    } catch (error) {
+      console.error('Error during logout:', error);
+    }
   };
+
   return (
     <SafeAreaView style={{flex: 1}}>
       <View style={styles.root}>

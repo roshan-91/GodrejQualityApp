@@ -71,16 +71,7 @@ export async function saveStruRepo_Child(data, masterId, clearImages = false) {
               Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, PMCDescription=? WHERE Id=${data.Id}`;
   }
 
-  console.log(
-    '========data===========',
-    data,
-    '\n',
-    '=============master id=======',
-    masterId,
-    '\n',
-    '=====sql ======',
-    sqlQuery,
-  );
+  console.log('========data===========', data);
 
   promise = new Promise((resolve, reject) => {
     database.transaction(tx => {
@@ -389,7 +380,7 @@ export async function updateMasterListStatus(formValues, listStatus, data) {
               wirChildData.Answer = 'FAIL';
             }
 
-            await saveStruRepo_Child(wirChildData, masterId, true);
+            await saveStruRepo_Child(wirChildData, masterId);
           }
           resolve(result);
         },
@@ -402,7 +393,7 @@ export async function updateMasterListStatus(formValues, listStatus, data) {
   });
 }
 
-export function updateStruRepoApproveStatus(id, isApproved) {
+export function updateStruRepoApproveStatus(formValues, isApproved, data) {
   // Determine the status based on the approval flag
   let status = Enums.LIST_STATUS.APPROVED;
   if (isApproved != 1) {
@@ -410,7 +401,7 @@ export function updateStruRepoApproveStatus(id, isApproved) {
   }
 
   // Form the SQL query
-  let sqlQuery = `UPDATE Structural_Master SET MasterListStatus = ? WHERE OnlineDataId = ?`;
+  let sqlQuery = `UPDATE Structural_Master SET MasterListStatus = ? WHERE Id = ?`;
 
   // Create and return a promise
   const promise = new Promise((resolve, reject) => {
@@ -418,8 +409,39 @@ export function updateStruRepoApproveStatus(id, isApproved) {
       tx => {
         tx.executeSql(
           sqlQuery,
-          [status, id],
-          (_, result) => {
+          [status, formValues.Id],
+          async (_, result) => {
+            for (let i = 0; i < data.length; i++) {
+              let masterId = formValues.Id;
+              let singleData = data[i];
+
+              let wirChildData = {
+                Id: singleData.Id,
+                OnlineCheklistId: singleData.OnlineCheklistId,
+                ActivityId: singleData.ActivityId,
+                GroupId: singleData.GroupId,
+                GroupName: singleData.GroupName,
+                ItemId: singleData.ItemId,
+                ItemName: singleData.ItemName,
+                Answer: singleData.Answer == null ? 'NA' : singleData.Answer,
+                Remarks: singleData.Remarks == null ? '' : singleData.Remarks,
+                PMCDescription:
+                  singleData.PMCDescription == null
+                    ? ''
+                    : singleData.PMCDescription,
+                ImagePath1: singleData.ImagePath1,
+                ImagePath2: singleData.ImagePath2,
+                ImagePath3: singleData.ImagePath3,
+              };
+              if (wirChildData.Answer === 1 || wirChildData.Answer === true) {
+                wirChildData.Answer = 'PASS';
+              }
+              if (wirChildData.Answer === 0 || wirChildData.Answer === false) {
+                wirChildData.Answer = 'FAIL';
+              }
+
+              await saveStruRepo_Child(wirChildData, masterId);
+            }
             resolve(result);
           },
           (_, error) => {

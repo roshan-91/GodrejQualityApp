@@ -124,13 +124,13 @@ export default function StrRepo_Activity_item({
             onPress={() => setIsImageModel1Open(true)}
           />
         )}
-        <PrimaryButton
+        {/* <PrimaryButton
           buttonStyles={{...styles.historyButton}}
           iconName="documents-outline"
           title="History"
           textStyles={{fontSize: 14, color: colors.black}}
           onPress={() => setIsHistoryModelOpen(true)}
-        />
+        /> */}
       </View>
 
       {(type === 0 ||

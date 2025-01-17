@@ -407,7 +407,7 @@ const MenuItems = [
           Enums.EMPLOYEE_ROlE.USER_ADMIN,
           Enums.EMPLOYEE_ROlE.SQH,
         ],
-        FunctionName: 'NCPendingInspectionCount',
+        FunctionName: 'StrRepoPendingInspectionCount',
       },
       {
         Id: 5,
@@ -423,7 +423,7 @@ const MenuItems = [
           Enums.EMPLOYEE_ROlE.USER_ADMIN,
           Enums.EMPLOYEE_ROlE.SQH,
         ],
-        FunctionName: 'NCRejectedCount',
+        FunctionName: 'StrRepoRejectedCount',
       },
       {
         Id: 4,
@@ -435,7 +435,7 @@ const MenuItems = [
           Enums.STRUCTURAL_REPO_LIST_TYPE.PENDING_VERIFICATION_CONSULTANT,
         Access: [Enums.USER_TYPE.Employee],
         EmployeeRole: [Enums.EMPLOYEE_ROlE.CONSULTANT],
-        FunctionName: 'NCPendingCount',
+        FunctionName: 'StrRepoPendingCountConsultant',
       },
 
       {

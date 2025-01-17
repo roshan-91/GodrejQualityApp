@@ -6,6 +6,7 @@ import * as DateHelper from '../datetime.utils';
 import {openDatabase} from 'react-native-sqlite-storage';
 import * as AsyncStorage from '../../store/LocalStorage';
 import {AsyncStorageKeyName} from '../../constants/RouteName';
+import * as StrRepoHelper from './strRepo_local';
 
 var database = openDatabase('primary_v29.db');
 
@@ -70,6 +71,13 @@ export function InitializeDatabase() {
 
 export async function GetListCount(functionName) {
   switch (functionName) {
+    case 'StrRepoPendingInspectionCount':
+      return await StrRepoPendingInspectionCount();
+    case 'StrRepoRejectedCount':
+      return await StrRepoRejectedCount();
+    case 'StrRepoPendingCountConsultant':
+      return await StrRepoPendingCountConsultant();
+
     case 'AuditPlannerCount':
       return await AuditPlannerCount();
     case 'WIRSQHPendingInspectionCount':
@@ -144,6 +152,30 @@ export async function GetListCount(functionName) {
       return 0;
   }
 }
+const StrRepoPendingCountConsultant = async () => {
+  let filters = `ENTRY_TYPE = '${Enums.STRUCTURAL_REPO_ENTRY_TYPE.DOWNLOADED_CONSULTANT}'  AND MasterListStatus NOT IN  ( ${Enums.LIST_STATUS.APPROVED} , ${Enums.LIST_STATUS.REJECT} ) `;
+  let data = await StrRepoHelper.getStruRepoList(filters);
+  return data.length;
+};
+
+const StrRepoRejectedCount = async () => {
+  let filters = `ENTRY_TYPE = '${Enums.STRUCTURAL_REPO_ENTRY_TYPE.DOWNLOADED_REJECTED_GPL}' AND NOT MasterListStatus = ${Enums.LIST_STATUS.COMPLIANCE}`;
+  let data = await StrRepoHelper.getStruRepoList(filters);
+  return data.length;
+};
+
+const StrRepoPendingInspectionCount = async () => {
+  let filters = `
+  (
+    ENTRY_TYPE = '${Enums.STRUCTURAL_REPO_ENTRY_TYPE.DOWNLOADED_PENDING_GPL}' 
+    AND 
+    IsRejected NOT IN (0, 1) 
+    AND NOT MasterListStatus = ${Enums.LIST_STATUS.COMPLIANCE}
+  )
+`;
+  let data = await StrRepoHelper.getStruRepoList(filters);
+  return data.length;
+};
 
 async function WIRDraftCount() {
   let filters = `(ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.OFFLINE_ENTRY}' 

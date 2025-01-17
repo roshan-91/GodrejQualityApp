@@ -113,6 +113,21 @@ export default function StrRepoNew({route, navigation}) {
             onClearHandler={onItemSelected.bind(this, 'Floor')}
             selectedText={formValues?.Floor?.value?.Name}
           />
+          <PrimaryInput
+            label="Master Location"
+            disabled={freezeControls}
+            customStyle={styles.inputStyles}
+            invalid={!formValues.MasterLocation.isValid}
+            textInputConfig={{
+              placeholder: 'Enter Master Location',
+              autoCapitalize: 'sentences',
+              //autoComplete: 'email',
+              autoCorrect: true,
+              keyboardType: 'default',
+              onChangeText: onTextChanged.bind(this, 'MasterLocation'),
+              value: formValues.MasterLocation.value,
+            }}
+          />
 
           <PrimaryDropdown
             label="Activity"
@@ -130,7 +145,7 @@ export default function StrRepoNew({route, navigation}) {
           <PrimaryDropdown
             label="Consultant"
             data={contractorComboData}
-            noDataFoundText="Select Valid Contractor"
+            noDataFoundText="Select Valid Consultnat"
             disabled={freezeControls}
             selectedItem={UIHelper.convertToDropdownValue(
               formValues.Contractor.value,
@@ -153,7 +168,7 @@ export default function StrRepoNew({route, navigation}) {
         </ScrollView>
       </SafeView>
       <Loader loading={isDataLoading} />
-      {type == 0 && isDataLoading == false && <LocationAlert />}
+      {/* {type == 0 && isDataLoading == false && <LocationAlert />} */}
     </View>
   );
 }
