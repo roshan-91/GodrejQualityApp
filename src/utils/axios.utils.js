@@ -13,8 +13,7 @@ const opProgress = progressEvent => {
 // Create axios client with a timeout of 30 seconds
 const client = axios.create({
   baseURL: Environment.Backend_URL,
-  timeout: 30000, 
-  
+  timeout: 60000,
 });
 
 const AxiosRequest = async ({...options}) => {

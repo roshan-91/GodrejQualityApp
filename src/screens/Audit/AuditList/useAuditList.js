@@ -1,12 +1,12 @@
-import { Alert } from 'react-native';
-import { useState, useEffect } from 'react';
+import {Alert} from 'react-native';
+import {useState, useEffect} from 'react';
 import * as SqliteHelper from '../../../utils/sqlite.utils';
 import * as AuditDownloader from '../../../services/AuditDownload.service';
 import * as UploaderService from '../../../services/Uploader.service';
 import * as SuggestionService from '../../../services/Suggestion.service';
 import * as DateTimeHelper from './../../../utils/datetime.utils';
 import Enums from '../../../constants/Enums';
-import { useSelector } from 'react-redux';
+import {useSelector} from 'react-redux';
 
 export default function useAuditList(route, navigation) {
   const [auditDataList, setAuditDataList] = useState([]);
@@ -16,20 +16,14 @@ export default function useAuditList(route, navigation) {
   const [filterParams, setFilterParams] = useState('');
   const [filterData, setFilterData] = useState('');
 
-
-
   const listType = route.params.type;
   const handleUploadAudit = async () => {
-    setIsDataLoading(true)
-    await UploaderService.UploadAuditData()
-    getAuditListFromDatabase()
+    setIsDataLoading(true);
+    await UploaderService.UploadAuditData();
+    getAuditListFromDatabase();
 
-    setIsDataLoading(false)
-
-
-
-
-  }
+    setIsDataLoading(false);
+  };
 
   const onEditPress = async itemData => {
     let historicData = '';
@@ -48,7 +42,7 @@ export default function useAuditList(route, navigation) {
         }
         */
     navigation.navigate('AUDITNew', {
-      auditData: { ...itemData, HistoricData: historicData },
+      auditData: {...itemData, HistoricData: historicData},
       type: listType,
     });
   };
@@ -152,7 +146,7 @@ export default function useAuditList(route, navigation) {
         Alert.alert(
           'Audit Download Failed',
           'Failed TO Download Audit Details : ' +
-          auditRequestResult.errorMessage,
+            auditRequestResult.errorMessage,
         );
         return;
       }

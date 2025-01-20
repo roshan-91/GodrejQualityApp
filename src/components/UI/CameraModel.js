@@ -6,22 +6,22 @@ import {
   Alert,
   Animated,
   Dimensions,
-} from 'react-native'
-import {useEffect, useState, useRef} from 'react'
-import Environment from './../../constants/Environment'
-import GlobalStyle, {neoFontFamily, size} from '../../constants/GlobalStyle'
-import {launchCamera, launchImageLibrary} from 'react-native-image-picker'
-import Modal from 'react-native-modal'
+} from 'react-native';
+import {useEffect, useState, useRef} from 'react';
+import Environment from './../../constants/Environment';
+import GlobalStyle, {neoFontFamily, size} from '../../constants/GlobalStyle';
+import {launchCamera, launchImageLibrary} from 'react-native-image-picker';
+import Modal from 'react-native-modal';
 
-import PrimaryButton from './PrimaryButton'
-import ReactNativeZoomableView from '@openspacelabs/react-native-zoomable-view/src/ReactNativeZoomableView'
-import {requestCameraPermission} from '../../utils/permissions'
-import {colors, fullHeight} from '../../utils/theme'
-import PrimaryText from './PrimaryText'
-import {handleError} from '../../utils/flashMsg'
-import * as ImageCompressor from 'react-native-compressor'
+import PrimaryButton from './PrimaryButton';
+import ReactNativeZoomableView from '@openspacelabs/react-native-zoomable-view/src/ReactNativeZoomableView';
+import {requestCameraPermission} from '../../utils/permissions';
+import {colors, fullHeight} from '../../utils/theme';
+import PrimaryText from './PrimaryText';
+import {handleError} from '../../utils/flashMsg';
+import * as ImageCompressor from 'react-native-compressor';
 
-export default function CameraModel ({
+export default function CameraModel({
   isVisible,
   onImageSelected,
   onClosePressed,
@@ -30,22 +30,22 @@ export default function CameraModel ({
 }) {
   // const [getCameraPermission, ImagePicker] = usePermission();
 
-  const [capturedImage, setCapturedImage] = useState(defaultImage || '')
+  const [capturedImage, setCapturedImage] = useState(defaultImage || '');
 
   //  For Zoom View
-  const zoomAnimatedValue = useRef(new Animated.Value(1)).current
+  const zoomAnimatedValue = useRef(new Animated.Value(1)).current;
 
   const onCameraPress = async () => {
-    let res = await requestCameraPermission()
+    let res = await requestCameraPermission();
     if (!res) {
       handleError(
         'Error',
         'Something went Wrong. Please set Camera permission manually.',
-      )
-      return
+      );
+      return;
     }
     if (disabled) {
-      return
+      return;
     }
     let options = {
       saveToPhotos: true,
@@ -53,29 +53,29 @@ export default function CameraModel ({
         skipBackup: true,
         path: 'images',
       },
-    }
+    };
 
-    const image = await launchCamera(options)
+    const image = await launchCamera(options);
     if (image.didCancel !== true) {
-      const uri = image.assets[0].uri
-      const fileExtension = uri.split('.').pop().toLowerCase()
-      const result = await ImageCompressor.Image.compress(uri)
+      const uri = image.assets[0].uri;
+      const fileExtension = uri.split('.').pop().toLowerCase();
+      const result = await ImageCompressor.Image.compress(uri);
 
       if (
         fileExtension === 'jpg' ||
         fileExtension === 'jpeg' ||
         fileExtension === 'png'
       ) {
-        setCapturedImage(result)
+        setCapturedImage(result);
       } else {
-        Alert.alert('Error', 'Only JPG, JPEG, and PNG files are accepted.')
+        Alert.alert('Error', 'Only JPG, JPEG, and PNG files are accepted.');
       }
     }
-  }
+  };
 
   const onGalleryPress = async () => {
     if (disabled) {
-      return
+      return;
     }
 
     let options = {
@@ -83,54 +83,54 @@ export default function CameraModel ({
         skipBackup: true,
         path: 'images',
       },
-    }
+    };
 
-    const image = await launchImageLibrary(options)
+    const image = await launchImageLibrary(options);
 
     if (image.didCancel !== true) {
-      const uri = image.assets[0].uri
-      const fileExtension = uri.split('.').pop().toLowerCase()
+      const uri = image.assets[0].uri;
+      const fileExtension = uri.split('.').pop().toLowerCase();
 
-      const result = await ImageCompressor.Image.compress(uri)
+      const result = await ImageCompressor.Image.compress(uri);
 
       if (
         fileExtension === 'jpg' ||
         fileExtension === 'jpeg' ||
         fileExtension === 'png'
       ) {
-        setCapturedImage(result)
+        setCapturedImage(result);
       } else {
-        Alert.alert('Error', 'only .jpg .jpeg and .png are supported')
+        Alert.alert('Error', 'only .jpg .jpeg and .png are supported');
       }
     }
-  }
+  };
 
   const onCancelPress = () => {
     if (capturedImage.trim().length === 0 || capturedImage === defaultImage) {
-      onClosePressed()
-      return
+      onClosePressed();
+      return;
     }
     Alert.alert('Are your sure?', 'Are you sure you want to Cancel ?', [
       {
         text: 'Yes',
         onPress: () => {
-          setCapturedImage(defaultImage || '')
-          onClosePressed()
+          setCapturedImage(defaultImage || '');
+          onClosePressed();
         },
       },
       {
         text: 'No',
       },
-    ])
-  }
+    ]);
+  };
 
   const onSavePress = () => {
     if (disabled) {
-      return
+      return;
     }
-    onImageSelected(capturedImage)
-    onClosePressed()
-  }
+    onImageSelected(capturedImage);
+    onClosePressed();
+  };
 
   let imagePreview = (
     <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
@@ -143,11 +143,11 @@ export default function CameraModel ({
         No Image Capture Yet
       </PrimaryText>
     </View>
-  )
+  );
   if (capturedImage) {
-    let imageURI = capturedImage
+    let imageURI = capturedImage;
     if (imageURI.toString().includes('ContentFiles')) {
-      imageURI = Environment.Backend_URL_IMAGE + imageURI
+      imageURI = Environment.Backend_URL_IMAGE + imageURI;
     }
 
     // imageBaseData = getImageFromBase64(imageURI).then((imageBaseData) => {
@@ -156,7 +156,7 @@ export default function CameraModel ({
     //     imagePreview = <Image style={styles.image} source={{ uri: imageBaseData }} />;
     // });
 
-    imagePreview = <Image style={styles.image} source={{uri: imageURI}} />
+    imagePreview = <Image style={styles.image} source={{uri: imageURI}} />;
   }
 
   return (
@@ -165,8 +165,8 @@ export default function CameraModel ({
       //   onBackdropPress={onCancelPress}
       backdropOpacity={0.6}
       style={styles.modal}
-      animationIn='slideInUp'
-      animationOut='slideOutDown'
+      animationIn="slideInUp"
+      animationOut="slideOutDown"
       animationInTiming={800}
       animationOutTiming={800}
       useNativeDriver={true}>
@@ -186,13 +186,13 @@ export default function CameraModel ({
             <View>
               <View style={styles.buttonContainer}>
                 <PrimaryButton
-                  title='Gallery'
+                  title="Gallery"
                   buttonStyles={{...styles.button, ...styles.buttonSecondary}}
                   textStyles={{...styles.buttonText, color: colors.btn}}
                   onPress={onGalleryPress}
                 />
                 <PrimaryButton
-                  title='Camera'
+                  title="Camera"
                   buttonStyles={{...styles.button, ...styles.buttonSecondary}}
                   textStyles={{...styles.buttonText, color: colors.btn}}
                   onPress={onCameraPress}
@@ -200,7 +200,7 @@ export default function CameraModel ({
               </View>
               <View style={styles.buttonContainer}>
                 <PrimaryButton
-                  title='Cancel'
+                  title="Cancel"
                   buttonStyles={{...styles.button, ...styles.buttonRed}}
                   textStyles={{
                     ...styles.buttonText,
@@ -209,7 +209,7 @@ export default function CameraModel ({
                   onPress={onCancelPress}
                 />
                 <PrimaryButton
-                  title='Save Image'
+                  title="Save Image"
                   buttonStyles={{
                     ...styles.button,
                     borderColor: GlobalStyle.Colors.Accent,
@@ -222,7 +222,7 @@ export default function CameraModel ({
           )}
           {disabled && (
             <PrimaryButton
-              title='Close'
+              title="Close"
               buttonStyles={{...styles.button}}
               textStyles={{...styles.buttonText}}
               onPress={onCancelPress}
@@ -231,7 +231,7 @@ export default function CameraModel ({
         </View>
       </View>
     </Modal>
-  )
+  );
 }
 
 const styles = StyleSheet.create({
@@ -321,4 +321,4 @@ const styles = StyleSheet.create({
     height: '100%',
     resizeMode: 'contain',
   },
-})
+});
