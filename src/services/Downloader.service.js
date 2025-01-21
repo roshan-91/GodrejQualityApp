@@ -398,11 +398,9 @@ export async function DownloadWIRData() {
     sessionData.Category === Enums.USER_TYPE.Employee ||
     sessionData.Category === Enums.USER_TYPE.PMC
   ) {
-
     if (sessionData.UserRole == Enums.EMPLOYEE_ROlE.SQH) {
-      await getWirListForSqh()
+      await getWirListForSqh();
     }
-
 
     const wirRequestResult = await WirDownloader.downloadWIRDetailsForPMC();
 
@@ -456,12 +454,9 @@ export async function DownloadWIRData() {
           // Alert.alert("Error", 'WIR Save Error')
         });
     }
-
-
   }
   console.log('Downloading WIR Data Complete.');
 }
-
 
 const getWirListForSqh = async () => {
   const wirSqhListResult = await WirDownloader.downloadWIRDetailsForSQH();
@@ -469,8 +464,7 @@ const getWirListForSqh = async () => {
   if (wirSqhListResult.success === false) {
     Alert.alert(
       'WIR Download Failed',
-      'Failed TO Download WIR Fresh Details : ' +
-      wirSqhListResult.errorMessage,
+      'Failed TO Download WIR Fresh Details : ' + wirSqhListResult.errorMessage,
     );
     return;
   }
@@ -516,9 +510,7 @@ const getWirListForSqh = async () => {
         // Alert.alert('Error', 'WIR Save SQH Error');
       });
   }
-}
-
-
+};
 
 export async function DownloadSnaggingData(startD, endD) {
   const sessionData = await GetData('session');
@@ -717,188 +709,13 @@ export async function DownloadSnaggingData(startD, endD) {
 export async function DownloadAuditData() {
   const sessionData = await GetData('session');
   console.log('Downloading Audit Data Started');
-  /* =========  Download Data If Contractor User   ========= */
-  if (sessionData.Category === Enums.USER_TYPE.CONTRACTOR) {
-    //not needed for contractor
-    return;
-    /* DOWNLOAD Fresh Audit Details For Contractor */
-    auditRequestResult =
-      await AuditDownloader.downloadAuditDetailsForContractor();
-    if (auditRequestResult.success === false) {
-      Alert.alert(
-        'Audit Download Failed',
-        'Failed TO Download WIR Fresh Details : ' +
-        auditRequestResult.errorMessage,
-      );
-      return;
-    }
-
-    for (let index = 0; index < auditRequestResult.auditData.length; index++) {
-      _data = auditRequestResult.auditData[index];
-      const auditData = {
-        ProjectID: _data.projectId,
-        ProjectName: _data.projectName,
-        PhaseId: _data.phaseId,
-        PhaseName: _data.phaseName,
-        TowerId: _data.towerId,
-        TowerName: _data.towerName,
-        FloorId: _data.floorId,
-        FloorName: _data.floorName,
-        FlatId: _data.flatId,
-        FlatNo: _data.flatName,
-        MasterLocationId: 0, //_data.locationId,
-        MasterLocation: _data.locationDesc + '',
-        ContractorId: _data.contractorId,
-        ContractorName: _data.contractorName,
-        ActivityId: _data.activityId,
-        ActivityName: _data.activityName,
-        RootCause: _data.rootCause,
-        CorrectiveAction: _data.correctiveAction,
-        PreventiveAction: _data.preventiveAction,
-        ImagePathContractor: _data.auditImgPath,
-        EntryDate: _data.insertedOn,
-        OnlineId: _data.auditId,
-        CheckListData: _data.lstchl,
-        EntryDate: DateHelper.ConvertToUserFormat(_data.insertedOn),
-        AuditPlannerId: _data.auditPlannerId,
-      };
-
-      await SqliteHelper.saveOnlineAuditForContractor(auditData)
-        .then(result => {
-          console.log(
-            'Saved Audit [For Approval] : ',
-            auditData.OnlineId,
-            result.insertId,
-          );
-        })
-        .catch(error => {
-          Alert.alert('Audit Save Error', error.toString());
-        });
-    }
-
-    // DOWNLOAD Rejected Audit Details For Contractor
-    let auditRequestResult =
-      await AuditDownloader.downloadRejectedAuditForContractor();
-    if (auditRequestResult.success === false) {
-      Alert.alert(
-        'Audit Download Failed',
-        'Failed TO Download WIR Rejection Details : ' +
-        auditRequestResult.errorMessage,
-      );
-      return;
-    }
-    for (let index = 0; index < auditRequestResult.auditData.length; index++) {
-      _data = auditRequestResult.auditData[index];
-      const auditData = {
-        ProjectID: _data.projectId,
-        ProjectName: _data.projectName,
-        PhaseId: _data.phaseId,
-        PhaseName: _data.phaseName,
-        TowerId: _data.towerId,
-        TowerName: _data.towerName,
-        FloorId: _data.floorId,
-        FloorName: _data.floorName,
-        FlatId: _data.flatId,
-        FlatNo: _data.flatName,
-        MasterLocationId: 0, //_data.locationId,
-        MasterLocation: _data.locationDesc + '',
-        ContractorId: _data.contractorId,
-        ContractorName: _data.contractorName,
-        ActivityId: _data.activityId,
-        ActivityName: _data.activityName,
-        RootCause: _data.rootCause,
-        CorrectiveAction: _data.correctiveAction,
-        PreventiveAction: _data.preventiveAction,
-        ImagePathContractor: _data.auditImgPath,
-        EntryDate: _data.insertedOn,
-        OnlineId: _data.auditId,
-        OnlineId: _data.auditId,
-        RejectionReason: _data.rejectReason,
-        EntryDate: DateHelper.ConvertToUserFormat(_data.insertedOn),
-        CheckListData: _data.lstchl,
-        AuditPlannerId: _data.auditPlannerId,
-      };
-      await SqliteHelper.saveRejectedAUDITForContractor(auditData)
-        .then(result => {
-          console.log(
-            'Saved Audit [Rejected] : ',
-            auditData.OnlineId,
-            result.insertId,
-          );
-        })
-        .catch(error => {
-          console.log('ERROR Saved Audit [Rejected] : ', error);
-          Alert.alert('Audit Save Error', error.toString());
-        });
-    }
-  }
 
   /* =========  Download Data If PMC User   ========= */
   if (
     sessionData.Category === Enums.USER_TYPE.Employee ||
-    sessionData.Category === Enums.USER_TYPE.PMC
+    sessionData.Category === Enums.USER_TYPE.PMC ||
+    sessionData.Category === Enums.USER_TYPE.AuditTeam
   ) {
-    // DOWNLOAD Audit Details For PMC
-    let auditRequestResult = await AuditDownloader.downloadAuditDetailsForPMC();
-
-    if (auditRequestResult.success === false) {
-      Alert.alert(
-        'Audit Download Failed',
-        'Failed TO Download Audit PMC Details : ' +
-        auditRequestResult.errorMessage,
-      );
-      return;
-    }
-
-   
-    for (let index = 0; index < auditRequestResult.auditData.length; index++) {
-      _data = auditRequestResult.auditData[index];
-
-      const auditData = {
-        PlannerId: _data.auditPlannerId,
-        ProjectID: _data.projectId,
-        ProjectName: _data.projectName,
-        PhaseId: _data.phaseId,
-        PhaseName: _data.phaseName,
-        TowerId: _data.towerId,
-        TowerName: _data.towerName,
-        FloorId: _data.floorId,
-        FloorName: _data.floorName,
-        FlatId: _data.flatId,
-        FlatNo: _data.flatName,
-        MasterLocationId: 0, //_data.locationId,
-        MasterLocation: _data.locationDesc + '',
-        ContractorId: _data.contractorId,
-        ContractorName: _data.contractorName,
-        ActivityId: _data.activityId,
-        ActivityName: _data.activityName,
-        RootCause: _data.rootCause,
-        CorrectiveAction: _data.correctiveAction,
-        PreventiveAction: _data.preventiveAction,
-        ImagePathContractor: _data.auditImgPath,
-        EntryDate: _data.insertedOn,
-        OnlineId: _data.auditId,
-        OnlineId: _data.auditId,
-        RejectionReason: _data.rejectReason,
-        EntryDate: DateHelper.ConvertToUserFormat(_data.insertedOn),
-        CheckListData: _data.lstchl,
-      };
-
-      await SqliteHelper.saveAUDITForPMC(auditData)
-        .then(result => {
-          console.log(
-            'Saved Audit [PMC] : ',
-            auditData.OnlineId,
-            result.insertId,
-          );
-        })
-        .catch(error => {
-          console.log('ERROR Saved Audit [PMC-] : ', error);
-          // Alert.alert('Audit Save Error', error.toString());
-        });
-    }
-
-    //! audit planner
     let auditPlannerResponse =
       await AuditDownloader.downloadAuditPlannerListDataForPMC();
 
@@ -906,11 +723,10 @@ export async function DownloadAuditData() {
       Alert.alert(
         'Audit Planner Download Failed',
         'Failed TO Download Audit Planner PMC Details : ' +
-        auditPlannerResponse.errorMessage,
+          auditPlannerResponse.errorMessage,
       );
       return;
     }
-    console.log(auditPlannerResponse);
     if (auditPlannerResponse.auditData.length == 0) {
       handleError('Error', 'No Audit Planner data found.');
       return;
@@ -921,7 +737,7 @@ export async function DownloadAuditData() {
       index < auditPlannerResponse.auditData.items.length;
       index++
     ) {
-      const _data = auditPlannerResponse?.auditData?.items[index];
+      const _data = auditPlannerResponse.auditData.items[index];
 
       const auditPlannerData = {
         OnlineId: _data.id,
@@ -949,53 +765,6 @@ export async function DownloadAuditData() {
           // Alert.alert('Audit Save Error', error.toString());
         });
     }
-    if (sessionData.Category === Enums.USER_TYPE.AuditTeam) {
-      let auditPlannerResponse =
-        await AuditDownloader.downloadAuditPlannerListDataForPMC();
-
-      if (auditPlannerResponse.success === false) {
-        Alert.alert(
-          'Audit Planner Download Failed',
-          'Failed TO Download Audit Planner PMC Details : ' +
-          auditPlannerResponse.errorMessage,
-        );
-        return;
-      }
-
-      for (
-        let index = 0;
-        index < auditPlannerResponse.auditData.items.length;
-        index++
-      ) {
-        const _data = auditPlannerResponse.auditData.items[index];
-
-        const auditPlannerData = {
-          OnlineId: _data.id,
-          ProjectID: _data.projectId,
-          ProjectName: _data.projectName,
-          PhaseId: _data.phaseId,
-          PhaseName: _data.phaseName,
-          TowerId: _data.towerId,
-          TowerName: _data.towerName,
-          AuditDate: _data.auditDate,
-          EndDate: _data.endDate,
-          StartDate: _data.startDate,
-        };
-
-        await SqliteHelper.saveAuditPlannerForPMC(auditPlannerData)
-          .then(result => {
-            console.log(
-              'Saved Audit [PMC] Planner : ',
-              auditPlannerData.OnlineId,
-              result.insertId,
-            );
-          })
-          .catch(error => {
-            console.log('ERROR Saved Audit Planner [PMC-] : ', error);
-            // Alert.alert('Audit Save Error', error.toString());
-          });
-      }
-    }
   }
 
   console.log('Downloading Audit Data Complete.');
@@ -1021,7 +790,6 @@ export async function DownloadSuggestionData() {
     sessionData.UserId,
   );
   await SuggestionService.LoadWIRValidationData(wirValidationData.data);
- 
 
   if (data.data) {
     await SuggestionService.LoadActivitySuggestion(data.data[0]);
@@ -1082,7 +850,7 @@ export async function DownloadPMCheckFailedData() {
       Alert.alert(
         'PMCheck_Failed Download Failed',
         'Failed TO Download PMCheck Failed Details : ' +
-        apiRequestResult.errorMessage,
+          apiRequestResult.errorMessage,
       );
       return;
     }
@@ -1161,7 +929,7 @@ export async function DownloadPMCheckFailedData() {
       Alert.alert(
         'PMCheck Failed Download Failed',
         'Failed TO Download PMCheck Failed Rejected Details : ' +
-        apiRequestResult.errorMessage,
+          apiRequestResult.errorMessage,
       );
       return;
     }
@@ -1241,7 +1009,7 @@ export async function DownloadPMCheckFailedData() {
       Alert.alert(
         'PMCHECK_FAILED Download Failed',
         'Failed TO Download PMCHECK_FAILED Details : ' +
-        apiRequestResult.errorMessage,
+          apiRequestResult.errorMessage,
       );
       return;
     }

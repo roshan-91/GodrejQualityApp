@@ -1,29 +1,29 @@
-import AxiosRequest from "../utils/axios.utils";
-import { GetData } from "../store/LocalStorage";
-import Enums from "./../constants/Enums";
+import AxiosRequest from '../utils/axios.utils';
+import {GetData} from '../store/LocalStorage';
+import Enums from './../constants/Enums';
 
 export const downloadPastAuditDetailsForDisplay = async () => {
-  const sessionData = await GetData("session");
+  const sessionData = await GetData('session');
   let _type = 4;
-  if (sessionData.Category === Enums.USER_TYPE.CONTRACTOR ) {
+  if (sessionData.Category === Enums.USER_TYPE.CONTRACTOR) {
     _type = 5;
   }
   return AxiosRequest({
-    url: "/AuditQT/List",
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
+    url: '/AuditQT/List',
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
     data: {
       pageNumber: 0,
       pageSize: 100,
       type: _type,
       userId: sessionData.UserId,
-      role:sessionData?.UserRole
+      role: sessionData?.UserRole,
     },
   })
-    .then((response) => {
+    .then(response => {
       const returnData = {
         success: true,
-        errorMessage: "",
+        errorMessage: '',
         auditData: {},
       };
 
@@ -31,13 +31,13 @@ export const downloadPastAuditDetailsForDisplay = async () => {
         //Alert.alert('Error', 'Something Went Wrong At Server Side.');
         returnData.success = false;
         returnData.errorMessage =
-          "Something Went Wrong (Unable To Communicate With Server)";
+          'Something Went Wrong (Unable To Communicate With Server)';
         return returnData;
       }
       if (response.data.status === false) {
         returnData.success = false;
         returnData.errorMessage =
-          "Something Went Wrong (No Data Received From Server)";
+          'Something Went Wrong (No Data Received From Server)';
         return returnData;
       }
 
@@ -45,7 +45,7 @@ export const downloadPastAuditDetailsForDisplay = async () => {
 
       return returnData;
     })
-    .catch((error) => {
+    .catch(error => {
       return {
         success: false,
         errorMessage: error.message,
@@ -54,12 +54,12 @@ export const downloadPastAuditDetailsForDisplay = async () => {
     });
 };
 
-export const downloadHistoricalAuditData = async (activityId) => {
-  const sessionData = await GetData("session");
+export const downloadHistoricalAuditData = async activityId => {
+  const sessionData = await GetData('session');
   return AxiosRequest({
-    url: "/AuditQT/LogList",
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
+    url: '/AuditQT/LogList',
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
     data: {
       pageNumber: 0,
       pageSize: 1000,
@@ -67,27 +67,24 @@ export const downloadHistoricalAuditData = async (activityId) => {
       activityId: activityId,
     },
   })
-    .then((response) => {
+    .then(response => {
       const returnData = {
         success: true,
-        errorMessage: "",
+        errorMessage: '',
         auditData: {},
       };
-
-    
-    
 
       if (response.status !== 200) {
         //Alert.alert('Error', 'Something Went Wrong At Server Side.');
         returnData.success = false;
         returnData.errorMessage =
-          "Something Went Wrong (Unable To Communicate With Server)";
+          'Something Went Wrong (Unable To Communicate With Server)';
         return returnData;
       }
       if (response.data.status === false) {
         returnData.success = false;
         returnData.errorMessage =
-          "Something Went Wrong (No Data Received From Server)";
+          'Something Went Wrong (No Data Received From Server)';
         return returnData;
       }
 
@@ -95,7 +92,7 @@ export const downloadHistoricalAuditData = async (activityId) => {
 
       return returnData;
     })
-    .catch((error) => {
+    .catch(error => {
       return {
         success: false,
         errorMessage: error.message,
@@ -105,14 +102,12 @@ export const downloadHistoricalAuditData = async (activityId) => {
 };
 
 export const downloadAuditDetailsForContractor = async () => {
-
-  const sessionData = await GetData("session");
-
+  const sessionData = await GetData('session');
 
   return AxiosRequest({
-    url: "/AuditQT/List",
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
+    url: '/AuditQT/List',
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
     data: {
       pageNumber: 0,
       pageSize: 1000,
@@ -120,34 +115,33 @@ export const downloadAuditDetailsForContractor = async () => {
       userId: sessionData.UserId,
     },
   })
-    .then((response) => {
+    .then(response => {
       const returnData = {
         success: true,
-        errorMessage: "",
+        errorMessage: '',
         auditData: {},
       };
-      console.log('trsdas', response)
+      console.log('trsdas', response);
 
       if (response.status !== 200) {
         //Alert.alert('Error', 'Something Went Wrong At Server Side.');
         returnData.success = false;
         returnData.errorMessage =
-          "Something Went Wrong (Unable To Communicate With Server)";
+          'Something Went Wrong (Unable To Communicate With Server)';
         return returnData;
       }
       if (response.data.status === false) {
         returnData.success = false;
         returnData.errorMessage =
-          "Something Went Wrong (No Data Received From Server)";
+          'Something Went Wrong (No Data Received From Server)';
         return returnData;
       }
 
       returnData.auditData = response.data.data;
-     
 
       return returnData;
     })
-    .catch((error) => {
+    .catch(error => {
       return {
         success: false,
         errorMessage: error.message,
@@ -157,17 +151,16 @@ export const downloadAuditDetailsForContractor = async () => {
 };
 
 export const downloadAuditDetailsForPMC = async () => {
-  
-  const sessionData = await GetData("session");
+  const sessionData = await GetData('session');
   let _type = 2;
-  if (sessionData.Category === Enums.USER_TYPE.AuditTeam ) {
+  if (sessionData.Category === Enums.USER_TYPE.AuditTeam) {
     _type = 7;
   }
-  
+
   return AxiosRequest({
-    url: "/AuditQT/List",
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
+    url: '/AuditQT/List',
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
     data: {
       pageNumber: 0,
       pageSize: 1000,
@@ -175,10 +168,10 @@ export const downloadAuditDetailsForPMC = async () => {
       userId: sessionData.UserId,
     },
   })
-    .then((response) => {
+    .then(response => {
       const returnData = {
         success: true,
-        errorMessage: "",
+        errorMessage: '',
         auditData: {},
       };
 
@@ -186,13 +179,13 @@ export const downloadAuditDetailsForPMC = async () => {
         //Alert.alert('Error', 'Something Went Wrong At Server Side.');
         returnData.success = false;
         returnData.errorMessage =
-          "Something Went Wrong (Unable To Communicate With Server)";
+          'Something Went Wrong (Unable To Communicate With Server)';
         return returnData;
       }
       if (response.data.status === false) {
         returnData.success = false;
         returnData.errorMessage =
-          "Something Went Wrong (No Data Received From Server)";
+          'Something Went Wrong (No Data Received From Server)';
         return returnData;
       }
 
@@ -200,7 +193,7 @@ export const downloadAuditDetailsForPMC = async () => {
 
       return returnData;
     })
-    .catch((error) => {
+    .catch(error => {
       return {
         success: false,
         errorMessage: error.message,
@@ -212,21 +205,19 @@ export const downloadAuditDetailsForPMC = async () => {
 // audit planner
 
 export const downloadAuditPlannerListDataForPMC = async () => {
-
-  const sessionData = await GetData("session");
+  const sessionData = await GetData('session');
 
   return AxiosRequest({
     url: `/AuditQT/AuditPlannerList?userId=${
       sessionData.UserId
     }&pageNumber=${0}&pageSize=${100}`,
-    method: "GET",
-    headers: { "Content-Type": "application/json" },
+    method: 'GET',
+    headers: {'Content-Type': 'application/json'},
   })
-    .then((response) => {
-     
+    .then(response => {
       const returnData = {
         success: true,
-        errorMessage: "",
+        errorMessage: '',
         auditData: {},
       };
 
@@ -234,28 +225,25 @@ export const downloadAuditPlannerListDataForPMC = async () => {
         //Alert.alert('Error', 'Something Went Wrong At Server Side.');
         returnData.success = false;
         returnData.errorMessage =
-          "Something Went Wrong (Unable To Communicate With Server)";
+          'Something Went Wrong (Unable To Communicate With Server)';
         return returnData;
       }
       if (response.data.status === false) {
         returnData.success = false;
         returnData.errorMessage =
-          "Something Went Wrong (No Data Received From Server)";
+          'Something Went Wrong (No Data Received From Server)';
         return returnData;
-        
       }
-      let data = response.data.data
-      if(response.data.data == null || response.data.data == undefined){
-        data = []
+      let data = response.data.data;
+      if (response.data.data == null || response.data.data == undefined) {
+        data = [];
       }
 
       returnData.auditData = data;
 
-  
-
       return returnData;
     })
-    .catch((error) => {
+    .catch(error => {
       return {
         success: false,
         errorMessage: error.message,
@@ -265,12 +253,12 @@ export const downloadAuditPlannerListDataForPMC = async () => {
 };
 
 export const downloadRejectedAuditForContractor = async () => {
-  const sessionData = await GetData("session");
-  
+  const sessionData = await GetData('session');
+
   return AxiosRequest({
-    url: "/AuditQT/List",
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
+    url: '/AuditQT/List',
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
     data: {
       pageNumber: 0,
       pageSize: 1000,
@@ -278,10 +266,10 @@ export const downloadRejectedAuditForContractor = async () => {
       userId: sessionData.UserId,
     },
   })
-    .then((response) => {
+    .then(response => {
       const returnData = {
         success: true,
-        errorMessage: "",
+        errorMessage: '',
         auditData: {},
       };
 
@@ -289,20 +277,20 @@ export const downloadRejectedAuditForContractor = async () => {
         //Alert.alert('Error', 'Something Went Wrong At Server Side.');
         returnData.success = false;
         returnData.errorMessage =
-          "Something Went Wrong (Unable To Communicate With Server)";
+          'Something Went Wrong (Unable To Communicate With Server)';
         return returnData;
       }
       if (response.data.status === false) {
         returnData.success = false;
         returnData.errorMessage =
-          "Something Went Wrong (No Data Received From Server)";
+          'Something Went Wrong (No Data Received From Server)';
         return returnData;
       }
 
       returnData.auditData = response.data.data;
       return returnData;
     })
-    .catch((error) => {
+    .catch(error => {
       return {
         success: false,
         errorMessage: error.message,
