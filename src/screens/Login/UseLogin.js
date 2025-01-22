@@ -6,8 +6,8 @@ import {useSelector} from 'react-redux';
 
 import {sessionActions} from './../../store/session.store';
 import * as LocalStorage from './../../store/LocalStorage';
-
-import {Login} from './../../services/authentication.service';
+import Enums from '../../constants/Enums';
+import {GPLLogin, Login} from './../../services/authentication.service';
 import {
   validateEmail,
   validateGplEmail,
@@ -17,8 +17,10 @@ import {handleError} from '../../utils/flashMsg';
 import {RouteName} from '../../constants/RouteName';
 import PublicClientApplication from 'react-native-msal';
 import {msalConfig} from '../../../msalConfig';
+import {platformIos} from '../../utils/theme';
 
 export default function useLogin(navigation) {
+  const [gpl, setGpl] = useState(true);
   const [formValues, setFormValues] = useState({
     emailAddress: {
       value: '',
@@ -95,6 +97,68 @@ export default function useLogin(navigation) {
       };
     });
   }
+
+  const PCA = new PublicClientApplication(msalConfig);
+  const onMicrosftLogin = async () => {
+    const scopes = ['email'];
+    const params = {scopes};
+
+    try {
+      await PCA.init();
+
+      const result = await PCA.acquireToken(params);
+
+      const loginResponse = await Login(result.account.username, '');
+      console.log(loginResponse);
+
+      if (!loginResponse.success) {
+        handleError('Login Failed', loginResponse.errorMessage);
+        return;
+      }
+
+      // Preparing session data
+      const userData = loginResponse.userData;
+      const sessionData = {
+        EmailAddress: userData.EmailId,
+        UserName: userData.UserName,
+        Category: userData.UserCategory === 3 ? 2 : userData.UserCategory,
+        AccessToken: userData.AccessToken,
+        UserId: userData.UserId,
+        LastLogOn: userData.LastLogOn,
+        UserRole: userData.UserRole,
+        IsBetaUser: userData?.IsBetaUser ?? false,
+      };
+
+      // Storing session data
+      setSessionDataToRedux(sessionData);
+      await LocalStorage.StoreData('session', {
+        ...sessionData,
+        IsLoggedIn: true,
+      });
+
+      navigation.dispatch(StackActions.replace(RouteName.App));
+    } catch (error) {
+      console.log(error);
+      handleError(
+        'Login Error',
+        'An error occurred while processing your login. Please try again.',
+      );
+    }
+  };
+
+  useEffect(() => {
+    if (platformIos) {
+      return;
+    }
+    const data = async () => {
+      try {
+        await PCA.init();
+      } catch (error) {
+        console.error('Error initializing the pca, check your config.', error);
+      }
+    };
+    data();
+  }, []);
 
   const onLoginPress = async () => {
     const emailAddressIsValid = validateEmail(
@@ -179,77 +243,108 @@ export default function useLogin(navigation) {
       });
     }
   };
-  const PCA = new PublicClientApplication(msalConfig);
+
   const onGplLoginPress = async () => {
-    const scopes = ['email'];
-    const params = {scopes};
+    const emailAddressIsValid = validateGplEmail(
+      formValues?.gplemailAddress?.value.trim(),
+    );
 
-    try {
-      await PCA.init();
+    const passwordIsValid = validatePassword(
+      formValues?.gplpassword?.value.trim(),
+    );
 
-      const result = await PCA.acquireToken(params);
+    if (emailAddressIsValid === null && passwordIsValid === null) {
+      setIsLogging(true);
 
- 
-      const loginResponse = await Login(result.account.username, '');
-      console.log(loginResponse);
+      //  API Call For Authentication
+      GPLLogin(formValues.gplemailAddress.value, formValues.gplpassword.value)
+        .then(async loginResponse => {
+          if (loginResponse.success === false) {
+            handleError('Login Failed', loginResponse.errorMessage);
 
-      if (!loginResponse.success) {
-        handleError('Login Failed', loginResponse.errorMessage);
-        return;
-      }
+            return;
+          }
 
-      // Preparing session data
-      const userData = loginResponse.userData;
-      const sessionData = {
-        EmailAddress: userData.EmailId,
-        UserName: userData.UserName,
-        Category: userData.UserCategory === 3 ? 2 : userData.UserCategory,
-        AccessToken: userData.AccessToken,
-        UserId: userData.UserId,
-        LastLogOn: userData.LastLogOn,
-        UserRole: userData.UserRole,
-        IsBetaUser: userData?.IsBetaUser ?? false,
-      };
+          //  Artificial Delay
+          //await new Promise((resolve) => setTimeout(resolve, 1000));
 
-      // Storing session data
-      setSessionDataToRedux(sessionData);
-      await LocalStorage.StoreData('session', {
-        ...sessionData,
-        IsLoggedIn: true,
+          //  Logging User In
+          let sessionData = {
+            EmailAddress: loginResponse.userData.EmailId,
+            UserName: loginResponse.userData.UserName,
+            Category: loginResponse.userData.UserCategory,
+            AccessToken: loginResponse.userData.AccessToken,
+            UserId: loginResponse.userData.UserId,
+            LastLogOn: loginResponse.userData.LastLogOn,
+            UserRole: loginResponse.userData.UserRole,
+            IsBetaUser: loginResponse?.userData?.IsBetaUser ?? false,
+          };
+          if (SessionData.Category === 3) {
+            SessionData.Category = 2;
+          }
+          setSessionDataToRedux(sessionData);
+
+          //  Store In Local Storage
+          const storageResult = await LocalStorage.StoreData('session', {
+            ...sessionData,
+            IsLoggedIn: true,
+          });
+
+          navigation.dispatch(StackActions.replace(RouteName.App));
+        })
+        .catch(error => {
+          console.log(error);
+          handleError('Login Failed', error);
+        })
+        .finally(() => {
+          setIsLogging(false);
+        });
+    } else {
+      setFormValues(curInputs => {
+        return {
+          emailAddress: {
+            value: curInputs.gplemailAddress.value.trim(),
+            isValid: emailAddressIsValid,
+          },
+          password: {
+            value: curInputs.gplpassword.value.trim(),
+            isValid: passwordIsValid,
+          },
+        };
       });
 
-      navigation.dispatch(StackActions.replace(RouteName.App));
-    } catch (error) {
-      console.log(error);
-      handleError(
-        'Login Error',
-        'An error occurred while processing your login. Please try again.',
-      );
+      setErrorValues(() => {
+        return {
+          gplemailAddress: {
+            value: emailAddressIsValid,
+            isValid: true,
+          },
+          gplpassword: {
+            value: passwordIsValid,
+            isValid: true,
+          },
+        };
+      });
     }
   };
 
-  useEffect(() => {
-    const data = async () => {
-      try {
-        await PCA.init();
-      } catch (error) {
-        console.error('Error initializing the pca, check your config.', error);
-      }
-    };
-    data();
-  }, []);
+  const onGplForgotPasswordPress = () => {
+    Linking.openURL('Https://passwordreset.microsoftonline.com');
+  };
 
   const setSessionDataToRedux = sessionData => {
     dispatch(sessionActions.Login(sessionData));
   };
 
   const onForgotPasswordPress = () => {
+    //Alert.alert('Forgot Password.');
     Linking.openURL(
       'https://quality.godrejproperties.com:8092/forgot-password',
     );
   };
 
   const onResetPasswordPress = () => {
+    //Alert.alert('Forgot Password.');
     Linking.openURL('https://quality.godrejproperties.com:8092/reset-password');
   };
 
@@ -279,7 +374,6 @@ export default function useLogin(navigation) {
     return true;
   };
 
-
   useEffect(() => {
     BackHandler.addEventListener('hardwareBackPress', handleBackButton);
 
@@ -293,7 +387,6 @@ export default function useLogin(navigation) {
         );
       }
     }
-
     getLocalStorageSession();
 
     return () => {
@@ -309,6 +402,11 @@ export default function useLogin(navigation) {
     isLogging,
     onResetPasswordPress,
     errorValues,
+    gpl,
+    setGpl,
     onGplLoginPress,
+    onGplForgotPasswordPress,
+    handlePlayBook,
+    onMicrosftLogin,
   ];
 }

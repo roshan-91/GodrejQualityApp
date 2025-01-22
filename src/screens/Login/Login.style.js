@@ -1,10 +1,10 @@
-import { StyleSheet } from 'react-native';
+import {StyleSheet} from 'react-native';
 import GlobalStyle, {
   fullHeight,
   neoFontFamily,
   size,
 } from './../../constants/GlobalStyle.js';
-import { colors, fullWidth, platformIos } from '../../utils/theme.js';
+import {colors, fullWidth, platformIos} from '../../utils/theme.js';
 
 const Styles = StyleSheet.create({
   gplLoginGod: {
@@ -120,7 +120,7 @@ const Styles = StyleSheet.create({
       borderColor: GlobalStyle.Colors.Transparent,
       backgroundColor: colors.transparent,
       shadowColor: colors.transparent,
-      shadowOffset: { width: 0, height: 0 },
+      shadowOffset: {width: 0, height: 0},
       shadowOpacity: 0.0,
       shadowRadius: 0,
 
@@ -210,12 +210,11 @@ const Styles = StyleSheet.create({
 
     flexDirection: 'row',
 
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: colors.btn
-
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.btn,
   },
-  imgMicro: { objectFit: 'contain', height: 20, width: 20, marginRight: 12 },
+  imgMicro: {objectFit: 'contain', height: 20, width: 20, marginRight: 12},
 });
 
 export default Styles;

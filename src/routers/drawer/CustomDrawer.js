@@ -10,24 +10,24 @@ import {
 } from 'react-native';
 import React from 'react';
 import CommonCard from '../../screens/common/CommonCard';
-import { colors } from '../../utils/theme';
+import {colors, platformAndroid} from '../../utils/theme';
 import PrimaryText from '../../components/UI/PrimaryText';
-import { RouteName } from '../../constants/RouteName';
+import {RouteName} from '../../constants/RouteName';
 import * as LocalStorage from '../../store/LocalStorage';
-import { useDispatch, useSelector } from 'react-redux';
-import { StackActions } from '@react-navigation/native';
+import {useDispatch, useSelector} from 'react-redux';
+import {StackActions} from '@react-navigation/native';
 import * as SqliteHelper from '../../utils/sqlite.utils';
-import { sessionActions } from '../../store/session.store';
-import { resetFilterState } from '../../store/filter.store';
-import { LinearGradient } from 'react-native-linear-gradient';
-import { androidVersion } from '../../constants/Enums';
-import { msalConfig } from '../../../msalConfig';
+import {sessionActions} from '../../store/session.store';
+import {resetFilterState} from '../../store/filter.store';
+import {LinearGradient} from 'react-native-linear-gradient';
+import {androidVersion} from '../../constants/Enums';
+import {msalConfig} from '../../../msalConfig';
 import PublicClientApplication from 'react-native-msal';
 
-const CustomDrawer = ({ navigation }) => {
+const CustomDrawer = ({navigation}) => {
   const PCA = new PublicClientApplication(msalConfig);
-  const dispatch = useDispatch()
-  const SessionData = useSelector(state => state.Session)
+  const dispatch = useDispatch();
+  const SessionData = useSelector(state => state.Session);
   const logout = async () => {
     try {
       PCA.signOut;
@@ -35,26 +35,30 @@ const CustomDrawer = ({ navigation }) => {
       console.error('Logout failed:', error);
     }
   };
- 
 
   const handleLogout = async () => {
-    await PCA.init();
+    try {
+      if (platformAndroid) {
+        await PCA.init();
+        await logout();
+      }
 
-    dispatch(resetFilterState());
-    dispatch(sessionActions.Logout());
+      dispatch(resetFilterState());
+      dispatch(sessionActions.Logout());
 
-    //  Remove From Local Storage
-    await LocalStorage.clearAsyncStorage();
+      await LocalStorage.clearAsyncStorage();
+      await SqliteHelper.clearEntireDatabase();
+      console.log('SQLite database cleared successfully.');
 
-    //  Clear Sqlite Database
-    await SqliteHelper.clearEntireDatabase();
-    console.log('Sqlite Database Clear');
-
-    //  Navigate Back To Login
-    navigation.dispatch(StackActions.replace(RouteName.Auth));
+      // Navigate back to the login screen
+      navigation.dispatch(StackActions.replace(RouteName.Auth));
+    } catch (error) {
+      console.error('Error during logout process:', error);
+    }
   };
+
   return (
-    <SafeAreaView style={{ flex: 1 }}>
+    <SafeAreaView style={{flex: 1}}>
       <View style={styles.root}>
         <TouchableOpacity
           style={styles.main}
@@ -102,7 +106,7 @@ const CustomDrawer = ({ navigation }) => {
                 navigation.navigate(RouteName.DashBoard);
               }}
             />
-            {SessionData.IsBetaUser &&
+            {SessionData.IsBetaUser && (
               <CommonCard
                 icon={require('../../assets/images/dhruv.jpg')}
                 count={''}
@@ -112,8 +116,7 @@ const CustomDrawer = ({ navigation }) => {
                   navigation.navigate(RouteName.ChatBotHome);
                 }}
               />
-
-            }
+            )}
 
             <CommonCard
               icon={require('../../assets/images/map.png')}
@@ -177,7 +180,7 @@ const styles = StyleSheet.create({
     borderTopColor: colors.grayDark,
     paddingLeft: 12,
   },
-  img: { width: 68, height: 68, borderRadius: 40 },
+  img: {width: 68, height: 68, borderRadius: 40},
   bottomContainer: {
     borderTopWidth: 1,
     paddingVertical: 8,

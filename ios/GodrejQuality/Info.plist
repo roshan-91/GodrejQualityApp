@@ -22,7 +22,7 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
-	<key>CFBundleURLTypes</key>
+	<!-- <key>CFBundleURLTypes</key>
 		<array>
 		   <dict>
 		     <key>CFBundleURLSchemes</key>
@@ -31,7 +31,7 @@
 			<string>msauth.com.godrejproperties.quality1</string>
 		       </array>
 		    </dict>
-		</array>
+		</array> -->
 
 
 	<key>CFBundleVersion</key>
@@ -42,8 +42,8 @@
 	<string></string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
-		<string>msauthv2</string>
-		<string>msauthv3</string>
+		<!-- <string>msauthv2</string>
+		<string>msauthv3</string> -->
 		<string>whatsapp</string>
 		<string>mailto</string>
 		<string>instagram</string>

@@ -323,8 +323,8 @@ export const useDashboard = (route, navigation) => {
       if (response.success) {
         const appVersion = response?.data?.appVersion;
         if (
-          (platformIos && appVersion !== '3.0.2') ||
-          (platformAndroid && appVersion !== '3.0.2')
+          (platformIos && appVersion !== '3.0.4') ||
+          (platformAndroid && appVersion !== '3.0.4')
         ) {
           setIsVisible(true);
           setForceUpdate(response?.data?.isForceUpdate);
