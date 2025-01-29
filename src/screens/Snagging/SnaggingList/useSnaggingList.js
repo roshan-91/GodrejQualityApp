@@ -1,6 +1,6 @@
 import {Alert} from 'react-native';
 import {useState, useEffect} from 'react';
-import * as SqliteHelper from '../../../utils/sqlite.utils';
+import * as SqliteHelper from '../../../utils/localStorage/sqlite.utils';
 import * as DateTimeHelper from '../../../utils/datetime.utils';
 import * as SnaggingDownloader from '../../../services/SnaggingDownload.service';
 import * as SuggestionService from '../../../services/Suggestion.service';

@@ -1,24 +1,23 @@
-import { Alert } from "react-native";
-import { useState } from "react";
-import * as SqliteHelper from "../../../utils/sqlite.utils";
-import { useEffect } from "react";
-import Enums from "../../../constants/Enums";
-import * as PMCheckFailedDownload from "../../../services/PMCheckFailedDownload.service";
-import * as SuggestionService from "../../../services/Suggestion.service";
-import * as DateTimeHelper from "../../../utils/datetime.utils";
+import {Alert} from 'react-native';
+import {useState} from 'react';
+import * as SqliteHelper from '../../../utils/localStorage/sqlite.utils';
+import {useEffect} from 'react';
+import Enums from '../../../constants/Enums';
+import * as PMCheckFailedDownload from '../../../services/PMCheckFailedDownload.service';
+import * as SuggestionService from '../../../services/Suggestion.service';
+import * as DateTimeHelper from '../../../utils/datetime.utils';
 
 export default function usePMCheckFailedList(route, navigation) {
   const [ncDataList, setNcDataList] = useState([]);
   const [isDataLoading, setIsDataLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const [activityComboData, setActivityComboData] = useState([]);
-  const [filterParams, setFilterParams] = useState("");
-  const [filterData, setFilterData] = useState("");
+  const [filterParams, setFilterParams] = useState('');
+  const [filterData, setFilterData] = useState('');
 
   const listType = route.params.type;
-  
 
-  const onEditPress = async (itemData) => {
+  const onEditPress = async itemData => {
     let historicData = undefined;
     /*if (itemData.OnlineDataId > 0) {
             const ncRequestResult = await getHistoricData(itemData.OnlineDataId);
@@ -29,8 +28,8 @@ export default function usePMCheckFailedList(route, navigation) {
             historicData = ncRequestResult.ncData;
         }*/
 
-    navigation.navigate("PMCheckFailedNew", {
-      ncData: { ...itemData, HistoricData: historicData },
+    navigation.navigate('PMCheckFailedNew', {
+      ncData: {...itemData, HistoricData: historicData},
       type: listType,
     });
   };
@@ -40,31 +39,31 @@ export default function usePMCheckFailedList(route, navigation) {
     return undefined;
   }
 
-  const onAddRemarksPress = async (itemData) => {
+  const onAddRemarksPress = async itemData => {
     /*const ncRequestResult = await getHistoricData(itemData.OnlineDataId);
         if (ncRequestResult.success === false) {
             Alert.alert('NC Historic Data', 'Failed TO Download NC Historic Details : ' + ncRequestResult.errorMessage);
             return;
         }*/
     // navigation.navigate('NCRemarks', { ncData: { ...itemData, HistoricData: ncRequestResult.ncData }, type: listType });
-    navigation.navigate("PMCheckFailedRemarks", {
-      ncData: { ...itemData, HistoricData: undefined },
+    navigation.navigate('PMCheckFailedRemarks', {
+      ncData: {...itemData, HistoricData: undefined},
       type: listType,
     });
   };
 
-  const onDeletePress = async (itemData) => {
-    Alert.alert("Are your sure?", "Are you sure you want to Delete ?", [
+  const onDeletePress = async itemData => {
+    Alert.alert('Are your sure?', 'Are you sure you want to Delete ?', [
       {
-        text: "Yes",
+        text: 'Yes',
         onPress: async () => {
           setIsDataLoading(true);
           await SqliteHelper.deletePmcheckFailed(itemData.Id)
-            .then(async (result) => {
+            .then(async result => {
               //console.log(result);
               //await new Promise((resolve) => setTimeout(resolve, 1000));
             })
-            .catch((error) => {
+            .catch(error => {
               setError(error.toString());
             })
             .finally(() => {
@@ -74,7 +73,7 @@ export default function usePMCheckFailedList(route, navigation) {
         },
       },
       {
-        text: "No",
+        text: 'No',
       },
     ]);
   };
@@ -86,7 +85,7 @@ export default function usePMCheckFailedList(route, navigation) {
     }
   };
 
-  const filterList = (filters) => {
+  const filterList = filters => {
     setFilterData(filters);
     setFilterParams(filters.FilterStatus);
     getPMCheckFailedListFromDatabase(filters);
@@ -129,13 +128,13 @@ export default function usePMCheckFailedList(route, navigation) {
         _singleDataItem.ActivityId != filters.ActivityId
       ) {
         continue;
-      }   
+      }
       returnData.push(_singleDataItem);
     }
     return returnData;
   }
 
-  const getPMCheckFailedListFromDatabase = async (filtersOffline) => {
+  const getPMCheckFailedListFromDatabase = async filtersOffline => {
     setIsDataLoading(true);
 
     // No History For Old Data Maintained
@@ -204,8 +203,8 @@ export default function usePMCheckFailedList(route, navigation) {
     //     return;
     // }
 
-    let filters = "";
-    let orderBy = "OnlineDataId DESC";
+    let filters = '';
+    let orderBy = 'OnlineDataId DESC';
     if (listType === Enums.PMCHECKFAIL_LIST_TYPE.OFFLINE_ENTRY) {
       filters = ` (ENTRY_TYPE = '${Enums.PMCHECKFAIL_ENTRY_TYPE.REJECTED_CONTRACTOR}' AND ReFixed = 1 
         OR 
@@ -229,24 +228,16 @@ export default function usePMCheckFailedList(route, navigation) {
       // orderBy = "ReFixed";
     }
 
-    
-
-   
-
     await SqliteHelper.getPmcheckFailedList(filters, orderBy)
-      .then(async (data) => {
+      .then(async data => {
         //await new Promise((resolve) => setTimeout(resolve, 1000));
         //setNcDataList(data);
-    
+
         let filteredList = removeItemsAsPerFilter(filtersOffline, data);
-       
-      
-        
-      
 
         setNcDataList(filteredList);
       })
-      .catch((error) => {
+      .catch(error => {
         setError(error.toString());
       })
       .finally(() => {
@@ -258,7 +249,7 @@ export default function usePMCheckFailedList(route, navigation) {
     async function getPMCheckFailedData() {
       await getPMCheckFailedListFromDatabase();
       setActivityComboData(
-        await SuggestionService.GetActivitySuggestionForPMCheck()
+        await SuggestionService.GetActivitySuggestionForPMCheck(),
       );
     }
     getPMCheckFailedData();

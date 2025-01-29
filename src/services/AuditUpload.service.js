@@ -1,9 +1,12 @@
 import AxiosRequest from '../utils/axios.utils';
 import axios from 'axios';
 import mime from 'mime';
-import {deleteAuditChild, updateAuditChildStatus} from '../utils/sqlite.utils';
+import {
+  deleteAuditChild,
+  updateAuditChildStatus,
+} from '../utils/localStorage/sqlite.utils';
 import {handleError, handleSuccess} from '../utils/flashMsg';
-import * as SqliteHelper from '../utils/sqlite.utils';
+import * as SqliteHelper from '../utils/localStorage/sqlite.utils';
 
 export const UploadContractorDetails = async (auditData, SessionData) => {
   const formData = new FormData();

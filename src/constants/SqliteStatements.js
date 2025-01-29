@@ -1,4 +1,59 @@
 const SqlStatements = {
+  Create_Table_Structural_Master: `
+  CREATE TABLE IF NOT EXISTS Structural_Master (
+      Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+      SubmitLat INTEGER, 
+      SubmitLong INTEGER, 
+      UserWithinFence BOOLEAN , 
+      Address  TEXT,
+      Distance INTEGER,  
+      ProjectID	INTEGER,
+      ProjectName	TEXT,
+      PhaseId	INTEGER,
+      PhaseName	TEXT,
+      TowerId	INTEGER,
+      TowerName	TEXT,
+      FloorId	INTEGER,
+      FloorName	TEXT,
+      FlatId	INTEGER,
+      FlatNo	TEXT,
+      MasterLocationId	INTEGER,
+      MasterLocation	TEXT,
+      ContractorId	INTEGER,
+      ContractorName	TEXT,
+      ActivityId	INTEGER,
+      ActivityName	TEXT,
+      TowerInchargeId INTEGER,
+      TowerInchargeName	TEXT,
+      RejectionReason TEXT,
+      IsRejected		INTEGER,
+      OnlineDataId	INTEGER,
+      RejectionSolved		INTEGER,        
+      EntryDate TEXT,
+      ENTRY_TYPE	TEXT,
+      IsQAApproved INTEGER,
+      MasterListStatus INTEGER DEFAULT 0
+  );
+  `,
+  Create_Table_Structural_Child: `
+  CREATE TABLE IF NOT EXISTS Structural_Child (
+      Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+      Status INTEGER DEFAULT 0,
+      MasterId	INTEGER,
+      ActivityId	INTEGER,
+      GroupId	INTEGER,
+      GroupName	TEXT,
+      ItemId	INTEGER,
+      ItemName	TEXT,
+      Answer	TEXT,
+      Remarks	TEXT,
+      PMCDescription TEXT,
+      ImagePath1	TEXT,
+      ImagePath2	TEXT,
+      ImagePath3	TEXT,
+      OnlineCheklistId	INTEGER
+  );
+  `,
   Create_Table_Version: `
   CREATE TABLE IF NOT EXISTS Version (
     Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,

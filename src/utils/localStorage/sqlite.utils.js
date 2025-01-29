@@ -1,320 +1,83 @@
-import SqlStatements from './../constants/SqliteStatements';
+import SqlStatements from '../../constants/SqliteStatements';
 
-import Enums from './../constants/Enums';
-import * as DateHelper from './datetime.utils';
+import Enums from '../../constants/Enums';
+import * as DateHelper from '../datetime.utils';
 
 import {openDatabase} from 'react-native-sqlite-storage';
-import * as AsyncStorage from '../store/LocalStorage';
-import {AsyncStorageKeyName} from '../constants/RouteName';
+import * as AsyncStorage from '../../store/LocalStorage';
+import {AsyncStorageKeyName} from '../../constants/RouteName';
+import * as StrRepoHelper from './strRepo_local';
 
 var database = openDatabase('primary_v29.db');
 
 export function InitializeDatabase() {
   const promise = new Promise((resolve, reject) => {
     database.transaction(transaction => {
-      transaction.executeSql(
+      const tables = [
         SqlStatements.Create_Table_Version,
-        [],
-        (_, result) => {
-          console.log(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-
-      transaction.executeSql(
+        SqlStatements.Create_Table_Structural_Master,
+        SqlStatements.Create_Table_Structural_Child,
         SqlStatements.Create_Table_TestResult,
-        [],
-        (_, result) => {
-          //resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-
-      transaction.executeSql(
         SqlStatements.Create_Table_TestRepo,
-        [],
-        (_, result) => {
-          //resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-      transaction.executeSql(
         SqlStatements.Create_Table_GeoFence,
-        [],
-        (_, result) => {
-          //resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-      transaction.executeSql(
         SqlStatements.Create_Table_NC,
-        [],
-        (_, result) => {
-          //resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-
-      transaction.executeSql(
         SqlStatements.Create_Table_WIR_MASTER,
-        [],
-        (_, result) => {
-          //resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-      transaction.executeSql(
         SqlStatements.Create_Table_WIR_CHILD,
-        [],
-        (_, result) => {
-          resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-      transaction.executeSql(
         SqlStatements.Create_Table_AUDIT_MASTER,
-        [],
-        (_, result) => {
-          //resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-      transaction.executeSql(
         SqlStatements.Create_Table_AUDIT_CHILD,
-        [],
-        (_, result) => {
-          resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-      transaction.executeSql(
         SqlStatements.Create_Table_AUDIT_PLANNER,
-        [],
-        (_, result) => {},
-        (_, error) => {
-          reject(error);
-        },
-      );
-
-      transaction.executeSql(
         SqlStatements.Create_Table_SNAGGING_MASTER,
-        [],
-        (_, result) => {
-          //resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-      transaction.executeSql(
         SqlStatements.Create_Table_SNAGGING_CHILD,
-        [],
-        (_, result) => {
-          resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-      transaction.executeSql(
         SqlStatements.Create_Table_PMCHECK_MASTER,
-        [],
-        (_, result) => {
-          resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-      transaction.executeSql(
         SqlStatements.Create_Table_PMCHECK_CHILD,
-        [],
-        (_, result) => {
-          resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-      transaction.executeSql(
         SqlStatements.Create_Table_CCCHECK_MASTER,
-        [],
-        (_, result) => {
-          resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-      transaction.executeSql(
         SqlStatements.Create_Table_CCCHECK_CHILD,
-        [],
-        (_, result) => {
-          resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-      transaction.executeSql(
         SqlStatements.Create_Table_PDCHECK_MASTER,
-        [],
-        (_, result) => {
-          resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-      transaction.executeSql(
         SqlStatements.Create_Table_PDCHECK_CHILD,
-        [],
-        (_, result) => {
-          resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-      // RH table
-      transaction.executeSql(
         SqlStatements.Create_Table_RHCHECK_MASTER,
-        [],
-        (_, result) => {
-          resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-      transaction.executeSql(
         SqlStatements.Create_Table_RHCHECK_CHILD,
-        [],
-        (_, result) => {
-          resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-
-      // ZCEO table
-      transaction.executeSql(
         SqlStatements.Create_Table_ZCEOCHECK_MASTER,
-        [],
-        (_, result) => {
-          resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-      transaction.executeSql(
         SqlStatements.Create_Table_ZCEOCHECK_CHILD,
-        [],
-        (_, result) => {
-          resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-
-      transaction.executeSql(
         SqlStatements.Create_Table_OHCHECK_MASTER,
-        [],
-        (_, result) => {
-          resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-      transaction.executeSql(
         SqlStatements.Create_Table_OHCHECK_CHILD,
-        [],
-        (_, result) => {
-          resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-      transaction.executeSql(
         SqlStatements.Create_Table_CHCHECK_MASTER,
-        [],
-        (_, result) => {
-          resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-      transaction.executeSql(
         SqlStatements.Create_Table_CHCHECK_CHILD,
-        [],
-        (_, result) => {
-          resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-      transaction.executeSql(
         SqlStatements.Create_Table_PMCHECK_Failed,
-        [],
-        (_, result) => {
-          resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-      transaction.executeSql(
         SqlStatements.Create_Table_ARCHITECTQHOUR_MASTER,
-        [],
-        (_, result) => {
-          resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
-      transaction.executeSql(
         SqlStatements.Create_Table_ARCHITECTQHOUR_CHILD,
-        [],
-        (_, result) => {
-          resolve(result);
-        },
-        (_, error) => {
-          reject(error);
-        },
-      );
+      ];
+
+      let successCount = 0;
+      tables.forEach((sql, index) => {
+        transaction.executeSql(
+          sql,
+          [],
+          (_, result) => {
+            successCount++;
+            if (successCount === tables.length) resolve(result); // Resolve when all tables are created
+          },
+          (_, error) => {
+            console.error(`Error creating table ${index + 1}:`, error);
+            reject(error);
+            return true;
+          },
+        );
+      });
     });
   });
+
   return promise;
 }
 
 export async function GetListCount(functionName) {
   switch (functionName) {
+    case 'StrRepoPendingInspectionCount':
+      return await StrRepoPendingInspectionCount();
+    case 'StrRepoRejectedCount':
+      return await StrRepoRejectedCount();
+    case 'StrRepoPendingCountConsultant':
+      return await StrRepoPendingCountConsultant();
+
     case 'AuditPlannerCount':
       return await AuditPlannerCount();
     case 'WIRSQHPendingInspectionCount':
@@ -389,6 +152,30 @@ export async function GetListCount(functionName) {
       return 0;
   }
 }
+const StrRepoPendingCountConsultant = async () => {
+  let filters = `ENTRY_TYPE = '${Enums.STRUCTURAL_REPO_ENTRY_TYPE.DOWNLOADED_CONSULTANT}'  AND MasterListStatus NOT IN  ( ${Enums.LIST_STATUS.APPROVED} , ${Enums.LIST_STATUS.REJECT} ) `;
+  let data = await StrRepoHelper.getStruRepoList(filters);
+  return data.length;
+};
+
+const StrRepoRejectedCount = async () => {
+  let filters = `ENTRY_TYPE = '${Enums.STRUCTURAL_REPO_ENTRY_TYPE.DOWNLOADED_REJECTED_GPL}' AND NOT MasterListStatus = ${Enums.LIST_STATUS.COMPLIANCE}`;
+  let data = await StrRepoHelper.getStruRepoList(filters);
+  return data.length;
+};
+
+const StrRepoPendingInspectionCount = async () => {
+  let filters = `
+  (
+    ENTRY_TYPE = '${Enums.STRUCTURAL_REPO_ENTRY_TYPE.DOWNLOADED_PENDING_GPL}' 
+    AND 
+    IsRejected NOT IN (0, 1) 
+    AND NOT MasterListStatus = ${Enums.LIST_STATUS.COMPLIANCE}
+  )
+`;
+  let data = await StrRepoHelper.getStruRepoList(filters);
+  return data.length;
+};
 
 async function WIRDraftCount() {
   let filters = `(ENTRY_TYPE = '${Enums.WIR_ENTRY_TYPE.OFFLINE_ENTRY}' 
@@ -2113,8 +1900,6 @@ export async function saveAudit_Child(
 function getAuditList_Child(masterId) {
   let sqlQuery = ` SELECT * FROM Audit_Child WHERE MasterId=${masterId} `;
 
-  // let sqlQuery = ` SELECT * FROM Audit_Child`;
-
   const promise = new Promise((resolve, reject) => {
     database.transaction(tx => {
       tx.executeSql(
@@ -2204,6 +1989,7 @@ export async function getAuditChecklist_child_all(
 
 export function updateAuditChildStatus(id, masterId, status) {
   const sqlQuery = `UPDATE Audit_Child SET Status = ?, MasterId = ?  WHERE Id = ${id}`;
+  console.log('data update ==========', id, masterId, status);
 
   return new Promise((resolve, reject) => {
     database.transaction(tx => {
@@ -2292,7 +2078,6 @@ export function getAuditList(filters = '', orderBy = 'Id DESC') {
 
 export function deleteAuditChild(Id) {
   let sqlQuery = `DELETE FROM Audit_Child WHERE Id=${Id}`;
-  console.log('------------------------------------------------ audit id ', Id);
 
   const promise = new Promise((resolve, reject) => {
     database.transaction(tx => {
@@ -2303,7 +2088,6 @@ export function deleteAuditChild(Id) {
           resolve(result);
         },
         (_, error) => {
-          console.log('Erorrr-==-------------------', error);
           reject(error);
         },
       );
@@ -2556,9 +2340,9 @@ export async function saveOnlineWIRForPMC(wirData, entryType) {
     });
   }
   let sqlQuery = ` INSERT INTO WorkInspection_Master (TowerInchargeId, TowerInchargeName, ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
-        FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
-        ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', -1, '${wirData.OnlineId}', '${entryType}', '${wirData.EntryDate}' ) `;
+          FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
+          ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate) 
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', -1, '${wirData.OnlineId}', '${entryType}', '${wirData.EntryDate}' ) `;
   const promise = new Promise((resolve, reject) => {
     database.transaction(tx => {
       tx.executeSql(
@@ -2634,9 +2418,9 @@ export async function saveWIRForQAApprovalPending(wirData) {
     });
   }
   let sqlQuery = ` INSERT INTO WorkInspection_Master (TowerInchargeId, TowerInchargeName, ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
-        FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
-        ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, IsQAApproved) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', -1, '${wirData.OnlineId}', '${Enums.WIR_ENTRY_TYPE.QA_APPROVAL_PENDING}', '${wirData.EntryDate}', -1) `;
+          FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
+          ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, IsQAApproved) 
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', -1, '${wirData.OnlineId}', '${Enums.WIR_ENTRY_TYPE.QA_APPROVAL_PENDING}', '${wirData.EntryDate}', -1) `;
   const promise = new Promise((resolve, reject) => {
     database.transaction(tx => {
       tx.executeSql(
@@ -2734,9 +2518,9 @@ export async function saveRejectedWIRForContractor(wirData) {
   }
 
   let sqlQuery = ` INSERT INTO WorkInspection_Master (TowerInchargeId, TowerInchargeName, ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
-        FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
-        ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RejectionSolved) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '1', '${wirData.OnlineId}', '${Enums.WIR_ENTRY_TYPE.REJECTED_CONTRACTOR}', '${wirData.EntryDate}', -1) `;
+          FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
+          ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RejectionSolved) 
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '1', '${wirData.OnlineId}', '${Enums.WIR_ENTRY_TYPE.REJECTED_CONTRACTOR}', '${wirData.EntryDate}', -1) `;
   const promise = new Promise((resolve, reject) => {
     database.transaction(tx => {
       tx.executeSql(
@@ -2807,13 +2591,13 @@ export function saveWIR_Master(wirData) {
   let currentDate = DateHelper.GetCurrentDate();
 
   let sqlQuery = ` INSERT INTO WorkInspection_Master (SubmitLat, SubmitLong, UserWithinFence , Address,Distance,  TowerInchargeId, TowerInchargeName, ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
-        FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
-        ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate) 
-        VALUES (?,?,?,?,?,  ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.WIR_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}') `;
+          FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
+          ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate) 
+          VALUES (?,?,?,?,?,  ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.WIR_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}') `;
   if (wirData.Id > 0) {
     sqlQuery = `UPDATE WorkInspection_Master SET SubmitLat = ?, SubmitLong = ?, UserWithinFence  = ?, Address=?,Distance = ?,  TowerInchargeId=?, TowerInchargeName=?, ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
-        FloorId=?, FloorName=?, FlatId=?, FlatNo=?, MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, 
-        ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}' WHERE Id=${wirData.Id}`;
+          FloorId=?, FloorName=?, FlatId=?, FlatNo=?, MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, 
+          ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}' WHERE Id=${wirData.Id}`;
   }
   const promise = new Promise((resolve, reject) => {
     database.transaction(tx => {
@@ -2881,10 +2665,10 @@ export async function saveWIR_Child(wirData, masterId, clearImages = false) {
   }
 
   let sqlQuery = ` INSERT INTO WorkInspection_Child (MasterId, ActivityId, GroupId, GroupName, ItemId, ItemName, Answer, Remarks,
-            ImagePath1, ImagePath2, ImagePath3, PMCDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `;
+              ImagePath1, ImagePath2, ImagePath3, PMCDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) `;
   if (wirData.Id > 0) {
     sqlQuery = `UPDATE WorkInspection_Child SET MasterId=?, ActivityId=?, GroupId=?, GroupName=?, ItemId=?, ItemName=?, 
-            Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, PMCDescription=? WHERE Id=${wirData.Id}`;
+              Answer=?, Remarks=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, PMCDescription=? WHERE Id=${wirData.Id}`;
   }
   promise = new Promise((resolve, reject) => {
     database.transaction(tx => {
@@ -3064,7 +2848,7 @@ export function deleteWIR(Id) {
 
 export function updateAuditContractorRemarks(auditData) {
   let sqlQuery = `UPDATE Audit_Master SET RootCause=?, CorrectiveAction=?, PreventiveAction=?, ImagePathContractor=?,
-                    ReFixed=1 WHERE Id=${auditData.Id}`;
+                      ReFixed=1 WHERE Id=${auditData.Id}`;
   const promise = new Promise((resolve, reject) => {
     database.transaction(tx => {
       tx.executeSql(
@@ -6120,6 +5904,32 @@ export function deleteArchitectQHour(Id) {
 export async function clearEntireDatabase() {
   new Promise((resolve, reject) => {
     database.transaction(tx => {
+      tx.executeSql(
+        `DELETE FROM Structural_Master WHERE Id > 0 `,
+        [],
+        (_, result) => {
+          console.log('Cleared Structural_Master Table');
+          //resolve(result);
+        },
+        (_, error) => {
+          console.log('ERR - Structural_Master Clear Table', error);
+          reject(error);
+        },
+      );
+
+      tx.executeSql(
+        `DELETE FROM Structural_Child WHERE Id > 0 `,
+        [],
+        (_, result) => {
+          console.log('Cleared Structural_Child Table');
+          resolve(result);
+        },
+        (_, error) => {
+          console.log('ERR - Structural_Child Clear Table', error);
+          reject(error);
+        },
+      );
+
       tx.executeSql(
         `DELETE FROM GeoFence WHERE Id > 0 `,
         [],

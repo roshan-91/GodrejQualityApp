@@ -1,4 +1,4 @@
-import * as SqliteHelper from './../utils/sqlite.utils';
+import * as SqliteHelper from '../utils/localStorage/sqlite.utils';
 import * as NcUploadService from './NcUpload.service';
 import * as PMCheckFailedUploadService from './PMCheckFailedUpload.service';
 import * as WirUploadService from './WIRUpload.service';
@@ -14,12 +14,133 @@ import * as OHCheckUploadService from './OHCheckUpload.service';
 import * as CHCheckUploadService from './CHCheckUpload.service';
 import * as SnaggingUploadService from './SnaggingUpload.service';
 import * as TestRepoUploadServices from './TestRepoUpload.services';
+import * as StruRepoUploadServices from './StruRepoUpload.services';
 import {Alert} from 'react-native';
 import {GetData} from './../store/LocalStorage';
 import Enums from './../constants/Enums';
 import {DownloadWIRValidationData} from './Downloader.service';
+import * as StrRepoHelper from '../utils/localStorage/strRepo_local';
 
 import * as AsyncStorage from '../store/LocalStorage';
+
+export async function UploadStrRepoData() {
+  const SessionData = await GetData('session');
+
+  /* =========  If GPL OR PMC ========= */
+  if (
+    SessionData.Category === Enums.USER_TYPE.PMC ||
+    SessionData.Category === Enums.USER_TYPE.Employee
+  ) {
+    await UploadStrRepoComplianceList(SessionData);
+  }
+
+  /* =========  If CONSULTANT ========= */
+  if (
+    SessionData.Category === Enums.USER_TYPE.Employee &&
+    SessionData.UserRole === Enums.EMPLOYEE_ROlE.CONSULTANT
+  ) {
+    await UploadStrRepoList(SessionData);
+    await UploadStrRepoApprovalList(SessionData);
+  }
+}
+
+async function UploadStrRepoApprovalList(SessionData) {
+  return await StrRepoHelper.getStruRepoList(
+    `ENTRY_TYPE = '${Enums.STRUCTURAL_REPO_ENTRY_TYPE.DOWNLOADED_CONSULTANT}'  AND MasterListStatus  IN  ( ${Enums.LIST_STATUS.APPROVED} , ${Enums.LIST_STATUS.REJECT} ) `,
+  )
+    .then(async data => {
+      for (const StrRepoData of data) {
+        let uploadResult =
+          await StruRepoUploadServices.UploadApproveRejectConsultant(
+            StrRepoData,
+            SessionData,
+          );
+
+        if (uploadResult.success) {
+          console.log(
+            `Str Repo ID complinace : ${StrRepoData.Id} Success (Fresh Entry)`,
+          );
+          await StrRepoHelper.deleteStruRepo(StrRepoData.Id);
+        } else {
+          Alert.alert(
+            'Upload Error Structure Repo',
+            `${uploadResult.errorMessage}`,
+          );
+        }
+      }
+    })
+    .catch(error => {
+      Alert.alert('Upload Error Structure Repo', `${error.message.toString()}`);
+    });
+}
+
+async function UploadStrRepoComplianceList(SessionData) {
+  return await StrRepoHelper.getStruRepoList(
+    ` (
+        (
+          ENTRY_TYPE = '${Enums.STRUCTURAL_REPO_ENTRY_TYPE.DOWNLOADED_PENDING_GPL}' 
+          OR 
+          ENTRY_TYPE = '${Enums.STRUCTURAL_REPO_ENTRY_TYPE.DOWNLOADED_REJECTED_GPL}'
+        ) 
+        AND MasterListStatus = ${Enums.LIST_STATUS.COMPLIANCE}
+      )
+      `,
+  )
+    .then(async data => {
+      for (const StrRepoData of data) {
+        let uploadResult =
+          await StruRepoUploadServices.UploadComplinaceStrRepoGPL(
+            StrRepoData,
+            SessionData,
+          );
+
+        if (uploadResult.success) {
+          console.log(
+            `Str Repo ID complinace : ${StrRepoData.Id} Success (Fresh Entry)`,
+          );
+          await StrRepoHelper.deleteStruRepo(StrRepoData.Id);
+        } else {
+          Alert.alert(
+            'Upload Error Structure Repo',
+            `${uploadResult.errorMessage}`,
+          );
+          if (uploadResult.errorMessage == 'Record already complianced.') {
+            await StrRepoHelper.deleteStruRepo(StrRepoData.Id);
+          }
+        }
+      }
+    })
+    .catch(error => {
+      Alert.alert('Upload Error Structure Repo', `${error.message.toString()}`);
+    });
+}
+
+async function UploadStrRepoList(SessionData) {
+  return await StrRepoHelper.getStruRepoList(
+    ` ENTRY_TYPE = '${Enums.STRUCTURAL_REPO_ENTRY_TYPE.OFFLINE_ENTRY}' `,
+  )
+    .then(async data => {
+      for (const StrRepoData of data) {
+        let uploadResult = await StruRepoUploadServices.UploadStrRepoDetails(
+          StrRepoData,
+          SessionData,
+        );
+
+        if (uploadResult.success) {
+          console.log(`Str Repo ID : ${StrRepoData.Id} Success (Fresh Entry)`);
+          let deleteResult = await StrRepoHelper.deleteStruRepo(StrRepoData.Id);
+        } else {
+          Alert.alert(
+            'Upload Error',
+            `ID : ${StrRepoData.Id} Failed To Upload Structure Repo (Fresh Entry)`,
+          );
+        }
+      }
+    })
+    .catch(error => {
+      Alert.alert('Upload Error Structure Repo', `${error.message.toString()}`);
+    });
+}
 
 export async function UploadTestRepo() {
   const SessionData = await GetData('session');
@@ -233,6 +354,7 @@ export async function UploadWIRData() {
     SessionData.Category === Enums.USER_TYPE.PMC
   ) {
     await UploadWIRApprovals(SessionData);
+    await UploadWIRList(SessionData);
   }
   if (SessionData.UserRole === Enums.EMPLOYEE_ROlE.SQH) {
     await UploadWIRApprovalsSQH(SessionData);
@@ -522,7 +644,7 @@ async function UploadAuditList(SessionData) {
         //     `Audit ID : ${auditData.Id} Success (Fresh Audit Entry) NEW ID : ${uploadResult.data}`,
         //   );
         // Alert.alert('success' , 'Audit uploaded')
-         
+
         // } else {
         //   Alert.alert(
         //     'Audit Upload Error',

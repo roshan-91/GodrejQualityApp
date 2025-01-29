@@ -6,17 +6,18 @@ import {
   StyleSheet,
   View,
   Animated,
+  FlatList,
 } from 'react-native';
-import React, {useEffect, useRef} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import HomeProfile from '../../components/UI/HomeProfile';
 import SafeView from '../../components/UI/SafeView';
 import MenuItems from '../../constants/MenuItems.data';
 import MenuItem from '../../components/UI/MenuItem';
 import useMenu from './UseMenu';
 
-import * as SqliteHelper from '../../utils/sqlite.utils';
+import * as SqliteHelper from '../../utils/localStorage/sqlite.utils';
 import Loader from '../../components/UI/Loader';
-import {colors, commonStyles} from '../../utils/theme';
+import {colors, commonStyles, fullWidth} from '../../utils/theme';
 
 import PrimaryText from '../../components/UI/PrimaryText';
 import Entypo from 'react-native-vector-icons/Entypo';
@@ -65,6 +66,34 @@ const Menu = ({route, navigation}) => {
     return () => blink.stop();
   }, [opacity]);
 
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  // Handle pagination
+  const handleScroll = event => {
+    const pageIndex = Math.round(event.nativeEvent.contentOffset.x / fullWidth);
+    setCurrentIndex(pageIndex);
+  };
+  const datas = [
+    {
+      id: 1,
+      header: 'Ask Dhruv',
+      firstLine: 'Your GenAI chatbot for 90+.',
+      secondLine: 'Quality SOPs with instant answers!',
+      btnName: 'Access Now',
+      img: require('../../assets/images/dhr.jpg'),
+      routeName: RouteName.ChatBotHome,
+    },
+    {
+      id: 2,
+      header: 'Alchemy Qbook',
+      firstLine: 'Your One Stop Access to ',
+      secondLine: 'CTQs, Checklists & SOP videos.',
+      btnName: 'Access Now',
+      img: require('../../assets/images/bg2.jpg'),
+      routeName: RouteName.ViewSop,
+    },
+  ];
+
   return (
     <SafeView style={styles.root}>
       <HomeProfile navigation={navigation} SessionData={SessionData} />
@@ -101,7 +130,7 @@ const Menu = ({route, navigation}) => {
                 key={menuItem.Id}
                 menuData={menuItem}
                 onPressHandler={() =>
-                  onMenuPress(menuItem.SubItems, menuItem.Title) 
+                  onMenuPress(menuItem.SubItems, menuItem.Title)
                 }
               />
             );
@@ -141,7 +170,39 @@ const Menu = ({route, navigation}) => {
           loading={isDataLoading}
           loadingText={'Please wait your data is loading..'}
         />
-        <AlcheymyBook navigation={navigation} />
+        {/* <AlcheymyBook navigation={navigation} /> */}
+        <View>
+          <FlatList
+            data={datas}
+            horizontal
+            pagingEnabled
+            showsHorizontalScrollIndicator={false}
+            keyExtractor={(item, index) => index.toString()}
+            renderItem={({item}) => {
+              return (
+                <View style={{width: fullWidth}}>
+                  <AlcheymyBook navigation={navigation} item={item} />
+                </View>
+              );
+            }}
+            onMomentumScrollEnd={handleScroll}
+          />
+        </View>
+
+        <View style={styles.paginationContainer}>
+          {datas.map((_, index) => (
+            <TouchableOpacity key={index} style={styles.dotContainer}>
+              <View
+                style={[
+                  styles.dot,
+                  index === currentIndex
+                    ? styles.activeDot
+                    : styles.inactiveDot,
+                ]}
+              />
+            </TouchableOpacity>
+          ))}
+        </View>
       </ScrollView>
       <View style={[styles.bottomCard, commonStyles.shadowElevation_5]}>
         <TouchableOpacity
@@ -193,5 +254,25 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     justifyContent: 'space-between',
     paddingHorizontal: 8,
+  },
+  paginationContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 12,
+  },
+  dotContainer: {
+    marginHorizontal: 5,
+  },
+  dot: {
+    width: 20,
+    height: 2.6,
+    borderRadius: 4,
+  },
+  activeDot: {
+    backgroundColor: colors.pri,
+  },
+  inactiveDot: {
+    backgroundColor: colors.gray,
   },
 });

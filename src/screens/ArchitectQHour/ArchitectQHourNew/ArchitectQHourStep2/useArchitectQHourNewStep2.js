@@ -1,44 +1,44 @@
-import React, {useState, useEffect} from 'react'
-import {Alert} from 'react-native'
-import {StackActions} from '@react-navigation/native'
+import React, {useState, useEffect} from 'react';
+import {Alert} from 'react-native';
+import {StackActions} from '@react-navigation/native';
 
-import * as SqliteHelper from '../../../../utils/sqlite.utils'
-import * as SuggestionService from '../../../../services/Suggestion.service'
-import Enums from '../../../../constants/Enums'
-import {handleError} from '../../../../utils/flashMsg'
-import * as GeoLocations from '../../../../utils/geoLocation.utils'
+import * as SqliteHelper from '../../../../utils/localStorage/sqlite.utils';
+import * as SuggestionService from '../../../../services/Suggestion.service';
+import Enums from '../../../../constants/Enums';
+import {handleError} from '../../../../utils/flashMsg';
+import * as GeoLocations from '../../../../utils/geoLocation.utils';
 
-export default function useArchitectQHourNewStep2 (route, navigation) {
-  const [isDataLoading, setIsDataLoading] = useState(false)
-  const [error, setError] = useState('')
+export default function useArchitectQHourNewStep2(route, navigation) {
+  const [isDataLoading, setIsDataLoading] = useState(false);
+  const [error, setError] = useState('');
 
   //  To Store All The Combo Suggestion Data
-  const [checkListDisplayData, setCheckListDisplayData] = useState([])
-  const [checkListData, setCheckListData] = useState([])
-  const [checkListGroupData, setCheckListGroupData] = useState([])
-  const [saveLoading, setSaveLoading] = useState(false)
+  const [checkListDisplayData, setCheckListDisplayData] = useState([]);
+  const [checkListData, setCheckListData] = useState([]);
+  const [checkListGroupData, setCheckListGroupData] = useState([]);
+  const [saveLoading, setSaveLoading] = useState(false);
 
-  const {formDataStep1, type} = route.params
+  const {formDataStep1, type} = route.params;
 
-  let freezeControls = true
+  let freezeControls = true;
   if (type === 0 || type === Enums.PMCHECK_LIST_TYPE.OFFLINE_ENTRY) {
-    freezeControls = false
+    freezeControls = false;
   }
 
   const [formValues, setFormValues] = useState({
     ...formDataStep1,
-  })
+  });
 
   const getCheckListGroupSuggestion = async () => {
-    setIsDataLoading(true)
+    setIsDataLoading(true);
     setCheckListGroupData(
       await SuggestionService.GetCheckListGroupSuggestion(
         formDataStep1.Activity.value.Id,
         'ARCHITECT',
       ),
-    )
-    setIsDataLoading(false)
-  }
+    );
+    setIsDataLoading(false);
+  };
 
   const updateCheckListData = itemData => {
     // const newCheckList = [...checkListData];
@@ -51,52 +51,49 @@ export default function useArchitectQHourNewStep2 (route, navigation) {
     // }
     // setCheckListData(newCheckList);
 
-    const newCheckList = [...checkListData]
+    const newCheckList = [...checkListData];
 
-    let index = -1
+    let index = -1;
     const oldData = newCheckList.filter((element, _index) => {
       if (element.ItemId === itemData.ItemId) {
-        index = _index
-        return element
+        index = _index;
+        return element;
       }
-    })
+    });
 
     if (index != -1) {
       setCheckListData(prevData => {
-        prevData[index] = itemData
+        prevData[index] = itemData;
         //console.log(prevData[index]);
-        return prevData
-      })
+        return prevData;
+      });
     } else {
-      console.log('====================================')
-      console.log('QUESTION NOT FOUND Architect Q-Hour')
-      console.log('====================================')
+      console.log('====================================');
+      console.log('QUESTION NOT FOUND Architect Q-Hour');
+      console.log('====================================');
     }
-  }
+  };
 
   const onSavePress = async actionType => {
     setSaveLoading(true);
-    
+
     const geofenceRegion = {
       latitude: formDataStep1?.GeoFenceRegion?.geoFenceRegionLatitude,
-      longitude:formDataStep1?.GeoFenceRegion?.geoFenceRegionLongitude,
+      longitude: formDataStep1?.GeoFenceRegion?.geoFenceRegionLongitude,
       radius: formDataStep1?.GeoFenceRegion?.geoFenceRegionRadius,
-    }
+    };
 
-  
-
-    const res = await GeoLocations.useLocation(geofenceRegion)
+    const res = await GeoLocations.useLocation(geofenceRegion);
     if (!res.userWithinFence) {
       Alert.alert(
-        "Warning",
-        `Your current location is far from the tower selected ${res?.distance} meter`
+        'Warning',
+        `Your current location is far from the tower selected ${res?.distance} meter`,
       );
     }
-    
-   
+
     if (!res.success) {
-      setSaveLoading(false)
-      return
+      setSaveLoading(false);
+      return;
     }
 
     for (const singleItem of checkListData) {
@@ -108,8 +105,8 @@ export default function useArchitectQHourNewStep2 (route, navigation) {
         Alert.alert(
           'Missing Details',
           `Please Select Data At Question Number ${singleItem.SerialNo}`,
-        )
-        return
+        );
+        return;
       }
       if (
         singleItem.Answer === 'FAIL' &&
@@ -119,14 +116,14 @@ export default function useArchitectQHourNewStep2 (route, navigation) {
         Alert.alert(
           'Missing Details',
           `Can Not Select 'FAIL' At Question Number ${singleItem.SerialNo}`,
-        )
-        return
+        );
+        return;
       }
 
       if (singleItem.Answer === 'FAIL' && singleItem.ImagePath1 == '') {
-        handleError('Error', `Image 1 is mandatory at each fail question's.`)
+        handleError('Error', `Image 1 is mandatory at each fail question's.`);
 
-        return
+        return;
       }
     }
 
@@ -134,8 +131,8 @@ export default function useArchitectQHourNewStep2 (route, navigation) {
       return {
         ...curInputs,
         checkListData: {...checkListData},
-      }
-    })
+      };
+    });
 
     const pmcheckData = {
       Id: formValues.Id,
@@ -161,15 +158,15 @@ export default function useArchitectQHourNewStep2 (route, navigation) {
       UserWithinFence: res?.userWithinFence,
       Address: res?.address,
       Distance: res?.distance,
-    }
+    };
 
     //  Saving Data To Sqlite Database
-    setIsDataLoading(true)
+    setIsDataLoading(true);
     await SqliteHelper.saveArchitectQHour_Master(pmcheckData)
       .then(async result => {
-        let masterId = result.insertId
+        let masterId = result.insertId;
         if (formValues.Id > 0) {
-          masterId = formValues.Id
+          masterId = formValues.Id;
         }
         for (let i = 0; i < pmcheckData.CheckListData.length; i++) {
           await SqliteHelper.saveArchitectQHour_Child(
@@ -178,23 +175,23 @@ export default function useArchitectQHourNewStep2 (route, navigation) {
           )
             .then(async result => {})
             .catch(error => {
-              console.log('ERROR : ', error)
-              setError(error)
-            })
+              console.log('ERROR : ', error);
+              setError(error);
+            });
         }
       })
       .catch(error => {
-        console.log(error)
-        setError(error)
+        console.log(error);
+        setError(error);
       })
       .finally(data => {
-        setSaveLoading(false)
-        setIsDataLoading(false)
-        console.log('All Data Saved')
-      })
+        setSaveLoading(false);
+        setIsDataLoading(false);
+        console.log('All Data Saved');
+      });
     if (actionType === 'SAVE_AND_NEW') {
-      const popAction = StackActions.pop(2)
-      navigation.dispatch(popAction)
+      const popAction = StackActions.pop(2);
+      navigation.dispatch(popAction);
 
       const itemData = {
         Id: 0,
@@ -215,60 +212,60 @@ export default function useArchitectQHourNewStep2 (route, navigation) {
         ActivityId: pmcheckData.ActivityId,
         ActivityName: pmcheckData.ActivityName,
         CheckListData: [],
-      }
+      };
 
       for (let i = 0; i < pmcheckData.CheckListData.length; i++) {
-        itemData.CheckListData.push({...pmcheckData.CheckListData[i], Id: 0})
+        itemData.CheckListData.push({...pmcheckData.CheckListData[i], Id: 0});
       }
 
       navigation.navigate('ArchitectQHourNew', {
         pmcheckData: itemData,
         type: type,
-      })
+      });
     }
     if (actionType === 'SAVE_ONLY') {
-      const popAction = StackActions.pop(2)
-      navigation.dispatch(popAction)
-      navigation.navigate('ArchitectQHourList', {type: type})
+      const popAction = StackActions.pop(2);
+      navigation.dispatch(popAction);
+      navigation.navigate('ArchitectQHourList', {type: type});
     }
-  }
+  };
 
   const getCheckListSuggestion = async () => {
-    setIsDataLoading(true)
-    const displayData = []
-    const finalData = []
+    setIsDataLoading(true);
+    const displayData = [];
+    const finalData = [];
 
     if (formValues.CheckListData === undefined || formValues.Id === 0) {
-      let counter = 1
+      let counter = 1;
       for (let i = 0; i < checkListGroupData.length; i++) {
         const data = await SuggestionService.GetCheckListSuggestion(
           checkListGroupData[i].id,
           counter,
           'ARCHITECT',
-        )
+        );
         displayData.push({
           title: checkListGroupData[i].title,
           data: [...data],
-        })
+        });
         data.forEach(element => {
           finalData.push({
             ...element,
             Id: 0,
-          })
-        })
-        counter = counter + data.length
+          });
+        });
+        counter = counter + data.length;
       }
-      setCheckListDisplayData(displayData)
-      setCheckListData(finalData)
+      setCheckListDisplayData(displayData);
+      setCheckListData(finalData);
     } else {
       //  Get Checklist From Old Data
-      let counter = 1
+      let counter = 1;
       for (let i = 0; i < checkListGroupData.length; i++) {
         const checklistArray = formValues.CheckListData.filter(data => {
-          return data.GroupId === checkListGroupData[i].id
+          return data.GroupId === checkListGroupData[i].id;
         })
           .map(data => {
-            let _answer = data.Answer
+            let _answer = data.Answer;
             return {
               Id: data.Id,
               SerialNo: counter++,
@@ -283,38 +280,38 @@ export default function useArchitectQHourNewStep2 (route, navigation) {
               ImagePath1: data.ImagePath1,
               ImagePath2: data.ImagePath2,
               ImagePath3: data.ImagePath3,
-            }
+            };
           })
           .sort((a, b) => {
-            return a.ItemId - b.ItemId
-          })
+            return a.ItemId - b.ItemId;
+          });
         displayData.push({
           title: checkListGroupData[i].title,
           data: [...checklistArray],
-        })
+        });
       }
-      setCheckListDisplayData(displayData)
-      setCheckListData(formValues.CheckListData)
+      setCheckListDisplayData(displayData);
+      setCheckListData(formValues.CheckListData);
     }
 
-    setIsDataLoading(false)
-  }
+    setIsDataLoading(false);
+  };
 
   // Initially Get All The Suggestions
   useEffect(() => {
-    async function getAsyncDetails () {
-      await getCheckListGroupSuggestion()
+    async function getAsyncDetails() {
+      await getCheckListGroupSuggestion();
     }
-    getAsyncDetails()
-  }, [])
+    getAsyncDetails();
+  }, []);
 
   //Initially Get All The Suggestions
   useEffect(() => {
-    async function getAsyncDetails () {
-      await getCheckListSuggestion()
+    async function getAsyncDetails() {
+      await getCheckListSuggestion();
     }
-    getAsyncDetails()
-  }, [checkListGroupData])
+    getAsyncDetails();
+  }, [checkListGroupData]);
 
   return [
     formValues,
@@ -325,6 +322,6 @@ export default function useArchitectQHourNewStep2 (route, navigation) {
     type,
     updateCheckListData,
     onSavePress,
-saveLoading,
-  ]
+    saveLoading,
+  ];
 }

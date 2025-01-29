@@ -8,19 +8,19 @@ import {
   ImageBackground,
   ActivityIndicator,
 } from 'react-native';
-import React, { useState, useEffect, useRef } from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import PrimaryText from '../../components/UI/PrimaryText';
-import { useDashboard } from './useDashboard';
+import {useDashboard} from './useDashboard';
 import DashboardItem from '../../components/UI/DashboardItem';
-import { fullWidth, neoFontFamily } from '../../constants/GlobalStyle';
+import {fullWidth, neoFontFamily} from '../../constants/GlobalStyle';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import SafeView from '../../components/UI/SafeView';
-import { colors, commonStyles, fullHeight } from '../../utils/theme';
+import {colors, commonStyles, fullHeight} from '../../utils/theme';
 import Loader from '../../components/UI/Loader';
 import HomeProfile from '../../components/UI/HomeProfile';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import { RouteName } from '../../constants/RouteName';
+import {RouteName} from '../../constants/RouteName';
 import SwipeButton from '../../components/UI/SwipeButton';
 
 import ForceUpdateModal from '../../components/UI/ForceUpdateModal';
@@ -29,7 +29,7 @@ import Styles from '../Login/Login.style';
 import YoutubePlayers from '../../components/UI/YoutubePlayerCardItem';
 import AlcheymyBook from '../../components/UI/AlchymyBook';
 
-const Dashboard = ({ route, navigation }) => {
+const Dashboard = ({route, navigation}) => {
   const [
     dataList,
     SessionData,
@@ -50,8 +50,6 @@ const Dashboard = ({ route, navigation }) => {
     handleMasterData,
   ] = useDashboard(route, navigation);
 
-
-
   const [toggleState, setToggleState] = useState(false);
   const [showPendingRefresh, setShowPendingRefresh] = useState(false);
   const [showRejectedRefresh, setShowRejectedRefresh] = useState(false);
@@ -71,7 +69,7 @@ const Dashboard = ({ route, navigation }) => {
     <FlatList
       numColumns={2}
       data={data}
-      renderItem={({ item, index }) => {
+      renderItem={({item, index}) => {
         const colors = [
           '#DBF3FE',
           '#EAE5FC',
@@ -120,12 +118,40 @@ const Dashboard = ({ route, navigation }) => {
     />
   );
 
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  // Handle pagination
+  const handleScroll = event => {
+    const pageIndex = Math.round(event.nativeEvent.contentOffset.x / fullWidth);
+    setCurrentIndex(pageIndex);
+  };
+  const datas = [
+    {
+      id: 1,
+      header: 'Ask Dhruv',
+      firstLine: 'Your GenAI chatbot for 90+.',
+      secondLine: 'Quality SOPs with instant answers!',
+      btnName: 'Access Now',
+      img: require('../../assets/images/dhr.jpg'),
+      routeName: RouteName.ChatBotHome,
+    },
+    {
+      id: 2,
+      header: 'Alchemy Qbook',
+      firstLine: 'Your One Stop Access to ',
+      secondLine: 'CTQs, Checklists & SOP videos.',
+      btnName: 'Access Now',
+      img: require('../../assets/images/bg2.jpg'),
+      routeName: RouteName.ViewSop,
+    },
+  ];
+
   return (
     <SafeView style={styles.root}>
       <HomeProfile navigation={navigation} SessionData={SessionData} />
 
       {isDataLoading ? (
-        <View style={{ paddingTop: 60 }}>
+        <View style={{paddingTop: 60}}>
           <ActivityIndicator size={22} color={colors.pri} />
           <PrimaryText isSemiBold isCenter paddingTop={20}>
             Data is loading please wait.
@@ -134,16 +160,49 @@ const Dashboard = ({ route, navigation }) => {
       ) : (
         <>
           <View style={styles.main}>
-            <AlcheymyBook navigation={navigation} />
+            {/* <AlcheymyBook navigation={navigation} /> */}
+            <View>
+              <FlatList
+                data={datas}
+                horizontal
+                pagingEnabled
+                showsHorizontalScrollIndicator={false}
+                keyExtractor={(item, index) => index.toString()}
+                renderItem={({item}) => {
+                  return (
+                    <View style={{width: fullWidth}}>
+                      <AlcheymyBook navigation={navigation} item={item} />
+                    </View>
+                  );
+                }}
+                onMomentumScrollEnd={handleScroll}
+              />
+            </View>
+
+            <View style={styles.paginationContainer}>
+              {datas.map((_, index) => (
+                <TouchableOpacity key={index} style={styles.dotContainer}>
+                  <View
+                    style={[
+                      styles.dot,
+                      index === currentIndex
+                        ? styles.activeDot
+                        : styles.inactiveDot,
+                    ]}
+                  />
+                </TouchableOpacity>
+              ))}
+            </View>
+
             <FlatList
               data={[1, 2, 3]}
               showsVerticalScrollIndicator={false}
               style={styles.container}
-              renderItem={({ index }) => {
+              renderItem={({index}) => {
                 return (
                   <View>
                     {index == 0 && (
-                      <View style={{ marginVertical: 8 }}>
+                      <View style={{marginVertical: 8}}>
                         <SwipeButton
                           onToggle={handleToggle}
                           showDraftRefresh={showDraftRefresh}
@@ -151,7 +210,7 @@ const Dashboard = ({ route, navigation }) => {
                       </View>
                     )}
                     {index == 1 && !toggleState && (
-                      <View style={{ alignSelf: 'center' }}>
+                      <View style={{alignSelf: 'center'}}>
                         <TouchableOpacity
                           onPress={handleMasterData}
                           style={[
@@ -230,7 +289,7 @@ const Dashboard = ({ route, navigation }) => {
                                   No pending tasks found.
                                 </PrimaryText>
                                 <TouchableOpacity
-                                  style={{ marginVertical: 12 }}
+                                  style={{marginVertical: 12}}
                                   onPress={syncAllData}>
                                   <AntDesign
                                     name="download"
@@ -244,7 +303,7 @@ const Dashboard = ({ route, navigation }) => {
                               <>
                                 {renderDashboardItems(DashboardData)}
                                 {rejectedList.length > 0 && (
-                                  <View style={{ paddingBottom: 80 }}>
+                                  <View style={{paddingBottom: 80}}>
                                     <PrimaryText
                                       isBold
                                       size_12
@@ -322,24 +381,24 @@ const Dashboard = ({ route, navigation }) => {
               }}
             />
           </View>
-          {SessionData.IsBetaUser &&
+          {SessionData.IsBetaUser && (
             <View style={[styles.bottomCard1, commonStyles.shadowElevation_5]}>
               <TouchableOpacity
                 onPress={() => navigation.navigate(RouteName.ChatBotHome)}>
                 <Image
                   source={require('../../assets/images/dhruv.jpg')}
-                  style={{ width: 30, height: 30 }}
+                  style={{width: 30, height: 30}}
                 />
               </TouchableOpacity>
-            </View>}
-
+            </View>
+          )}
 
           <View style={[styles.bottomCard, commonStyles.shadowElevation_5]}>
             <TouchableOpacity
               onPress={() => navigation.navigate(RouteName.Menu)}>
               <Image
                 source={require('../../assets/images/homed.png')}
-                style={{ width: 30, height: 30 }}
+                style={{width: 30, height: 30}}
               />
             </TouchableOpacity>
           </View>
@@ -476,5 +535,25 @@ const styles = StyleSheet.create({
     backgroundColor: colors.transparent,
     borderWidth: 1.2,
     borderColor: colors.cadmiumRed,
+  },
+  paginationContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 12,
+  },
+  dotContainer: {
+    marginHorizontal: 5,
+  },
+  dot: {
+    width: 20,
+    height: 2.6,
+    borderRadius: 4,
+  },
+  activeDot: {
+    backgroundColor: colors.pri,
+  },
+  inactiveDot: {
+    backgroundColor: colors.gray,
   },
 });

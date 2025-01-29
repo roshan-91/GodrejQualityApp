@@ -8,7 +8,7 @@ import * as DownloaderService from '../../services/Downloader.service';
 import * as DashboardService from '../../services/DashBoard.services';
 import * as UploaderService from '../../services/Uploader.service';
 import {useCallback, useEffect, useState} from 'react';
-import * as SqliteHelper from '../../utils/sqlite.utils';
+import * as SqliteHelper from '../../utils/localStorage/sqlite.utils';
 import {GetData} from '../../store/LocalStorage';
 import Enums from '../../constants/Enums';
 import {updateDashboardState} from '../../store/dashboard.store';
@@ -280,11 +280,16 @@ export const useDashboard = (route, navigation) => {
     }
   };
   const handleMasterData = async () => {
-    setIsDataLoading(true);
+    try {
+      setIsDataLoading(true);
 
-    await DownloaderService.DownloadAllRequiredDetails();
+      await DownloaderService.DownloadAllRequiredDetails();
 
-    setIsDataLoading(false);
+      setIsDataLoading(false);
+    } catch (e) {
+      console.log('error log  ', e);
+      setIsDataLoading(false);
+    }
   };
 
   const handleYesDeleteModal = async () => {
@@ -323,8 +328,8 @@ export const useDashboard = (route, navigation) => {
       if (response.success) {
         const appVersion = response?.data?.appVersion;
         if (
-          (platformIos && appVersion !== '3.0.4') ||
-          (platformAndroid && appVersion !== '3.0.4')
+          (platformIos && appVersion !== '3.0.5') ||
+          (platformAndroid && appVersion !== '3.0.5')
         ) {
           setIsVisible(true);
           setForceUpdate(response?.data?.isForceUpdate);

@@ -1,4 +1,4 @@
-import React, {useState} from 'react'
+import React, {useState} from 'react';
 import {
   StyleSheet,
   Text,
@@ -7,17 +7,17 @@ import {
   TextInput,
   ScrollView,
   TouchableOpacity,
-} from 'react-native'
-import RadioButtons from './../UI/RadioButton/radio-buttons'
-import GlobalStyle from './../../constants/GlobalStyle'
-import PrimaryText from './PrimaryText'
-import {color} from 'native-base/lib/typescript/theme/styled-system'
-import {colors} from '../../utils/theme'
+} from 'react-native';
+import RadioButtons from './../UI/RadioButton/radio-buttons';
+import GlobalStyle from './../../constants/GlobalStyle';
+import PrimaryText from './PrimaryText';
+import {color} from 'native-base/lib/typescript/theme/styled-system';
+import {colors} from '../../utils/theme';
 
-function renderOption (option, selected, onSelect, index) {
-  let selectedOption
+function renderOption(option, selected, onSelect, index) {
+  let selectedOption;
 
-  selectedOption = selected
+  selectedOption = selected;
   // if(Enums.AUDIT_LIST_TYPE.ONLINE_HISTORY)
   // if (selected == "true") {
   //   selectedOption = 'PASS'
@@ -35,57 +35,57 @@ function renderOption (option, selected, onSelect, index) {
     fontSize: 14,
     alignSelf: 'center',
     padding: 0,
-  }
+  };
   const baseStyle = {
     flexDirection: 'row',
     width: '33.3%',
     paddingHorizontal: 15,
-  }
-  let style = baseStyle
-  let checkMarkColor
+  };
+  let style = baseStyle;
+  let checkMarkColor;
 
   if (selected) {
-    checkMarkColor = GlobalStyle.Colors.Success
+    checkMarkColor = GlobalStyle.Colors.Success;
   } else {
-    checkMarkColor = '#E6E6E6'
+    checkMarkColor = '#E6E6E6';
   }
 
-  let borderColor
-  let textColor
+  let borderColor;
+  let textColor;
 
   if (option === selectedOption) {
     switch (option) {
       case 'PASS':
-        borderColor = colors.green
-        textColor = colors.white
+        borderColor = colors.green;
+        textColor = colors.white;
 
-        break
+        break;
 
       case 'FAIL':
-        borderColor = colors.error
-        textColor = colors.white
-        break
+        borderColor = colors.error;
+        textColor = colors.white;
+        break;
       case 'YES':
-        borderColor = colors.green
-        textColor = colors.white
+        borderColor = colors.green;
+        textColor = colors.white;
 
-        break
+        break;
 
       case 'NO':
-        borderColor = colors.error
-        textColor = colors.white
-        break
+        borderColor = colors.error;
+        textColor = colors.white;
+        break;
       case 'NA':
-        borderColor = colors.info
-        textColor = colors.white
-        break
+        borderColor = colors.info;
+        textColor = colors.white;
+        break;
       default:
-        borderColor = '#000'
-        textColor = 'black'
+        borderColor = '#000';
+        textColor = 'black';
     }
   } else {
-    borderColor = colors.textGrey
-    textColor = 'black'
+    borderColor = colors.textGrey;
+    textColor = 'black';
   }
 
   return (
@@ -111,10 +111,10 @@ function renderOption (option, selected, onSelect, index) {
         </View>
       </View>
     </TouchableWithoutFeedback>
-  )
+  );
 }
 
-function renderContainer (options) {
+function renderContainer(options) {
   return (
     <View
       style={{
@@ -123,10 +123,10 @@ function renderContainer (options) {
       }}>
       {options}
     </View>
-  )
+  );
 }
 
-export default function PrimaryRadioList ({
+export default function PrimaryRadioList({
   options,
   onRadioValueChange,
   radioValue,
@@ -143,5 +143,5 @@ export default function PrimaryRadioList ({
         renderContainer={renderContainer}
       />
     </View>
-  )
+  );
 }

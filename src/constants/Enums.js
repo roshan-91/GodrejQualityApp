@@ -1,5 +1,5 @@
-export const androidVersion = '3.0.4';
-export const iosVersion = '3.0.4';
+export const androidVersion = '3.0.5';
+export const iosVersion = '3.0.5';
 
 const Enums = {
   USER_TYPE: {
@@ -25,6 +25,30 @@ const Enums = {
     PM: 13,
     SQH: 14,
     EXTERNAL_AUDIT_ADMIN: 17,
+    CONSULTANT: 20,
+  },
+  // list status code
+  LIST_STATUS: {
+    DRAFT: 1,
+    COMPLIANCE: 2,
+    APPROVED: 3,
+    REJECT: 4,
+    FIX: 5,
+  },
+
+  STRUCTURAL_REPO_LIST_TYPE: {
+    OFFLINE_ENTRY: 1,
+    PENDING_VERIFICATION_CONSULTANT: 2,
+    PENDING_ENTRY_GPL: 3,
+    REJECTED_ENTRY_GPL: 4,
+    ONLINE_HISTORY: 5,
+  },
+  STRUCTURAL_REPO_ENTRY_TYPE: {
+    OFFLINE_ENTRY: 'OFFLINE_ENTRY',
+    DOWNLOADED_CONSULTANT: 'DOWNLOADED_CONSULTANT',
+    DOWNLOADED_PENDING_GPL: 'DOWNLOADED_PENDING_GPL',
+    DOWNLOADED_REJECTED_GPL: 'DOWNLOADED_REJECTED_GPL',
+    ONLINE_HISTORY: 'ONLINE_HISTORY',
   },
   NC_LIST_TYPE: {
     OFFLINE_ENTRY: 1,

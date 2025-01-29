@@ -1,13 +1,13 @@
-import { useState, useEffect } from "react";
-import { Alert } from "react-native";
-import { StackActions } from "@react-navigation/native";
-import * as SqliteHelper from "./../../../utils/sqlite.utils";
-import * as SuggestionService from "../../../services/Suggestion.service";
-import Enums from "../../../constants/Enums";
+import {useState, useEffect} from 'react';
+import {Alert} from 'react-native';
+import {StackActions} from '@react-navigation/native';
+import * as SqliteHelper from './../../../utils/localStorage/sqlite.utils';
+import * as SuggestionService from '../../../services/Suggestion.service';
+import Enums from '../../../constants/Enums';
 
 export default function usePMCheckNew(route, navigation) {
   const [isDataLoading, setIsDataLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
 
   //  To Store All The Combo Suggestion Data
   const [projectComboData, setProjectComboData] = useState([]);
@@ -19,7 +19,6 @@ export default function usePMCheckNew(route, navigation) {
   const [contractorComboData, setContractorComboData] = useState([]);
   const [activityComboData, setActivityComboData] = useState([]);
 
-
   //  Getting Data From Navigation Parameters For Edit Form And Form Type
   const routeParams = route.params;
   let defaultValues = null;
@@ -29,7 +28,6 @@ export default function usePMCheckNew(route, navigation) {
     defaultValues = routeParams.pmcheckData;
     type = routeParams.type || 0;
   }
-
 
   let freezeControls = true;
   if (type === 0 || type === Enums.PMCHECK_LIST_TYPE.OFFLINE_ENTRY) {
@@ -42,66 +40,66 @@ export default function usePMCheckNew(route, navigation) {
     Project: {
       value: {
         Id: defaultValues?.ProjectID || 0,
-        Name: defaultValues?.ProjectName || "",
+        Name: defaultValues?.ProjectName || '',
       },
       isValid: true,
     },
     Phase: {
       value: {
         Id: defaultValues?.PhaseId || 0,
-        Name: defaultValues?.PhaseName || "",
+        Name: defaultValues?.PhaseName || '',
       },
       isValid: true,
     },
     Tower: {
       value: {
         Id: defaultValues?.TowerId || 0,
-        Name: defaultValues?.TowerName || "",
+        Name: defaultValues?.TowerName || '',
       },
       isValid: true,
     },
     Floor: {
       value: {
         Id: defaultValues?.FloorId || 0,
-        Name: defaultValues?.FloorName || "",
+        Name: defaultValues?.FloorName || '',
       },
       isValid: true,
     },
     Flat: {
       value: {
         Id: defaultValues?.FlatId || 0,
-        Name: defaultValues?.FlatNo || "",
+        Name: defaultValues?.FlatNo || '',
       },
       isValid: true,
     },
     MasterLocation: {
-      value: defaultValues?.MasterLocation || "",
+      value: defaultValues?.MasterLocation || '',
       isValid: true,
     },
     Contractor: {
       value: {
         Id: defaultValues?.ContractorId || 0,
-        Name: defaultValues?.ContractorName || "",
+        Name: defaultValues?.ContractorName || '',
       },
       isValid: true,
     },
     Activity: {
       value: {
         Id: defaultValues?.ActivityId || 0,
-        Name: defaultValues?.ActivityName || "",
+        Name: defaultValues?.ActivityName || '',
       },
       isValid: true,
     },
   });
 
   async function onItemSelected(inputIdentifier, enteredValue) {
-    setFormValues((curInputs) => {
+    setFormValues(curInputs => {
       return {
         ...curInputs,
         [inputIdentifier]: {
           value: {
-            Id: enteredValue ? enteredValue.id : "",
-            Name: enteredValue ? enteredValue.title : "",
+            Id: enteredValue ? enteredValue.id : '',
+            Name: enteredValue ? enteredValue.title : '',
           },
           isValid: true,
         },
@@ -109,79 +107,79 @@ export default function usePMCheckNew(route, navigation) {
     });
 
     // reset other inputs
-    if (inputIdentifier === "Project") {
-      console.log("Project So Phase Reset.");
-      setFormValues((curInputs) => {
+    if (inputIdentifier === 'Project') {
+      console.log('Project So Phase Reset.');
+      setFormValues(curInputs => {
         return {
           ...curInputs,
           Phase: {
             value: {
               Id: 0,
-              Name: "",
+              Name: '',
             },
             isValid: false,
           },
         };
       });
-      inputIdentifier = "Phase";
+      inputIdentifier = 'Phase';
     }
 
-    if (inputIdentifier === "Phase") {
-      console.log("Phase So Tower Reset.");
-      setFormValues((curInputs) => {
+    if (inputIdentifier === 'Phase') {
+      console.log('Phase So Tower Reset.');
+      setFormValues(curInputs => {
         return {
           ...curInputs,
           Tower: {
             value: {
               Id: 0,
-              Name: "",
+              Name: '',
             },
             isValid: false,
           },
         };
       });
-      inputIdentifier = "Tower";
+      inputIdentifier = 'Tower';
     }
 
-    if (inputIdentifier === "Tower") {
-      console.log("Tower So Floor Reset.");
-      setFormValues((curInputs) => {
+    if (inputIdentifier === 'Tower') {
+      console.log('Tower So Floor Reset.');
+      setFormValues(curInputs => {
         return {
           ...curInputs,
           Floor: {
             value: {
               Id: 0,
-              Name: "",
+              Name: '',
             },
             isValid: false,
           },
           Contractor: {
             value: {
               Id: 0,
-              Name: "",
+              Name: '',
             },
             isValid: false,
           },
         };
       });
-      inputIdentifier = "Floor";
+      inputIdentifier = 'Floor';
     }
 
-    if (inputIdentifier === "Floor") {
-      console.log("Floor So Flat Reset.");
-      setFormValues((curInputs) => {
+    if (inputIdentifier === 'Floor') {
+      console.log('Floor So Flat Reset.');
+      setFormValues(curInputs => {
         return {
           ...curInputs,
           Flat: {
             value: {
               Id: 0,
-              Name: "",
+              Name: '',
             },
             isValid: false,
           },
         };
       });
-      inputIdentifier = "Flat";
+      inputIdentifier = 'Flat';
     }
     // if (inputIdentifier === "Activity") {
     //   console.log("Activity So Contractor Reset.");
@@ -203,7 +201,7 @@ export default function usePMCheckNew(route, navigation) {
   }
 
   function onTextChanged(inputIdentifier, enteredValue) {
-    setFormValues((curInputs) => {
+    setFormValues(curInputs => {
       return {
         ...curInputs,
         [inputIdentifier]: {
@@ -214,7 +212,7 @@ export default function usePMCheckNew(route, navigation) {
     });
   }
 
-  const onNextPress = async (actionType) => {
+  const onNextPress = async actionType => {
     // Validation
     const projectIsValid = formValues.Project.value.Name.trim().length > 1;
     const phaseIsValid = formValues.Phase.value.Name.trim().length > 1;
@@ -237,8 +235,7 @@ export default function usePMCheckNew(route, navigation) {
       !contractorIsValid ||
       !activityIsValid
     ) {
-
-      setFormValues((curInputs) => {
+      setFormValues(curInputs => {
         return {
           ...curInputs,
           Project: {
@@ -273,13 +270,13 @@ export default function usePMCheckNew(route, navigation) {
             value: curInputs.Activity.value,
             isValid: activityIsValid,
           },
-          GeoFenceRegion: "",
+          GeoFenceRegion: '',
         };
       });
       return;
     }
 
-    navigation.navigate("PMCHECKNew_Step2", {
+    navigation.navigate('PMCHECKNew_Step2', {
       formDataStep1: formValues,
       type: type,
     });
@@ -288,10 +285,9 @@ export default function usePMCheckNew(route, navigation) {
   const getInitialComboSuggestions = async () => {
     setIsDataLoading(true);
 
-
     const _projectData = [];
     let tempData = await SuggestionService.GetProjectSuggestion();
-    tempData.forEach((element) => {
+    tempData.forEach(element => {
       _projectData.push({
         id: element.id,
         title: element.title.trim(),
@@ -302,7 +298,7 @@ export default function usePMCheckNew(route, navigation) {
     //setProjectComboData(await SuggestionService.GetProjectSuggestion());
     setMasterLocationComboData(await SuggestionService.GetLocationSuggestion());
     setActivityComboData(
-      await SuggestionService.GetActivitySuggestionForPMCheck()
+      await SuggestionService.GetActivitySuggestionForPMCheck(),
     );
     setIsDataLoading(false);
   };
@@ -310,9 +306,9 @@ export default function usePMCheckNew(route, navigation) {
   const getDependingComboSuggestions = async () => {
     //setIsDataLoading(true);
     let phaseFilter = await SuggestionService?.GetPhaseSuggestion(
-      formValues?.Project?.value?.Id
+      formValues?.Project?.value?.Id,
     );
-    phaseFilter = phaseFilter.filter((data) => data.discipline == false);
+    phaseFilter = phaseFilter.filter(data => data.discipline == false);
 
     if (phaseFilter.length == 0) {
       setPhaseComboData([]);
@@ -323,16 +319,16 @@ export default function usePMCheckNew(route, navigation) {
     setTowerComboData(
       await SuggestionService.GetTowerSuggestion(
         formValues.Project.value.Id,
-        formValues.Phase.value.Id
-      )
-    ); 
+        formValues.Phase.value.Id,
+      ),
+    );
 
     setFloorComboData(
       await SuggestionService.GetFloorSuggestion(
         formValues.Project.value.Id,
         formValues.Phase.value.Id,
-        formValues.Tower.value.Id
-      )
+        formValues.Tower.value.Id,
+      ),
     );
     if (
       formValues.Project.value.Id &&
@@ -342,7 +338,7 @@ export default function usePMCheckNew(route, navigation) {
       const region = await SuggestionService.GetGeoRegionSuggestion(
         formValues.Project.value.Id,
         formValues.Phase.value.Id,
-        formValues.Tower.value.Id
+        formValues.Tower.value.Id,
       );
       setFormValues(prevValues => ({
         ...prevValues,
@@ -355,14 +351,14 @@ export default function usePMCheckNew(route, navigation) {
         formValues.Project.value.Id,
         formValues.Phase.value.Id,
         formValues.Tower.value.Id,
-        formValues.Floor.value.Id
-      )
+        formValues.Floor.value.Id,
+      ),
     );
 
     setContractorComboData(
       await SuggestionService.GetContractorSuggestion_WIR(
-        formValues.Project.value.Id
-      )
+        formValues.Project.value.Id,
+      ),
     );
 
     // setContractorComboData(
@@ -400,13 +396,17 @@ export default function usePMCheckNew(route, navigation) {
   // Getting Combo Box Suggestion As Per Selection
   useEffect(() => {
     getDependingComboSuggestions();
-  }, [formValues.Project , formValues.Phase, formValues.Tower , formValues.Floor]);
+  }, [
+    formValues.Project,
+    formValues.Phase,
+    formValues.Tower,
+    formValues.Floor,
+  ]);
 
   // Initially Get All The Suggestions
   useEffect(() => {
     async function getAsyncDetails() {
       await getInitialComboSuggestions();
-      
     }
     getAsyncDetails();
   }, []);
@@ -427,7 +427,6 @@ export default function usePMCheckNew(route, navigation) {
     error,
     freezeControls,
     onTextChanged,
-    type, 
-  
+    type,
   ];
 }

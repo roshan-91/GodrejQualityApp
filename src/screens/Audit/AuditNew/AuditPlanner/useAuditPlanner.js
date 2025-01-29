@@ -1,24 +1,24 @@
-import { Alert } from "react-native";
-import { useState, useEffect } from "react";
-import * as SqliteHelper from "../../../../utils/sqlite.utils";
-import * as AuditDownloader from "../../../../services/AuditDownload.service";
-import * as SuggestionService from "../../../../services/Suggestion.service";
-import * as DateTimeHelper from "../../../../utils/datetime.utils";
-import Enums from "../../../../constants/Enums";
-import { validate } from "react-native-web/dist/cjs/exports/StyleSheet/validate";
-import { validateString } from "../../../../utils/validator";
+import {Alert} from 'react-native';
+import {useState, useEffect} from 'react';
+import * as SqliteHelper from '../../../../utils/localStorage/sqlite.utils';
+import * as AuditDownloader from '../../../../services/AuditDownload.service';
+import * as SuggestionService from '../../../../services/Suggestion.service';
+import * as DateTimeHelper from '../../../../utils/datetime.utils';
+import Enums from '../../../../constants/Enums';
+import {validate} from 'react-native-web/dist/cjs/exports/StyleSheet/validate';
+import {validateString} from '../../../../utils/validator';
 
 export default function useUpcomingAuditList(route, navigation) {
   const [auditDataList, setAuditDataList] = useState([]);
   const [isDataLoading, setIsDataLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const [activityComboData, setActivityComboData] = useState([]);
-  const [filterParams, setFilterParams] = useState("");
-  const [filterData, setFilterData] = useState("");
+  const [filterParams, setFilterParams] = useState('');
+  const [filterData, setFilterData] = useState('');
 
   const listType = route.params.type;
 
-  const onEditPress = async (itemData) => {
+  const onEditPress = async itemData => {
     let historicData = undefined;
     /*
         if (itemData.OnlineDataId > 0) {
@@ -33,8 +33,8 @@ export default function useUpcomingAuditList(route, navigation) {
             historicData = auditRequestResult.auditData;
         }
         */
-    navigation.navigate("AUDITNew", {
-      auditData: { ...itemData, HistoricData: historicData },
+    navigation.navigate('AUDITNew', {
+      auditData: {...itemData, HistoricData: historicData},
       type: listType,
     });
   };
@@ -43,18 +43,18 @@ export default function useUpcomingAuditList(route, navigation) {
     return await AuditDownloader.downloadHistoricalAuditData(auditData);
   }
 
-  const onDeletePress = async (itemData) => {
-    Alert.alert("Are your sure?", "Are you sure you want to Delete ?", [
+  const onDeletePress = async itemData => {
+    Alert.alert('Are your sure?', 'Are you sure you want to Delete ?', [
       {
-        text: "Yes",
+        text: 'Yes',
         onPress: async () => {
           setIsDataLoading(true);
           await SqliteHelper.deleteAudit(itemData.Id)
-            .then(async (result) => {
+            .then(async result => {
               //console.log(result);
               //await new Promise((resolve) => setTimeout(resolve, 1000));
             })
-            .catch((error) => {
+            .catch(error => {
               setError(error.toString());
             })
             .finally(() => {
@@ -64,9 +64,9 @@ export default function useUpcomingAuditList(route, navigation) {
         },
       },
       {
-        text: "No",
+        text: 'No',
       },
-    ]); 
+    ]);
   };
   const handleRefresh = () => {
     if (filterData) {
@@ -76,7 +76,7 @@ export default function useUpcomingAuditList(route, navigation) {
     }
   };
 
-  const filterList = (filters) => {
+  const filterList = filters => {
     setFilterData(filters);
     setFilterParams(filters.FilterStatus);
     getAuditListPlannerFromDatabase(filters);
@@ -133,19 +133,18 @@ export default function useUpcomingAuditList(route, navigation) {
     return returnData;
   }
 
-  const getAuditListPlannerFromDatabase = async (filtersOffline) => {
+  const getAuditListPlannerFromDatabase = async filtersOffline => {
     setIsDataLoading(true);
     let dataList = [];
-    let orderBy = "ID DESC";
+    let orderBy = 'ID DESC';
 
-    await SqliteHelper.getAuditPlannerList("", orderBy)
-      .then(async (data) => {
-
+    await SqliteHelper.getAuditPlannerList('', orderBy)
+      .then(async data => {
         let filteredList = removeItemsAsPerFilter(filtersOffline, data);
 
         setAuditDataList(filteredList);
       })
-      .catch((error) => {
+      .catch(error => {
         setError(error.toString());
       })
       .finally(() => {
@@ -159,7 +158,6 @@ export default function useUpcomingAuditList(route, navigation) {
     }
     getAuditData();
   }, []);
-
 
   return [
     auditDataList,

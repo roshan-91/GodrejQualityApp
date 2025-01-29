@@ -16,7 +16,7 @@ import {RouteName} from '../../constants/RouteName';
 import * as LocalStorage from '../../store/LocalStorage';
 import {useDispatch, useSelector} from 'react-redux';
 import {StackActions} from '@react-navigation/native';
-import * as SqliteHelper from '../../utils/sqlite.utils';
+import * as SqliteHelper from '../../utils/localStorage/sqlite.utils';
 import {sessionActions} from '../../store/session.store';
 import {resetFilterState} from '../../store/filter.store';
 import {LinearGradient} from 'react-native-linear-gradient';

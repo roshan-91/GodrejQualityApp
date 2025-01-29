@@ -5,16 +5,16 @@ import {
   View,
   ImageBackground,
   Animated,
-} from 'react-native'
-import React, {useEffect, useRef} from 'react'
-import Styles from '../../screens/Login/Login.style'
-import {colors, commonStyles, fullHeight, fullWidth} from '../../utils/theme'
-import LinearGradient from 'react-native-linear-gradient'
-import PrimaryText from './PrimaryText'
-import {RouteName} from '../../constants/RouteName'
+} from 'react-native';
+import React, {useEffect, useRef} from 'react';
+import Styles from '../../screens/Login/Login.style';
+import {colors, commonStyles, fullHeight, fullWidth} from '../../utils/theme';
+import LinearGradient from 'react-native-linear-gradient';
+import PrimaryText from './PrimaryText';
+import {RouteName} from '../../constants/RouteName';
 
-const AlcheymyBook = ({navigation}) => {
-  const opacity = useRef(new Animated.Value(1)).current
+const AlcheymyBook = ({navigation, item}) => {
+  const opacity = useRef(new Animated.Value(1)).current;
   useEffect(() => {
     const blink = Animated.loop(
       Animated.sequence([
@@ -29,17 +29,18 @@ const AlcheymyBook = ({navigation}) => {
           useNativeDriver: true,
         }),
       ]),
-    )
-    blink.start()
+    );
+    blink.start();
 
-    return () => blink.stop()
-  }, [opacity])
+    return () => blink.stop();
+  }, [opacity]);
+
   return (
     <TouchableOpacity
-      onPress={() => navigation.navigate(RouteName.ViewSop)}
+      onPress={() => navigation.navigate(item.routeName)}
       style={[styles.card1, commonStyles.shadowElevation_2]}>
       <ImageBackground
-        source={require('../../assets/images/bg2.jpg')}
+        source={item.img}
         style={styles.bgImg}
         imageStyle={styles.bgImg}>
         <LinearGradient
@@ -56,15 +57,13 @@ const AlcheymyBook = ({navigation}) => {
         <View style={styles.cardContent}>
           <View>
             <PrimaryText isWhite size_28 isBold paddingTop={4}>
-              Alchemy Qbook
+              {item.header}
             </PrimaryText>
-            <PrimaryText
-              isWhite
-              size_12
-              isBold
-              paddingTop={12}
-              paddingBottom={8}>
-              Your One Stop Access to {'\n'}CTQs, Checklists & SOP videos.
+            <PrimaryText isWhite size_12 isBold paddingTop={12}>
+              {item.firstLine}
+            </PrimaryText>
+            <PrimaryText isWhite size_12 isBold paddingBottom={8}>
+              {item.secondLine}
             </PrimaryText>
           </View>
           <TouchableOpacity
@@ -77,7 +76,7 @@ const AlcheymyBook = ({navigation}) => {
               borderRadius: 4,
               marginBottom: 8,
             }}
-            onPress={() => navigation.navigate(RouteName.ViewSop)}>
+            onPress={() => navigation.navigate(item.routeName)}>
             <Animated.View style={{opacity}}>
               <PrimaryText
                 isWhite
@@ -92,10 +91,10 @@ const AlcheymyBook = ({navigation}) => {
         </View>
       </ImageBackground>
     </TouchableOpacity>
-  )
-}
+  );
+};
 
-export default AlcheymyBook
+export default AlcheymyBook;
 
 const styles = StyleSheet.create({
   card1: {
@@ -128,4 +127,4 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     marginVertical: 12,
   },
-})
+});

@@ -1,25 +1,24 @@
-import { useState } from "react";
-import { StackActions } from "@react-navigation/native";
+import {useState} from 'react';
+import {StackActions} from '@react-navigation/native';
 
-import * as SqliteHelper from "../../../../utils/sqlite.utils";
-import * as PMCheckFailedDownload from "../../../../services/PMCheckFailedDownload.service";
-import Enums from "../../../../constants/Enums";
-import { Alert } from "react-native";
-import { handleError } from "../../../../utils/flashMsg";
+import * as SqliteHelper from '../../../../utils/localStorage/sqlite.utils';
+import * as PMCheckFailedDownload from '../../../../services/PMCheckFailedDownload.service';
+import Enums from '../../../../constants/Enums';
+import {Alert} from 'react-native';
+import {handleError} from '../../../../utils/flashMsg';
 
 export default function usePMCheckFailedRemarks(route, navigation) {
-  const { ncData, type } = route.params;
- 
+  const {ncData, type} = route.params;
 
   const [isImageModelOpen, setIsImageModelOpen] = useState(false);
   const [isApprovalImageModelOpen, setIsApprovalImageModelOpen] =
     useState(false);
   const [isHistoryModelOpen, setIsHistoryModelOpen] = useState(false);
   const [isDataLoading, setIsDataLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const [historicalData, setHistoricalData] = useState(undefined);
-  const [yesNoModal , setYesNoModal] = useState(false)
-  const [noModal , setNoModal]= useState(false)
+  const [yesNoModal, setYesNoModal] = useState(false);
+  const [noModal, setNoModal] = useState(false);
 
   let freezeControls = true;
   let freezeControlsApproval = true;
@@ -34,46 +33,54 @@ export default function usePMCheckFailedRemarks(route, navigation) {
     freezeControlsApproval = false;
   }
 
-
   const [formValues, setFormValues] = useState({
     RootCause: {
-      value: ncData?.RootCause || "",
+      value: ncData?.RootCause || '',
       isValid: true,
     },
     CorrectiveAction: {
-      value: ncData?.CorrectiveAction || "",
+      value: ncData?.CorrectiveAction || '',
       isValid: true,
     },
     PreventiveAction: {
-      value: ncData?.PreventiveAction || "",
+      value: ncData?.PreventiveAction || '',
       isValid: true,
     },
     ImagePathContractor: {
-      value:type === Enums.PMCHECKFAIL_LIST_TYPE.REJECTED_CONTRACTOR ? '':  ncData?.ImagePathContractor || "",
+      value:
+        type === Enums.PMCHECKFAIL_LIST_TYPE.REJECTED_CONTRACTOR
+          ? ''
+          : ncData?.ImagePathContractor || '',
       isValid: true,
     },
     ImagePathContractor2: {
-      value:  type === Enums.PMCHECKFAIL_LIST_TYPE.REJECTED_CONTRACTOR ? '': ncData?.ImagePathContractor2 || "",
+      value:
+        type === Enums.PMCHECKFAIL_LIST_TYPE.REJECTED_CONTRACTOR
+          ? ''
+          : ncData?.ImagePathContractor2 || '',
       isValid: true,
     },
     ImagePathContractor3: {
-      value:type === Enums.PMCHECKFAIL_LIST_TYPE.REJECTED_CONTRACTOR ? '':  ncData?.ImagePathContractor3 || "",
+      value:
+        type === Enums.PMCHECKFAIL_LIST_TYPE.REJECTED_CONTRACTOR
+          ? ''
+          : ncData?.ImagePathContractor3 || '',
       isValid: true,
     },
     RejectionReason: {
-      value: ncData?.RejectionReason || "",
+      value: ncData?.RejectionReason || '',
       isValid: true,
     },
     ApprovalImage: {
-      value: ncData?.ApprovalImage || "",
+      value: ncData?.ApprovalImage || '',
       isValid: true,
     },
     ApprovalImage2: {
-      value: ncData?.ApprovalImage2 || "",
+      value: ncData?.ApprovalImage2 || '',
       isValid: true,
     },
     ApprovalImage3: {
-      value: ncData?.ApprovalImage3 || "",
+      value: ncData?.ApprovalImage3 || '',
       isValid: true,
     },
   });
@@ -85,9 +92,9 @@ export default function usePMCheckFailedRemarks(route, navigation) {
       setIsDataLoading(false);
       if (ncRequestResult.success === false) {
         Alert.alert(
-          "NC Historic Data",
-          "Failed TO Download NC Historic Details : " +
-            ncRequestResult.errorMessage
+          'NC Historic Data',
+          'Failed TO Download NC Historic Details : ' +
+            ncRequestResult.errorMessage,
         );
         return;
       }
@@ -102,7 +109,7 @@ export default function usePMCheckFailedRemarks(route, navigation) {
   }
 
   function onTextChanged(inputIdentifier, enteredValue) {
-    setFormValues((curInputs) => {
+    setFormValues(curInputs => {
       return {
         ...curInputs,
         [inputIdentifier]: {
@@ -115,7 +122,7 @@ export default function usePMCheckFailedRemarks(route, navigation) {
 
   const onImageSelected = async (number, imageData) => {
     if (number === 1) {
-      setFormValues((curInputs) => {
+      setFormValues(curInputs => {
         return {
           ...curInputs,
           ImagePathContractor: {
@@ -126,7 +133,7 @@ export default function usePMCheckFailedRemarks(route, navigation) {
       });
     }
     if (number === 2) {
-      setFormValues((curInputs) => {
+      setFormValues(curInputs => {
         return {
           ...curInputs,
           ImagePathContractor2: {
@@ -137,7 +144,7 @@ export default function usePMCheckFailedRemarks(route, navigation) {
       });
     }
     if (number === 3) {
-      setFormValues((curInputs) => {
+      setFormValues(curInputs => {
         return {
           ...curInputs,
           ImagePathContractor3: {
@@ -151,7 +158,7 @@ export default function usePMCheckFailedRemarks(route, navigation) {
 
   const onApprovalImageSelected = async (number, imageData) => {
     if (number === 1) {
-      setFormValues((curInputs) => {
+      setFormValues(curInputs => {
         return {
           ...curInputs,
           ApprovalImage: {
@@ -162,7 +169,7 @@ export default function usePMCheckFailedRemarks(route, navigation) {
       });
     }
     if (number === 2) {
-      setFormValues((curInputs) => {
+      setFormValues(curInputs => {
         return {
           ...curInputs,
           ApprovalImage2: {
@@ -173,7 +180,7 @@ export default function usePMCheckFailedRemarks(route, navigation) {
       });
     }
     if (number === 3) {
-      setFormValues((curInputs) => {
+      setFormValues(curInputs => {
         return {
           ...curInputs,
           ApprovalImage3: {
@@ -185,42 +192,39 @@ export default function usePMCheckFailedRemarks(route, navigation) {
     }
   };
 
-  const onApproveRejectPress = async (status) => {
+  const onApproveRejectPress = async status => {
     // Validation
     let rejectionReasonIsValid =
       formValues.RejectionReason.value.trim().length > 1;
-    if (status === "APPROVE") {
+    if (status === 'APPROVE') {
       rejectionReasonIsValid = true;
     }
 
     if (rejectionReasonIsValid === false) {
-      Alert.alert("Enter Valid Data", "Enter Rejection Reason.");
+      Alert.alert('Enter Valid Data', 'Enter Rejection Reason.');
       return;
     }
 
-  
-          setIsDataLoading(true);
-          await SqliteHelper.updatePmcheckFailedFinalStatus(
-            status,
-            formValues.RejectionReason.value,
-            formValues.ApprovalImage.value,
-            formValues.ApprovalImage2.value,
-            formValues.ApprovalImage3.value,
-            ncData.Id
-          )
-            .then(async (result) => {
-              //console.log(result);
-            })
-            .catch((error) => {
-              setError(error.toString());
-            })
-            .finally(() => {
-              // const popAction = StackActions.pop(4);
-              // navigation.dispatch(popAction);
-              navigation.navigate("PMCheckFailedList", { type: type });
-            });
-        
-      
+    setIsDataLoading(true);
+    await SqliteHelper.updatePmcheckFailedFinalStatus(
+      status,
+      formValues.RejectionReason.value,
+      formValues.ApprovalImage.value,
+      formValues.ApprovalImage2.value,
+      formValues.ApprovalImage3.value,
+      ncData.Id,
+    )
+      .then(async result => {
+        //console.log(result);
+      })
+      .catch(error => {
+        setError(error.toString());
+      })
+      .finally(() => {
+        // const popAction = StackActions.pop(4);
+        // navigation.dispatch(popAction);
+        navigation.navigate('PMCheckFailedList', {type: type});
+      });
   };
 
   const onSavePress = async () => {
@@ -236,7 +240,7 @@ export default function usePMCheckFailedRemarks(route, navigation) {
       !correctiveActionIsValid ||
       !preventiveActionIsValid
     ) {
-      setFormValues((curInputs) => {
+      setFormValues(curInputs => {
         return {
           ...curInputs,
           RootCause: {
@@ -269,11 +273,14 @@ export default function usePMCheckFailedRemarks(route, navigation) {
       return;
     }
 
-    if( formValues.ImagePathContractor.value ==''){
-      handleError('Image Required', `Image 1 is mandatory. Kindly upload Image 1.`)
+    if (formValues.ImagePathContractor.value == '') {
+      handleError(
+        'Image Required',
+        `Image 1 is mandatory. Kindly upload Image 1.`,
+      );
 
-      return
-  }
+      return;
+    }
 
     const _ncData = {
       Id: ncData.Id,
@@ -288,10 +295,10 @@ export default function usePMCheckFailedRemarks(route, navigation) {
     //  Saving Data To Sqlite Database
     setIsDataLoading(true);
     await SqliteHelper.updatePmcheckFailedContractorRemarks(_ncData)
-      .then((result) => {
+      .then(result => {
         //console.log(result);
       })
-      .catch((error) => {
+      .catch(error => {
         setError(error.toString());
       })
       .finally(() => {
@@ -299,7 +306,7 @@ export default function usePMCheckFailedRemarks(route, navigation) {
       });
     // const popAction = StackActions.pop(4);
     // navigation.dispatch(popAction);
-    navigation.navigate("PMCheckFailedList", { type: type });
+    navigation.navigate('PMCheckFailedList', {type: type});
   };
 
   return [
@@ -323,6 +330,10 @@ export default function usePMCheckFailedRemarks(route, navigation) {
     ncData,
     onHistoryPress,
     historicalData,
-    yesNoModal , setYesNoModal , noModal , setNoModal , setIsDataLoading
+    yesNoModal,
+    setYesNoModal,
+    noModal,
+    setNoModal,
+    setIsDataLoading,
   ];
 }
