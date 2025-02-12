@@ -1989,13 +1989,32 @@ export async function getAuditChecklist_child_all(
 
 export function updateAuditChildStatus(id, masterId, status) {
   const sqlQuery = `UPDATE Audit_Child SET Status = ?, MasterId = ?  WHERE Id = ${id}`;
-  console.log('data update ==========', id, masterId, status);
 
   return new Promise((resolve, reject) => {
     database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
         [status, masterId],
+        (_, result) => {
+          resolve(result);
+        },
+        (_, error) => {
+          reject(error);
+        },
+      );
+    });
+  });
+}
+// it used in delet photo in draft audit checklist
+
+export function updateAuditChildImagePath(id, imagePathKey) {
+  const sqlQuery = `UPDATE Audit_Child SET ${imagePathKey} = '' WHERE Id = ?`;
+
+  return new Promise((resolve, reject) => {
+    database.transaction(tx => {
+      tx.executeSql(
+        sqlQuery,
+        [id], // Secure parameter binding
         (_, result) => {
           resolve(result);
         },
