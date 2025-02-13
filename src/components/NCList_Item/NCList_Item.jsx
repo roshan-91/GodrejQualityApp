@@ -1,5 +1,11 @@
 import React, {useState} from 'react';
-import {StyleSheet, Text, View, TouchableHighlight} from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  View,
+  TouchableHighlight,
+  TouchableOpacity,
+} from 'react-native';
 import GlobalStyle, {neoFontFamily} from './../../constants/GlobalStyle';
 import PrimaryButton from '../UI/PrimaryButton';
 import Enums from './../../constants/Enums';
@@ -256,7 +262,7 @@ export default function NCList_Item({
         <TouchableHighlight
           style={[
             commonStyles.shadowElevation_2,
-            {...styles.header, backgroundColor: headerBorderColor},
+            {...styles.header, borderLeftColor: headerBorderColor},
           ]}
           onPress={toggleVisibility}>
           <View style={styles.card}>
@@ -354,6 +360,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     justifyContent: 'space-between',
     borderRadius: 4,
+    borderLeftWidth: 6,
   },
 
   headerTextSecondary: {

@@ -9,13 +9,64 @@ import * as DateTimeHelper from '../../../utils/datetime.utils';
 
 export default function usePMCheckFailedList(route, navigation) {
   const [ncDataList, setNcDataList] = useState([]);
+  const [originalNcDataList, setOriginalNcDataList] = useState([]);
   const [isDataLoading, setIsDataLoading] = useState(false);
   const [error, setError] = useState('');
   const [activityComboData, setActivityComboData] = useState([]);
   const [filterParams, setFilterParams] = useState('');
   const [filterData, setFilterData] = useState('');
+  const [qHourList, setQHourList] = useState([
+    {id: 1, title: 'PM', isSelected: false},
+    {id: 2, title: 'CH', isSelected: false},
+    {id: 3, title: 'OH', isSelected: false},
+    {id: 4, title: 'ARCHITECT', isSelected: false},
+    {id: 5, title: 'CC', isSelected: false},
+    {id: 6, title: 'PD', isSelected: false},
+    {id: 7, title: 'RH', isSelected: false},
+    {id: 8, title: 'ZCEO', isSelected: false},
+    {id: 9, title: 'AUDIT', isSelected: false},
+  ]);
 
   const listType = route.params.type;
+
+  const toggleSelection = id => {
+    setQHourList(prevList =>
+      prevList.map(item => {
+        if (item.id === id) {
+          return {...item, isSelected: !item.isSelected};
+        }
+        return item;
+      }),
+    );
+  };
+
+  const handleFilterAndSearch = (searchText = '') => {
+    const selectedFilters = qHourList
+      .filter(item => item.isSelected)
+      .map(item => item.id);
+
+    let filteredData = originalNcDataList;
+
+    // Apply category filtering if any category is selected
+    if (selectedFilters.length > 0) {
+      filteredData = filteredData.filter(item =>
+        selectedFilters.includes(+item.Category),
+      );
+    }
+
+    // Apply search filtering if search text is not empty
+    if (searchText.trim()) {
+      filteredData = filteredData.filter(
+        item =>
+          item.OnlineDataId &&
+          item.OnlineDataId.toString()
+            .toLowerCase()
+            .includes(searchText.toLowerCase()),
+      );
+    }
+
+    setNcDataList(filteredData);
+  };
 
   const onEditPress = async itemData => {
     let historicData = undefined;
@@ -36,7 +87,6 @@ export default function usePMCheckFailedList(route, navigation) {
 
   async function getHistoricData(ncId) {
     return await PMCheckFailedDownload.downloadHistoricalPMCheckFailData(ncId);
-    return undefined;
   }
 
   const onAddRemarksPress = async itemData => {
@@ -137,72 +187,6 @@ export default function usePMCheckFailedList(route, navigation) {
   const getPMCheckFailedListFromDatabase = async filtersOffline => {
     setIsDataLoading(true);
 
-    // No History For Old Data Maintained
-    // if (listType === Enums.PMCHECKFAIL_LIST_TYPE.ONLINE_HISTORY) {
-    //     let dataList = [];
-    //     let ncRequestResult = await PMCheckFailedDownload.();
-    //     if (ncRequestResult.success === false) {
-    //         setIsDataLoading(false);
-    //         Alert.alert('NC Download Failed', 'Failed TO Download Historic Details : ' + ncRequestResult.errorMessage);
-    //         return;
-    //     }
-
-    //     for (let index = 0; index < ncRequestResult.ncData.length; index++) {
-    //         _data = ncRequestResult.ncData[index];
-    //         const ncData = {
-    //             Id: _data.ncRecordId,
-    //             ProjectID: _data.projectId,
-    //             ProjectName: _data.projectName + '',
-    //             PhaseId: _data.phaseId,
-    //             PhaseName: _data.phaseName + '',
-    //             TowerId: _data.towerId,
-    //             TowerName: _data.towerName + '',
-    //             FloorId: _data.floorId,
-    //             FloorName: _data.floorName + '',
-    //             FlatId: _data.flatId,
-    //             FlatNo: _data.flatName,
-    //             MasterLocationId: 0, //,_data.locationId,
-    //             MasterLocation: _data.locationDesc + '',
-    //             ContractorId: _data.contractorId,
-    //             ContractorName: _data.contractorName + '',
-    //             ActivityId: _data.activityId,
-    //             ActivityName: _data.activityNCName + '',
-    //             TowerInchargeId: _data.towerInchargeId,
-    //             TowerInchargeName: _data.towerIncharge + '',
-    //             NCId: _data.ncId,
-    //             NCName: _data.ncName + '',
-    //             SeverityId: _data.severityofNCId,
-    //             SeverityName: _data.severityNCName + '',
-    //             NatureOfOccurrenceId: _data.occuranceId,
-    //             NatureOfOccurrenceName: _data.occuranceName + '',
-    //             NCComments: _data.comments,
-    //             ClosureDate: DateTimeHelper.ConvertToUserFormat(_data.closerDate),
-    //             InsertedOn: DateTimeHelper.ConvertToUserFormat(_data.insertedOn),
-    //             ImagePath: _data.imagePath1,
-    //             ImagePath2: _data.imagePath2,
-    //             ImagePath3: _data.imagePath3,
-    //             RootCause: _data.rootCause,
-    //             CorrectiveAction: _data.correctiveAction,
-    //             PreventiveAction: _data.prventiveAction,
-    //             ImagePathContractor: _data.compliancePath1,
-    //             ImagePathContractor2: _data.compliancePath2,
-    //             ImagePathContractor3: _data.compliancePath3,
-    //             OnlineDataId: _data.ncRecordId,
-    //             ENTRY_TYPE: Enums.NC_ENTRY_TYPE.ONLINE_HISTORY,
-    //             ONLINE_STATUS: +_data.status,
-    //         };
-
-    //         dataList.push(ncData);
-    //     }
-
-    //     let filteredList = removeItemsAsPerFilter(filtersOffline, dataList);
-    //     setNcDataList(filteredList);
-    //     //setNcDataList(dataList);
-    //     setIsDataLoading(false);
-
-    //     return;
-    // }
-
     let filters = '';
     let orderBy = 'OnlineDataId DESC';
     if (listType === Enums.PMCHECKFAIL_LIST_TYPE.OFFLINE_ENTRY) {
@@ -236,6 +220,7 @@ export default function usePMCheckFailedList(route, navigation) {
         let filteredList = removeItemsAsPerFilter(filtersOffline, data);
 
         setNcDataList(filteredList);
+        setOriginalNcDataList(filteredList);
       })
       .catch(error => {
         setError(error.toString());
@@ -268,5 +253,11 @@ export default function usePMCheckFailedList(route, navigation) {
     filterParams,
     filterData,
     handleRefresh,
+    qHourList,
+    setQHourList,
+
+    toggleSelection,
+
+    handleFilterAndSearch,
   ];
 }
