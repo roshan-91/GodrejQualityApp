@@ -28,6 +28,7 @@ import DeleteVerificationModal from '../../components/UI/Modals/DeleteVerificati
 import Styles from '../Login/Login.style';
 import YoutubePlayers from '../../components/UI/YoutubePlayerCardItem';
 import AlcheymyBook from '../../components/UI/AlchymyBook';
+import PrimaryButton from '../../components/UI/PrimaryButton';
 
 const Dashboard = ({route, navigation}) => {
   const [
@@ -149,6 +150,20 @@ const Dashboard = ({route, navigation}) => {
   return (
     <SafeView style={styles.root}>
       <HomeProfile navigation={navigation} SessionData={SessionData} />
+      <View style={[styles.qsiCard, commonStyles.shadowElevation_5]}>
+        <PrimaryText isSemiBold>Hey there! 👋</PrimaryText>
+        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+          <PrimaryText paddingTop={4}>Let's explore QSI!</PrimaryText>
+
+          <TouchableOpacity
+            onPress={() => navigation.navigate(RouteName.Qsi)}
+            style={[styles.qsiBtn, commonStyles.shadowElevation_5]}>
+            <PrimaryText size_10 isSemiBold isWhite>
+              View QSI
+            </PrimaryText>
+          </TouchableOpacity>
+        </View>
+      </View>
 
       {isDataLoading ? (
         <View style={{paddingTop: 60}}>
@@ -160,7 +175,6 @@ const Dashboard = ({route, navigation}) => {
       ) : (
         <>
           <View style={styles.main}>
-            {/* <AlcheymyBook navigation={navigation} /> */}
             <View>
               <FlatList
                 data={datas}
@@ -437,6 +451,19 @@ const styles = StyleSheet.create({
   root: {
     flex: 1,
     backgroundColor: colors.app_bg,
+  },
+  qsiCard: {
+    marginHorizontal: 20,
+    marginTop: 12,
+    backgroundColor: colors.white,
+    padding: 12,
+    borderRadius: 8,
+  },
+  qsiBtn: {
+    padding: 4,
+    paddingHorizontal: 8,
+    borderRadius: 4,
+    backgroundColor: colors.pri,
   },
   container: {
     paddingBottom: 180,

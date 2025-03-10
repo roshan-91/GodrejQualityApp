@@ -7,13 +7,21 @@ import {Alert} from 'react-native';
 import {zip} from 'react-native-zip-archive';
 import RNFS from 'react-native-fs';
 import Share from 'react-native-share';
+import {launchImageLibrary} from 'react-native-image-picker';
+import * as ImageCompressor from 'react-native-compressor';
 
 export default useDraftChecklist = () => {
   const SessionData = useSelector(state => state.Session);
   const [checklist, setCheckList] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [btnIsLoading, setBtnIsLoading] = useState(false);
+  const [imgZoomModal, setImgZoomModel] = useState(false);
+  const [modalData, setModalData] = useState('');
 
+  const handleZoomImage = item => {
+    setImgZoomModel(true);
+    setModalData(item);
+  };
   const handleZipChecklist = async () => {
     try {
       const jsonPath = `${RNFS.DocumentDirectoryPath}/checklist.json`;
@@ -66,7 +74,68 @@ export default useDraftChecklist = () => {
     );
   };
 
+  const hanldeGallery = async item => {
+    console.log(item);
+    try {
+      if (item.ImagePath1 || item.ImagePath2 || item.ImagePath3) {
+        handleError('Error', 'You must first delete all existing images.');
+        return;
+      }
+
+      let options = {
+        storageOptions: {
+          skipBackup: true,
+          path: 'images',
+        },
+      };
+
+      const image = await launchImageLibrary(options);
+
+      if (image.didCancel) {
+        return; // Exit if the user cancels the selection
+      }
+
+      const uri = image.assets?.[0]?.uri;
+      if (!uri) {
+        throw new Error('Image URI is undefined or invalid');
+      }
+
+      const fileExtension = uri.split('.').pop().toLowerCase();
+
+      const result = await ImageCompressor.Image.compress(uri);
+      console.log(result);
+
+      if (['jpg', 'jpeg', 'png'].includes(fileExtension)) {
+        await SqliteHelper.updateAuditChildImagePath(
+          item.Id,
+          'ImagePath1',
+          result,
+        );
+        await getAuditCheckListFromDatabase();
+      } else {
+        Alert.alert(
+          'Error',
+          'Only .jpg, .jpeg, and .png formats are supported',
+        );
+      }
+    } catch (error) {
+      console.error('handleGallery Error:', error);
+      Alert.alert('Error', 'Something went wrong. Please try again.');
+    }
+  };
+
   const handleItemUpload = async item => {
+    if (
+      item.Answer === 'FAIL' &&
+      !(item.ImagePath1 || item.ImagePath2 || item.ImagePath3)
+    ) {
+      handleError(
+        'Error ',
+        `Item ${item.ItemId}: At least one image is required.`,
+      );
+      return;
+    }
+
     try {
       const res = await AuditServices.UploadAuditDetails_single_child(
         item,
@@ -78,16 +147,16 @@ export default useDraftChecklist = () => {
         await SqliteHelper.deleteAuditChild(item.Id);
         getAuditCheckListFromDatabase();
       } else {
-        handleError(`Upload failed for item ${item.Id}:`, res);
+        handleError(`Upload failed for item ${item.ItemId}:`, res.errorMessage);
       }
     } catch (error) {
-      handleError(`Error uploading item ${item.Id}:`, error);
+      handleError(`Error uploading item ${item.ItemId}:`, error);
     }
   };
 
   const handleDelImg = async (data, imgIndex) => {
     try {
-      await SqliteHelper.updateAuditChildImagePath(data.Id, imgIndex);
+      await SqliteHelper.updateAuditChildImagePath(data.Id, imgIndex, '');
       getAuditCheckListFromDatabase();
     } catch (e) {
       handleError('Error', e.toString());
@@ -101,14 +170,17 @@ export default useDraftChecklist = () => {
         checklist.map(async item => {
           try {
             await handleItemUpload(item);
-          } catch (error) {
-            handleError(`Error uploading item ${item.Id}:`, error);
+          } catch (uploadError) {
+            handleError(
+              `Error uploading item ${item.ItemId}: ${
+                uploadError.message || uploadError
+              }`,
+            );
           }
         }),
       );
-      handleSuccess('All possible uploads attempted!');
     } catch (error) {
-      handleError('Unexpected error in handleUpload:', error);
+      handleError('Upload Error', error.message || error);
     } finally {
       setBtnIsLoading(false);
     }
@@ -135,5 +207,10 @@ export default useDraftChecklist = () => {
     handleItemUpload,
     handleDeleteCheckList,
     handleZipChecklist,
+    hanldeGallery,
+    imgZoomModal,
+    setImgZoomModel,
+    handleZoomImage,
+    modalData,
   ];
 };

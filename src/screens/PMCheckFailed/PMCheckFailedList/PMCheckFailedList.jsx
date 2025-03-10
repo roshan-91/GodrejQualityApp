@@ -244,5 +244,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.white,
     marginTop: 12,
     paddingLeft: 12,
+    color: colors.black,
   },
 });

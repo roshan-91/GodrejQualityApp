@@ -7744,6 +7744,7 @@ __metadata:
     react-native-compressor: ^1.8.25
     react-native-device-info: ^11.1.0
     react-native-document-picker: ^9.3.0
+    react-native-element-dropdown: ^2.12.4
     react-native-fs: ^2.20.0
     react-native-geocoding: ^0.5.0
     react-native-gesture-handler: ^2.16.2
@@ -11032,6 +11033,18 @@ __metadata:
     react-native-windows:
       optional: true
   checksum: 622c9bd3a17b7b92ff6b13571ccf2a916dd2477f2aa8c22b79e4b204156742ba95680dea912ee5ee56718f13c537107f5937e5bcf88d93cdf2142d508dc16351
+  languageName: node
+  linkType: hard
+
+"react-native-element-dropdown@npm:^2.12.4":
+  version: 2.12.4
+  resolution: "react-native-element-dropdown@npm:2.12.4"
+  dependencies:
+    lodash: ^4.17.21
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+  checksum: 4ac8962df350beb1a89d7994c4a96f06a5956f5ca7755e41b93c4d23873eedf4150903be74bbab8ebba9710da07c0c93ab29d2ff4345db797898ffef198bbadf
   languageName: node
   linkType: hard
 

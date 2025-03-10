@@ -82,6 +82,7 @@ import WIRQualityList from '../../screens/WIR/WIRQualityList/WIRQualityList';
 import StrRepoNew from '../../screens/Str Repo/StrRepo New/StrRepoNew';
 import StrRepoNewStep2 from '../../screens/Str Repo/StrRepo New/StrRepoStep2/StrRepoNewStep2';
 import StrRepoList from '../../screens/Str Repo/Str List/StrRepoList';
+import Qsi from '../../screens/Qsi/qsi';
 const Stack = createStackNavigator();
 const AppNavigator = () => {
   return (
@@ -93,6 +94,7 @@ const AppNavigator = () => {
       <Stack.Screen name="parent" component={DrawerNavigator} />
 
       <Stack.Screen name={RouteName.DashBoard} component={Dashboard} />
+      <Stack.Screen name={RouteName.Qsi} component={Qsi} />
       <Stack.Screen name={RouteName.Profile} component={Profile} />
       <Stack.Screen name={RouteName.Map} component={MapScreen} />
 

@@ -2007,14 +2007,15 @@ export function updateAuditChildStatus(id, masterId, status) {
 }
 // it used in delet photo in draft audit checklist
 
-export function updateAuditChildImagePath(id, imagePathKey) {
-  const sqlQuery = `UPDATE Audit_Child SET ${imagePathKey} = '' WHERE Id = ?`;
+export function updateAuditChildImagePath(id, imagePathKey, key) {
+  console.log('keyy', key);
+  const sqlQuery = `UPDATE Audit_Child SET ${imagePathKey} = ? WHERE Id = ?`;
 
   return new Promise((resolve, reject) => {
     database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
-        [id], // Secure parameter binding
+        [key, id], // Secure parameter binding
         (_, result) => {
           resolve(result);
         },

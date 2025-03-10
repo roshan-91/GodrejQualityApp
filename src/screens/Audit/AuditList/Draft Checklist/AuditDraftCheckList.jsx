@@ -12,7 +12,8 @@ import useDraftChecklist from './useAuditDraftChecklist';
 import SafeView from '../../../../components/UI/SafeView';
 import Header from '../../../../components/UI/Header';
 import PrimaryText from '../../../../components/UI/PrimaryText';
-import {colors, commonStyles} from '../../../../utils/theme';
+import {colors, commonStyles, fullHeight} from '../../../../utils/theme';
+import ImageZoomModel from '../../../../components/UI/Modals/ImageZoomModal';
 
 const AuditDraftCheckList = () => {
   const [
@@ -24,12 +25,15 @@ const AuditDraftCheckList = () => {
     handleItemUpload,
     handleDeleteCheckList,
     handleShareZip,
+    hanldeGallery,
+    imgZoomModal,
+    setImgZoomModel,
+    handleZoomImage,
+    modalData,
   ] = useDraftChecklist();
 
-  console.log(checklist);
-
   let mainContent = (
-    <>
+    <View>
       <PrimaryText isSemiBold>
         You will need to upload them using a high-speed internet connection for
         optimal performance.
@@ -61,7 +65,7 @@ const AuditDraftCheckList = () => {
           No data found
         </PrimaryText>
       ) : (
-        <View style={{marginBottom: 100}}>
+        <View style={{height: fullHeight - 200}}>
           <FlatList
             data={checklist}
             renderItem={({item, index}) => {
@@ -101,18 +105,34 @@ const AuditDraftCheckList = () => {
                   <PrimaryText>{item.ItemName}</PrimaryText>
                   <View style={styles.imgContainer}>
                     {item.ImagePath1 && (
-                      <Image
-                        source={{uri: item.ImagePath1}}
-                        style={styles.img}
-                      />
+                      <View style={styles.imgCard}>
+                        <TouchableOpacity
+                          onPress={() => handleZoomImage(item.ImagePath1)}>
+                          <Image
+                            source={{uri: item.ImagePath1}}
+                            style={styles.img}
+                          />
+                        </TouchableOpacity>
+                        <TouchableOpacity
+                          style={styles.delcard}
+                          onPress={() => handleDelImg(item, 'ImagePath1')}>
+                          <Image
+                            source={require('../../../../assets/Icons/delicon.png')}
+                            style={styles.delimg}
+                          />
+                        </TouchableOpacity>
+                      </View>
                     )}
 
                     {item.ImagePath2 && (
-                      <View>
-                        <Image
-                          source={{uri: item.ImagePath2}}
-                          style={styles.img}
-                        />
+                      <View style={styles.imgCard}>
+                        <TouchableOpacity
+                          onPress={() => handleZoomImage(item.ImagePath2)}>
+                          <Image
+                            source={{uri: item.ImagePath2}}
+                            style={styles.img}
+                          />
+                        </TouchableOpacity>
                         <TouchableOpacity
                           style={styles.delcard}
                           onPress={() => handleDelImg(item, 'ImagePath2')}>
@@ -125,11 +145,14 @@ const AuditDraftCheckList = () => {
                     )}
 
                     {item.ImagePath3 && (
-                      <View>
-                        <Image
-                          source={{uri: item.ImagePath3}}
-                          style={styles.img}
-                        />
+                      <View style={styles.imgCard}>
+                        <TouchableOpacity
+                          onPress={() => handleZoomImage(item.ImagePath3)}>
+                          <Image
+                            source={{uri: item.ImagePath3}}
+                            style={styles.img}
+                          />
+                        </TouchableOpacity>
                         <TouchableOpacity
                           style={styles.delcard}
                           onPress={() => handleDelImg(item, 'ImagePath3')}>
@@ -141,21 +164,35 @@ const AuditDraftCheckList = () => {
                       </View>
                     )}
                   </View>
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
 
-                  <TouchableOpacity
-                    onPress={() => handleDeleteCheckList(item)}
-                    style={[styles.delBtn, commonStyles.shadowElevation_5]}>
-                    <PrimaryText isWhite isSemiBold size_12>
-                      Delete
-                    </PrimaryText>
-                  </TouchableOpacity>
+                      marginVertical: 8,
+                    }}>
+                    <TouchableOpacity
+                      onPress={() => handleDeleteCheckList(item)}
+                      style={[styles.delBtn, commonStyles.shadowElevation_5]}>
+                      <PrimaryText isWhite isSemiBold size_12>
+                        Delete
+                      </PrimaryText>
+                    </TouchableOpacity>
+                    <TouchableOpacity onPress={() => hanldeGallery(item)}>
+                      <Image
+                        source={require('../../../../assets/images/galadd.png')}
+                        style={styles.imggal}
+                      />
+                    </TouchableOpacity>
+                  </View>
                 </View>
               );
             }}
           />
         </View>
       )}
-    </>
+    </View>
   );
   return (
     <SafeView style={styles.root}>
@@ -175,6 +212,11 @@ const AuditDraftCheckList = () => {
       ) : (
         <View style={styles.container}>{mainContent}</View>
       )}
+      <ImageZoomModel
+        isVisible={imgZoomModal}
+        setIsVisible={() => setImgZoomModel(false)}
+        itemData={modalData}
+      />
     </SafeView>
   );
 };
@@ -220,7 +262,7 @@ const styles = StyleSheet.create({
   img: {
     height: 80,
     width: 80,
-    borderRadius: 8,
+    borderRadius: 4,
     objectFit: 'cover',
   },
   imgContainer: {
@@ -249,5 +291,15 @@ const styles = StyleSheet.create({
     marginTop: 8,
     backgroundColor: colors.pri,
     padding: 4,
+  },
+  imgCard: {
+    borderWidth: 1,
+    borderColor: colors.pri,
+    borderRadius: 4,
+  },
+  imggal: {
+    height: 28,
+    width: 28,
+    objectFit: 'contain',
   },
 });
