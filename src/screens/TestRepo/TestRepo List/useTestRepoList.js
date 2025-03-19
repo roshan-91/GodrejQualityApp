@@ -6,11 +6,127 @@ import * as SuggestionService from '../../../services/Suggestion.service';
 import * as DateTimeHelper from './../../../utils/datetime.utils';
 import Enums from '../../../constants/Enums';
 import {RouteName} from '../../../constants/RouteName';
+import {downloadTestRepoHistory} from '../../../services/TestRepoDownload.services';
+import DocumentPicker from 'react-native-document-picker';
 
 export default function useTestRepoNew(route, navigation) {
   const [testRepoList, setTestRepoList] = useState([]);
   const [isDataLoading, setIsDataLoading] = useState(false);
   const [error, setError] = useState('');
+  const [isHistoryModelOpen, setIsHistoryModelOpen] = useState(false);
+  const [historicalData, setHistoricalData] = useState('');
+
+  const {type} = route?.params;
+
+  const handleApprove = async id => {
+    await SqliteHelper.updateTestRepoField(
+      id,
+      'Status',
+      Enums.LIST_STATUS.APPROVED,
+    );
+    const selectedItem = testRepoList.find(item => item.Id === id);
+    const remark = selectedItem ? selectedItem.Comment : '';
+    await SqliteHelper.updateTestRepoField(id, 'Comment', remark);
+    getTestRepoFromDataBase();
+  };
+  const handleCompliance = async id => {
+    await SqliteHelper.updateTestRepoField(
+      id,
+      'Status',
+      Enums.LIST_STATUS.COMPLIANCE,
+    );
+    const selectedItem = testRepoList.find(item => item.Id === id);
+    const remark = selectedItem ? selectedItem.Comment : '';
+    await SqliteHelper.updateTestRepoField(id, 'Comment', remark);
+    getTestRepoFromDataBase();
+  };
+
+  const handleReamrk = (e, id) => {
+    setTestRepoList(prevList =>
+      prevList.map(item => (item.Id === id ? {...item, Comment: e} : item)),
+    );
+  };
+
+  const handleReject = async id => {
+    Alert.alert('Confirm Rejection', 'Are you sure you want to reject this?', [
+      {
+        text: 'No',
+        style: 'cancel',
+      },
+      {
+        text: 'Yes',
+        onPress: async () => {
+          await SqliteHelper.updateTestRepoField(
+            id,
+            'Status',
+            Enums.LIST_STATUS.REJECT,
+          );
+
+          const selectedItem = testRepoList.find(item => item.Id === id);
+          const remark = selectedItem ? selectedItem.Comment : '';
+          await SqliteHelper.updateTestRepoField(id, 'Comment', remark);
+          getTestRepoFromDataBase();
+        },
+      },
+    ]);
+  };
+
+  const hanldleAttachment = async id => {
+    try {
+      const doc = await DocumentPicker.pick({
+        type: [DocumentPicker.types.pdf],
+        allowMultiSelection: false,
+      });
+      if (doc[0].size > 5000 * 1024) {
+        handleError('Error', 'Document size exceeds 5 MB limit.');
+        return;
+      }
+
+      await SqliteHelper.updateTestRepoField(id, 'Attachment', doc[0].uri);
+      setTestRepoList(prevList =>
+        prevList.map(item =>
+          item.Id === id ? {...item, Attachemnt: doc[0].uri} : item,
+        ),
+      );
+    } catch (err) {
+      if (DocumentPicker.isCancel(err)) handleError('Attachment not added.');
+      else handleError(err);
+    }
+  };
+
+  const onImageSelected = async (index, imageData, id) => {
+    let fieldKey = `ImagePath${index}`;
+
+    await SqliteHelper.updateTestRepoField(id, fieldKey, imageData);
+
+    setTestRepoList(prevList =>
+      prevList.map(item =>
+        item.Id === id ? {...item, [fieldKey]: imageData} : item,
+      ),
+    );
+  };
+
+  const onHistoryPress = async id => {
+    if (id > 0) {
+      const testRepoHistoryData = await downloadTestRepoHistory(id);
+      console.log(
+        'testRepoHistoryData======================',
+        testRepoHistoryData,
+      );
+
+      if (testRepoHistoryData.success === false) {
+        Alert.alert(
+          'Test Repo Historic Data',
+          'Failed TO Download Test Repo Historic Details : ' +
+            testRepoHistoryData.errorMessage,
+        );
+        return;
+      }
+
+      setHistoricalData(testRepoHistoryData.testRepoData);
+    }
+    setIsHistoryModelOpen(true);
+  };
 
   const handleDelete = async Id => {
     const confirmed = await new Promise(resolve => {
@@ -35,7 +151,7 @@ export default function useTestRepoNew(route, navigation) {
     if (confirmed) {
       try {
         await SqliteHelper.deleteTestRepo(Id);
-        await getGeoFenceListFromDatabase();
+        await getTestRepoFromDataBase();
       } catch (error) {
         console.error('Error deleting GeoFence data:', error);
       }
@@ -49,13 +165,52 @@ export default function useTestRepoNew(route, navigation) {
   };
 
   const handleRefresh = async () => {
-    getGeoFenceListFromDatabase();
+    getTestRepoFromDataBase();
   };
 
-  const getGeoFenceListFromDatabase = async () => {
+  const getTestRepoFromDataBase = async () => {
     setIsDataLoading(true);
     let orderBy = 'Id DESC';
     let filters = '';
+
+    switch (type) {
+      case Enums.TESTREPO_LIST_TYPE.OFFLINE_ENTRY:
+        filters = `
+          (
+            ENTRY_TYPE = '${Enums.TESTREPO_ENTRY_TYPE.OFFLINE_ENTRY}'  
+            OR 
+            (
+              ENTRY_TYPE = '${Enums.TESTREPO_ENTRY_TYPE.REJECTED_CONTRACTOR}' 
+              AND Status = ${Enums.LIST_STATUS.COMPLIANCE}
+            )
+            OR 
+            (
+              ENTRY_TYPE = '${Enums.TESTREPO_ENTRY_TYPE.DOWNLOADED_PMC}' 
+               AND Status  IN  ( ${Enums.LIST_STATUS.APPROVED} , ${Enums.LIST_STATUS.REJECT} )
+              
+            )           
+          )
+        `;
+        break;
+
+      case Enums.TESTREPO_LIST_TYPE.REJECTED_CONTRACTOR:
+        filters = `
+          (
+            ENTRY_TYPE = '${Enums.TESTREPO_ENTRY_TYPE.REJECTED_CONTRACTOR}'             
+            AND NOT Status = ${Enums.LIST_STATUS.COMPLIANCE}
+          )
+        `;
+        break;
+
+      case Enums.TESTREPO_LIST_TYPE.PENDING_VERIFICATION_PMC:
+        filters = `ENTRY_TYPE = '${Enums.TESTREPO_ENTRY_TYPE.DOWNLOADED_PMC}'  AND Status NOT IN  ( ${Enums.LIST_STATUS.APPROVED} , ${Enums.LIST_STATUS.REJECT} ) `;
+
+        break;
+
+      default:
+        filters = '';
+        break;
+    }
 
     await SqliteHelper.getTestRepoList(filters, orderBy)
       .then(async data => {
@@ -71,7 +226,7 @@ export default function useTestRepoNew(route, navigation) {
 
   useEffect(() => {
     async function getGeoFensList() {
-      await getGeoFenceListFromDatabase();
+      await getTestRepoFromDataBase();
     }
 
     getGeoFensList();
@@ -84,5 +239,13 @@ export default function useTestRepoNew(route, navigation) {
     handleDelete,
     handleEdit,
     handleRefresh,
+    type,
+    onHistoryPress,
+    handleApprove,
+    handleReject,
+    hanldleAttachment,
+    onImageSelected,
+    handleCompliance,
+    handleReamrk,
   ];
 }

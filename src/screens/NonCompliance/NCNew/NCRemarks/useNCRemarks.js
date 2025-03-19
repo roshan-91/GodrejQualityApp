@@ -92,6 +92,7 @@ export default function useNCRemarks(route, navigation) {
     if (+ncData.OnlineDataId > 0) {
       setIsDataLoading(true);
       const ncRequestResult = await getHistoricData(ncData.OnlineDataId);
+
       setIsDataLoading(false);
       if (ncRequestResult.success === false) {
         Alert.alert(

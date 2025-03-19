@@ -561,8 +561,10 @@ export const saveTestRepo = async testRepo => {
     ImagePath3,
     Attachment, 
     MultipleImage,
-    Camera
-) VALUES (?,?,?,?,?,?, ?,?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)  `;
+    Camera,
+    ENTRY_TYPE, 
+    Status
+) VALUES (?,?,?,?,?,?, ?,?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )  `;
 
   if (testRepo.Id > 0) {
     sqlQuery = `UPDATE TestRepo SET   ProjectId =?,
@@ -590,7 +592,7 @@ export const saveTestRepo = async testRepo => {
     ImagePath3  =? ,
     Attachment =?,  
     MultipleImage =?,
-    Camera =?      
+    Camera =?
     WHERE Id=${testRepo.Id}`;
   }
 
@@ -627,6 +629,8 @@ export const saveTestRepo = async testRepo => {
           testRepo.Attachment,
           testRepo.MultipleImage,
           testRepo.Camera,
+          Enums.TESTREPO_ENTRY_TYPE.OFFLINE_ENTRY,
+          -1,
         ],
         (_, result) => {
           resolve(result);
@@ -640,6 +644,84 @@ export const saveTestRepo = async testRepo => {
   });
 
   return promise;
+};
+
+export const downloadPendingTestRepoGPL = async (testRepo, entryType) => {
+  try {
+    // Check if the entry already exists
+    const previousData = await getTestRepoList(
+      `OnlineDataId = ${testRepo.OnlineDataId}`,
+    );
+
+    if (previousData.length > 0) {
+      console.log(
+        `Duplicate entry found for OnlineDataId: ${testRepo.OnlineDataId}`,
+      );
+      return Promise.resolve(true);
+    }
+
+    let sqlQuery = `
+      INSERT INTO TestRepo (
+        OnlineDataId,
+        MaterialName,
+        BrandName,
+        BrandApprovedId,
+        TestTypeName,
+        TestTypeId,
+        ProcurmentName,
+        Contractor,
+        WorkOrder,
+        ProjectName,
+        SupplierName,
+        MaterialClass,
+        Grade,
+        Quantity,
+        ImagePath1, 
+        ImagePath2, 
+        ImagePath3,
+        ENTRY_TYPE, 
+        Status
+      ) 
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+
+    const queryParams = [
+      testRepo.OnlineDataId,
+      testRepo.MaterialName,
+      testRepo.BrandName,
+      testRepo.BrandApprovedId,
+      testRepo.TestTypeName ?? '',
+      parseInt(testRepo.TestTypeId) || 0,
+      testRepo.ProcurmentName,
+      testRepo.Contractor,
+      testRepo.WorkOrder,
+      testRepo.ProjectName,
+      testRepo.SupplierName,
+      testRepo.MaterialClass,
+      testRepo.Grade,
+      testRepo.Quantity,
+      testRepo.ImagePath1 ?? '',
+      testRepo.ImagePath2 ?? '',
+      testRepo.ImagePath3 ?? '',
+      entryType,
+      -1,
+    ];
+
+    return new Promise((resolve, reject) => {
+      database.transaction(tx => {
+        tx.executeSql(
+          sqlQuery,
+          queryParams,
+          (_, result) => resolve(result),
+          (_, error) => {
+            console.error('SQL Error:', error);
+            reject(error);
+          },
+        );
+      });
+    });
+  } catch (e) {
+    console.log('SQL Insert Error:', e);
+  }
 };
 
 export function deleteTestRepo(Id) {
@@ -762,6 +844,7 @@ export function getTestRepoList(filters = '', orderBy = 'Id DESC') {
             let data = result.rows.item(i);
             dataList.push({
               Id: data.Id,
+              OnlineDataId: data.OnlineDataId,
               ProjectId: data.ProjectId,
               ProjectName: data.ProjectName,
               SupplierName: data.SupplierName,
@@ -791,6 +874,8 @@ export function getTestRepoList(filters = '', orderBy = 'Id DESC') {
               MultipleImage: data.MultipleImage,
               Camera: data.Camera,
               TestResult: [],
+              Status: data.Status,
+              Comment: data.Comment,
             });
           }
           for (let i = 0; i < dataList.length; i++) {
@@ -809,6 +894,22 @@ export function getTestRepoList(filters = '', orderBy = 'Id DESC') {
   });
 
   return promise;
+}
+
+export function updateTestRepoField(id, fieldName, fieldValue) {
+  let sqlQuery = `UPDATE TestRepo SET ${fieldName} = ? WHERE Id = ?`;
+  const values = [fieldValue, id];
+
+  return new Promise((resolve, reject) => {
+    database.transaction(tx => {
+      tx.executeSql(
+        sqlQuery,
+        values,
+        (_, result) => resolve(result),
+        (_, error) => reject(error),
+      );
+    });
+  });
 }
 
 /* SNAGGING RELATED FUNCTIONS */
@@ -5924,6 +6025,18 @@ export function deleteArchitectQHour(Id) {
 export async function clearEntireDatabase() {
   new Promise((resolve, reject) => {
     database.transaction(tx => {
+      tx.executeSql(
+        `DELETE FROM TestRepo WHERE Id > 0 `,
+        [],
+        (_, result) => {
+          console.log('Cleared TestRepo Table');
+          //resolve(result);
+        },
+        (_, error) => {
+          console.log('ERR - TestRepo Clear Table', error);
+          reject(error);
+        },
+      );
       tx.executeSql(
         `DELETE FROM Structural_Master WHERE Id > 0 `,
         [],

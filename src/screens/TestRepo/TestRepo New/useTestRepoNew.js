@@ -2,30 +2,25 @@ import {useEffect, useState} from 'react';
 import * as dateTimeUtils from '../../../utils/datetime.utils';
 import {GetData} from '../../../store/LocalStorage';
 import {handleError} from '../../../utils/flashMsg';
-import * as SqliteHelper from '../../../utils/localStorage/sqlite.utils';
+
+import * as TestRepoHelper from '../../../utils/localStorage/sqlite.utils';
 import {StackActions} from '@react-navigation/native';
 import {RouteName} from '../../../constants/RouteName';
-import * as TestRepoDownloadServices from '../../../services/TestRepoDownload.services';
 import DocumentPicker from 'react-native-document-picker';
-import usePermission, {
-  requestCameraPermission,
-} from '../../../utils/permissions';
+import {requestCameraPermission} from '../../../utils/permissions';
 import * as SuggetionServices from '../../../services/Suggestion.service';
 import {launchCamera, launchImageLibrary} from 'react-native-image-picker';
 import {Alert} from 'react-native';
+import Enums from '../../../constants/Enums';
 
 export default useTestRepoNew = (route, navigation) => {
   const [isDataLoading, setIsDataLoading] = useState(false);
   const [error, setError] = useState('');
-
   //  To Store All The Combo Suggestion Data
   const [projectComboData, setProjectComboData] = useState([]);
 
-  const [isTrue, setIsTrue] = useState(true);
   const [materialComboData, setMaterialComboData] = useState([]);
   const [cameraModal, setCameraModal] = useState(false);
-
-  const [tblCount, setTblCount] = useState(1);
 
   const routeParams = route.params;
   let defaultValues = null;
@@ -124,12 +119,11 @@ export default useTestRepoNew = (route, navigation) => {
         Name: '',
       },
     },
+    Attachment: '',
     ImagePath1: defaultValues?.ImagePath1 || '',
     ImagePath2: defaultValues?.ImagePath2 || '',
     ImagePath3: defaultValues?.ImagePath3 || '',
-    Attachment: defaultValues?.Attachment || '',
-    MultipleImage: defaultValues?.MultipleImage || '',
-    Camera: defaultValues?.Camera || '',
+
     TestChild: defaultValues?.TestResult || [],
   });
 
@@ -218,67 +212,6 @@ export default useTestRepoNew = (route, navigation) => {
     }
   };
 
-  const handleGallary = async () => {
-    let options = {
-      selectionLimit: 5,
-      mediaType: 'photo',
-      includeBase64: false,
-      saveToPhotos: false,
-      quality: 0.5,
-    };
-
-    const image = await launchImageLibrary(options);
-
-    if (image.didCancel !== true) {
-      const temp = image.assets.map(asset => asset.uri).join(', ');
-
-      setFormValues(curInputs => ({
-        ...curInputs,
-        MultipleImage: temp,
-      }));
-    }
-  };
-
-  const handleCamera = async () => {
-    let res = await requestCameraPermission();
-
-    if (!res) {
-      handleError(
-        'Error',
-        'Something went Wrong. Please set Camera permission manually.',
-      );
-      return;
-    }
-
-    let options = {
-      storageOptions: {
-        skipBackup: true,
-        path: 'images',
-      },
-    };
-
-    const image = await launchCamera(options);
-
-    if (image.didCancel !== true) {
-      const uri = image.assets[0].uri;
-      const fileExtension = uri.split('.').pop().toLowerCase();
-      console.log(uri);
-
-      if (
-        fileExtension === 'jpg' ||
-        fileExtension === 'jpeg' ||
-        fileExtension === 'png'
-      ) {
-        setFormValues(curInputs => ({
-          ...curInputs,
-          Camera: uri,
-        }));
-      } else {
-        Alert.alert('Error', 'Only JPG, JPEG, and PNG files are accepted.');
-      }
-    }
-  };
-
   const handleAddMore = () => {
     if (formValues.TestChild.length > 2) {
       handleError('Limit reaches', 'Already 3 items created.');
@@ -359,8 +292,12 @@ export default useTestRepoNew = (route, navigation) => {
     if (formValues.Procurment.value.Name == 'Contractor') {
       contractorValid = formValues.Contractor.value.trim().length > 1;
     }
+
     const attachmentValid =
-      formValues.Attachment || formValues.MultipleImage || formValues.Camera;
+      formValues.Attachment ||
+      formValues.ImagePath1 ||
+      formValues.ImagePath2 ||
+      formValues.ImagePath3;
 
     if (!attachmentValid) {
       handleError('Error', 'Need one attachment and fill all mandatory field.');
@@ -439,22 +376,17 @@ export default useTestRepoNew = (route, navigation) => {
       BrandApprovedId: formValues.BrandApproved.value.Id,
       TestTypeName: formValues.TestType.value.Name,
       TestTypeId: formValues.TestType.value.Id,
-      TestName: '',
-      TestValue: '',
-      TestResult: '',
       ProcurmentName: formValues.Procurment.value.Name,
       ProcurmentId: formValues.Procurment.value.Id,
       Contractor: formValues.Contractor.value,
       WorkOrder: formValues.WorkOrder.value,
       Time: formValues.Time,
       Date: formValues.Date,
-      ImagePath1: '',
-      ImagePath2: '',
-      ImagePath3: '',
+      ImagePath1: formValues.ImagePath1,
+      ImagePath2: formValues.ImagePath2,
+      ImagePath3: formValues.ImagePath3,
       TestChild: formValues.TestChild,
       Attachment: formValues.Attachment,
-      MultipleImage: formValues.MultipleImage,
-      Camera: formValues.Camera,
       ProjectID: formValues.Project.value.Id,
       ProjectName: formValues.Project.value.Name,
       SupplierName: formValues.SupplierName.value,
@@ -463,18 +395,35 @@ export default useTestRepoNew = (route, navigation) => {
       Quantity: formValues.Quantity.value,
     };
 
-    await SqliteHelper.saveTestRepo(sqliteData).then(async result => {
-      let masterID = result.insertId;
-      if (formValues.Id > 0) {
-        masterID = formValues.Id;
-      }
-      for (let i = 0; i < formValues.TestChild.length; i++) {
-        await SqliteHelper.saveTestResult(formValues.TestChild[i], masterID);
-      }
-    });
+    try {
+      await TestRepoHelper.saveTestRepo(
+        sqliteData,
+        Enums.TESTREPO_ENTRY_TYPE.OFFLINE_ENTRY,
+      )
+        .then(async result => {
+          let masterID = result.insertId;
+          if (formValues.Id > 0) {
+            masterID = formValues.Id;
+          }
+          for (let i = 0; i < formValues.TestChild.length; i++) {
+            await TestRepoHelper.saveTestResult(
+              formValues.TestChild[i],
+              masterID,
+            ).catch(e => console.log('child error test ', e));
+          }
+        })
+        .catch(e => {
+          console.log('test repo error', e);
+        });
+    } catch (e) {
+      console.log('errror rrlksdfjasd', e);
+    }
+
     const popAction = StackActions.pop(1);
     navigation.dispatch(popAction);
-    navigation.navigate(RouteName.TestRepoList);
+    navigation.navigate(RouteName.TestRepoList, {
+      type: Enums.TESTREPO_LIST_TYPE.OFFLINE_ENTRY,
+    });
   };
 
   const getInitialComboSuggestions = async () => {
@@ -505,6 +454,7 @@ export default useTestRepoNew = (route, navigation) => {
     setMaterialComboData(temps);
     setIsDataLoading(false);
   };
+
   useEffect(() => {
     const asyncItem = async () => {
       await getInitialComboSuggestions();
@@ -512,7 +462,6 @@ export default useTestRepoNew = (route, navigation) => {
     asyncItem();
   }, []);
   return [
-    isTrue,
     handleRadio,
     formValues,
     onItemSelected,
@@ -523,13 +472,10 @@ export default useTestRepoNew = (route, navigation) => {
     onImageSelected,
     materialComboData,
     handleAttachment,
-    handleGallary,
-    handleCamera,
-    handleAddMore,
 
+    handleAddMore,
     handleRemove,
     projectComboData,
     isDataLoading,
-    error,
   ];
 };

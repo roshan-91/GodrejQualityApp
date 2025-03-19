@@ -62,6 +62,7 @@ const SqlStatements = {
   Create_Table_TestRepo: `
   CREATE TABLE IF NOT EXISTS TestRepo (
     Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    OnlineDataId INTEGER,
     ProjectId INTEGER, 
     ProjectName TEXT,
     SupplierName TEXT,
@@ -89,7 +90,10 @@ const SqlStatements = {
     ImagePath3	TEXT  ,
     Attachment TEXT,
     MultipleImage TEXT,
-    Camera TEXT 
+    Camera TEXT,
+    ENTRY_TYPE	TEXT,
+    Status INTEGER,
+    Comment TEXT
   )`,
   Create_Table_TestResult: `
   CREATE TABLE IF NOT EXISTS TestResult (

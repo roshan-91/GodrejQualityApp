@@ -15,6 +15,9 @@ import TestRepo_Item from '../../../components/TestRepo/TestRepo_Item';
 import Header from '../../../components/UI/Header';
 import SafeView from '../../../components/UI/SafeView';
 import {colors} from '../../../utils/theme';
+import Enums from '../../../constants/Enums';
+import TestRepo_Pendging_Pmc_Item from '../../../components/TestRepo/TestRepo_pending_pmc_item';
+import MultipleImageModel from '../../../components/UI/MultipleImageModel';
 
 const TestRepoList = ({route, navigation}) => {
   const [
@@ -24,17 +27,15 @@ const TestRepoList = ({route, navigation}) => {
     handleDelete,
     handleEdit,
     handleRefresh,
+    type,
+    onHistoryPress,
+    handleApprove,
+    handleReject,
+    hanldleAttachment,
+    onImageSelected,
+    handleCompliance,
+    handleReamrk,
   ] = useTestRepoList(route, navigation);
-
-  if (error) {
-    return (
-      <View style={styles.loader}>
-        <Text style={{...styles.loaderText, color: GlobalStyle.Colors.Error}}>
-          Error : {error.toString()}
-        </Text>
-      </View>
-    );
-  }
 
   let mainContent = (
     <View style={{marginTop: 20}}>
@@ -45,17 +46,63 @@ const TestRepoList = ({route, navigation}) => {
         renderItem={({item, index}) => {
           return (
             <View key={`pdreview${index}`} style={styles.listItem}>
-              <TestRepo_Item
-                itemData={item}
-                handleDelete={() => handleDelete(item.Id)}
-                handleEdit={() => handleEdit(item)}
-              />
+              {item.Status !== Enums.LIST_STATUS.DEFAULT ? (
+                <TestRepo_Pendging_Pmc_Item
+                  itemData={item}
+                  handleReject={() => handleReject(item.Id)}
+                  handleApprove={() => handleApprove(item.Id)}
+                  onHistoryPress={() => onHistoryPress(item.OnlineDataId)}
+                  hanldleAttachment={() => hanldleAttachment(item.Id)}
+                  onImageSelected={onImageSelected}
+                  type={type}
+                  handleCompliance={() => handleCompliance(item.Id)}
+                  handleReamrk={e => handleReamrk(e, item.Id)}
+                />
+              ) : (
+                <TestRepo_Item
+                  itemData={item}
+                  handleDelete={() => handleDelete(item.Id)}
+                  handleEdit={() => handleEdit(item)}
+                />
+              )}
             </View>
           );
         }}
       />
     </View>
   );
+
+  if (
+    type == Enums.TESTREPO_LIST_TYPE.PENDING_VERIFICATION_PMC ||
+    type == Enums.TESTREPO_LIST_TYPE.REJECTED_CONTRACTOR
+  ) {
+    mainContent = (
+      <View style={{marginTop: 20}}>
+        <FlatList
+          style={styles.list}
+          data={testRepoList}
+          keyExtractor={item => item?.Id}
+          renderItem={({item, index}) => {
+            return (
+              <View key={`pdreview${index}`} style={styles.listItem}>
+                <TestRepo_Pendging_Pmc_Item
+                  itemData={item}
+                  handleReject={() => handleReject(item.Id)}
+                  handleApprove={() => handleApprove(item.Id)}
+                  onHistoryPress={() => onHistoryPress(item.OnlineDataId)}
+                  hanldleAttachment={() => hanldleAttachment(item.Id)}
+                  onImageSelected={onImageSelected}
+                  type={type}
+                  handleCompliance={() => handleCompliance(item.Id)}
+                  handleReamrk={e => handleReamrk(e, item.Id)}
+                />
+              </View>
+            );
+          }}
+        />
+      </View>
+    );
+  }
 
   return (
     <SafeView style={styles.root}>

@@ -14,6 +14,133 @@ import * as DateHelper from './../utils/datetime.utils';
 import * as TestRepoMaterial from '../services/TestRepoDownload.services';
 import {handleError} from '../utils/flashMsg';
 
+export async function DownloadTestRepoData() {
+  try {
+    const sessionData = await GetData('session');
+
+    /* =========  Download Data If   User contractor   ========= */
+    if (sessionData.Category === Enums.USER_TYPE.CONTRACTOR) {
+      await pendingContractorTestRepo();
+    }
+
+    /* =========  Download Data If PMC User   ========= */
+    if (
+      sessionData.Category === Enums.USER_TYPE.Employee ||
+      sessionData.Category === Enums.USER_TYPE.PMC
+    ) {
+      await pendingGPLTestRepo();
+    }
+  } catch (e) {
+    console.log('========= eerrr', e);
+  }
+}
+
+async function pendingContractorTestRepo() {
+  const testRepoReqResult =
+    await TestRepoMaterial.downloadContractorRejectesTestRepo();
+  if (testRepoReqResult.success == false) {
+    Alert.alert(
+      'Failed Test Repo contractor rejcted',
+      ' ' + testRepoReqResult.errorMessage,
+    );
+    return;
+  }
+
+  for (var i = 0; i < testRepoReqResult.testRepoData.length; i++) {
+    let item = testRepoReqResult.testRepoData[i];
+
+    const sqliteData = {
+      OnlineDataId: item.testRepositoryId,
+      MaterialName: item.material ?? '',
+      BrandName: item.brandName ?? '',
+      BrandApprovedId: item.BrandApprovedId ? 1 : 0,
+      TestTypeId: 0,
+      ProcurmentName: item.procurementBy ?? '',
+      Contractor: item.contractorName ?? '',
+      WorkOrder: item.workOrder ?? '',
+      TestChild: item.testNames,
+      ProjectName: item.projectName ?? '',
+      SupplierName: item.supplier ?? '',
+      MaterialClass: item.materialClass ?? '',
+      Grade: item.grade ?? '',
+      Quantity: item.quantity ?? '',
+      ImagePath1: '',
+      ImagePath2: '',
+      ImagePath3: '',
+    };
+
+    await SqliteHelper.downloadPendingTestRepoGPL(
+      sqliteData,
+      Enums.TESTREPO_ENTRY_TYPE.REJECTED_CONTRACTOR,
+    ).then(async result => {
+      let masterID = result.insertId;
+
+      for (let i = 0; i < sqliteData.TestChild.length; i++) {
+        const childItem = sqliteData.TestChild[i];
+        const items = {
+          TestName: childItem.name,
+          TestValue: childItem.value,
+          TestResult: childItem.result,
+          TestRemark: childItem.remark,
+        };
+        await SqliteHelper.saveTestResult(items, masterID);
+      }
+    });
+  }
+}
+async function pendingGPLTestRepo() {
+  const testRepoReqResult = await TestRepoMaterial.downloadGPLPendingTestRepo();
+  if (testRepoReqResult.success == false) {
+    Alert.alert(
+      'Failed Test Repo GPL Pending',
+      ' ' + testRepoReqResult.errorMessage,
+    );
+    return;
+  }
+
+  for (var i = 0; i < testRepoReqResult.testRepoData.length; i++) {
+    let item = testRepoReqResult.testRepoData[i];
+
+    const sqliteData = {
+      OnlineDataId: item.testRepositoryId,
+      MaterialName: item.material ?? '',
+      BrandName: item.brandName ?? '',
+      BrandApprovedId: item.BrandApprovedId ? 1 : 0,
+      TestTypeId: 0,
+      ProcurmentName: item.procurementBy ?? '',
+      Contractor: item.contractorName ?? '',
+      WorkOrder: item.workOrder ?? '',
+      TestChild: item.testNames,
+      ProjectName: item.projectName ?? '',
+      SupplierName: item.supplier ?? '',
+      MaterialClass: item.materialClass ?? '',
+      Grade: item.grade ?? '',
+      Quantity: item.quantity ?? '',
+      ImagePath1: '',
+      ImagePath2: '',
+      ImagePath3: '',
+    };
+
+    await SqliteHelper.downloadPendingTestRepoGPL(
+      sqliteData,
+      Enums.TESTREPO_ENTRY_TYPE.DOWNLOADED_PMC,
+    ).then(async result => {
+      let masterID = result.insertId;
+
+      for (let i = 0; i < sqliteData.TestChild.length; i++) {
+        const childItem = sqliteData.TestChild[i];
+        const items = {
+          TestName: childItem.name,
+          TestValue: childItem.value,
+          TestResult: childItem.result,
+          TestRemark: childItem.remark,
+        };
+        await SqliteHelper.saveTestResult(items, masterID);
+      }
+    });
+  }
+}
+
 export async function DownloadStruRepoData() {
   const sessionData = await GetData('session');
 

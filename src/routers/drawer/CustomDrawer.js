@@ -23,6 +23,7 @@ import {LinearGradient} from 'react-native-linear-gradient';
 import {androidVersion} from '../../constants/Enums';
 import {msalConfig} from '../../../msalConfig';
 import PublicClientApplication from 'react-native-msal';
+import {Dynatrace} from '@dynatrace/react-native-plugin';
 
 const CustomDrawer = ({navigation}) => {
   const PCA = new PublicClientApplication(msalConfig);
@@ -42,6 +43,8 @@ const CustomDrawer = ({navigation}) => {
         await PCA.init();
         await logout();
       }
+
+      Dynatrace.endSession();
 
       dispatch(resetFilterState());
       dispatch(sessionActions.Logout());

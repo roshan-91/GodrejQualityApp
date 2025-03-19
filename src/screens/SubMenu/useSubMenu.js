@@ -250,6 +250,16 @@ export default function useSubMenu(route, navigation) {
       }
     }
 
+    if (functionName.includes('DownloadTestRepoData')) {
+      setIsDataLoading(true);
+      setLoadingDataText(`Downloading Required Data \n \n Please Wait...`);
+
+      await DownloaderService.DownloadTestRepoData();
+
+      setIsDataLoading(false);
+      Alert.alert('Download complete', 'Data Download Process Completed.');
+    }
+
     if (functionName.includes('DownloadStruRepoData')) {
       setIsDataLoading(true);
       setLoadingDataText(`Downloading Required Data \n \n Please Wait...`);

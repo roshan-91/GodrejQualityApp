@@ -21,6 +21,7 @@ import {platformAndroid, platformIos} from '../../utils/theme';
 import {Platform, Linking, Alert} from 'react-native';
 
 import * as AsyncStorageHelper from './../../store/LocalStorage';
+import {Dynatrace} from '@dynatrace/react-native-plugin';
 
 export const useDashboard = (route, navigation) => {
   const SessionData = useSelector(state => state.Session);
@@ -325,14 +326,17 @@ export const useDashboard = (route, navigation) => {
       const operatingSystem = platformAndroid ? 1 : 2;
       const response = await AuthenticateServices.ForceUpdate(operatingSystem);
 
+      Dynatrace.identifyUser(
+        SessionData?.UserId + ' ' + SessionData?.EmailAddress,
+      );
       if (response.success) {
         const appVersion = response?.data?.appVersion;
         if (
           (platformIos && appVersion !== '3.0.7') ||
           (platformAndroid && appVersion !== '3.0.7')
         ) {
-          setIsVisible(true);
-          setForceUpdate(response?.data?.isForceUpdate);
+          // setIsVisible(true);
+          // setForceUpdate(response?.data?.isForceUpdate);
         }
       }
 
