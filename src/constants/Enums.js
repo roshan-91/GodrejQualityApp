@@ -1,5 +1,5 @@
-export const androidVersion = '3.0.7';
-export const iosVersion = '3.0.7';
+export const androidVersion = '3.0.8';
+export const iosVersion = '3.0.8';
 
 const Enums = {
   USER_TYPE: {
@@ -25,7 +25,11 @@ const Enums = {
     PM: 13,
     SQH: 14,
     EXTERNAL_AUDIT_ADMIN: 17,
+    CH: 18,
+    OH: 19,
     CONSULTANT: 20,
+    CQO: 21,
+    ROH: 22,
   },
   // list status code
   LIST_STATUS: {

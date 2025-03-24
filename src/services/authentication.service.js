@@ -1,9 +1,8 @@
-import {handleError, handleSuccess} from '../utils/flashMsg'
-import AxiosRequest from './../utils/axios.utils'
-import * as DateHelper from './../utils/datetime.utils'
+import {handleError, handleSuccess} from '../utils/flashMsg';
+import AxiosRequest from './../utils/axios.utils';
+import * as DateHelper from './../utils/datetime.utils';
 
 export const Login = async (emailAddress, password) => {
-
   return AxiosRequest({
     url: '/Login/Authenticate',
     method: 'POST',
@@ -18,21 +17,20 @@ export const Login = async (emailAddress, password) => {
         success: true,
         errorMessage: '',
         userData: {},
-      }
-  
+      };
 
       if (response?.status !== 200) {
-        returnData.success = false
+        returnData.success = false;
         returnData.errorMessage =
-          'Something Went Wrong (Unable To Communicate With Server)'
-        return returnData
+          'Something Went Wrong (Unable To Communicate With Server)';
+        return returnData;
       }
 
       if (response?.data?.status === false) {
-        returnData.success = false
+        returnData.success = false;
         returnData.errorMessage =
-          'Please Check Your Email Address And Password.'
-        return returnData
+          'Please Check Your Email Address And Password.';
+        return returnData;
       }
 
       returnData.userData = {
@@ -45,24 +43,23 @@ export const Login = async (emailAddress, password) => {
           response.data.data.lastLoginOn,
         ),
         UserRole: response.data.data.roleId,
-        IsBetaUser:response.data.data.isBetaUser,
-      }
+        IsBetaUser: response.data.data.isBetaUser,
+      };
 
-      return returnData
+      return returnData;
     })
     .catch(error => {
-      console.log('ERROR : ', error)
+      console.log('ERROR : ', error);
       return {
         success: false,
         errorMessage: error.message || error,
         userData: {},
-      }
-    })
-}
+      };
+    });
+};
 
 export const GPLLogin = async (emailAddress, password) => {
-  let email = emailAddress + '@godrejproperties.com'
-  
+  let email = emailAddress + '@godrejproperties.com';
 
   return AxiosRequest({
     url: `/Login/GPLMobileSsoLogin?emailId=${email}&password=${password}`,
@@ -73,14 +70,15 @@ export const GPLLogin = async (emailAddress, password) => {
         success: true,
         errorMessage: '',
         userData: {},
-      }
+      };
+      console.log(response.data.data);
 
       if (response.data.data == null) {
         return {
           success: false,
           errorMessage: response.data.message,
           userData: {},
-        }
+        };
       }
 
       // if (response?.status !== 200) {
@@ -107,20 +105,20 @@ export const GPLLogin = async (emailAddress, password) => {
           response.data.data.lastLoginOn,
         ),
         UserRole: response.data.data.roleId,
-        IsBetaUser:response.data.data.isBetaUser,
-      }
+        IsBetaUser: response.data.data.isBetaUser,
+      };
 
-      return returnData
+      return returnData;
     })
     .catch(error => {
-      console.log('ERROR : ', error)
+      console.log('ERROR : ', error);
       return {
         success: false,
         errorMessage: error.message || error,
         userData: {},
-      }
-    })
-}
+      };
+    });
+};
 
 export const OTPRequest = async (emailAddress, password) => {
   return AxiosRequest({
@@ -132,26 +130,26 @@ export const OTPRequest = async (emailAddress, password) => {
         success: true,
         errorMessage: '',
         userData: {},
-      }
+      };
 
       if (response?.status !== 200) {
-        returnData.success = false
+        returnData.success = false;
         returnData.errorMessage =
-          'Something Went Wrong (Unable To Communicate With Server)'
-        return returnData
+          'Something Went Wrong (Unable To Communicate With Server)';
+        return returnData;
       }
 
-      return response.data
+      return response.data;
     })
     .catch(error => {
-      console.log('ERROR : ', error)
+      console.log('ERROR : ', error);
       return {
         success: false,
         errorMessage: error.message || error,
         userData: {},
-      }
-    })
-}
+      };
+    });
+};
 
 export const validateOTP = async (emailAddress, otp) => {
   return AxiosRequest({
@@ -163,22 +161,21 @@ export const validateOTP = async (emailAddress, otp) => {
         success: true,
         errorMessage: '',
         userData: {},
-      }
+      };
 
       if (response?.status !== 200) {
-        returnData.success = false
+        returnData.success = false;
         returnData.errorMessage =
-          'Something Went Wrong (Unable To Communicate With Server)'
-        return returnData
+          'Something Went Wrong (Unable To Communicate With Server)';
+        return returnData;
       }
-      if(response.data.status !==200){
-        returnData.success = false
-        returnData.errorMessage =response.data.message
-          
-        return returnData
+      if (response.data.status !== 200) {
+        returnData.success = false;
+        returnData.errorMessage = response.data.message;
 
+        return returnData;
       }
-   
+
       returnData.userData = {
         UserName: `${response.data.data.firstName} ${response.data.data.lastName}`,
         EmailId: response.data.data.emailId,
@@ -189,19 +186,19 @@ export const validateOTP = async (emailAddress, otp) => {
           response.data.data.lastLoginOn,
         ),
         UserRole: response.data.data.roleId,
-      }
+      };
 
-      return returnData
+      return returnData;
     })
     .catch(error => {
-      console.log('ERROR : ', error)
+      console.log('ERROR : ', error);
       return {
         success: false,
         errorMessage: error.message || error,
         userData: {},
-      }
-    })
-}
+      };
+    });
+};
 
 export const ForceUpdate = async versionId => {
   return AxiosRequest({
@@ -214,28 +211,28 @@ export const ForceUpdate = async versionId => {
         success: true,
         errorMessage: '',
         data: [],
-      }
+      };
 
       if (response.status !== 200) {
-        returnData.success = false
+        returnData.success = false;
         returnData.errorMessage =
-          'Something Went Wrong (Unable To Communicate With Server)'
-        return returnData
+          'Something Went Wrong (Unable To Communicate With Server)';
+        return returnData;
       }
       if (response.data.status === false) {
-        returnData.success = false
-        returnData.errorMessage = response.data.message
-        return returnData
+        returnData.success = false;
+        returnData.errorMessage = response.data.message;
+        return returnData;
       }
 
-      returnData.data = response.data.data
+      returnData.data = response.data.data;
 
-      return returnData
+      return returnData;
     })
     .catch(error => {
       return {
         success: false,
         errorMessage: error.message,
-      }
-    })
-}
+      };
+    });
+};

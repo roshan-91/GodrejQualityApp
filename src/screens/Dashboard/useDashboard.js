@@ -19,7 +19,7 @@ import {handleError} from '../../utils/flashMsg';
 import * as AuthenticateServices from '../../services/authentication.service';
 import {platformAndroid, platformIos} from '../../utils/theme';
 import {Platform, Linking, Alert} from 'react-native';
-
+import {Dynatrace} from '@dynatrace/react-native-plugin';
 import * as AsyncStorageHelper from './../../store/LocalStorage';
 
 export const useDashboard = (route, navigation) => {
@@ -322,23 +322,32 @@ export const useDashboard = (route, navigation) => {
 
   useEffect(() => {
     const getInitialData = async () => {
-      const operatingSystem = platformAndroid ? 1 : 2;
-      const response = await AuthenticateServices.ForceUpdate(operatingSystem);
+      try {
+        const operatingSystem = platformAndroid ? 1 : 2;
+        const response = await AuthenticateServices.ForceUpdate(
+          operatingSystem,
+        );
 
-      if (response.success) {
-        const appVersion = response?.data?.appVersion;
-        if (
-          (platformIos && appVersion !== '3.0.7') ||
-          (platformAndroid && appVersion !== '3.0.7')
-        ) {
-          setIsVisible(true);
-          setForceUpdate(response?.data?.isForceUpdate);
+        Dynatrace.identifyUser(
+          SessionData?.UserId + ' ' + SessionData?.EmailAddress,
+        );
+
+        if (response?.success) {
+          const appVersion = response?.data?.appVersion;
+          if (
+            (platformIos && appVersion !== '3.0.8') ||
+            (platformAndroid && appVersion !== '3.0.8')
+          ) {
+            setIsVisible(true);
+            setForceUpdate(response?.data?.isForceUpdate);
+          }
         }
+
+        await SqliteHelper.InitializeDatabase();
+        await SqliteHelper.updateVersionInMobileDB(1);
+      } catch (error) {
+        console.error('Error in getInitialData:', error);
       }
-
-      await SqliteHelper.InitializeDatabase();
-
-      await SqliteHelper.updateVersionInMobileDB(1);
     };
 
     getInitialData();

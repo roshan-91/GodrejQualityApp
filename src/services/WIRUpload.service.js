@@ -38,6 +38,10 @@ export const UploadWIRDetails = async (wirData, SessionData) => {
     distance: wirData?.Distance,
   });
 
+  console.log(
+    '=============================== , request body --------',
+    requestBody,
+  );
   let apiResult = await AxiosRequest({
     url: '/WIR/Save',
     method: 'POST',

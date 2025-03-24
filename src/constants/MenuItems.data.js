@@ -22,6 +22,10 @@ const allEmployeeRole = [
   Enums.EMPLOYEE_ROlE.PM,
   Enums.EMPLOYEE_ROlE.SQH,
   Enums.EMPLOYEE_ROlE.EXTERNAL_AUDIT_ADMIN,
+  Enums.EMPLOYEE_ROlE.CH,
+  Enums.EMPLOYEE_ROlE.OH,
+  Enums.EMPLOYEE_ROlE.CQO,
+  Enums.EMPLOYEE_ROlE.ROH,
 ];
 
 const MenuItems = [
@@ -35,6 +39,7 @@ const MenuItems = [
     EmployeeRole: [
       Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
       Enums.EMPLOYEE_ROlE.USER_ADMIN,
+      Enums.EMPLOYEE_ROlE.CQO,
       Enums.EMPLOYEE_ROlE.CONTRACTOR_USER,
       Enums.EMPLOYEE_ROlE.GPL_PMC_USER,
       Enums.EMPLOYEE_ROlE.SQH,
@@ -163,6 +168,7 @@ const MenuItems = [
     EmployeeRole: [
       Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
       Enums.EMPLOYEE_ROlE.USER_ADMIN,
+      Enums.EMPLOYEE_ROlE.CQO,
       Enums.EMPLOYEE_ROlE.GPL_PMC_USER,
       Enums.EMPLOYEE_ROlE.SQH,
       Enums.EMPLOYEE_ROlE.EXTERNAL_AUDIT,
@@ -248,6 +254,7 @@ const MenuItems = [
     EmployeeRole: [
       Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
       Enums.EMPLOYEE_ROlE.USER_ADMIN,
+      Enums.EMPLOYEE_ROlE.CQO,
       Enums.EMPLOYEE_ROlE.CONTRACTOR_USER,
       Enums.EMPLOYEE_ROlE.GPL_PMC_USER,
       Enums.EMPLOYEE_ROlE.SQH,
@@ -377,6 +384,7 @@ const MenuItems = [
     EmployeeRole: [
       Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
       Enums.EMPLOYEE_ROlE.USER_ADMIN,
+      Enums.EMPLOYEE_ROlE.CQO,
       Enums.EMPLOYEE_ROlE.HO_USER,
       Enums.EMPLOYEE_ROlE.GPL_PMC_USER,
       Enums.EMPLOYEE_ROlE.CONSULTANT,
@@ -496,9 +504,10 @@ const MenuItems = [
     EmployeeRole: [
       Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
       Enums.EMPLOYEE_ROlE.USER_ADMIN,
-
+      Enums.EMPLOYEE_ROlE.CQO,
       Enums.EMPLOYEE_ROlE.PD,
       Enums.EMPLOYEE_ROlE.RH,
+      Enums.EMPLOYEE_ROlE.ROH,
       Enums.EMPLOYEE_ROlE.ZCEO,
 
       Enums.EMPLOYEE_ROlE.PM,
@@ -508,6 +517,8 @@ const MenuItems = [
       Enums.EMPLOYEE_ROlE.ZQH,
 
       Enums.EMPLOYEE_ROlE.SQH,
+      Enums.EMPLOYEE_ROlE.CH,
+      Enums.EMPLOYEE_ROlE.OH,
     ],
     SubItems: [
       {
@@ -520,6 +531,7 @@ const MenuItems = [
         EmployeeRole: [
           Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
           Enums.EMPLOYEE_ROlE.USER_ADMIN,
+          Enums.EMPLOYEE_ROlE.CQO,
           Enums.EMPLOYEE_ROlE.GPL_PMC_USER,
           Enums.EMPLOYEE_ROlE.ZCEO,
           Enums.EMPLOYEE_ROlE.ZQH,
@@ -578,6 +590,7 @@ const MenuItems = [
         EmployeeRole: [
           Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
           Enums.EMPLOYEE_ROlE.USER_ADMIN,
+          Enums.EMPLOYEE_ROlE.CQO,
           Enums.EMPLOYEE_ROlE.PM,
           Enums.EMPLOYEE_ROlE.HO_USER,
         ],
@@ -633,7 +646,9 @@ const MenuItems = [
         EmployeeRole: [
           Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
           Enums.EMPLOYEE_ROlE.USER_ADMIN,
+          Enums.EMPLOYEE_ROlE.CQO,
           Enums.EMPLOYEE_ROlE.HO_USER,
+          Enums.EMPLOYEE_ROlE.CH,
         ],
         SubItems: [
           {
@@ -687,7 +702,9 @@ const MenuItems = [
         EmployeeRole: [
           Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
           Enums.EMPLOYEE_ROlE.USER_ADMIN,
+          Enums.EMPLOYEE_ROlE.CQO,
           Enums.EMPLOYEE_ROlE.HO_USER,
+          Enums.EMPLOYEE_ROlE.OH,
         ],
         SubItems: [
           {
@@ -742,6 +759,7 @@ const MenuItems = [
         EmployeeRole: [
           Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
           Enums.EMPLOYEE_ROlE.USER_ADMIN,
+          Enums.EMPLOYEE_ROlE.CQO,
           Enums.EMPLOYEE_ROlE.HO_USER,
         ],
         SubItems: [
@@ -796,6 +814,7 @@ const MenuItems = [
         EmployeeRole: [
           Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
           Enums.EMPLOYEE_ROlE.USER_ADMIN,
+          Enums.EMPLOYEE_ROlE.CQO,
           Enums.EMPLOYEE_ROlE.PD,
           Enums.EMPLOYEE_ROlE.HO_USER,
         ],
@@ -851,7 +870,9 @@ const MenuItems = [
         EmployeeRole: [
           Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
           Enums.EMPLOYEE_ROlE.USER_ADMIN,
+          Enums.EMPLOYEE_ROlE.CQO,
           Enums.EMPLOYEE_ROlE.RH,
+          Enums.EMPLOYEE_ROlE.ROH,
           Enums.EMPLOYEE_ROlE.HO_USER,
         ],
         SubItems: [
@@ -907,6 +928,7 @@ const MenuItems = [
         EmployeeRole: [
           Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
           Enums.EMPLOYEE_ROlE.USER_ADMIN,
+          Enums.EMPLOYEE_ROlE.CQO,
           Enums.EMPLOYEE_ROlE.ZCEO,
           Enums.EMPLOYEE_ROlE.HO_USER,
         ],
@@ -1062,6 +1084,7 @@ const MenuItems = [
     EmployeeRole: [
       Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
       Enums.EMPLOYEE_ROlE.USER_ADMIN,
+      Enums.EMPLOYEE_ROlE.CQO,
       Enums.EMPLOYEE_ROlE.GPL_PMC_USER,
       Enums.EMPLOYEE_ROlE.SQH,
       Enums.EMPLOYEE_ROlE.PM,
@@ -1167,58 +1190,6 @@ const MenuItems = [
     ],
   },
 
-  // {
-  //   Id: 14,
-  //   Icon: require('../assets/Icons/cc.png'),
-  //   Module:"WIR",
-  //   Path: "",
-  //   Title: "PD Quality Review",
-  //   Role: allRole,
-  //   EmployeeRole: [
-
-  //     Enums.EMPLOYEE_ROlE.PD,
-  //   ],
-  //   SubItems: [
-  //     {
-  //       Id: 1,
-  //       Path: RouteName.PDReviewsList,
-  //       Icon: "",
-  //       Title: "Add New PD Review",
-  //       AdditionalData: Enums.PDREVIEW_LIST_TYPE.NEW_ENTRY,
-  //       Access: [
-  //         Enums.USER_TYPE.Employee,
-  //         Enums.USER_TYPE.PMC,
-  //         Enums.USER_TYPE.CONTRACTOR,
-  //       ],
-  //     },
-  //     {
-  //       Id: 2,
-  //       Path: RouteName.PDReviewsList,
-  //       Icon: "",
-  //       Title: "Pending PD Review",
-  //       AdditionalData: Enums.PDREVIEW_LIST_TYPE.PENDING_PDREVIEW,
-  //       Access: [
-  //         Enums.USER_TYPE.Employee,
-  //         Enums.USER_TYPE.PMC,
-  //         Enums.USER_TYPE.CONTRACTOR,
-  //       ],
-  //     },
-  //     {
-  //       Id: 3,
-  //       Path: RouteName.PDReviewsList,
-  //       Icon: "",
-  //       Title: "PD Review History",
-  //       AdditionalData: Enums.PDREVIEW_LIST_TYPE.PDREVIEW_HISTORY,
-  //       Access: [
-  //         Enums.USER_TYPE.Employee,
-  //         Enums.USER_TYPE.PMC,
-  //         Enums.USER_TYPE.CONTRACTOR,
-  //       ],
-  //     },
-
-  //   ],
-  // },
-
   {
     Id: 14,
     Icon: require('../assets/Icons/wir.png'),
@@ -1277,6 +1248,7 @@ const MenuItems = [
     EmployeeRole: [
       Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
       Enums.EMPLOYEE_ROlE.USER_ADMIN,
+      Enums.EMPLOYEE_ROlE.CQO,
       Enums.EMPLOYEE_ROlE.SQH,
       Enums.EMPLOYEE_ROlE.PM,
       Enums.EMPLOYEE_ROlE.HO_USER,
@@ -1322,6 +1294,7 @@ const MenuItems = [
     EmployeeRole: [
       Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
       Enums.EMPLOYEE_ROlE.USER_ADMIN,
+      Enums.EMPLOYEE_ROlE.CQO,
       Enums.EMPLOYEE_ROlE.RO_USER,
       Enums.EMPLOYEE_ROlE.HO_USER,
       Enums.EMPLOYEE_ROlE.GPL_PMC_USER,
@@ -1361,26 +1334,6 @@ const MenuItems = [
       },
     ],
   },
-  // {
-  //   Id: 17,
-  //   Icon: require('../assets/Icons/nc.png'),
-  //   Module: 'playBook',
-  //   Path: '',
-  //   Title: 'Alchemy Playbook',
-
-  //   Role: [Enums.USER_TYPE.PMC, Enums.USER_TYPE.Employee],
-  //   EmployeeRole: allEmployeeRole,
-  //   SubItems: [
-  //     {
-  //       Id: 1,
-  //       Path: RouteName.ViewSop,
-  //       Icon: require('../assets/Icons/new.png'),
-  //       Module: 'new',
-  //       Title: 'Alchemy Playbook',
-  //       Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
-  //     },
-  //   ],
-  // },
 ];
 
 export default MenuItems;
