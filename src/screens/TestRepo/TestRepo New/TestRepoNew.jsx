@@ -7,6 +7,9 @@ import {
   TextInput,
   TouchableOpacity,
   ImageBackground,
+  Image,
+  Modal,
+  FlatList,
 } from 'react-native';
 import * as UIHelper from '../../../utils/uiHelper.utils';
 
@@ -24,62 +27,44 @@ import * as StringUtils from '../../../utils/string.utils';
 import TestResult_Item from '../../../components/TestRepo/TestResult_Item';
 import SafeView from '../../../components/UI/SafeView';
 import Header from '../../../components/UI/Header';
-import {colors} from '../../../utils/theme';
+import {colors, commonStyles} from '../../../utils/theme';
+import {useRef, useState} from 'react';
 
 export default function TestRepoNew({route, navigation}) {
   const [
-    isTrue,
     handleRadio,
     formValues,
     onItemSelected,
     onTextChanged,
-
     onNextPress,
     cameraModal,
     setCameraModal,
     onImageSelected,
     materialComboData,
     handleAttachment,
-    handleGallary,
-    handleCamera,
     handleAddMore,
     handleRemove,
     projectComboData,
     isDataLoading,
-    error,
-
-    phaseComboData,
-    towerComboData,
-    floorComboData,
-    flatComboData,
-    masterLocationComboData,
+    unitModal,
+    setUnitModal,
     contractorComboData,
-    activityComboData,
-
-    freezeControls,
   ] = useTestRepoNew(route, navigation);
 
   if (isDataLoading) {
-    if (isDataLoading) {
-      return (
-        <View style={styles.loader}>
-          <ActivityIndicator size={80} color={GlobalStyle.Colors.Accent} />
-          <Text style={styles.loaderText}>Loading Data...</Text>
-        </View>
-      );
-    }
-  }
-
-  if (error) {
     return (
-      <View style={styles.loader}>
-        <Text style={{...styles.loaderText, color: GlobalStyle.Colors.Error}}>
-          Error : {error.toString()}
-        </Text>
+      <View>
+        <Header title={'Test Repository'} />
+        <View style={styles.loader}>
+          <ActivityIndicator size={32} color={colors.pri} />
+          <PrimaryText isCenter paddingTop={16} isSemiBold>
+            Just a moment! Your data is on its way. 😊
+          </PrimaryText>
+        </View>
       </View>
     );
   }
-
+  const units = ['Boxes', 'Sq.m', 'Kg', 'Litres', 'Numbers', 'MT', 'Bags'];
   return (
     <SafeView style={styles.root}>
       <Header title={'Test Repository'} />
@@ -101,11 +86,11 @@ export default function TestRepoNew({route, navigation}) {
             Time {'  '}: {dateTimeUtils.formatTime(formValues?.Time)}{' '}
           </PrimaryText>
         </View>
+
         <PrimaryDropdown
           label="Project"
           data={projectComboData}
           noDataFoundText="Select Valid Project"
-          disabled={freezeControls}
           selectedItem={UIHelper.convertToDropdownValue(
             formValues.Project.value,
           )}
@@ -119,7 +104,6 @@ export default function TestRepoNew({route, navigation}) {
           label="Material"
           data={materialComboData}
           noDataFoundText="Select Valid Project"
-          disabled={freezeControls}
           selectedItem={UIHelper.convertToDropdownValue(
             formValues.Material.value,
           )}
@@ -166,7 +150,6 @@ export default function TestRepoNew({route, navigation}) {
             {id: 1, title: 'No'},
             {id: 2, title: 'Na'},
           ]}
-          disabled={freezeControls}
           selectedItem={UIHelper.convertToDropdownValue(
             formValues.BrandApproved.value,
           )}
@@ -205,7 +188,7 @@ export default function TestRepoNew({route, navigation}) {
         />
         <PrimaryInput
           label="Quantity"
-          customStyle={styles.inputStyles}
+          customStyle={[styles.inputStyles, {flex: 1}]}
           invalid={!formValues?.Quantity?.isValid}
           textInputConfig={{
             placeholder: 'Enter Quantity',
@@ -222,13 +205,31 @@ export default function TestRepoNew({route, navigation}) {
           }}
         />
         <PrimaryDropdown
+          label="Select Unit"
+          data={[
+            {id: 0, title: 'Boxes'},
+            {id: 1, title: 'Sq.m'},
+            {id: 2, title: 'Kg'},
+            {id: 3, title: 'Litres'},
+            {id: 4, title: 'Numbers'},
+            {id: 5, title: 'MT'},
+            {id: 6, title: 'Bags'},
+          ]}
+          noDataFoundText="Select Valid Unit"
+          selectedItem={UIHelper.convertToDropdownValue(formValues.Unit.value)}
+          invalid={!formValues.Unit.isValid}
+          onSelectHandler={onItemSelected.bind(this, 'Unit')}
+          onClearHandler={onItemSelected.bind(this, 'Unit')}
+          selectedText={formValues?.Unit?.value?.Name}
+        />
+
+        <PrimaryDropdown
           label="Test Type"
           data={[
             {id: 0, title: 'MTC'},
             {id: 1, title: '3rd party test'},
           ]}
           noDataFoundText="Select Valid Project"
-          disabled={freezeControls}
           selectedItem={UIHelper.convertToDropdownValue(
             formValues.TestType.value,
           )}
@@ -351,7 +352,6 @@ export default function TestRepoNew({route, navigation}) {
             {id: 1, title: 'Contractor'},
           ]}
           noDataFoundText="Select Valid Project"
-          disabled={freezeControls}
           selectedItem={UIHelper.convertToDropdownValue(
             formValues.Procurment.value,
           )}
@@ -362,26 +362,22 @@ export default function TestRepoNew({route, navigation}) {
         />
 
         {formValues.Procurment.value.Name == 'Contractor' && (
-          <PrimaryInput
-            label="Contractor Name"
-            disabled={freezeControls}
-            customStyle={styles.inputStyles}
+          <PrimaryDropdown
+            label="Contractor"
+            data={contractorComboData}
+            noDataFoundText="Select Valid Unit"
+            selectedItem={UIHelper.convertToDropdownValue(
+              formValues.Contractor.value,
+            )}
             invalid={!formValues.Contractor.isValid}
-            textInputConfig={{
-              placeholder: 'Enter Contractor Name',
-              autoCapitalize: 'sentences',
-              //autoComplete: 'email',
-              autoCorrect: true,
-              keyboardType: 'default',
-              onChangeText: onTextChanged.bind(this, 'Contractor'),
-              value: formValues.Contractor.value,
-            }}
+            onSelectHandler={onItemSelected.bind(this, 'Contractor')}
+            onClearHandler={onItemSelected.bind(this, 'Contractor')}
+            selectedText={formValues?.Contractor?.value?.Name}
           />
         )}
 
         <PrimaryInput
           label="Work order / PO Number:"
-          disabled={freezeControls}
           customStyle={styles.inputStyles}
           invalid={!formValues.WorkOrder.isValid}
           textInputConfig={{
@@ -394,70 +390,35 @@ export default function TestRepoNew({route, navigation}) {
             value: formValues.WorkOrder.value,
           }}
         />
-        <View>
-          <View style={styles.bottomCard}>
-            <TouchableOpacity style={styles.btn} onPress={handleAttachment}>
-              <PrimaryText isWhite isSemiBold>
-                Attachment{' '}
-              </PrimaryText>
-            </TouchableOpacity>
-
-            <PrimaryText
-              isSemiBold
-              paddingLeft={12}
-              style={styles.text}
-              isColor={
-                formValues.Attachment
-                  ? GlobalStyle.Colors.Pink
-                  : GlobalStyle.Colors.black
-              }>
-              {formValues.Attachment
-                ? ':  ' + StringUtils.extractFileName(formValues.Attachment)
-                : ' :  Not Added'}
+        <View style={styles.bottomContainer}>
+          <TouchableOpacity
+            style={[styles.btn, commonStyles.shadowElevation_5]}
+            onPress={handleAttachment}>
+            <Image
+              source={require('../../../assets/images/pdf.png')}
+              style={styles.img}
+            />
+            <PrimaryText size_10 paddingTop={4}>
+              {formValues.Attachment ? 'added*' : 'not-added'}
             </PrimaryText>
-          </View>
-          <View style={styles.bottomCard}>
-            <TouchableOpacity style={styles.btn} onPress={handleGallary}>
-              <PrimaryText isWhite isSemiBold>
-                Gallery{' '}
-              </PrimaryText>
-            </TouchableOpacity>
+          </TouchableOpacity>
 
-            <PrimaryText isSemiBold paddingLeft={12} style={styles.text}>
-              {formValues.MultipleImage.length > 0
-                ? ` :  Added`
-                : ' :  Not Added'}
+          <TouchableOpacity
+            style={[styles.btn, commonStyles.shadowElevation_5]}
+            onPress={() => setCameraModal(true)}>
+            <Image
+              source={require('../../../assets/images/multImg.png')}
+              style={styles.img}
+            />
+            <PrimaryText size_10 paddingTop={4}>
+              {formValues.ImagePath1 ||
+              formValues.ImagePath2 ||
+              formValues.ImagePath3
+                ? 'added*'
+                : 'not-added'}
             </PrimaryText>
-          </View>
-          <View style={styles.bottomCard}>
-            <TouchableOpacity style={styles.btn} onPress={handleCamera}>
-              <PrimaryText isWhite isSemiBold>
-                Camera{' '}
-              </PrimaryText>
-            </TouchableOpacity>
-
-            <PrimaryText isSemiBold paddingLeft={12} style={styles.text}>
-              {formValues.Camera
-                ? ':  ' + StringUtils.extractFileName(formValues.Camera)
-                : ' :  Not Added'}
-            </PrimaryText>
-          </View>
+          </TouchableOpacity>
         </View>
-
-        <MultipleImageModel
-          isVisible={cameraModal}
-          //disabled={freezeControls}
-          onClosePressed={() => {
-            setCameraModal(false);
-          }}
-          defaultImages={[
-            formValues.ImagePath1,
-            formValues.ImagePath2,
-            formValues.ImagePath3,
-          ]}
-          onImageSelected={onImageSelected}
-          gallaryShow={true}
-        />
 
         <PrimaryButton
           title="Save"
@@ -470,6 +431,20 @@ export default function TestRepoNew({route, navigation}) {
           onPress={onNextPress}
         />
       </ScrollView>
+      <MultipleImageModel
+        isVisible={cameraModal}
+        //
+        onClosePressed={() => {
+          setCameraModal(false);
+        }}
+        defaultImages={[
+          formValues.ImagePath1,
+          formValues.ImagePath2,
+          formValues.ImagePath3,
+        ]}
+        onImageSelected={onImageSelected}
+        gallaryShow={true}
+      />
     </SafeView>
   );
 }
@@ -484,6 +459,22 @@ const styles = StyleSheet.create({
   container: {
     paddingHorizontal: 20,
   },
+  dropdown: {
+    backgroundColor: '#fff',
+    width: 120,
+    borderRadius: 8,
+    alignSelf: 'flex-end',
+    height: 80,
+  },
+  option: {
+    padding: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#ddd',
+  },
+  optionText: {
+    fontSize: 16,
+    fontWeight: '500',
+  },
   button: {
     backgroundColor: colors.btn,
     marginTop: 10,
@@ -494,17 +485,11 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   loader: {
-    flex: 1,
+    marginTop: 48,
     alignContent: 'center',
     justifyContent: 'center',
   },
-  loaderText: {
-    alignContent: 'center',
-    textAlign: 'center',
-    fontFamily: 'open-sans',
-    fontSize: 20,
-    marginTop: 20,
-  },
+
   buttonContainer: {
     flexDirection: 'row',
     justifyContent: 'space-evenly',
@@ -544,27 +529,60 @@ const styles = StyleSheet.create({
     paddingBottom: 12,
   },
   btn: {
-    backgroundColor: colors.btn,
-    padding: 4,
+    padding: 8,
+    paddingHorizontal: 12,
     borderRadius: 4,
     marginRight: 6,
     justifyContent: 'center',
     alignItems: 'center',
-    width: 120,
+    backgroundColor: colors.white,
   },
   text: {
     justifyContent: 'center',
     alignSelf: 'center',
+    fontSize: 10,
+    color: colors.grayDark,
   },
-  bottomCard: {
-    paddingTop: 12,
-    flexDirection: 'row',
-  },
+
   addBtn: {
     flexDirection: 'row',
     paddingTop: 12,
     justifyContent: 'space-between',
     paddingHorizontal: 8,
     alignItems: 'center',
+  },
+  img: {
+    height: 48,
+    width: 48,
+    objectFit: 'contain',
+  },
+  bottomContainer: {
+    flexDirection: 'row',
+    width: '72%',
+    alignSelf: 'center',
+
+    justifyContent: 'space-around',
+    marginVertical: 14,
+  },
+  textInputStyle: {
+    color: colors.black,
+
+    flex: 1,
+    borderRadius: 8,
+    width: '100%',
+    backgroundColor: colors.white,
+    height: 48,
+    paddingLeft: 12,
+    placeholderTextColor: colors.gray,
+    fontFamily: neoFontFamily.semibold,
+  },
+  btns: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginLeft: 16,
+    backgroundColor: colors.white,
+    paddingHorizontal: 8,
+    borderRadius: 8,
+    width: 80,
   },
 });

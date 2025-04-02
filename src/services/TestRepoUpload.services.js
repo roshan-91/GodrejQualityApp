@@ -1,137 +1,274 @@
-import {GetData} from '../store/LocalStorage'
-import AxiosRequest from '../utils/axios.utils'
+import Enums from '../constants/Enums';
+import {GetData} from '../store/LocalStorage';
+import AxiosRequest from '../utils/axios.utils';
 
-import mime from 'mime'
+import mime from 'mime';
 export const uploadTestRepoList = async (data, sessionId) => {
-  const sessionData = await GetData('session')
-  const formData = new FormData()
-  console.log('=========data', data)
+  try {
+    const formData = new FormData();
 
-  formData.append('MaterialId', data.MaterialId)
-  formData.append('BrandName', data.BrandName)
-  formData.append('IsBrandApproved', data.BrandApprovedId == 0 ? true : false)
-  formData.append('TestType', data.TestTypeId)
-  formData.append('TestName', data.TestTypeName)
-  formData.append('TestValue', data.TestValue)
-  formData.append('Result', data.TestResult)
-  formData.append('ProcurementBy', data.ProcurmentName)
-  formData.append('ContractorName', data.Contractor)
-  formData.append('WorkOrder', data.WorkOrder)
-  formData.append('userId', sessionId.UserId)
+    formData.append('MaterialId', data.MaterialId);
+    formData.append('ProjectId', data.ProjectId);
+    formData.append('BrandName', data.BrandName);
+    formData.append(
+      'IsBrandApproved',
+      data.BrandApprovedId == 0 ? true : false,
+    );
+    formData.append('TestType', data.TestTypeId);
+    formData.append('MaterialClass', data.MaterialClass);
+    // formData.append('Quantity', data.Quantity + ' ' + data.Unit);
+    formData.append('Quantity', data.Quantity);
+    formData.append('Supplier', data.SupplierName);
 
-  formData.append('ProjectId', data.ProjectId)
-  formData.append('MaterialClass', data.MaterialClass)
-  formData.append('Grade', data.Grade)
-  formData.append('Quantity', data.Quantity)
+    formData.append('ProcurementBy', data.ProcurmentName);
+    formData.append('ContractorName', data.Contractor);
+    formData.append('WorkOrder', data.WorkOrder);
+    formData.append('Grade', data.Grade);
+    formData.append('userId', sessionId.UserId);
 
-
-  formData.append('Supplier', data.SupplierName)
-
-  // formData.append("ProjectId",
-
-  formData.append('userId', sessionData.UserId)
-
-  await data.TestResult.forEach((result, index) => {
-    formData.append(`testNames[${index}].TestRepositoryId`, result.Id)
-
-    formData.append(`testNames[${index}].Name`, result.TestName)
-    formData.append(`testNames[${index}].Remark`, result.TestRemark)
-    formData.append(`testNames[${index}].Result`, result.TestResult)
-    formData.append(`testNames[${index}].Value`, result.TestValue)
-  })
-
-  // AttachmentPath
-
-  if (data?.Attachment?.length > 0) {
-    const imageFilePath =
-      Platform.OS === 'android'
-        ? data.Attachment
-        : data.Attachment.replace('file://', '')
-    const imageFileName = imageFilePath.substring(
-      imageFilePath.lastIndexOf('/') + 1,
-      imageFilePath.length,
-    )
-
-    formData.append('AttachmentZip', {
-      uri: imageFilePath,
-      type: mime.getType(imageFilePath), // 'image/jpg',
-      name: imageFileName,
-    })
-  }
-  const temp = []
-  const multipleImg = data.MultipleImage.split(', ')
-  multipleImg.forEach((filePath, index) => {
-    const imageFilePath =
-      Platform.OS === 'android' ? filePath : filePath.replace('file://', '')
-    const imageFileName = imageFilePath.substring(
-      imageFilePath.lastIndexOf('/') + 1,
-    )
-    const fileObject = {
-      uri: imageFilePath,
-      type: mime.getType(imageFilePath), // 'image/jpg',
-      name: imageFileName,
+    if (data.TestResult && data.TestResult.length > 0) {
+      data.TestResult.forEach((test, index) => {
+        formData.append(`TestNames[${index}].TestRepositoryId`, test.MasterId);
+        formData.append(`TestNames[${index}].Name`, test.TestName);
+        formData.append(`TestNames[${index}].Value`, test.TestValue);
+        formData.append(`TestNames[${index}].Result`, test.TestResult);
+        formData.append(`TestNames[${index}].Remark`, test.TestRemark);
+      });
     }
 
-    temp.push(fileObject)
-  })
+    console.log(data.Attachment);
 
-  formData.append('Images1', temp)
+    // pdf zip
+    if (data?.Attachment?.length > 0) {
+      const imageFilePath =
+        Platform.OS === 'android'
+          ? data.Attachment
+          : data.Attachment.replace('file://', '');
+      const imageFileName = imageFilePath.substring(
+        imageFilePath.lastIndexOf('/') + 1,
+      );
 
-  if (data?.Camera?.length > 0) {
-    const imageFilePath =
-      Platform.OS === 'android'
-        ? data.Camera
-        : data.Camera.replace('file://', '')
-    const imageFileName = imageFilePath.substring(
-      imageFilePath.lastIndexOf('/') + 1,
-      imageFilePath.length,
-    )
+      formData.append('Attachment', {
+        uri: imageFilePath,
+        type: mime.getType(imageFilePath) || 'application/pdf',
+        name: 'document.pdf',
+      });
+    }
 
-    formData.append('Images2', {
-      uri: imageFilePath,
-      type: mime.getType(imageFilePath), // 'image/jpg',
-      name: imageFileName,
-    })
+    const isContractor = sessionId.Category === Enums.USER_TYPE.CONTRACTOR;
+    const isEmployeeOrPMC =
+      sessionId.Category === Enums.USER_TYPE.Employee ||
+      sessionId.Category === Enums.USER_TYPE.PMC;
+
+    const baseKey = isContractor
+      ? 'ContractorImage'
+      : isEmployeeOrPMC
+      ? 'GplImage'
+      : null;
+
+    if (baseKey) {
+      for (let i = 1; i <= 3; i++) {
+        const imagePath = data?.[`ImagePath${i}`];
+
+        if (imagePath?.length > 0) {
+          const imageFilePath =
+            Platform.OS === 'android'
+              ? imagePath
+              : imagePath.replace('file://', '');
+          const imageFileName = imageFilePath.substring(
+            imageFilePath.lastIndexOf('/') + 1,
+          );
+
+          formData.append(`${baseKey}${i}`, {
+            uri: imageFilePath,
+            type: mime.getType(imageFilePath),
+            name: imageFileName,
+          });
+        }
+      }
+    }
+
+    const response = await AxiosRequest({
+      url: `/TestRepository/Save`,
+      method: 'POST',
+      headers: {'Content-Type': 'multipart/form-data'},
+      data: formData,
+    });
+
+    // Handling response
+    if (response.status !== 200 || response.data.status === false) {
+      throw new Error('Something Went Wrong (No Data Received From Server)');
+    }
+
+    return {
+      success: true,
+      errorMessage: '',
+      geoFenceData: response.data.data,
+    };
+  } catch (error) {
+    console.error('Upload TestRepo Error:', error);
+    return {
+      success: false,
+      errorMessage: error.message || 'Unexpected Error Occurred',
+      geoFenceData: {},
+    };
   }
-  console.log('================', formData)
+};
 
-  return AxiosRequest({
-    url: `/TestRepository/Save`,
-    method: 'POST',
-    headers: {'Content-Type': 'multipart/form-data'},
-    data: formData,
-  })
-    .then(response => {
-      const returnData = {
-        success: true,
-        errorMessage: '',
-        geoFenceData: {},
+export const uploadGPLTestRepoApproveReject = async (data, sessionId) => {
+  try {
+    const formData = new FormData();
+
+    formData.append('Id', data.OnlineDataId);
+    formData.append('Status', data.Status == 4 ? 2 : data.Status);
+    formData.append('Updateby', sessionId.UserId);
+    formData.append('Reason', data.Comment);
+
+    if (data?.Attachment?.length > 0) {
+      const imageFilePath =
+        Platform.OS === 'android'
+          ? data.Attachment
+          : data.Attachment.replace('file://', '');
+      const imageFileName = imageFilePath.substring(
+        imageFilePath.lastIndexOf('/') + 1,
+      );
+
+      formData.append('Attachment', {
+        uri: imageFilePath,
+        type: mime.getType(imageFilePath) || 'application/pdf',
+        name: 'document.pdf',
+      });
+    }
+
+    const baseKey = 'GplImage';
+
+    if (baseKey) {
+      for (let i = 1; i <= 3; i++) {
+        const imagePath = data?.[`ImagePath${i}`];
+
+        if (imagePath?.length > 0) {
+          const imageFilePath =
+            Platform.OS === 'android'
+              ? imagePath
+              : imagePath.replace('file://', '');
+          const imageFileName = imageFilePath.substring(
+            imageFilePath.lastIndexOf('/') + 1,
+          );
+
+          formData.append(`${baseKey}${i}`, {
+            uri: imageFilePath,
+            type: mime.getType(imageFilePath),
+            name: imageFileName,
+          });
+        }
       }
+    }
+    console.log('================ ', formData);
 
-      if (response.status !== 200) {
-        returnData.success = false
-        returnData.errorMessage =
-          'Something Went Wrong (Unable To Communicate With Server)'
-        return returnData
+    const response = await AxiosRequest({
+      url: `/TestRepository/status/update`,
+      method: 'POST',
+      headers: {'Content-Type': 'multipart/form-data'},
+      data: formData,
+    });
+
+    // Handling response
+    if (response.status !== 200 || response.data.status === false) {
+      throw new Error('Something Went Wrong (No Data Received From Server)');
+    }
+
+    return {
+      success: true,
+      errorMessage: '',
+      geoFenceData: response.data.data,
+    };
+  } catch (error) {
+    console.error('Upload TestRepo Error:', error);
+    return {
+      success: false,
+      errorMessage: error.message || 'Unexpected Error Occurred',
+      geoFenceData: {},
+    };
+  }
+};
+
+export const uploadContractorCompliace = async (data, sessionId) => {
+  try {
+    const formData = new FormData();
+
+    formData.append('Id', data.OnlineDataId);
+    formData.append('Status', 4);
+    formData.append('Updateby', sessionId.UserId);
+    formData.append('Reason', data.Comment);
+
+    // pdf zip
+    if (data?.Attachment?.length > 0) {
+      const imageFilePath =
+        Platform.OS === 'android'
+          ? data.Attachment
+          : data.Attachment.replace('file://', '');
+      const imageFileName = imageFilePath.substring(
+        imageFilePath.lastIndexOf('/') + 1,
+      );
+
+      formData.append('Attachment', {
+        uri: imageFilePath,
+        type: mime.getType(imageFilePath) || 'application/pdf',
+        name: 'document.pdf',
+      });
+    }
+
+    const baseKey = 'ContractorImage';
+
+    if (baseKey) {
+      for (let i = 1; i <= 3; i++) {
+        const imagePath = data?.[`ImagePath${i}`];
+
+        if (imagePath?.length > 0) {
+          const imageFilePath =
+            Platform.OS === 'android'
+              ? imagePath
+              : imagePath.replace('file://', '');
+          const imageFileName = imageFilePath.substring(
+            imageFilePath.lastIndexOf('/') + 1,
+          );
+
+          formData.append(`${baseKey}${i}`, {
+            uri: imageFilePath,
+            type: mime.getType(imageFilePath),
+            name: imageFileName,
+          });
+        }
       }
-      if (response.data.status === false) {
-        returnData.success = false
-        returnData.errorMessage =
-          'Something Went Wrong (No Data Received From Server)'
-        return returnData
-      }
+    }
+    console.log(
+      '========================================= contractor ',
+      formData,
+    );
 
-      returnData.geoFenceData = response.data.data
-      console.log('==================', returnData)
+    const response = await AxiosRequest({
+      url: `/TestRepository/status/compliance`,
+      method: 'POST',
+      headers: {'Content-Type': 'multipart/form-data'},
+      data: formData,
+    });
 
-      return returnData
-    })
+    // Handling response
+    if (response.status !== 200 || response.data.status === false) {
+      throw new Error('Something Went Wrong (No Data Received From Server)');
+    }
 
-    .catch(error => {
-      return {
-        success: false,
-        errorMessage: error.message,
-        geoFenceData: {},
-      }
-    })
-}
+    return {
+      success: true,
+      errorMessage: '',
+      geoFenceData: response.data.data,
+    };
+  } catch (error) {
+    console.error('Upload TestRepo Error:', error);
+    return {
+      success: false,
+      errorMessage: error.message || 'Unexpected Error Occurred',
+      geoFenceData: {},
+    };
+  }
+};

@@ -45,6 +45,8 @@ const CustomDrawer = ({navigation}) => {
       }
       Dynatrace.endSession();
 
+      Dynatrace.endSession();
+
       dispatch(resetFilterState());
       dispatch(sessionActions.Logout());
 

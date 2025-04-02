@@ -50,6 +50,7 @@ export default function PMCheckFailedList({route, navigation}) {
   const closeModal = () => {
     setIsModelOpen(false);
   };
+  console.log('--------', ncDataList);
 
   if (error) {
     return (

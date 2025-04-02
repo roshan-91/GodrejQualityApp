@@ -1282,15 +1282,14 @@ const MenuItems = [
       },
     ],
   },
+
   {
-    Id: 17,
-    Icon: '',
+    Id: 22,
+    Icon: require('../assets/Icons/cc.png'),
+    Module: 'wir',
     Path: '',
     Title: 'Test Repository (MIR)',
-    Module: 'pd',
-    Icon: require('../assets/Icons/wir.png'),
-
-    Role: [Enums.USER_TYPE.PMC, Enums.USER_TYPE.Employee],
+    Role: allRole,
     EmployeeRole: [
       Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
       Enums.EMPLOYEE_ROlE.USER_ADMIN,
@@ -1304,32 +1303,92 @@ const MenuItems = [
       Enums.EMPLOYEE_ROlE.ZQH,
       Enums.EMPLOYEE_ROlE.PM,
       Enums.EMPLOYEE_ROlE.SQH,
+      Enums.EMPLOYEE_ROlE.CONTRACTOR_USER,
     ],
+
     SubItems: [
       {
-        Id: 1,
+        Id: 0,
         Path: RouteName.TestRepoNew,
         Icon: require('../assets/Icons/new.png'),
-
+        Module: 'new',
         Title: 'Create New Test Repository (MIR)',
-        Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
+        Access: [
+          Enums.USER_TYPE.CONTRACTOR,
+          Enums.USER_TYPE.Employee,
+          Enums.USER_TYPE.PMC,
+        ],
+      },
+
+      {
+        Id: 3,
+        Path: RouteName.TestRepoList,
+        Icon: require('../assets/Icons/reject.png'),
+        Module: 'reject',
+        Title: 'Rejected Test Repository',
+        AdditionalData: Enums.TESTREPO_LIST_TYPE.REJECTED_CONTRACTOR,
+        Access: [Enums.USER_TYPE.CONTRACTOR],
+        FunctionName: 'TestRepoRejectedCount',
+      },
+
+      {
+        Id: 4,
+        Path: RouteName.TestRepoList,
+        Icon: require('../assets/Icons/pending.png'),
+        Module: 'pending',
+        Title: 'Pending Inspection List',
+        AdditionalData: Enums.TESTREPO_LIST_TYPE.PENDING_VERIFICATION_PMC,
+        Access: [
+          Enums.USER_TYPE.Employee,
+          Enums.USER_TYPE.PMC,
+          Enums.USER_TYPE.Employee,
+        ],
+        FunctionName: 'TestRepoPendingInspectionCount',
       },
       {
         Id: 2,
         Path: RouteName.TestRepoList,
         Icon: require('../assets/Icons/draft.png'),
-
+        Module: 'draft',
         Title: 'Draft Test Repository (MIR)',
-        AdditionalData: Enums.PMCHECK_LIST_TYPE.OFFLINE_ENTRY,
-        Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
+        AdditionalData: Enums.TESTREPO_LIST_TYPE.OFFLINE_ENTRY,
+        Access: [
+          Enums.USER_TYPE.PMC,
+          Enums.USER_TYPE.Employee,
+          Enums.USER_TYPE.CONTRACTOR,
+        ],
+        FunctionName: 'TestRepoDraftCount',
+      },
+      {
+        Id: 5,
+        Path: RouteName.TestRepoList,
+        Icon: require('../assets/Icons/old.png'),
+        Module: 'old',
+        Title: 'My Old Test Repository',
+        AdditionalData: Enums.TESTREPO_LIST_TYPE.ONLINE_HISTORY,
+        Access: [
+          Enums.USER_TYPE.PMC,
+          Enums.USER_TYPE.Employee,
+          Enums.USER_TYPE.CONTRACTOR,
+        ],
+        FunctionName: '',
       },
 
       {
-        Id: 3,
+        Id: 6,
+        Path: 'DownloadTestRepoData',
+        Icon: require('../assets/Icons/download.png'),
+        Module: 'download',
+        Title: 'Download Test Repository',
+        IsFunction: true,
+      },
+      {
+        Id: 7,
+
         Path: 'UploadTestRepoData',
         Icon: require('../assets/Icons/upload.png'),
-
-        Title: 'Upload Test Repository (MIR)',
+        Module: 'upload',
+        Title: 'Upload Test Repository',
         IsFunction: true,
       },
     ],

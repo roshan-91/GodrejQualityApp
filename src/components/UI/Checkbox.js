@@ -5,15 +5,15 @@ import {
   View,
   TextInput,
   FlatList,
-} from 'react-native'
-import React, {useEffect, useState} from 'react'
-import PrimaryText from './PrimaryText'
-import GlobalStyle from '../../constants/GlobalStyle'
-import * as stringManifest from '../../utils/string.utils'
+} from 'react-native';
+import React, {useEffect, useState} from 'react';
+import PrimaryText from './PrimaryText';
+import GlobalStyle from '../../constants/GlobalStyle';
+import * as stringManifest from '../../utils/string.utils';
 
-import AntDesign from 'react-native-vector-icons/AntDesign'
-import Ionicons from 'react-native-vector-icons/Ionicons'
-import {colors} from '../../utils/theme'
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import {colors} from '../../utils/theme';
 
 const Checkbox = ({
   data,
@@ -22,66 +22,26 @@ const Checkbox = ({
   onSelectName,
   invalid,
   value = [],
+  onTapItem,
 }) => {
-  const [dropDown, setDropDown] = useState(false)
-  const [selectedItems, setSelectedItems] = useState([])
-  const [selectedNames, setSelectedNames] = useState([])
-  const [searchInput, setSearchInput] = useState('')
-  const [selectAll, setSelectAll] = useState(false)
-  const [empItems, setEmpItems] = useState([])
+  const [dropDown, setDropDown] = useState(false);
 
-  const displayValue = value.length
-    ? value?.map(item => item.title).join(', ')
-    : '---'
+  const [searchInput, setSearchInput] = useState('');
+
+  const displayValue = data?.length
+    ? data
+        .filter(item => item.isSelected)
+        .map(item => item.title)
+        .join(', ')
+    : '---';
 
   const handleToggle = () => {
-    setDropDown(!dropDown)
-  }
-
-  const handleCheckboxToggle = item => {
-    const isSelected = selectedItems.includes(item.id)
-
-    if (isSelected) {
-      setSelectedItems(prevItems =>
-        prevItems.filter(selectedItem => selectedItem !== item.id),
-      )
-      setSelectedNames(prevItems =>
-        prevItems.filter(selectedItem => selectedItem !== item.title),
-      )
-      setEmpItems(prevItems =>
-        prevItems.filter(selectedItem => selectedItem !== item.title),
-      )
-    } else {
-      setSelectedItems(prevItems => [...prevItems, item.id])
-      setSelectedNames(prevItems => [...prevItems, item.title])
-      setEmpItems(prevItems => [...prevItems, {title: item.title, id: item.id}])
-    }
-  }
-
-  const handleSelectAll = () => {
-    if (selectAll) {
-      setSelectedItems([])
-      setSelectedNames([])
-      setEmpItems([])
-    } else {
-      const allItemIds = data.map(item => item.id)
-      setSelectedItems(allItemIds)
-      setSelectedNames(data.map(item => item.title))
-      setEmpItems(data)
-    }
-    setSelectAll(!selectAll)
-  }
-
-  useEffect(() => {
-    if (selectedItems) {
-      onSelectActivity(empItems)
-      onSelectName(selectedNames)
-    }
-  }, [selectedItems])
+    setDropDown(!dropDown);
+  };
 
   const filteredData = data?.filter(item =>
     item?.title?.toLowerCase().includes(searchInput.toLowerCase()),
-  )
+  );
 
   return (
     <View
@@ -126,8 +86,9 @@ const Checkbox = ({
             </View>
 
             <TextInput
-              placeholder='Search Here'
-              style={{paddingLeft: 16}}
+              placeholderTextColor={colors.gray}
+              placeholder="Search Here"
+              style={{paddingLeft: 16, color: colors.black}}
               onChangeText={e => setSearchInput(e)}
             />
           </View>
@@ -137,11 +98,11 @@ const Checkbox = ({
             data={filteredData}
             keyExtractor={item => `activities${item.id}`}
             renderItem={({item, index}) => {
-              const isSelected = selectedItems.includes(item.id)
+              const isSelected = item.isSelected;
               return (
                 <View style={styles.itemCard}>
                   <TouchableOpacity
-                    onPress={() => handleCheckboxToggle(item)}
+                    onPress={() => onTapItem(item.id)}
                     style={styles.subContainer}>
                     {isSelected && (
                       <Ionicons
@@ -163,7 +124,7 @@ const Checkbox = ({
                     {item.title}
                   </PrimaryText>
                 </View>
-              )
+              );
             }}
             ListEmptyComponent={() => (
               <PrimaryText isCenter isSemiBold paddingVertical={20}>
@@ -174,10 +135,10 @@ const Checkbox = ({
         </View>
       )}
     </View>
-  )
-}
+  );
+};
 
-export default Checkbox
+export default Checkbox;
 
 const styles = StyleSheet.create({
   container: {
@@ -234,4 +195,4 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     paddingBottom: 20,
   },
-})
+});

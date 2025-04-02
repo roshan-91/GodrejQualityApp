@@ -4,24 +4,23 @@ import {
   Text,
   ScrollView,
   ActivityIndicator,
-} from "react-native";
-import React from "react";
-import usePDReviewNew from "./usePDReviewsNew";
-import GlobalStyle from "../../../constants/GlobalStyle";
-import PrimaryDropdown from "../../../components/UI/PrimaryDropdown";
-import PrimaryDatePicker from "../../../components/UI/PrimaryDatePicker";
-import PrimaryText from "../../../components/UI/PrimaryText";
-import PrimaryInput from "../../../components/UI/PrimaryInput";
-import PrimaryTimePicker from "../../../components/UI/PrimaryTimePicker";
-import PrimaryButton from "../../../components/UI/PrimaryButton";
-import * as UIHelper from "../../../utils/uiHelper.utils";
-import Checkbox from "../../../components/UI/Checkbox";
-import SafeView from "../../../components/UI/SafeView";
-import Header from "../../../components/UI/Header";
-import { colors } from "../../../utils/theme";
+} from 'react-native';
+import React from 'react';
+import usePDReviewNew from './usePDReviewsNew';
+import GlobalStyle from '../../../constants/GlobalStyle';
+import PrimaryDropdown from '../../../components/UI/PrimaryDropdown';
+import PrimaryDatePicker from '../../../components/UI/PrimaryDatePicker';
+import PrimaryText from '../../../components/UI/PrimaryText';
+import PrimaryInput from '../../../components/UI/PrimaryInput';
+import PrimaryTimePicker from '../../../components/UI/PrimaryTimePicker';
+import PrimaryButton from '../../../components/UI/PrimaryButton';
+import * as UIHelper from '../../../utils/uiHelper.utils';
+import Checkbox from '../../../components/UI/Checkbox';
+import SafeView from '../../../components/UI/SafeView';
+import Header from '../../../components/UI/Header';
+import {colors} from '../../../utils/theme';
 
-
-const PDReviewsNew = ({ route, navigation }) => {
+const PDReviewsNew = ({route, navigation}) => {
   const [
     isDataLoading,
     error,
@@ -36,9 +35,10 @@ const PDReviewsNew = ({ route, navigation }) => {
     onDatePicked,
     onTextChanged,
     onTimeSelect,
-    handleAttendees,
+
     onUploadPress,
     handleNames,
+    onTapItem,
   ] = usePDReviewNew(route, navigation);
 
   if (isDataLoading) {
@@ -53,7 +53,7 @@ const PDReviewsNew = ({ route, navigation }) => {
   if (error) {
     return (
       <View style={styles.loader}>
-        <Text style={{ ...styles.loaderText, color: GlobalStyle.Colors.Error }}>
+        <Text style={{...styles.loaderText, color: GlobalStyle.Colors.Error}}>
           Error : {error.toString()}
         </Text>
       </View>
@@ -62,16 +62,27 @@ const PDReviewsNew = ({ route, navigation }) => {
 
   return (
     <SafeView style={styles.root}>
-    <Header title={"PD Review New"}/>
+      <Header title={'PD Review New'} />
       <ScrollView style={styles.container} nestedScrollEnabled={true}>
-        <PrimaryText paddingTop={12} size_12 paddingLeft={4}>PD Name      : <PrimaryText isSemiBold isColor={colors.pri}>{pdName}</PrimaryText></PrimaryText>
-        <PrimaryText  size_12  paddingLeft={4}>Previous QSI : <PrimaryText isSemiBold isColor={colors.pri}>{'0.00'}</PrimaryText></PrimaryText>
+        <PrimaryText paddingTop={12} size_12 paddingLeft={4}>
+          PD Name :{' '}
+          <PrimaryText isSemiBold isColor={colors.pri}>
+            {pdName}
+          </PrimaryText>
+        </PrimaryText>
+        <PrimaryText size_12 paddingLeft={4}>
+          Previous QSI :{' '}
+          <PrimaryText isSemiBold isColor={colors.pri}>
+            {'0.00'}
+          </PrimaryText>
+        </PrimaryText>
         <PrimaryDropdown
           label="Project"
-          
-          disabled={ true}
+          disabled={true}
           selectedText={formValues.Project.value.Name}
-          selectedItem={UIHelper.convertToDropdownValue(formValues.Project.value)}
+          selectedItem={UIHelper.convertToDropdownValue(
+            formValues.Project.value,
+          )}
         />
 
         {/* <PrimaryDropdown
@@ -85,11 +96,11 @@ const PDReviewsNew = ({ route, navigation }) => {
           label="Was the PD on leave for entire week?"
           data={pdLeaveComboData}
           selectedItem={UIHelper.convertToDropdownValue(
-            formValues.PDLeave.value
+            formValues.PDLeave.value,
           )}
           invalid={!formValues.PDLeave.isValid}
-          onSelectHandler={onItemSelected.bind(this, "PDLeave")}
-          onClearHandler={onItemSelected.bind(this, "PDLeave")}
+          onSelectHandler={onItemSelected.bind(this, 'PDLeave')}
+          onClearHandler={onItemSelected.bind(this, 'PDLeave')}
           selectedText={formValues?.PDLeave?.value?.Name}
         />
 
@@ -100,35 +111,31 @@ const PDReviewsNew = ({ route, navigation }) => {
           defaultValue={formValues?.EntryDate.value}
           onDatePicked={onDatePicked}
           invalid={!formValues?.EntryDate.isValid}
-          labelText={"Review Date"}
+          labelText={'Review Date'}
           selectedText={formValues?.EntryDate?.value}
         />
         {!formValues?.EntryDate?.isValid && (
-          <PrimaryText
-            isDanger
-            isBold
-            paddingLeft={8}
-            style={{ marginTop: -8 }}
-          >
+          <PrimaryText isDanger isBold paddingLeft={8} style={{marginTop: -8}}>
             Enter Valid Date
           </PrimaryText>
         )}
- 
+
         <PrimaryDropdown
           label="Review Number"
           selectedText={formValues.reviewId}
           disabled={true}
-          selectedItem={UIHelper.convertToDropdownValue({Id:0 ,Name:formValues.reviewId+'' })}
+          selectedItem={UIHelper.convertToDropdownValue({
+            Id: 0,
+            Name: formValues.reviewId + '',
+          })}
         />
-          {/* <PrimaryDropdown
+        {/* <PrimaryDropdown
               label="Previous QSI"
               selectedText={"0.000"}
               disabled={true}
             /> */}
         {formValues.reviewId < 2 && (
           <View>
-           
-          
             <PrimaryInput
               label="QSI CBE"
               disabled={
@@ -139,12 +146,12 @@ const PDReviewsNew = ({ route, navigation }) => {
               customStyle={styles.inputStyles}
               invalid={!formValues.TargetQSI.isValid}
               textInputConfig={{
-                placeholder: "Enter QSI CBE",
-                autoCapitalize: "sentences",
-                autoComplete: "email",
+                placeholder: 'Enter QSI CBE',
+                autoCapitalize: 'sentences',
+                autoComplete: 'email',
                 autoCorrect: true,
-                keyboardType: "decimal-pad",
-                onChangeText: onTextChanged.bind(this, "TargetQSI"),
+                keyboardType: 'decimal-pad',
+                onChangeText: onTextChanged.bind(this, 'TargetQSI'),
                 value: formValues.TargetQSI.value,
               }}
             />
@@ -162,26 +169,25 @@ const PDReviewsNew = ({ route, navigation }) => {
             borderBottomWidth: 2,
             borderBottomColor: GlobalStyle.Colors.LightGrey,
             paddingTop: 8,
-          }}
-        >
+          }}>
           <PrimaryText isBold isColor={GlobalStyle.Colors.DarkGrey}>
             Review Time
           </PrimaryText>
-          <View style={{ flexDirection: "row" }}>
+          <View style={{flexDirection: 'row'}}>
             <PrimaryTimePicker
               disabled={formValues.formFreezeControls.StartTime}
-              onTimePicked={onTimeSelect.bind(this, "StartTime")}
-              dateMode={"time"}
-              label={"From"}
+              onTimePicked={onTimeSelect.bind(this, 'StartTime')}
+              dateMode={'time'}
+              label={'From'}
               timePicked={formValues?.StartTime?.time}
-              invalid={!formValues?.StartTime?.isValid} 
+              invalid={!formValues?.StartTime?.isValid}
             />
 
             <PrimaryTimePicker
               disabled={formValues.formFreezeControls.EndTime}
-              dateMode={"time"}
-              label={"To"}
-              onTimePicked={onTimeSelect.bind(this, "EndTime")}
+              dateMode={'time'}
+              label={'To'}
+              onTimePicked={onTimeSelect.bind(this, 'EndTime')}
               timePicked={formValues?.EndTime?.time}
               invalid={!formValues?.EndTime?.isValid}
             />
@@ -199,12 +205,12 @@ const PDReviewsNew = ({ route, navigation }) => {
           customStyle={styles.inputStyles}
           invalid={!formValues.KeyAction.isValid}
           textInputConfig={{
-            placeholder: "Enter Points",
-            autoCapitalize: "sentences",
-            autoComplete: "email",
+            placeholder: 'Enter Points',
+            autoCapitalize: 'sentences',
+            autoComplete: 'email',
             autoCorrect: true,
-            keyboardType: "default",
-            onChangeText: onTextChanged.bind(this, "KeyAction"),
+            keyboardType: 'default',
+            onChangeText: onTextChanged.bind(this, 'KeyAction'),
             value: formValues.KeyAction.value,
           }}
           multiline={true}
@@ -216,12 +222,12 @@ const PDReviewsNew = ({ route, navigation }) => {
           customStyle={styles.inputStyles}
           invalid={!formValues.FatalIssue.isValid}
           textInputConfig={{
-            placeholder: "Enter Critical Issues",
-            autoCapitalize: "sentences",
-            autoComplete: "email",
+            placeholder: 'Enter Critical Issues',
+            autoCapitalize: 'sentences',
+            autoComplete: 'email',
             autoCorrect: true,
-            keyboardType: "default",
-            onChangeText: onTextChanged.bind(this, "FatalIssue"),
+            keyboardType: 'default',
+            onChangeText: onTextChanged.bind(this, 'FatalIssue'),
             value: formValues.FatalIssue.value,
           }}
           multiline={true}
@@ -233,24 +239,21 @@ const PDReviewsNew = ({ route, navigation }) => {
           customStyle={styles.inputStyles}
           invalid={!formValues.ProgressAction.isValid}
           textInputConfig={{
-            placeholder: "Enter Previous action items",
-            autoCapitalize: "sentences",
-            autoComplete: "email",
+            placeholder: 'Enter Previous action items',
+            autoCapitalize: 'sentences',
+            autoComplete: 'email',
             autoCorrect: true,
-            keyboardType: "default",
-            onChangeText: onTextChanged.bind(this, "ProgressAction"),
+            keyboardType: 'default',
+            onChangeText: onTextChanged.bind(this, 'ProgressAction'),
             value: formValues.ProgressAction.value,
           }}
           multiline={true}
         />
- 
-        <Checkbox 
-         
 
-          label={"Attendees"}
+        <Checkbox
+          onTapItem={onTapItem}
+          label={'Attendees'}
           data={attendeesComboData}
-          onSelectActivity={handleAttendees}
-  
           onSelectName={handleNames}
           invalid={!formValues.Attendees.isValid}
           value={formValues.Attendees.value}
@@ -261,12 +264,12 @@ const PDReviewsNew = ({ route, navigation }) => {
           customStyle={styles.inputStyles}
           invalid={!formValues.Comments.isValid}
           textInputConfig={{
-            placeholder: "Enter Comments",
-            autoCapitalize: "sentences",
-            autoComplete: "email",
+            placeholder: 'Enter Comments',
+            autoCapitalize: 'sentences',
+            autoComplete: 'email',
             autoCorrect: true,
-            keyboardType: "default",
-            onChangeText: onTextChanged.bind(this, "Comments"),
+            keyboardType: 'default',
+            onChangeText: onTextChanged.bind(this, 'Comments'),
             value: formValues.Comments.value,
           }}
           multiline={true}
@@ -277,7 +280,7 @@ const PDReviewsNew = ({ route, navigation }) => {
           buttonStyles={styles.button}
           textStyles={{
             color: GlobalStyle.Colors.Secondary,
-            fontFamily: "open-sans",
+            fontFamily: 'open-sans',
           }}
           onPress={onUploadPress}
         />
@@ -297,27 +300,26 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   button: {
-
     marginTop: 10,
     borderRadius: 4,
-    width: "45%",
-    alignSelf: "center",
+    width: '45%',
+    alignSelf: 'center',
   },
   loader: {
     flex: 1,
-    alignContent: "center",
-    justifyContent: "center",
+    alignContent: 'center',
+    justifyContent: 'center',
   },
   loaderText: {
-    alignContent: "center",
-    textAlign: "center",
-    fontFamily: "open-sans",
+    alignContent: 'center',
+    textAlign: 'center',
+    fontFamily: 'open-sans',
     fontSize: 20,
     marginTop: 20,
   },
   buttonContainer: {
-    flexDirection: "row",
-    justifyContent: "space-evenly",
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
     padding: 20,
   },
   inputStyles: {

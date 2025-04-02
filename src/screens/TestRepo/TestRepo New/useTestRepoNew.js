@@ -2,30 +2,27 @@ import {useEffect, useState} from 'react';
 import * as dateTimeUtils from '../../../utils/datetime.utils';
 import {GetData} from '../../../store/LocalStorage';
 import {handleError} from '../../../utils/flashMsg';
-import * as SqliteHelper from '../../../utils/localStorage/sqlite.utils';
+
+import * as TestRepoHelper from '../../../utils/localStorage/sqlite.utils';
 import {StackActions} from '@react-navigation/native';
 import {RouteName} from '../../../constants/RouteName';
-import * as TestRepoDownloadServices from '../../../services/TestRepoDownload.services';
 import DocumentPicker from 'react-native-document-picker';
-import usePermission, {
-  requestCameraPermission,
-} from '../../../utils/permissions';
+import {requestCameraPermission} from '../../../utils/permissions';
 import * as SuggetionServices from '../../../services/Suggestion.service';
 import {launchCamera, launchImageLibrary} from 'react-native-image-picker';
 import {Alert} from 'react-native';
+import Enums from '../../../constants/Enums';
 
 export default useTestRepoNew = (route, navigation) => {
   const [isDataLoading, setIsDataLoading] = useState(false);
   const [error, setError] = useState('');
-
   //  To Store All The Combo Suggestion Data
   const [projectComboData, setProjectComboData] = useState([]);
 
-  const [isTrue, setIsTrue] = useState(true);
   const [materialComboData, setMaterialComboData] = useState([]);
   const [cameraModal, setCameraModal] = useState(false);
-
-  const [tblCount, setTblCount] = useState(1);
+  const [unitModal, setUnitModal] = useState(false);
+  const [contractorComboData, setContractorComboData] = useState([]);
 
   const routeParams = route.params;
   let defaultValues = null;
@@ -38,8 +35,8 @@ export default useTestRepoNew = (route, navigation) => {
     ...defaultValues,
     Project: {
       value: {
-        Id: defaultValues?.MaterialId || 0,
-        Name: defaultValues?.MaterialName || '',
+        Id: defaultValues?.ProjectId || 0,
+        Name: defaultValues?.ProjectName || '',
       },
       isValid: true,
     },
@@ -77,6 +74,13 @@ export default useTestRepoNew = (route, navigation) => {
       value: defaultValues?.Quantity || '',
       isValid: true,
     },
+    Unit: {
+      value: {
+        Id: defaultValues?.Unit || 0,
+        Name: defaultValues?.Unit || '',
+      },
+      isValid: true,
+    },
     TestType: {
       value: {
         Id: defaultValues?.TestTypeId || 0,
@@ -107,8 +111,12 @@ export default useTestRepoNew = (route, navigation) => {
       },
       isValid: true,
     },
+
     Contractor: {
-      value: defaultValues?.Contractor || '',
+      value: {
+        Id: defaultValues?.Contractor || 0,
+        Name: defaultValues?.Contractor || '',
+      },
       isValid: true,
     },
     WorkOrder: {
@@ -124,14 +132,15 @@ export default useTestRepoNew = (route, navigation) => {
         Name: '',
       },
     },
+    Attachment: '',
     ImagePath1: defaultValues?.ImagePath1 || '',
     ImagePath2: defaultValues?.ImagePath2 || '',
     ImagePath3: defaultValues?.ImagePath3 || '',
-    Attachment: defaultValues?.Attachment || '',
-    MultipleImage: defaultValues?.MultipleImage || '',
-    Camera: defaultValues?.Camera || '',
+
     TestChild: defaultValues?.TestResult || [],
   });
+
+  console.log(formValues.Unit);
 
   async function onItemSelected(inputIdentifier, enteredValue) {
     setFormValues(curInputs => {
@@ -146,13 +155,16 @@ export default useTestRepoNew = (route, navigation) => {
         },
       };
     });
-    if (enteredValue == 'GPL') {
+    if (inputIdentifier === 'Project' || inputIdentifier === 'GPL') {
       setFormValues(curInputs => {
         return {
           ...curInputs,
           Contractor: {
-            value: 'NA',
-            isValid: true,
+            value: {
+              Id: 0,
+              Name: '',
+            },
+            isValid: false,
           },
         };
       });
@@ -182,7 +194,7 @@ export default useTestRepoNew = (route, navigation) => {
 
   const onImageSelected = (index, imageData) => {
     let updatedFormValues = {...formValues};
-
+    console.log('----------', imageData);
     switch (index) {
       case 1:
         updatedFormValues.ImagePath1 = imageData;
@@ -208,6 +220,7 @@ export default useTestRepoNew = (route, navigation) => {
         handleError('Error', 'Document size exceeds 5 MB limit.');
         return;
       }
+      console.log('============== ', doc[0].uri);
       setFormValues(curInputs => ({
         ...curInputs,
         Attachment: doc[0].uri,
@@ -215,67 +228,6 @@ export default useTestRepoNew = (route, navigation) => {
     } catch (err) {
       if (DocumentPicker.isCancel(err)) handleError('Attachment not added.');
       else handleError(err);
-    }
-  };
-
-  const handleGallary = async () => {
-    let options = {
-      selectionLimit: 5,
-      mediaType: 'photo',
-      includeBase64: false,
-      saveToPhotos: false,
-      quality: 0.5,
-    };
-
-    const image = await launchImageLibrary(options);
-
-    if (image.didCancel !== true) {
-      const temp = image.assets.map(asset => asset.uri).join(', ');
-
-      setFormValues(curInputs => ({
-        ...curInputs,
-        MultipleImage: temp,
-      }));
-    }
-  };
-
-  const handleCamera = async () => {
-    let res = await requestCameraPermission();
-
-    if (!res) {
-      handleError(
-        'Error',
-        'Something went Wrong. Please set Camera permission manually.',
-      );
-      return;
-    }
-
-    let options = {
-      storageOptions: {
-        skipBackup: true,
-        path: 'images',
-      },
-    };
-
-    const image = await launchCamera(options);
-
-    if (image.didCancel !== true) {
-      const uri = image.assets[0].uri;
-      const fileExtension = uri.split('.').pop().toLowerCase();
-      console.log(uri);
-
-      if (
-        fileExtension === 'jpg' ||
-        fileExtension === 'jpeg' ||
-        fileExtension === 'png'
-      ) {
-        setFormValues(curInputs => ({
-          ...curInputs,
-          Camera: uri,
-        }));
-      } else {
-        Alert.alert('Error', 'Only JPG, JPEG, and PNG files are accepted.');
-      }
     }
   };
 
@@ -355,15 +307,17 @@ export default useTestRepoNew = (route, navigation) => {
     const brandApprove = formValues.BrandApproved.value.Name.trim().length > 1;
     const testtypeValid = formValues.TestType.value.Name.trim().length > 1;
     const procurementvalid = formValues.Procurment.value.Name.trim().length > 1;
+    const unitvalid = formValues.Unit.value.Name.trim().length > 1;
     let contractorValid = true;
     if (formValues.Procurment.value.Name == 'Contractor') {
-      contractorValid = formValues.Contractor.value.trim().length > 1;
+      contractorValid = formValues.Contractor.value.Name.trim().length > 1;
     }
+
     const attachmentValid =
-      formValues.Attachment || formValues.MultipleImage || formValues.Camera;
+      formValues.ImagePath1 || formValues.ImagePath2 || formValues.ImagePath3;
 
     if (!attachmentValid) {
-      handleError('Error', 'Need one attachment and fill all mandatory field.');
+      handleError('Error', 'Need one photo and fill all mandatory field.');
     }
 
     if (
@@ -377,7 +331,8 @@ export default useTestRepoNew = (route, navigation) => {
       !testtypeValid ||
       !procurementvalid ||
       !contractorValid ||
-      !attachmentValid
+      !attachmentValid ||
+      !unitvalid
     ) {
       setFormValues(curInputs => {
         return {
@@ -420,6 +375,10 @@ export default useTestRepoNew = (route, navigation) => {
             value: curInputs.Procurment.value,
             isValid: procurementvalid,
           },
+          Unit: {
+            value: curInputs.Unit.value,
+            isValid: unitvalid,
+          },
 
           Contractor: {
             value: curInputs.Contractor.value,
@@ -439,42 +398,55 @@ export default useTestRepoNew = (route, navigation) => {
       BrandApprovedId: formValues.BrandApproved.value.Id,
       TestTypeName: formValues.TestType.value.Name,
       TestTypeId: formValues.TestType.value.Id,
-      TestName: '',
-      TestValue: '',
-      TestResult: '',
       ProcurmentName: formValues.Procurment.value.Name,
       ProcurmentId: formValues.Procurment.value.Id,
-      Contractor: formValues.Contractor.value,
+      Contractor: formValues.Contractor.value.Name,
       WorkOrder: formValues.WorkOrder.value,
       Time: formValues.Time,
       Date: formValues.Date,
-      ImagePath1: '',
-      ImagePath2: '',
-      ImagePath3: '',
+      ImagePath1: formValues.ImagePath1,
+      ImagePath2: formValues.ImagePath2,
+      ImagePath3: formValues.ImagePath3,
       TestChild: formValues.TestChild,
       Attachment: formValues.Attachment,
-      MultipleImage: formValues.MultipleImage,
-      Camera: formValues.Camera,
       ProjectID: formValues.Project.value.Id,
       ProjectName: formValues.Project.value.Name,
       SupplierName: formValues.SupplierName.value,
       MaterialClass: formValues.MaterialClass.value,
       Grade: formValues.Grade.value,
       Quantity: formValues.Quantity.value,
+      Unit: formValues.Unit.value.Name,
     };
 
-    await SqliteHelper.saveTestRepo(sqliteData).then(async result => {
-      let masterID = result.insertId;
-      if (formValues.Id > 0) {
-        masterID = formValues.Id;
-      }
-      for (let i = 0; i < formValues.TestChild.length; i++) {
-        await SqliteHelper.saveTestResult(formValues.TestChild[i], masterID);
-      }
-    });
+    try {
+      await TestRepoHelper.saveTestRepo(
+        sqliteData,
+        Enums.TESTREPO_ENTRY_TYPE.OFFLINE_ENTRY,
+      )
+        .then(async result => {
+          let masterID = result.insertId;
+          if (formValues.Id > 0) {
+            masterID = formValues.Id;
+          }
+          for (let i = 0; i < formValues.TestChild.length; i++) {
+            await TestRepoHelper.saveTestResult(
+              formValues.TestChild[i],
+              masterID,
+            ).catch(e => console.log('child error test ', e));
+          }
+        })
+        .catch(e => {
+          console.log('test repo error', e);
+        });
+    } catch (e) {
+      console.log('errror rrlksdfjasd', e);
+    }
+
     const popAction = StackActions.pop(1);
     navigation.dispatch(popAction);
-    navigation.navigate(RouteName.TestRepoList);
+    navigation.navigate(RouteName.TestRepoList, {
+      type: Enums.TESTREPO_LIST_TYPE.OFFLINE_ENTRY,
+    });
   };
 
   const getInitialComboSuggestions = async () => {
@@ -505,6 +477,19 @@ export default useTestRepoNew = (route, navigation) => {
     setMaterialComboData(temps);
     setIsDataLoading(false);
   };
+
+  const getDependingComboSuggestions = async () => {
+    setContractorComboData(
+      await SuggetionServices.GetContractorSuggestion_WIR(
+        formValues.Project.value.Id,
+      ),
+    );
+  };
+  // Getting Combo Box Suggestion As Per Selection
+  useEffect(() => {
+    getDependingComboSuggestions();
+  }, [formValues.Project]);
+
   useEffect(() => {
     const asyncItem = async () => {
       await getInitialComboSuggestions();
@@ -512,7 +497,6 @@ export default useTestRepoNew = (route, navigation) => {
     asyncItem();
   }, []);
   return [
-    isTrue,
     handleRadio,
     formValues,
     onItemSelected,
@@ -523,13 +507,13 @@ export default useTestRepoNew = (route, navigation) => {
     onImageSelected,
     materialComboData,
     handleAttachment,
-    handleGallary,
-    handleCamera,
-    handleAddMore,
 
+    handleAddMore,
     handleRemove,
     projectComboData,
     isDataLoading,
-    error,
+    unitModal,
+    setUnitModal,
+    contractorComboData,
   ];
 };

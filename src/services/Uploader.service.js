@@ -146,8 +146,118 @@ export async function UploadTestRepo() {
   const SessionData = await GetData('session');
 
   /* =========  If Contractor   ========= */
+  if (SessionData.Category === Enums.USER_TYPE.CONTRACTOR) {
+    await UploadGplTestRepoList(SessionData);
+    await UploadContractorCompliance(SessionData);
+  }
 
-  await UploadGplTestRepoList(SessionData);
+  /* =========  If PMC Or Employee  ========= */
+  if (
+    SessionData.Category === Enums.USER_TYPE.Employee ||
+    SessionData.Category === Enums.USER_TYPE.PMC
+  ) {
+    await UploadGplTestRepoList(SessionData);
+    await UploadGplApproveReject(SessionData);
+  }
+}
+
+async function UploadContractorCompliance(SessionData) {
+  let filters = `ENTRY_TYPE = '${Enums.TESTREPO_ENTRY_TYPE.REJECTED_CONTRACTOR}' 
+              AND Status = ${Enums.LIST_STATUS.COMPLIANCE}`;
+  return await SqliteHelper.getTestRepoList(filters)
+    .then(async data => {
+      for (const testRepo of data) {
+        let uploadResult =
+          await TestRepoUploadServices.uploadContractorCompliace(
+            testRepo,
+            SessionData,
+          );
+        console.log('Test Approval API Result : ', uploadResult);
+        if (uploadResult.success) {
+          console.log(
+            `Test Repo ID : ${testRepo.Id} Success ( Test Repo Approve Rejcect)  ID : ${uploadResult.geoFenceData}`,
+          );
+          await SqliteHelper.deleteTestRepo(testRepo.Id);
+        } else {
+          console.log(
+            'Upload Error',
+            `ID : ${testRepo.Id} Failed To Upload (Approve, Reject Entry)`,
+          );
+          Alert.alert(
+            'Upload Error',
+            `ID : ${testRepo.Id} Failed To Upload (Approve, Reject Entry)`,
+          );
+        }
+      }
+    })
+    .catch(error => {
+      Alert.alert('Upload Error', `${error.message.toString()}`);
+    });
+}
+async function UploadGplApproveReject(SessionData) {
+  let filters = ` ENTRY_TYPE = '${Enums.TESTREPO_ENTRY_TYPE.DOWNLOADED_PMC}' 
+               AND Status  IN  ( ${Enums.LIST_STATUS.APPROVED} , ${Enums.LIST_STATUS.REJECT} )`;
+  return await SqliteHelper.getTestRepoList(filters)
+    .then(async data => {
+      for (const testRepo of data) {
+        let uploadResult =
+          await TestRepoUploadServices.uploadGPLTestRepoApproveReject(
+            testRepo,
+            SessionData,
+          );
+        console.log('Test Approval API Result : ', uploadResult);
+        if (uploadResult.success) {
+          console.log(
+            `Test Repo ID : ${testRepo.Id} Success ( Test Repo Approve Rejcect)  ID : ${uploadResult.geoFenceData}`,
+          );
+          await SqliteHelper.deleteTestRepo(testRepo.Id);
+        } else {
+          console.log(
+            'Upload Error',
+            `ID : ${testRepo.Id} Failed To Upload (Approve, Reject Entry)`,
+          );
+          Alert.alert(
+            'Upload Error',
+            `ID : ${testRepo.Id} Failed To Upload (Approve, Reject Entry)`,
+          );
+        }
+      }
+    })
+    .catch(error => {
+      Alert.alert('Upload Error', `${error.message.toString()}`);
+    });
+}
+
+async function UploadGplTestRepoList(SessionData) {
+  let filters = `ENTRY_TYPE = '${Enums.TESTREPO_ENTRY_TYPE.OFFLINE_ENTRY}'  `;
+  return await SqliteHelper.getTestRepoList(filters)
+    .then(async data => {
+      for (const testRepo of data) {
+        let uploadResult = await TestRepoUploadServices.uploadTestRepoList(
+          testRepo,
+          SessionData,
+        );
+        console.log('Test Approval API Result : ', uploadResult);
+        if (uploadResult.success) {
+          console.log(
+            `Test Repo ID : ${testRepo.Id} Success ( Test Repo Entry) NEW ID : ${uploadResult.geoFenceData}`,
+          );
+          let deleteResult = await SqliteHelper.deleteTestRepo(testRepo.Id);
+        } else {
+          console.log(
+            'Upload Error',
+            `ID : ${testRepo.Id} Failed To Upload (Fresh Entry)`,
+          );
+          Alert.alert(
+            'Upload Error',
+            `ID : ${testRepo.Id} Failed To Upload (Fresh Entry)`,
+          );
+        }
+      }
+    })
+    .catch(error => {
+      Alert.alert('Upload Error', `${error.message.toString()}`);
+    });
 }
 
 export async function UploadSnaggingData() {
@@ -412,36 +522,6 @@ export async function UploadAllRequiredData(SessionData) {
 }
 
 //  Upload test Repo
-async function UploadGplTestRepoList(SessionData) {
-  return await SqliteHelper.getTestRepoList()
-    .then(async data => {
-      for (const testRepo of data) {
-        let uploadResult = await TestRepoUploadServices.uploadTestRepoList(
-          testRepo,
-          SessionData,
-        );
-        console.log('Test Approval API Result : ', uploadResult);
-        if (uploadResult.success) {
-          console.log(
-            `Test Repo ID : ${testRepo.Id} Success ( Test Repo Entry) NEW ID : ${uploadResult.geoFenceData}`,
-          );
-          let deleteResult = await SqliteHelper.deleteTestRepo(testRepo.Id);
-        } else {
-          console.log(
-            'Upload Error',
-            `ID : ${testRepo.Id} Failed To Upload (Fresh Entry)`,
-          );
-          Alert.alert(
-            'Upload Error',
-            `ID : ${testRepo.Id} Failed To Upload (Fresh Entry)`,
-          );
-        }
-      }
-    })
-    .catch(error => {
-      Alert.alert('Upload Error', `${error.message.toString()}`);
-    });
-}
 
 //  Upload Approvals Of PMC
 async function UploadSnaggingApprovals(SessionData) {

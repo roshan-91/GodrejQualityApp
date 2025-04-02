@@ -21,6 +21,7 @@ import {platformAndroid, platformIos} from '../../utils/theme';
 import {Platform, Linking, Alert} from 'react-native';
 import {Dynatrace} from '@dynatrace/react-native-plugin';
 import * as AsyncStorageHelper from './../../store/LocalStorage';
+import {Dynatrace} from '@dynatrace/react-native-plugin';
 
 export const useDashboard = (route, navigation) => {
   const SessionData = useSelector(state => state.Session);

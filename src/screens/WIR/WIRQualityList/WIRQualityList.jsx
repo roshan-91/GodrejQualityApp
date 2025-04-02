@@ -12,14 +12,13 @@ import useWIRQualityList from './useWIRQualityList';
 import SafeView from '../../../components/UI/SafeView';
 import Header from '../../../components/UI/Header';
 import PrimaryText from '../../../components/UI/PrimaryText';
-import PrimaryDropdown from '../../../components/UI/PrimaryDropdown';
-import Checkbox from '../../../components/UI/Checkbox';
+
 import Demo from '../../../components/WIRList_Item/Demo';
 import PrimaryButton from '../../../components/UI/PrimaryButton';
 import {colors, commonStyles, fullHeight} from '../../../utils/theme';
 import PrimaryCheckBox from '../../../components/UI/PrimaryCheckBox';
 
-const WIRQualityList = ({route , navigation}) => {
+const WIRQualityList = ({route, navigation}) => {
   const [
     activitiesList,
     wirDataList,
@@ -31,8 +30,8 @@ const WIRQualityList = ({route , navigation}) => {
     onEditPress,
     handleIgonre,
     onTapSwipeIgonre,
-    handleSearch
-  ] = useWIRQualityList(route , navigation);
+    handleSearch,
+  ] = useWIRQualityList(route, navigation);
   return (
     <SafeView style={styles.root}>
       <Header title={'WIR Quality List'} />
@@ -43,14 +42,16 @@ const WIRQualityList = ({route , navigation}) => {
             may choose to ignore them, or if necessary, you can reject them from
             the list below.
           </PrimaryText>
-          <PrimaryText isSemiBold paddingTop={12} isRight isColor={colors.pri}>Total Count : {wirDataList.length}</PrimaryText>
+          <PrimaryText isSemiBold paddingTop={12} isRight isColor={colors.pri}>
+            Total Count : {wirDataList.length}
+          </PrimaryText>
           <PrimaryCheckBox
             data={activitiesList}
             onSelectActivity={() => console.log('sdlfakj')}
             onSelectName={() => console.log('sdflkj')}
             label={'Filter Activities'}
             onTapCheckBox={onTapCheckBox}
-            onSearchInputChange= {handleSearch}
+            onSearchInputChange={handleSearch}
           />
           <TouchableOpacity
             style={[styles.selectAllContainer, commonStyles.shadowElevation_5]}
@@ -58,7 +59,7 @@ const WIRQualityList = ({route , navigation}) => {
             <PrimaryText isSemiBold paddingRight={12}>
               {selectAll ? 'Deselect All' : 'Select All'}
             </PrimaryText>
-          
+
             <View style={styles.checkboxContainer} onPress={handleSelectAll}>
               {selectAll ? (
                 <Image
@@ -74,24 +75,29 @@ const WIRQualityList = ({route , navigation}) => {
             </View>
           </TouchableOpacity>
           <View style={styles.flatList}>
-            {wirDataList.length> 0 ?<FlatList
-              scrollEnabled={false}
-              data={wirDataList}
-              renderItem={({item, index}) => {
-                return (
-                  <View style={styles.itemContainer}>
-                    <Demo
-                      itemData={{item}}
-                      onItemOpen={() => onItemOpen(index)}
-                      onCheckBoxPress={() => onCheckBoxPress(index)}
-                      onEditPress={onEditPress}
-                      onTapSwipeIgonre={onTapSwipeIgonre}
-                    />
-                  </View>
-                );
-              }}
-            />:<PrimaryText isSemiBold paddingTop={24} isCenter>No Data Found</PrimaryText>  }
-            
+            {wirDataList.length > 0 ? (
+              <FlatList
+                scrollEnabled={false}
+                data={wirDataList}
+                renderItem={({item, index}) => {
+                  return (
+                    <View style={styles.itemContainer}>
+                      <Demo
+                        itemData={{item}}
+                        onItemOpen={() => onItemOpen(index)}
+                        onCheckBoxPress={() => onCheckBoxPress(index)}
+                        onEditPress={onEditPress}
+                        onTapSwipeIgonre={onTapSwipeIgonre}
+                      />
+                    </View>
+                  );
+                }}
+              />
+            ) : (
+              <PrimaryText isSemiBold paddingTop={24} isCenter>
+                No Data Found
+              </PrimaryText>
+            )}
           </View>
         </View>
       </ScrollView>
