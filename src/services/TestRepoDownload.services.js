@@ -141,12 +141,56 @@ export const downloadContractorRejectesTestRepo = async () => {
 
 export const downloadTestRepoHistory = async id => {
   const sessionData = await GetData('session');
+  console.log(id);
   return AxiosRequest({
     url: '/TestRepository/test-repo-history',
     method: 'GET',
     headers: {'Content-Type': 'application/json'},
     params: {
       TestRepoId: id,
+      UserId: sessionData.UserId,
+    },
+  })
+    .then(response => {
+      const returnData = {
+        success: true,
+        errorMessage: '',
+        testRepoData: {},
+      };
+
+      if (response.status !== 200) {
+        returnData.success = false;
+        returnData.errorMessage =
+          'Something Went Wrong (Unable To Communicate With Server)';
+        return returnData;
+      }
+      if (response.data.status === false) {
+        returnData.success = false;
+        returnData.errorMessage =
+          'Something Went Wrong (No Data Received From Server)';
+        return returnData;
+      }
+
+      returnData.testRepoData = response.data.data;
+
+      return returnData;
+    })
+    .catch(error => {
+      return {
+        success: false,
+        errorMessage: error.message,
+        testRepoData: {},
+      };
+    });
+};
+
+export const downloadOnlineHistory = async () => {
+  const sessionData = await GetData('session');
+  return AxiosRequest({
+    url: '/TestRepository/test-repo-User-history',
+    method: 'GET',
+    headers: {'Content-Type': 'application/json'},
+    params: {
       UserId: sessionData.UserId,
     },
   })

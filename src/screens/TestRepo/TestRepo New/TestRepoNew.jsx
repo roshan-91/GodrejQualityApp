@@ -8,6 +8,8 @@ import {
   TouchableOpacity,
   ImageBackground,
   Image,
+  Modal,
+  FlatList,
 } from 'react-native';
 import * as UIHelper from '../../../utils/uiHelper.utils';
 
@@ -26,6 +28,7 @@ import TestResult_Item from '../../../components/TestRepo/TestResult_Item';
 import SafeView from '../../../components/UI/SafeView';
 import Header from '../../../components/UI/Header';
 import {colors, commonStyles} from '../../../utils/theme';
+import {useRef, useState} from 'react';
 
 export default function TestRepoNew({route, navigation}) {
   const [
@@ -43,6 +46,9 @@ export default function TestRepoNew({route, navigation}) {
     handleRemove,
     projectComboData,
     isDataLoading,
+    unitModal,
+    setUnitModal,
+    contractorComboData,
   ] = useTestRepoNew(route, navigation);
 
   if (isDataLoading) {
@@ -58,7 +64,7 @@ export default function TestRepoNew({route, navigation}) {
       </View>
     );
   }
-
+  const units = ['Boxes', 'Sq.m', 'Kg', 'Litres', 'Numbers', 'MT', 'Bags'];
   return (
     <SafeView style={styles.root}>
       <Header title={'Test Repository'} />
@@ -80,6 +86,7 @@ export default function TestRepoNew({route, navigation}) {
             Time {'  '}: {dateTimeUtils.formatTime(formValues?.Time)}{' '}
           </PrimaryText>
         </View>
+
         <PrimaryDropdown
           label="Project"
           data={projectComboData}
@@ -181,7 +188,7 @@ export default function TestRepoNew({route, navigation}) {
         />
         <PrimaryInput
           label="Quantity"
-          customStyle={styles.inputStyles}
+          customStyle={[styles.inputStyles, {flex: 1}]}
           invalid={!formValues?.Quantity?.isValid}
           textInputConfig={{
             placeholder: 'Enter Quantity',
@@ -197,6 +204,25 @@ export default function TestRepoNew({route, navigation}) {
             value: formValues?.Quantity?.value,
           }}
         />
+        <PrimaryDropdown
+          label="Select Unit"
+          data={[
+            {id: 0, title: 'Boxes'},
+            {id: 1, title: 'Sq.m'},
+            {id: 2, title: 'Kg'},
+            {id: 3, title: 'Litres'},
+            {id: 4, title: 'Numbers'},
+            {id: 5, title: 'MT'},
+            {id: 6, title: 'Bags'},
+          ]}
+          noDataFoundText="Select Valid Unit"
+          selectedItem={UIHelper.convertToDropdownValue(formValues.Unit.value)}
+          invalid={!formValues.Unit.isValid}
+          onSelectHandler={onItemSelected.bind(this, 'Unit')}
+          onClearHandler={onItemSelected.bind(this, 'Unit')}
+          selectedText={formValues?.Unit?.value?.Name}
+        />
+
         <PrimaryDropdown
           label="Test Type"
           data={[
@@ -336,19 +362,17 @@ export default function TestRepoNew({route, navigation}) {
         />
 
         {formValues.Procurment.value.Name == 'Contractor' && (
-          <PrimaryInput
-            label="Contractor Name"
-            customStyle={styles.inputStyles}
+          <PrimaryDropdown
+            label="Contractor"
+            data={contractorComboData}
+            noDataFoundText="Select Valid Unit"
+            selectedItem={UIHelper.convertToDropdownValue(
+              formValues.Contractor.value,
+            )}
             invalid={!formValues.Contractor.isValid}
-            textInputConfig={{
-              placeholder: 'Enter Contractor Name',
-              autoCapitalize: 'sentences',
-              //autoComplete: 'email',
-              autoCorrect: true,
-              keyboardType: 'default',
-              onChangeText: onTextChanged.bind(this, 'Contractor'),
-              value: formValues.Contractor.value,
-            }}
+            onSelectHandler={onItemSelected.bind(this, 'Contractor')}
+            onClearHandler={onItemSelected.bind(this, 'Contractor')}
+            selectedText={formValues?.Contractor?.value?.Name}
           />
         )}
 
@@ -434,6 +458,22 @@ const styles = StyleSheet.create({
   },
   container: {
     paddingHorizontal: 20,
+  },
+  dropdown: {
+    backgroundColor: '#fff',
+    width: 120,
+    borderRadius: 8,
+    alignSelf: 'flex-end',
+    height: 80,
+  },
+  option: {
+    padding: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#ddd',
+  },
+  optionText: {
+    fontSize: 16,
+    fontWeight: '500',
   },
   button: {
     backgroundColor: colors.btn,
@@ -523,5 +563,26 @@ const styles = StyleSheet.create({
 
     justifyContent: 'space-around',
     marginVertical: 14,
+  },
+  textInputStyle: {
+    color: colors.black,
+
+    flex: 1,
+    borderRadius: 8,
+    width: '100%',
+    backgroundColor: colors.white,
+    height: 48,
+    paddingLeft: 12,
+    placeholderTextColor: colors.gray,
+    fontFamily: neoFontFamily.semibold,
+  },
+  btns: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginLeft: 16,
+    backgroundColor: colors.white,
+    paddingHorizontal: 8,
+    borderRadius: 8,
+    width: 80,
   },
 });

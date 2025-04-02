@@ -16,6 +16,7 @@ export const uploadTestRepoList = async (data, sessionId) => {
     );
     formData.append('TestType', data.TestTypeId);
     formData.append('MaterialClass', data.MaterialClass);
+    // formData.append('Quantity', data.Quantity + ' ' + data.Unit);
     formData.append('Quantity', data.Quantity);
     formData.append('Supplier', data.SupplierName);
 
@@ -35,6 +36,8 @@ export const uploadTestRepoList = async (data, sessionId) => {
       });
     }
 
+    console.log(data.Attachment);
+
     // pdf zip
     if (data?.Attachment?.length > 0) {
       const imageFilePath =
@@ -45,10 +48,10 @@ export const uploadTestRepoList = async (data, sessionId) => {
         imageFilePath.lastIndexOf('/') + 1,
       );
 
-      formData.append('AttachmentZip', {
+      formData.append('Attachment', {
         uri: imageFilePath,
-        type: mime.getType(imageFilePath),
-        name: imageFileName,
+        type: mime.getType(imageFilePath) || 'application/pdf',
+        name: 'document.pdf',
       });
     }
 
@@ -84,8 +87,6 @@ export const uploadTestRepoList = async (data, sessionId) => {
         }
       }
     }
-
-    console.log('------from data', formData.TestNames);
 
     const response = await AxiosRequest({
       url: `/TestRepository/Save`,
@@ -123,7 +124,6 @@ export const uploadGPLTestRepoApproveReject = async (data, sessionId) => {
     formData.append('Updateby', sessionId.UserId);
     formData.append('Reason', data.Comment);
 
-    // pdf zip
     if (data?.Attachment?.length > 0) {
       const imageFilePath =
         Platform.OS === 'android'
@@ -133,10 +133,10 @@ export const uploadGPLTestRepoApproveReject = async (data, sessionId) => {
         imageFilePath.lastIndexOf('/') + 1,
       );
 
-      formData.append('AttachmentZip', {
+      formData.append('Attachment', {
         uri: imageFilePath,
-        type: mime.getType(imageFilePath),
-        name: imageFileName,
+        type: mime.getType(imageFilePath) || 'application/pdf',
+        name: 'document.pdf',
       });
     }
 
@@ -211,10 +211,10 @@ export const uploadContractorCompliace = async (data, sessionId) => {
         imageFilePath.lastIndexOf('/') + 1,
       );
 
-      formData.append('AttachmentZip', {
+      formData.append('Attachment', {
         uri: imageFilePath,
-        type: mime.getType(imageFilePath),
-        name: imageFileName,
+        type: mime.getType(imageFilePath) || 'application/pdf',
+        name: 'document.pdf',
       });
     }
 

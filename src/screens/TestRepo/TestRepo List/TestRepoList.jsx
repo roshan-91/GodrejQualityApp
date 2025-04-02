@@ -74,7 +74,8 @@ const TestRepoList = ({route, navigation}) => {
 
   if (
     type == Enums.TESTREPO_LIST_TYPE.PENDING_VERIFICATION_PMC ||
-    type == Enums.TESTREPO_LIST_TYPE.REJECTED_CONTRACTOR
+    type == Enums.TESTREPO_LIST_TYPE.REJECTED_CONTRACTOR ||
+    type == Enums.TESTREPO_LIST_TYPE.ONLINE_HISTORY
   ) {
     mainContent = (
       <View style={{marginTop: 20}}>

@@ -1,7 +1,7 @@
 import {Alert} from 'react-native';
 import {useState, useEffect} from 'react';
 import * as SqliteHelper from '../../../utils/localStorage/sqlite.utils';
-import * as AuditDownloader from '../../../services/AuditDownload.service';
+import * as TestRepoDownloader from '../../../services/TestRepoDownload.services';
 import * as SuggestionService from '../../../services/Suggestion.service';
 import * as DateTimeHelper from './../../../utils/datetime.utils';
 import Enums from '../../../constants/Enums';
@@ -82,12 +82,15 @@ export default function useTestRepoNew(route, navigation) {
         return;
       }
 
+      console.log('============== ', doc[0].uri);
+
       await SqliteHelper.updateTestRepoField(id, 'Attachment', doc[0].uri);
       setTestRepoList(prevList =>
         prevList.map(item =>
           item.Id === id ? {...item, Attachemnt: doc[0].uri} : item,
         ),
       );
+      getTestRepoFromDataBase();
     } catch (err) {
       if (DocumentPicker.isCancel(err)) handleError('Attachment not added.');
       else handleError(err);
@@ -169,7 +172,86 @@ export default function useTestRepoNew(route, navigation) {
   };
 
   const getTestRepoFromDataBase = async () => {
-    setIsDataLoading(true);
+    // setIsDataLoading(true);
+
+    if (type === Enums.TESTREPO_LIST_TYPE.ONLINE_HISTORY) {
+      let dataList = [];
+      let testRepoResult = await TestRepoDownloader.downloadOnlineHistory();
+
+      if (testRepoResult.success === false) {
+        setIsDataLoading(false);
+        Alert.alert(
+          'Test Repo List Download Failed',
+          'Failed TO Download List Details : ' + testRepoResult.errorMessage,
+        );
+        return;
+      }
+
+      setIsDataLoading(false);
+
+      for (let index = 0; index < testRepoResult.testRepoData.length; index++) {
+        let data = testRepoResult.testRepoData[index];
+
+        const testRepoDatass = {
+          Id: data.testRepositoryId,
+          OnlineDataId: data.testRepositoryId,
+          ProjectId: null,
+          ProjectName: data.projectName,
+          SupplierName: data.supplier,
+          MaterialClass: data.materialClass,
+          Grade: data.grade,
+          Quantity: data.quantity,
+          MaterialName: data.material,
+          MaterialId: null,
+          BrandName: data.brandName,
+          BrandApprovedName: data.isBrandApproved ? 'Approved' : 'Not Approved',
+          BrandApprovedId: null,
+          TestTypeName: data.testType,
+          TestTypeId: null,
+          TestName: data.testNames,
+          TestValue: null,
+
+          ProcurmentName: data.procurementBy,
+          ProcurmentId: null,
+          Contractor: data.contractorName,
+          WorkOrder: data.workOrder,
+          Time: null,
+          Date: data.date,
+          ImagePath1: '',
+          ImagePath2: '',
+          ImagePath3: '',
+          Attachment: data.attachment,
+          MultipleImage: null,
+          Camera: null,
+          Status: data.status,
+          Comment: data.remark,
+          ENTRY_TYPE: Enums.TESTREPO_ENTRY_TYPE.ONLINE_HISTORY,
+          TestResult: [],
+        };
+
+        if (data.testNames) {
+          data.testNames.forEach(_childData => {
+            testRepoDatass.TestResult.push({
+              Id: _childData.testRepositoryId,
+              MasterId: _childData.testRepositoryId,
+              TestName: _childData.name,
+              TestValue: _childData.value,
+              TestResult: _childData.result,
+              TestRemark: _childData.remark,
+            });
+          });
+        }
+
+        dataList.push(testRepoDatass);
+      }
+
+      setTestRepoList(dataList);
+
+      setIsDataLoading(false);
+
+      return;
+    }
+
     let orderBy = 'Id DESC';
     let filters = '';
 

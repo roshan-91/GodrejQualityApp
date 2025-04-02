@@ -31,8 +31,12 @@ export default function TestRepoHistoryModel({
   };
 
   useEffect(() => {
-    if (HistoricData !== undefined && HistoricData !== null) {
-      let tempData = HistoricData.map((data, index) => {
+    if (
+      HistoricData !== undefined &&
+      HistoricData !== null &&
+      HistoricData !== ''
+    ) {
+      let tempData = HistoricData?.map((data, index) => {
         return {
           ...data,
           index: index,
@@ -62,7 +66,7 @@ export default function TestRepoHistoryModel({
       useNativeDriver={true}>
       <View style={styles.modelContainer}>
         <PrimaryText isSemiBold size_16 paddingBottom={20} paddingLeft={24}>
-          History TEst Repo
+          History Test Repo
         </PrimaryText>
         <HeaderBottom />
         <View style={styles.modalView}>

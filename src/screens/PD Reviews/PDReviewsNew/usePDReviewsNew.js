@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
-import { GetData } from "../../../store/LocalStorage";
-import * as SuggestionService from "../../../services/Suggestion.service";
+import {useState, useEffect} from 'react';
+import {GetData} from '../../../store/LocalStorage';
+import * as SuggestionService from '../../../services/Suggestion.service';
 import {
   ConvertToUserFormat,
   ConvertToUserFormatWithTime,
@@ -11,23 +11,23 @@ import {
   isDateIncludeInWeek,
   isTimeDifferenceGreaterThan30Minutes,
   validateEndTime,
-} from "../../../utils/datetime.utils";
-import * as PDReviewService from "../../../services/PDReview.service";
-import { Alert } from "react-native";
-import { StackActions } from "@react-navigation/native";
-import { RouteName } from "../../../constants/RouteName";
-import Enums from "../../../constants/Enums";
-import * as stringUtils from '../../../utils/string.utils'
-import { handleError, handleSuccess } from "../../../utils/flashMsg";
+} from '../../../utils/datetime.utils';
+import * as PDReviewService from '../../../services/PDReview.service';
+import {Alert} from 'react-native';
+import {StackActions} from '@react-navigation/native';
+import {RouteName} from '../../../constants/RouteName';
+import Enums from '../../../constants/Enums';
+import * as stringUtils from '../../../utils/string.utils';
+import {handleError, handleSuccess} from '../../../utils/flashMsg';
 
 export default function usePDReviewNew(route, navigation) {
   const [isDataLoading, setIsDataLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const [projectComboData, setProjectComboData] = useState([]);
-  const [pdName, setPdName] = useState("");
+  const [pdName, setPdName] = useState('');
   const [pdLeaveComboData, setPdLeaveComboData] = useState([]);
   const [attendeesComboData, setAttendeesComboData] = useState([]);
-  const [monthNo, setMonthNo] = useState("");
+  const [monthNo, setMonthNo] = useState('');
 
   const routeParams = route.params;
   let status;
@@ -37,7 +37,6 @@ export default function usePDReviewNew(route, navigation) {
     status = routeParams.status;
   }
 
-
   const [formValues, setFormValues] = useState({
     reviewId: defaultValues?.reviewId,
     pdId: defaultValues?.pdId,
@@ -45,7 +44,7 @@ export default function usePDReviewNew(route, navigation) {
     Project: {
       value: {
         Id: defaultValues?.projectId || 0,
-        Name: defaultValues?.projectName || "",
+        Name: defaultValues?.projectName || '',
       },
       isValid: true,
     },
@@ -53,32 +52,32 @@ export default function usePDReviewNew(route, navigation) {
     PDLeave: {
       value: {
         Id: defaultValues?.PDLeaveId || 0,
-        Name: defaultValues?.PDLeave || "No",
+        Name: defaultValues?.PDLeave || 'No',
       },
       isValid: true,
     },
     EntryDate: {
-      value: ConvertToUserFormat ( defaultValues?.reviewDate) || "",
+      value: ConvertToUserFormat(defaultValues?.reviewDate) || '',
       isValid: true,
     },
     TargetQSI: {
-      value:defaultValues.targetedQSI || "",
+      value: defaultValues.targetedQSI || '',
       isValid: true,
     },
     StartTime: {
-      time: formatTime(defaultValues?.startTime) || "",
+      time: formatTime(defaultValues?.startTime) || '',
       isValid: true,
     },
     EndTime: {
-      time: formatTime(defaultValues?.endTime) || "",
+      time: formatTime(defaultValues?.endTime) || '',
       isValid: true,
     },
     KeyAction: {
-      value: defaultValues?.keyTakeaways || "",
+      value: defaultValues?.keyTakeaways || '',
       isValid: true,
     },
     FatalIssue: {
-      value: defaultValues?.qualityIssuesDiscussed || "",
+      value: defaultValues?.qualityIssuesDiscussed || '',
       isValid: true,
     },
     ProgressAction: {
@@ -86,15 +85,14 @@ export default function usePDReviewNew(route, navigation) {
       isValid: true,
     },
     Attendees: {
-      value: stringUtils.convertToArray( defaultValues?.attendees) || '',
+      value: stringUtils.convertToArray() || '',
       isValid: true,
     },
-  
-    Comments: {
-      value: defaultValues?.comments || "",
-      isValid: true,
-    }, 
 
+    Comments: {
+      value: defaultValues?.comments || '',
+      isValid: true,
+    },
 
     formFreezeControls: {
       TargetQSI: false,
@@ -109,14 +107,13 @@ export default function usePDReviewNew(route, navigation) {
     },
   });
 
-
   useEffect(() => {
-    if (formValues.PDLeave.value.Name === "Yes") {
-      setFormValues((curInputs) => ({
+    if (formValues.PDLeave.value.Name === 'Yes') {
+      setFormValues(curInputs => ({
         ...curInputs,
         formFreezeControls: {
           TargetQSI: true,
-       
+
           StartTime: true,
           EndTime: true,
           KeyAction: true,
@@ -125,43 +122,42 @@ export default function usePDReviewNew(route, navigation) {
           Attendees: true,
           Comments: true,
         },
-      
+
         TargetQSI: {
-          value: "",
+          value: '',
           isValid: true,
         },
         StartTime: {
-          time: "",
+          time: '',
           isValid: true,
         },
         EndTime: {
-          time: "",
+          time: '',
           isValid: true,
         },
         KeyAction: {
-          value: "",
+          value: '',
           isValid: true,
         },
         FatalIssue: {
-          value: "",
+          value: '',
           isValid: true,
         },
         ProgressAction: {
-          value: "",
-          isValid: true,
-        },
-        Attendees: { 
           value: '',
           isValid: true,
-          
+        },
+        Attendees: {
+          value: '',
+          isValid: true,
         },
         Comments: {
-          value: "",
+          value: '',
           isValid: true,
         },
       }));
     } else {
-      setFormValues((curInputs) => {
+      setFormValues(curInputs => {
         return {
           ...curInputs,
           formFreezeControls: {
@@ -180,17 +176,15 @@ export default function usePDReviewNew(route, navigation) {
       });
     }
   }, [formValues.PDLeave]);
- 
- 
 
   const onItemSelected = async (inputIdentifier, enteredValue) => {
-    setFormValues((curInputs) => {
+    setFormValues(curInputs => {
       return {
         ...curInputs,
         [inputIdentifier]: {
           value: {
-            Id: enteredValue ? enteredValue.id : "",
-            Name: enteredValue ? enteredValue.title : "",
+            Id: enteredValue ? enteredValue.id : '',
+            Name: enteredValue ? enteredValue.title : '',
           },
           isValid: true,
         },
@@ -198,11 +192,10 @@ export default function usePDReviewNew(route, navigation) {
     });
   };
 
-  const onDatePicked = (date) => {
-    
+  const onDatePicked = date => {
     const dateIsValid = isDateIncludeInWeek(date, formValues.reviewId);
     if (dateIsValid) {
-      setFormValues((prevFormValues) => ({
+      setFormValues(prevFormValues => ({
         ...prevFormValues,
         EntryDate: {
           value: date,
@@ -210,10 +203,10 @@ export default function usePDReviewNew(route, navigation) {
         },
       }));
     } else {
-      setFormValues((prevFormValues) => ({
+      setFormValues(prevFormValues => ({
         ...prevFormValues,
         EntryDate: {
-          value: "",
+          value: '',
           isValid: false,
         },
       }));
@@ -221,7 +214,7 @@ export default function usePDReviewNew(route, navigation) {
   };
 
   function onTextChanged(inputIdentifier, enteredValue) {
-    setFormValues((curInputs) => {
+    setFormValues(curInputs => {
       return {
         ...curInputs,
         [inputIdentifier]: {
@@ -233,8 +226,8 @@ export default function usePDReviewNew(route, navigation) {
   }
 
   const onTimeSelect = (input, value) => {
-    if (input === "StartTime") {
-      setFormValues((curInputs) => ({
+    if (input === 'StartTime') {
+      setFormValues(curInputs => ({
         ...curInputs,
         StartTime: {
           time: value,
@@ -244,69 +237,75 @@ export default function usePDReviewNew(route, navigation) {
     } else {
       const validationForEndTime = validateEndTime(
         formValues.StartTime.time,
-        value
+        value,
       );
 
       if (validationForEndTime) {
-        setFormValues((curInputs) => ({
+        setFormValues(curInputs => ({
           ...curInputs,
           EndTime: {
             time: value,
             isValid: true,
           },
-          EndTimeError: "",
+          EndTimeError: '',
         }));
       } else {
-        setFormValues((curInputs) => ({
+        setFormValues(curInputs => ({
           ...curInputs,
           EndTime: {
-            time: "",
+            time: '',
             isValid: true,
           },
-          EndTimeError: "Select Right Time",
+          EndTimeError: 'Select Right Time',
         }));
       }
     }
   };
 
-  const handleAttendees = (item) => {
-    setFormValues((curInputs) => {
-      return {
+  const onTapItem = id => {
+    setAttendeesComboData(prevData => {
+      const updatedData = prevData
+        .map(item =>
+          item.id === id ? {...item, isSelected: !item.isSelected} : item,
+        )
+        .sort((a, b) => Number(b.isSelected) - Number(a.isSelected));
+
+      const selectedTitles = updatedData
+        .filter(item => item.isSelected)
+        .map(item => item.title); // Only save titles
+
+      setFormValues(curInputs => ({
         ...curInputs,
         Attendees: {
-          value: item,
+          value: selectedTitles,
           isValid: true,
         },
-      };
+      }));
+
+      return updatedData;
     });
   };
 
-  const extractTitles = (data) => {
-    if (data) return data.map((item) => item.title).join(", ");
-    return "";
-  };
-
-  const onUploadPress = async (actionType) => {
+  const onUploadPress = async actionType => {
     const serverDate = await PDReviewService.GetServerDateForPd();
-    
 
     const serverTimeMatch = await isTimeDifferenceGreaterThan30Minutes(
-      serverDate.serverDate
+      serverDate.serverDate,
     );
     if (serverTimeMatch) {
       Alert.alert(
-        "Time Error",
-        "The time on your device seems to be mismatched with the server. Please update your date and time settings."
+        'Time Error',
+        'The time on your device seems to be mismatched with the server. Please update your date and time settings.',
       );
       return;
     }
     // Validation
-    if (formValues.PDLeave.value.Name == "Yes") {
+    if (formValues.PDLeave.value.Name == 'Yes') {
       const projectIsValid = formValues.Project.value.Name.trim().length > 1;
       const entryIsValid = formValues?.EntryDate?.value?.length > 1;
 
       if (!projectIsValid || !entryIsValid) {
-        setFormValues((curInputs) => {
+        setFormValues(curInputs => {
           return {
             ...curInputs,
             Project: {
@@ -320,8 +319,8 @@ export default function usePDReviewNew(route, navigation) {
           };
         });
         Alert.alert(
-          "Invalid Details",
-          "Please enter valid details or Fill all details."
+          'Invalid Details',
+          'Please enter valid details or Fill all details.',
         );
         return;
       }
@@ -354,7 +353,7 @@ export default function usePDReviewNew(route, navigation) {
         !ProgressActionIsValid ||
         !AttendeesIsValid
       ) {
-        setFormValues((curInputs) => {
+        setFormValues(curInputs => {
           return {
             ...curInputs,
             Project: {
@@ -396,8 +395,8 @@ export default function usePDReviewNew(route, navigation) {
           };
         });
         Alert.alert(
-          "Invalid Details",
-          "Please enter valid details or Fill all details."
+          'Invalid Details',
+          'Please enter valid details or Fill all details.',
         );
 
         return;
@@ -407,32 +406,27 @@ export default function usePDReviewNew(route, navigation) {
     // new entry
 
     const PDReviewData = await PDReviewService.savePDReviewDetails(formValues);
-    
 
-  
-      if (PDReviewData.success) {
-        handleSuccess("Success", "Succefully added review.")
-        const popAction = StackActions.pop(2);
-        navigation.dispatch(popAction);
-      
-        navigation.navigate(RouteName.PDProjectList, { type: 1 });
-      } else {
-        handleError("Error", uploadReviewItems.errorMessage);
-      }
-    
+    if (PDReviewData.success) {
+      handleSuccess('Success', 'Succefully added review.');
+      const popAction = StackActions.pop(2);
+      navigation.dispatch(popAction);
+
+      navigation.navigate(RouteName.PDProjectList, {type: 1});
+    } else {
+      handleError('Error', uploadReviewItems.errorMessage);
+    }
   };
 
-  const handleNames = (item) => {
-
-  };
+  const handleNames = item => {};
 
   const getInitialComboSuggestions = async () => {
     setIsDataLoading(true);
-    const sessionData = await GetData("session");
-   
+    const sessionData = await GetData('session');
+
     const leaveData = [
-      { id: 0, title: "No" },
-      { id: 1, title: "Yes" },
+      {id: 0, title: 'No'},
+      {id: 1, title: 'Yes'},
     ];
     setPdLeaveComboData(leaveData);
     setPdName(sessionData.UserName);
@@ -442,7 +436,7 @@ export default function usePDReviewNew(route, navigation) {
     const monthNo = await getMonthNumber(weekNoData);
     const qsiRes = await PDReviewService.getPreviosQSI(
       monthNo,
-      formValues.Project.value.Id
+      formValues.Project.value.Id,
     );
 
     setIsDataLoading(false);
@@ -451,23 +445,22 @@ export default function usePDReviewNew(route, navigation) {
   const getDependingComboSuggestions = async () => {
     const _employeeData = [];
     let tempData = await PDReviewService.getEmployeeList(
-      formValues?.Project?.value?.ID
+      formValues?.Project?.value?.ID,
     );
-   
-    if(tempData.success){
+
+    if (tempData.success) {
       tempData = tempData?.employeeData?.items;
-      tempData?.forEach((element) => {
+      tempData?.forEach(element => {
         _employeeData?.push({
           id: element.employeeId,
-          title: element.firstName.trim()+ " " + element.lastName.trim(),
+          title: element.firstName.trim() + ' ' + element.lastName.trim(),
+          isSelected: false,
         });
       });
       setAttendeesComboData(_employeeData);
-      return
-
+      return;
     }
-    handleError("Employee list Error", tempData.errorMessage)
-   
+    handleError('Employee list Error', tempData.errorMessage);
   };
 
   useEffect(() => {
@@ -495,8 +488,9 @@ export default function usePDReviewNew(route, navigation) {
     onDatePicked,
     onTextChanged,
     onTimeSelect,
-    handleAttendees,
+
     onUploadPress,
     handleNames,
+    onTapItem,
   ];
 }

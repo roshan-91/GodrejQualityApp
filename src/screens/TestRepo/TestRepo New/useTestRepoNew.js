@@ -21,6 +21,8 @@ export default useTestRepoNew = (route, navigation) => {
 
   const [materialComboData, setMaterialComboData] = useState([]);
   const [cameraModal, setCameraModal] = useState(false);
+  const [unitModal, setUnitModal] = useState(false);
+  const [contractorComboData, setContractorComboData] = useState([]);
 
   const routeParams = route.params;
   let defaultValues = null;
@@ -33,8 +35,8 @@ export default useTestRepoNew = (route, navigation) => {
     ...defaultValues,
     Project: {
       value: {
-        Id: defaultValues?.MaterialId || 0,
-        Name: defaultValues?.MaterialName || '',
+        Id: defaultValues?.ProjectId || 0,
+        Name: defaultValues?.ProjectName || '',
       },
       isValid: true,
     },
@@ -72,6 +74,13 @@ export default useTestRepoNew = (route, navigation) => {
       value: defaultValues?.Quantity || '',
       isValid: true,
     },
+    Unit: {
+      value: {
+        Id: defaultValues?.Unit || 0,
+        Name: defaultValues?.Unit || '',
+      },
+      isValid: true,
+    },
     TestType: {
       value: {
         Id: defaultValues?.TestTypeId || 0,
@@ -102,8 +111,12 @@ export default useTestRepoNew = (route, navigation) => {
       },
       isValid: true,
     },
+
     Contractor: {
-      value: defaultValues?.Contractor || '',
+      value: {
+        Id: defaultValues?.Contractor || 0,
+        Name: defaultValues?.Contractor || '',
+      },
       isValid: true,
     },
     WorkOrder: {
@@ -127,6 +140,8 @@ export default useTestRepoNew = (route, navigation) => {
     TestChild: defaultValues?.TestResult || [],
   });
 
+  console.log(formValues.Unit);
+
   async function onItemSelected(inputIdentifier, enteredValue) {
     setFormValues(curInputs => {
       return {
@@ -140,13 +155,16 @@ export default useTestRepoNew = (route, navigation) => {
         },
       };
     });
-    if (enteredValue == 'GPL') {
+    if (inputIdentifier === 'Project' || inputIdentifier === 'GPL') {
       setFormValues(curInputs => {
         return {
           ...curInputs,
           Contractor: {
-            value: 'NA',
-            isValid: true,
+            value: {
+              Id: 0,
+              Name: '',
+            },
+            isValid: false,
           },
         };
       });
@@ -176,7 +194,7 @@ export default useTestRepoNew = (route, navigation) => {
 
   const onImageSelected = (index, imageData) => {
     let updatedFormValues = {...formValues};
-
+    console.log('----------', imageData);
     switch (index) {
       case 1:
         updatedFormValues.ImagePath1 = imageData;
@@ -202,6 +220,7 @@ export default useTestRepoNew = (route, navigation) => {
         handleError('Error', 'Document size exceeds 5 MB limit.');
         return;
       }
+      console.log('============== ', doc[0].uri);
       setFormValues(curInputs => ({
         ...curInputs,
         Attachment: doc[0].uri,
@@ -288,19 +307,17 @@ export default useTestRepoNew = (route, navigation) => {
     const brandApprove = formValues.BrandApproved.value.Name.trim().length > 1;
     const testtypeValid = formValues.TestType.value.Name.trim().length > 1;
     const procurementvalid = formValues.Procurment.value.Name.trim().length > 1;
+    const unitvalid = formValues.Unit.value.Name.trim().length > 1;
     let contractorValid = true;
     if (formValues.Procurment.value.Name == 'Contractor') {
-      contractorValid = formValues.Contractor.value.trim().length > 1;
+      contractorValid = formValues.Contractor.value.Name.trim().length > 1;
     }
 
     const attachmentValid =
-      formValues.Attachment ||
-      formValues.ImagePath1 ||
-      formValues.ImagePath2 ||
-      formValues.ImagePath3;
+      formValues.ImagePath1 || formValues.ImagePath2 || formValues.ImagePath3;
 
     if (!attachmentValid) {
-      handleError('Error', 'Need one attachment and fill all mandatory field.');
+      handleError('Error', 'Need one photo and fill all mandatory field.');
     }
 
     if (
@@ -314,7 +331,8 @@ export default useTestRepoNew = (route, navigation) => {
       !testtypeValid ||
       !procurementvalid ||
       !contractorValid ||
-      !attachmentValid
+      !attachmentValid ||
+      !unitvalid
     ) {
       setFormValues(curInputs => {
         return {
@@ -357,6 +375,10 @@ export default useTestRepoNew = (route, navigation) => {
             value: curInputs.Procurment.value,
             isValid: procurementvalid,
           },
+          Unit: {
+            value: curInputs.Unit.value,
+            isValid: unitvalid,
+          },
 
           Contractor: {
             value: curInputs.Contractor.value,
@@ -378,7 +400,7 @@ export default useTestRepoNew = (route, navigation) => {
       TestTypeId: formValues.TestType.value.Id,
       ProcurmentName: formValues.Procurment.value.Name,
       ProcurmentId: formValues.Procurment.value.Id,
-      Contractor: formValues.Contractor.value,
+      Contractor: formValues.Contractor.value.Name,
       WorkOrder: formValues.WorkOrder.value,
       Time: formValues.Time,
       Date: formValues.Date,
@@ -393,6 +415,7 @@ export default useTestRepoNew = (route, navigation) => {
       MaterialClass: formValues.MaterialClass.value,
       Grade: formValues.Grade.value,
       Quantity: formValues.Quantity.value,
+      Unit: formValues.Unit.value.Name,
     };
 
     try {
@@ -455,6 +478,18 @@ export default useTestRepoNew = (route, navigation) => {
     setIsDataLoading(false);
   };
 
+  const getDependingComboSuggestions = async () => {
+    setContractorComboData(
+      await SuggetionServices.GetContractorSuggestion_WIR(
+        formValues.Project.value.Id,
+      ),
+    );
+  };
+  // Getting Combo Box Suggestion As Per Selection
+  useEffect(() => {
+    getDependingComboSuggestions();
+  }, [formValues.Project]);
+
   useEffect(() => {
     const asyncItem = async () => {
       await getInitialComboSuggestions();
@@ -477,5 +512,8 @@ export default useTestRepoNew = (route, navigation) => {
     handleRemove,
     projectComboData,
     isDataLoading,
+    unitModal,
+    setUnitModal,
+    contractorComboData,
   ];
 };

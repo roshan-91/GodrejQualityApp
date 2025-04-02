@@ -71,6 +71,13 @@ export function InitializeDatabase() {
 
 export async function GetListCount(functionName) {
   switch (functionName) {
+    case 'TestRepoRejectedCount':
+      return await rejectedTestRepoContractorCount();
+    case 'TestRepoPendingInspectionCount':
+      return await pendingTestRepoGplCount();
+    case 'TestRepoDraftCount':
+      return await draftTestRepoCount();
+
     case 'StrRepoPendingInspectionCount':
       return await StrRepoPendingInspectionCount();
     case 'StrRepoRejectedCount':
@@ -152,6 +159,47 @@ export async function GetListCount(functionName) {
       return 0;
   }
 }
+//reject contractor test repo
+const draftTestRepoCount = async () => {
+  let filters = `
+  (
+    ENTRY_TYPE = '${Enums.TESTREPO_ENTRY_TYPE.OFFLINE_ENTRY}'  
+    OR 
+    (
+      ENTRY_TYPE = '${Enums.TESTREPO_ENTRY_TYPE.REJECTED_CONTRACTOR}' 
+      AND Status = ${Enums.LIST_STATUS.COMPLIANCE}
+    )
+    OR 
+    (
+      ENTRY_TYPE = '${Enums.TESTREPO_ENTRY_TYPE.DOWNLOADED_PMC}' 
+       AND Status  IN  ( ${Enums.LIST_STATUS.APPROVED} , ${Enums.LIST_STATUS.REJECT} )
+      
+    )           
+  )
+`;
+  let data = await getTestRepoList(filters);
+  return data.length;
+};
+
+//reject contractor test repo
+const rejectedTestRepoContractorCount = async () => {
+  let filters = `
+  (
+    ENTRY_TYPE = '${Enums.TESTREPO_ENTRY_TYPE.REJECTED_CONTRACTOR}'             
+    AND NOT Status = ${Enums.LIST_STATUS.COMPLIANCE}
+  )
+`;
+  let data = await getTestRepoList(filters);
+  return data.length;
+};
+
+//reject contractor test repo
+const pendingTestRepoGplCount = async () => {
+  let filters = `ENTRY_TYPE = '${Enums.TESTREPO_ENTRY_TYPE.DOWNLOADED_PMC}'  AND Status NOT IN  ( ${Enums.LIST_STATUS.APPROVED} , ${Enums.LIST_STATUS.REJECT} ) `;
+  let data = await getTestRepoList(filters);
+  return data.length;
+};
+
 const StrRepoPendingCountConsultant = async () => {
   let filters = `ENTRY_TYPE = '${Enums.STRUCTURAL_REPO_ENTRY_TYPE.DOWNLOADED_CONSULTANT}'  AND MasterListStatus NOT IN  ( ${Enums.LIST_STATUS.APPROVED} , ${Enums.LIST_STATUS.REJECT} ) `;
   let data = await StrRepoHelper.getStruRepoList(filters);
@@ -540,6 +588,7 @@ export const saveTestRepo = async testRepo => {
     MaterialClass,
     Grade,
     Quantity,
+    Unit,
     MaterialName,
     MaterialId,
     BrandName,
@@ -564,14 +613,16 @@ export const saveTestRepo = async testRepo => {
     Camera,
     ENTRY_TYPE, 
     Status
-) VALUES (?,?,?,?,?,?, ?,?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )  `;
+) VALUES (?,?,?,?,?,?,?, ?,?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )  `;
 
   if (testRepo.Id > 0) {
     sqlQuery = `UPDATE TestRepo SET   ProjectId =?,
     ProjectName =?,  SupplierName =?,
     MaterialClass =?,
     Grade =?,
-    Quantity =?,   MaterialName =?,
+    Quantity =?, 
+    Unit=?,
+      MaterialName =?,
     MaterialId =?,
     BrandName =?,
     BrandApprovedName =?,
@@ -607,6 +658,7 @@ export const saveTestRepo = async testRepo => {
           testRepo.MaterialClass,
           testRepo.Grade,
           testRepo.Quantity,
+          testRepo.Unit,
           testRepo.MaterialName,
           testRepo.MaterialId,
           testRepo.BrandName,
@@ -851,6 +903,7 @@ export function getTestRepoList(filters = '', orderBy = 'Id DESC') {
               MaterialClass: data.MaterialClass,
               Grade: data.Grade,
               Quantity: data.Quantity,
+              Unit: data.Unit,
               MaterialName: data.MaterialName,
               MaterialId: data.MaterialId,
               BrandName: data.BrandName,

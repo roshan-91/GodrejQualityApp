@@ -21,6 +21,7 @@ import MultipleImageModel from '../UI/MultipleImageModel';
 import * as SqliteHelper from '../../utils/localStorage/sqlite.utils';
 import Enums from '../../constants/Enums';
 import PrimaryInput from '../UI/PrimaryInput';
+import {downloadTestRepoHistory} from '../../services/TestRepoDownload.services';
 
 const TestRepo_Pendging_Pmc_Item = ({
   itemData,
@@ -36,6 +37,8 @@ const TestRepo_Pendging_Pmc_Item = ({
 }) => {
   const [detailsVisibility, setDetailsVisibility] = useState(false);
   const [cameraModal, setCameraModal] = useState(false);
+  const [isHistoryModelOpen, setIsHistoryModelOpen] = useState(false);
+  const [historicalData, setHistoricalData] = useState('');
 
   const handleImage = (index, imageData) => {
     onImageSelected(index, imageData, itemData.Id);
@@ -47,26 +50,48 @@ const TestRepo_Pendging_Pmc_Item = ({
     });
   };
 
-  const getStatusColor = status => {
+  const getStatusInfo = status => {
     switch (status) {
       case Enums.LIST_STATUS.DEFAULT:
-        return colors.gray;
+        return {color: colors.gray, text: 'Need Action'};
       case Enums.LIST_STATUS.DRAFT:
-        return colors.gray;
+        return {color: colors.gray, text: 'Created'};
       case Enums.LIST_STATUS.COMPLIANCE:
-        return colors.blue;
+        return {color: colors.blue, text: 'Compliance'};
       case Enums.LIST_STATUS.APPROVED:
-        return colors.green;
+        return {color: colors.green, text: 'Approved'};
       case Enums.LIST_STATUS.REJECT:
-        return colors.error;
+        return {color: colors.error, text: 'Rejected'};
       case Enums.LIST_STATUS.FIX:
-        return colors.Persimmon;
+        return {color: colors.Persimmon, text: 'Fix Required'};
       default:
-        return colors.btn;
+        return {color: colors.btn, text: 'Unknown'};
     }
   };
 
-  const statusColor = getStatusColor(itemData.Status);
+  const onHistoryPresss = async () => {
+    setIsHistoryModelOpen(true);
+    if (itemData.OnlineDataId > 0) {
+      const testRepoHistoryData = await downloadTestRepoHistory(
+        itemData.OnlineDataId,
+      );
+
+      if (testRepoHistoryData.success === false) {
+        Alert.alert(
+          'Test Repo Historic Data',
+          'Failed TO Download Test Repo Historic Details : ' +
+            testRepoHistoryData.errorMessage,
+        );
+        return;
+      }
+
+      setHistoricalData(testRepoHistoryData.testRepoData);
+    }
+  };
+
+  const statusInfo = getStatusInfo(itemData.Status);
+  const statusColor = statusInfo.color;
+  const statusText = statusInfo.text;
 
   let buttonGroup = (
     <View style={{...styles.body, borderBottomWidth: 0}}>
@@ -101,6 +126,10 @@ const TestRepo_Pendging_Pmc_Item = ({
     );
   }
 
+  if (type == Enums.TESTREPO_LIST_TYPE.ONLINE_HISTORY) {
+    buttonGroup = <></>;
+  }
+
   return (
     <View style={[styles.root, commonStyles.shadowElevation_5]}>
       <View style={[styles.header, {borderLeftColor: statusColor}]}>
@@ -116,7 +145,7 @@ const TestRepo_Pendging_Pmc_Item = ({
         </TouchableOpacity>
 
         <TouchableOpacity
-          onPress={onHistoryPress}
+          onPress={onHistoryPresss}
           style={{justifyContent: 'center', alignItems: 'center'}}>
           <Image
             source={require('../../assets/images/hist.png')}
@@ -149,9 +178,9 @@ const TestRepo_Pendging_Pmc_Item = ({
                 </PrimaryText>
               </PrimaryText>
               <PrimaryText size_12>
-                Approved
+                Status
                 <PrimaryText size_12 isSemiBold isColor={colors.pri}>
-                  : {itemData.BrandApprovedId == 0 ? 'Yes' : 'No'}
+                  : {statusText}
                 </PrimaryText>
               </PrimaryText>
             </View>
@@ -237,6 +266,7 @@ const TestRepo_Pendging_Pmc_Item = ({
                         </PrimaryText>
                       </View>
                     </View>
+
                     <PrimaryText size_12>
                       Remark -{' '}
                       <PrimaryText isSemiBold size_12 isColor={colors.pri}>
@@ -248,25 +278,31 @@ const TestRepo_Pendging_Pmc_Item = ({
               }}
             />
 
-            <View style={styles.textCard}>
-              <TouchableOpacity onPress={() => setCameraModal(true)}>
-                <PrimaryText isSemiBold isColor={colors.btn}>
-                  Add Photo's
-                </PrimaryText>
-              </TouchableOpacity>
-              <View>
-                <TouchableOpacity onPress={hanldleAttachment}>
+            {type !== Enums.TESTREPO_LIST_TYPE.ONLINE_HISTORY && (
+              <View style={styles.textCard}>
+                <TouchableOpacity onPress={() => setCameraModal(true)}>
                   <PrimaryText isSemiBold isColor={colors.btn}>
-                    Attachment
+                    Add Photo's
                   </PrimaryText>
                 </TouchableOpacity>
-                {itemData.Attachment && (
-                  <PrimaryText isSemiBold isRight size_10 isColor={colors.gray}>
-                    Added
-                  </PrimaryText>
-                )}
+                <View>
+                  <TouchableOpacity onPress={hanldleAttachment}>
+                    <PrimaryText isSemiBold isColor={colors.btn}>
+                      Attachment
+                    </PrimaryText>
+                  </TouchableOpacity>
+                  {itemData.Attachment && (
+                    <PrimaryText
+                      isSemiBold
+                      isRight
+                      size_10
+                      isColor={colors.gray}>
+                      Added
+                    </PrimaryText>
+                  )}
+                </View>
               </View>
-            </View>
+            )}
 
             <View
               style={{
@@ -300,17 +336,20 @@ const TestRepo_Pendging_Pmc_Item = ({
                 </TouchableOpacity>
               ) : null}
             </View>
-            <View style={styles.remarkCard}>
-              <PrimaryText isSemiBold>Remark : </PrimaryText>
-              <TextInput
-                style={styles.textInput}
-                placeholder="Add Remarks"
-                placeholderTextColor={colors.gray}
-                multiline
-                onChangeText={e => handleReamrk(e)}
-                value={itemData?.Comment}
-              />
-            </View>
+
+            {type !== Enums.TESTREPO_LIST_TYPE.ONLINE_HISTORY && (
+              <View style={styles.remarkCard}>
+                <PrimaryText isSemiBold>Remark : </PrimaryText>
+                <TextInput
+                  style={styles.textInput}
+                  placeholder="Add Remarks"
+                  placeholderTextColor={colors.gray}
+                  multiline
+                  onChangeText={e => handleReamrk(e)}
+                  value={itemData?.Comment}
+                />
+              </View>
+            )}
 
             <View style={styles.btnContainer}>{buttonGroup}</View>
           </>
@@ -328,6 +367,12 @@ const TestRepo_Pendging_Pmc_Item = ({
         ]}
         onImageSelected={handleImage}
         gallaryShow={true}
+      />
+
+      <TestRepoHistoryModel
+        isVisible={isHistoryModelOpen}
+        onClosePressed={() => setIsHistoryModelOpen(false)}
+        HistoricData={historicalData}
       />
     </View>
   );

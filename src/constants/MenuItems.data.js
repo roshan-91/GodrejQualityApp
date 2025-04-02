@@ -1310,57 +1310,7 @@ const MenuItems = [
       },
     ],
   },
-  // {
-  //   Id: 17,
-  //   Icon: '',
-  //   Path: '',
-  //   Title: 'Test Repository (MIR)',
-  //   Module: 'pd',
-  //   Icon: require('../assets/Icons/wir.png'),
 
-  //   Role: [Enums.USER_TYPE.PMC, Enums.USER_TYPE.Employee],
-  //   EmployeeRole: [
-  //     Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
-  //     Enums.EMPLOYEE_ROlE.USER_ADMIN,
-  //     Enums.EMPLOYEE_ROlE.RO_USER,
-  //     Enums.EMPLOYEE_ROlE.HO_USER,
-  //     Enums.EMPLOYEE_ROlE.GPL_PMC_USER,
-  //     Enums.EMPLOYEE_ROlE.PD,
-  //     Enums.EMPLOYEE_ROlE.RH,
-  //     Enums.EMPLOYEE_ROlE.ZCEO,
-  //     Enums.EMPLOYEE_ROlE.ZQH,
-  //     Enums.EMPLOYEE_ROlE.PM,
-  //     Enums.EMPLOYEE_ROlE.SQH,
-  //   ],
-  //   SubItems: [
-  //     {
-  //       Id: 1,
-  //       Path: RouteName.TestRepoNew,
-  //       Icon: require('../assets/Icons/new.png'),
-
-  //       Title: 'Create New Test Repository (MIR)',
-  //       Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
-  //     },
-  //     {
-  //       Id: 2,
-  //       Path: RouteName.TestRepoList,
-  //       Icon: require('../assets/Icons/draft.png'),
-
-  //       Title: 'Draft Test Repository (MIR)',
-  //       AdditionalData: Enums.PMCHECK_LIST_TYPE.OFFLINE_ENTRY,
-  //       Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
-  //     },
-
-  //     {
-  //       Id: 3,
-  //       Path: 'UploadTestRepoData',
-  //       Icon: require('../assets/Icons/upload.png'),
-
-  //       Title: 'Upload Test Repository (MIR)',
-  //       IsFunction: true,
-  //     },
-  //   ],
-  // },
   {
     Id: 22,
     Icon: require('../assets/Icons/cc.png'),
@@ -1405,7 +1355,7 @@ const MenuItems = [
         Title: 'Rejected Test Repository',
         AdditionalData: Enums.TESTREPO_LIST_TYPE.REJECTED_CONTRACTOR,
         Access: [Enums.USER_TYPE.CONTRACTOR],
-        FunctionName: 'WIRRejectedCount',
+        FunctionName: 'TestRepoRejectedCount',
       },
 
       {
@@ -1420,7 +1370,7 @@ const MenuItems = [
           Enums.USER_TYPE.PMC,
           Enums.USER_TYPE.Employee,
         ],
-        FunctionName: 'WIRPendingInspectionCount',
+        FunctionName: 'TestRepoPendingInspectionCount',
       },
       {
         Id: 2,
@@ -1434,6 +1384,7 @@ const MenuItems = [
           Enums.USER_TYPE.Employee,
           Enums.USER_TYPE.CONTRACTOR,
         ],
+        FunctionName: 'TestRepoDraftCount',
       },
       {
         Id: 5,

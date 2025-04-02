@@ -32,7 +32,6 @@ import {
   UserPrivacyOptions,
 } from '@dynatrace/react-native-plugin';
 
-
 const App = () => {
   LogBox.ignoreLogs(['Warning: ...']);
   LogBox.ignoreAllLogs();
@@ -46,7 +45,7 @@ const App = () => {
   return (
     <Provider store={store}>
       <StatusBar
-        backgroundColor={colors.bg}
+        backgroundColor={colors.app_bg}
         animated={true}
         barStyle={'dark-content'}
       />

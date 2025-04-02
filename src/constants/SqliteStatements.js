@@ -93,7 +93,8 @@ const SqlStatements = {
     Camera TEXT,
     ENTRY_TYPE	TEXT,
     Status INTEGER,
-    Comment TEXT
+    Comment TEXT,
+    Unit TEXT
   )`,
   Create_Table_TestResult: `
   CREATE TABLE IF NOT EXISTS TestResult (

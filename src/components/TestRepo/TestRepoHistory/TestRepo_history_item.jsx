@@ -6,6 +6,8 @@ import {
   TouchableOpacity,
   Dimensions,
   Image,
+  Alert,
+  Platform,
 } from 'react-native';
 import GlobalStyle from '../../../constants/GlobalStyle';
 
@@ -14,74 +16,83 @@ import CameraModel from '../../UI/CameraModel';
 import ImageViewer from '../../UI/ImageViewer';
 import {colors, fullWidth} from '../../../utils/theme';
 import PrimaryText from '../../UI/PrimaryText';
+import Environment from '../../../constants/Environment';
+import RNFetchBlob from 'react-native-blob-util';
 
 export default function TestRepoHistory_Item({item}) {
   const [isImageModel1Open, setIsImageModel1Open] = useState(false);
   const [isImageModel2Open, setIsImageModel2Open] = useState(false);
   const [isImageModel3Open, setIsImageModel3Open] = useState(false);
 
-  let imagePath1 = item.imagePath1;
-  let imagePath2 = item.imagePath2;
-  let imagePath3 = item.imagePath3;
-  if (item.oprationPerformed === 'compliance') {
-    imagePath1 = item.compliancePath1;
-    imagePath2 = item.compliancePath2;
-    imagePath3 = item.compliancePath3;
+  let imagePath1 = item.gplImagePath1;
+  let imagePath2 = item.gplImagePath2;
+  let imagePath3 = item.gplImagePath3;
+  if (item.status === 4 || item.status === 1) {
+    imagePath1 = item.contractorImagePath1;
+    imagePath2 = item.contractorImagePath2;
+    imagePath3 = item.contractorImagePath3;
   }
 
   let headerTitle = 'Created By';
-  if (item.oprationPerformed === 'insert') {
+  if (item.status === 1) {
     // return <></>;
     headerTitle = 'Created By';
   }
-  if (item.oprationPerformed === 'compliance') {
-    headerTitle = 'Compliance By';
-  }
-  if (item.oprationPerformed === 'rejected') {
+  if (item.status === 2) {
     headerTitle = 'Rejected By';
   }
-  if (item.oprationPerformed === 'approve') {
+  if (item.status === 3) {
     headerTitle = 'Approved By';
   }
+  if (item.status === 4) {
+    headerTitle = 'Compliance By';
+  }
+
+  const getFileName = path => {
+    return path.split('/').pop().split('\\').pop();
+  };
+
+  const downloadPdf = async () => {
+    let uri = Environment.Backend_URL_IMAGE + item.attachment;
+    const fileName = getFileName(item.attachment);
+
+    const {dirs} = RNFetchBlob.fs;
+    const path =
+      Platform.OS === 'ios'
+        ? `${dirs.DocumentDir}/${fileName}`
+        : `${dirs.DownloadDir}/${fileName}`;
+
+    try {
+      const res = await RNFetchBlob.config({
+        fileCache: true,
+        path: path,
+        addAndroidDownloads: {
+          useDownloadManager: true,
+          notification: true,
+          title: fileName, // Show actual file name
+          description: 'Your file is downloading...',
+          mime: 'application/pdf',
+          path: path,
+        },
+      }).fetch('GET', uri);
+
+      Alert.alert('Success', `File downloaded to: ${res.path()}`);
+    } catch (error) {
+      console.error('Download error:', error);
+      Alert.alert('Error', 'Failed to download PDF');
+    }
+  };
 
   let bodyContent = (
     <>
-      <PrimaryText>
-        Activity :<PrimaryText isSemiBold> {item.activityNCName} </PrimaryText>{' '}
-      </PrimaryText>
-      <PrimaryText>
-        NC : <PrimaryText isSemiBold>{item.ncName}</PrimaryText>{' '}
-      </PrimaryText>
-    </>
-  );
-  if (item.oprationPerformed === 'compliance') {
-    bodyContent = (
-      <>
-        <PrimaryText>
-          Root Cause <PrimaryText isSemiBold> : {item.rootCause}</PrimaryText>
-        </PrimaryText>
-
-        <PrimaryText>
-          Correction :{' '}
-          <PrimaryText isSemiBold>{item.correctiveAction}</PrimaryText>
-        </PrimaryText>
-
-        <PrimaryText>
-          Corrective Action :
-          <PrimaryText isSemiBold> {item.prventiveAction}</PrimaryText>
-        </PrimaryText>
-      </>
-    );
-  }
-  if (item.oprationPerformed === 'rejected') {
-    bodyContent = (
       <>
         <PrimaryText isBold>
-          <PrimaryText>Reason</PrimaryText> : {item.reason}
+          <PrimaryText>Remark</PrimaryText> :{' '}
+          {item.remark ? item.remark : '---'}
         </PrimaryText>
       </>
-    );
-  }
+    </>
+  );
 
   return (
     <View style={styles.root}>
@@ -154,6 +165,17 @@ export default function TestRepoHistory_Item({item}) {
           </TouchableOpacity>
         )}
       </View>
+      <View>
+        <TouchableOpacity onPress={downloadPdf}>
+          <PrimaryText paddingLeft={4} size_12>
+            Attachemnt :
+            <PrimaryText size_12 isSemiBold isColor={colors.btn}>
+              {' '}
+              {getFileName(item.attachment)}
+            </PrimaryText>
+          </PrimaryText>
+        </TouchableOpacity>
+      </View>
     </View>
   );
 }
@@ -183,7 +205,7 @@ const styles = StyleSheet.create({
   },
   image: {
     flex: 1,
-    width: fullWidth * 0.4,
+    width: fullWidth * 0.28,
     height: 120,
     borderRadius: 4,
     resizeMode: 'cover',
