@@ -16,13 +16,13 @@ const Environment = {
 
   // nimap stage test
 
-  Backend_URL: 'http://godrejquality.fieldforceconnect.com:5051/api/api',
-  Backend_URL_IMAGE: 'http://godrejquality.fieldforceconnect.com:5051/api/',
+  // Backend_URL: 'http://godrejquality.fieldforceconnect.com:5051/api/api',
+  // Backend_URL_IMAGE: 'http://godrejquality.fieldforceconnect.com:5051/api/',
 
   //live
 
-  // Backend_URL: 'https://quality.godrejproperties.com:8092/api/api',
-  // Backend_URL_IMAGE: 'https://quality.godrejproperties.com:8092/api/',
+  Backend_URL: 'https://quality.godrejproperties.com:8092/api/api',
+  Backend_URL_IMAGE: 'https://quality.godrejproperties.com:8092/api/',
 };
 Object.freeze(Environment);
 

@@ -75,10 +75,8 @@ export default useTestRepoNew = (route, navigation) => {
       isValid: true,
     },
     Unit: {
-      value: {
-        Id: defaultValues?.Unit || 0,
-        Name: defaultValues?.Unit || '',
-      },
+      value: defaultValues?.Unit || '',
+
       isValid: true,
     },
     TestType: {
@@ -140,8 +138,6 @@ export default useTestRepoNew = (route, navigation) => {
     TestChild: defaultValues?.TestResult || [],
   });
 
-  console.log(formValues.Unit);
-
   async function onItemSelected(inputIdentifier, enteredValue) {
     setFormValues(curInputs => {
       return {
@@ -194,7 +190,7 @@ export default useTestRepoNew = (route, navigation) => {
 
   const onImageSelected = (index, imageData) => {
     let updatedFormValues = {...formValues};
-    console.log('----------', imageData);
+
     switch (index) {
       case 1:
         updatedFormValues.ImagePath1 = imageData;
@@ -220,7 +216,7 @@ export default useTestRepoNew = (route, navigation) => {
         handleError('Error', 'Document size exceeds 5 MB limit.');
         return;
       }
-      console.log('============== ', doc[0].uri);
+
       setFormValues(curInputs => ({
         ...curInputs,
         Attachment: doc[0].uri,
@@ -264,7 +260,6 @@ export default useTestRepoNew = (route, navigation) => {
       TestResult: formValues.TestResult.value,
       TestRemark: formValues.TestRemark.value,
     };
-    console.log(newChild);
 
     setFormValues(curInputs => ({
       ...curInputs,
@@ -296,157 +291,163 @@ export default useTestRepoNew = (route, navigation) => {
   };
 
   const onNextPress = async () => {
-    const projectIsValid = formValues?.Project.value.Name.trim().length > 1;
-    const supplierNameIsValid =
-      formValues?.SupplierName?.value?.trim().length > 1;
-    const materialClassIsValid =
-      formValues?.MaterialClass?.value?.trim().length > 1;
-    const gradeIsValid = formValues?.Grade?.value.trim().length > 1;
-    const qualityIsValid = formValues?.Quantity?.value.trim().length > 1;
-    const materialValid = formValues.Material.value.Name.trim().length > 2;
-    const brandApprove = formValues.BrandApproved.value.Name.trim().length > 1;
-    const testtypeValid = formValues.TestType.value.Name.trim().length > 1;
-    const procurementvalid = formValues.Procurment.value.Name.trim().length > 1;
-    const unitvalid = formValues.Unit.value.Name.trim().length > 1;
-    let contractorValid = true;
-    if (formValues.Procurment.value.Name == 'Contractor') {
-      contractorValid = formValues.Contractor.value.Name.trim().length > 1;
-    }
-
-    const attachmentValid =
-      formValues.ImagePath1 || formValues.ImagePath2 || formValues.ImagePath3;
-
-    if (!attachmentValid) {
-      handleError('Error', 'Need one photo and fill all mandatory field.');
-    }
-
-    if (
-      !projectIsValid ||
-      !supplierNameIsValid ||
-      !materialClassIsValid ||
-      !gradeIsValid ||
-      !qualityIsValid ||
-      !materialValid ||
-      !brandApprove ||
-      !testtypeValid ||
-      !procurementvalid ||
-      !contractorValid ||
-      !attachmentValid ||
-      !unitvalid
-    ) {
-      setFormValues(curInputs => {
-        return {
-          ...curInputs,
-          Project: {
-            value: curInputs.Project.value,
-            isValid: projectIsValid,
-          },
-          SupplierName: {
-            value: curInputs.SupplierName.value,
-            isValid: supplierNameIsValid,
-          },
-          MaterialClass: {
-            value: curInputs.MaterialClass.value,
-            isValid: materialClassIsValid,
-          },
-          Grade: {
-            value: curInputs.Grade.value,
-            isValid: gradeIsValid,
-          },
-          Quantity: {
-            value: curInputs.Quantity.value,
-            isValid: qualityIsValid,
-          },
-
-          Material: {
-            value: curInputs.Material.value,
-            isValid: materialValid,
-          },
-          BrandApproved: {
-            value: curInputs.BrandApproved.value,
-            isValid: brandApprove,
-          },
-          TestType: {
-            value: curInputs.TestType.value,
-            isValid: testtypeValid,
-          },
-
-          Procurment: {
-            value: curInputs.Procurment.value,
-            isValid: procurementvalid,
-          },
-          Unit: {
-            value: curInputs.Unit.value,
-            isValid: unitvalid,
-          },
-
-          Contractor: {
-            value: curInputs.Contractor.value,
-            isValid: contractorValid,
-          },
-        };
-      });
-      return;
-    }
-
-    const sqliteData = {
-      Id: formValues.Id,
-      MaterialName: formValues.Material.value.Name,
-      MaterialId: formValues.Material.value.Id,
-      BrandName: formValues.Brand.value,
-      BrandApprovedName: formValues.BrandApproved.value.Name,
-      BrandApprovedId: formValues.BrandApproved.value.Id,
-      TestTypeName: formValues.TestType.value.Name,
-      TestTypeId: formValues.TestType.value.Id,
-      ProcurmentName: formValues.Procurment.value.Name,
-      ProcurmentId: formValues.Procurment.value.Id,
-      Contractor: formValues.Contractor.value.Name,
-      WorkOrder: formValues.WorkOrder.value,
-      Time: formValues.Time,
-      Date: formValues.Date,
-      ImagePath1: formValues.ImagePath1,
-      ImagePath2: formValues.ImagePath2,
-      ImagePath3: formValues.ImagePath3,
-      TestChild: formValues.TestChild,
-      Attachment: formValues.Attachment,
-      ProjectID: formValues.Project.value.Id,
-      ProjectName: formValues.Project.value.Name,
-      SupplierName: formValues.SupplierName.value,
-      MaterialClass: formValues.MaterialClass.value,
-      Grade: formValues.Grade.value,
-      Quantity: formValues.Quantity.value,
-      Unit: formValues.Unit.value.Name,
-    };
-
     try {
-      await TestRepoHelper.saveTestRepo(
-        sqliteData,
-        Enums.TESTREPO_ENTRY_TYPE.OFFLINE_ENTRY,
-      )
-        .then(async result => {
-          let masterID = result.insertId;
-          if (formValues.Id > 0) {
-            masterID = formValues.Id;
-          }
-          for (let i = 0; i < formValues.TestChild.length; i++) {
-            await TestRepoHelper.saveTestResult(
-              formValues.TestChild[i],
-              masterID,
-            ).catch(e => console.log('child error test ', e));
-          }
-        })
-        .catch(e => {
-          console.log('test repo error', e);
-        });
-    } catch (e) {
-      console.log('errror rrlksdfjasd', e);
-    }
+      const projectIsValid = formValues?.Project.value.Name.trim().length > 1;
+      const supplierNameIsValid =
+        formValues?.SupplierName?.value?.trim().length > 1;
+      const materialClassIsValid =
+        formValues?.MaterialClass?.value?.trim().length > 1;
+      const gradeIsValid = formValues?.Grade?.value.trim().length > 1;
+      const qualityIsValid = formValues?.Quantity?.value.trim().length > 1;
+      const materialValid = formValues.Material.value.Name.trim().length > 2;
+      const brandApprove =
+        formValues.BrandApproved.value.Name.trim().length > 1;
+      const testtypeValid = formValues.TestType.value.Name.trim().length > 1;
+      const procurementvalid =
+        formValues.Procurment.value.Name.trim().length > 1;
+      const unitvalid = formValues.Unit.value.trim().length > 1;
+      let contractorValid = true;
+      if (formValues.Procurment.value.Name == 'Contractor') {
+        contractorValid = formValues.Contractor.value.Name.trim().length > 1;
+      }
 
-    const popAction = StackActions.pop(1);
-    navigation.dispatch(popAction);
-    navigation.navigate(RouteName.TestRepoList, {
-      type: Enums.TESTREPO_LIST_TYPE.OFFLINE_ENTRY,
-    });
+      const attachmentValid =
+        formValues.ImagePath1 || formValues.ImagePath2 || formValues.ImagePath3;
+
+      if (!attachmentValid) {
+        handleError('Error', 'Need one photo and fill all mandatory field.');
+      }
+
+      if (
+        !projectIsValid ||
+        !supplierNameIsValid ||
+        !materialClassIsValid ||
+        !gradeIsValid ||
+        !qualityIsValid ||
+        !materialValid ||
+        !brandApprove ||
+        !testtypeValid ||
+        !procurementvalid ||
+        !contractorValid ||
+        !attachmentValid ||
+        !unitvalid
+      ) {
+        setFormValues(curInputs => {
+          return {
+            ...curInputs,
+            Project: {
+              value: curInputs.Project.value,
+              isValid: projectIsValid,
+            },
+            SupplierName: {
+              value: curInputs.SupplierName.value,
+              isValid: supplierNameIsValid,
+            },
+            MaterialClass: {
+              value: curInputs.MaterialClass.value,
+              isValid: materialClassIsValid,
+            },
+            Grade: {
+              value: curInputs.Grade.value,
+              isValid: gradeIsValid,
+            },
+            Quantity: {
+              value: curInputs.Quantity.value,
+              isValid: qualityIsValid,
+            },
+
+            Material: {
+              value: curInputs.Material.value,
+              isValid: materialValid,
+            },
+            BrandApproved: {
+              value: curInputs.BrandApproved.value,
+              isValid: brandApprove,
+            },
+            TestType: {
+              value: curInputs.TestType.value,
+              isValid: testtypeValid,
+            },
+
+            Procurment: {
+              value: curInputs.Procurment.value,
+              isValid: procurementvalid,
+            },
+            Unit: {
+              value: curInputs.Unit.value,
+              isValid: unitvalid,
+            },
+
+            Contractor: {
+              value: curInputs.Contractor.value,
+              isValid: contractorValid,
+            },
+          };
+        });
+        return;
+      }
+
+      const sqliteData = {
+        Id: formValues.Id,
+        MaterialName: formValues.Material.value.Name,
+        MaterialId: formValues.Material.value.Id,
+        BrandName: formValues.Brand.value,
+        BrandApprovedName: formValues.BrandApproved.value.Name,
+        BrandApprovedId: formValues.BrandApproved.value.Id,
+        TestTypeName: formValues.TestType.value.Name,
+        TestTypeId: formValues.TestType.value.Id,
+        ProcurmentName: formValues.Procurment.value.Name,
+        ProcurmentId: formValues.Procurment.value.Id,
+        Contractor: formValues.Contractor.value.Name,
+        WorkOrder: formValues.WorkOrder.value,
+        Time: formValues.Time,
+        Date: formValues.Date,
+        ImagePath1: formValues.ImagePath1,
+        ImagePath2: formValues.ImagePath2,
+        ImagePath3: formValues.ImagePath3,
+        TestChild: formValues.TestChild,
+        Attachment: formValues.Attachment,
+        ProjectID: formValues.Project.value.Id,
+        ProjectName: formValues.Project.value.Name,
+        SupplierName: formValues.SupplierName.value,
+        MaterialClass: formValues.MaterialClass.value,
+        Grade: formValues.Grade.value,
+        Quantity: formValues.Quantity.value,
+        Unit: formValues.Unit.value,
+      };
+
+      try {
+        await TestRepoHelper.saveTestRepo(
+          sqliteData,
+          Enums.TESTREPO_ENTRY_TYPE.OFFLINE_ENTRY,
+        )
+          .then(async result => {
+            let masterID = result.insertId;
+            if (formValues.Id > 0) {
+              masterID = formValues.Id;
+            }
+            for (let i = 0; i < formValues.TestChild.length; i++) {
+              await TestRepoHelper.saveTestResult(
+                formValues.TestChild[i],
+                masterID,
+              ).catch(e => console.log('child error test ', e));
+            }
+          })
+          .catch(e => {
+            console.log('test repo error', e);
+          });
+      } catch (e) {
+        console.log('errror rrlksdfjasd', e);
+      }
+
+      const popAction = StackActions.pop(1);
+      navigation.dispatch(popAction);
+      navigation.navigate(RouteName.TestRepoList, {
+        type: Enums.TESTREPO_LIST_TYPE.OFFLINE_ENTRY,
+      });
+    } catch (e) {
+      console.log(e);
+    }
   };
 
   const getInitialComboSuggestions = async () => {

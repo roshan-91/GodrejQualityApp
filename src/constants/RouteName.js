@@ -5,7 +5,11 @@ export const RouteName = {
   App: 'App',
   DashBoard: 'Dashboard',
   Qsi: 'Qsi',
+  Top10Nc: 'Top10Nc',
   OTP: 'OTP',
+
+  //dashbored
+  PmDashBoared: 'PmDashBoared',
 
   ChatBot: 'ChatBot',
   ChatBotHome: 'ChatBotHome',

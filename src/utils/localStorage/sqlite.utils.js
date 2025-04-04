@@ -578,124 +578,64 @@ export function updateVersionInMobileDB(newVersion) {
 
 // Test repo
 export const saveTestRepo = async testRepo => {
-  // Check if already exists
+  return new Promise((resolve, reject) => {
+    const isUpdate = testRepo.Id > 0;
 
-  let sqlQuery = `
-  INSERT INTO TestRepo (
-    ProjectId,
-    ProjectName,
-    SupplierName,
-    MaterialClass,
-    Grade,
-    Quantity,
-    Unit,
-    MaterialName,
-    MaterialId,
-    BrandName,
-    BrandApprovedName,
-    BrandApprovedId,
-    TestTypeName,
-    TestTypeId,
-    TestName,
-    TestValue,
-    TestResult,
-    ProcurmentName,
-    ProcurmentId,
-    Contractor,
-    WorkOrder,
-    Time,
-    Date,
-    ImagePath1,
-    ImagePath2,
-    ImagePath3,
-    Attachment, 
-    MultipleImage,
-    Camera,
-    ENTRY_TYPE, 
-    Status
-) VALUES (?,?,?,?,?,?,?, ?,?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )  `;
+    const sqlQuery = isUpdate
+      ? `UPDATE TestRepo SET ProjectId=?, ProjectName=?, SupplierName=?, MaterialClass=?, Grade=?, Quantity=?, Unit=?, MaterialName=?, MaterialId=?, BrandName=?, BrandApprovedName=?, BrandApprovedId=?, TestTypeName=?, TestTypeId=?, TestName=?, TestValue=?, TestResult=?, ProcurmentName=?, ProcurmentId=?, Contractor=?, WorkOrder=?, Time=?, Date=?, ImagePath1=?, ImagePath2=?, ImagePath3=?, Attachment=?, MultipleImage=?, Camera=?, ENTRY_TYPE=?, Status=? WHERE Id=?`
+      : `INSERT INTO TestRepo (ProjectId, ProjectName, SupplierName, MaterialClass, Grade, Quantity, Unit, MaterialName, MaterialId, BrandName, BrandApprovedName, BrandApprovedId, TestTypeName, TestTypeId, TestName, TestValue, TestResult, ProcurmentName, ProcurmentId, Contractor, WorkOrder, Time, Date, ImagePath1, ImagePath2, ImagePath3, Attachment, MultipleImage, Camera, ENTRY_TYPE, Status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
 
-  if (testRepo.Id > 0) {
-    sqlQuery = `UPDATE TestRepo SET   ProjectId =?,
-    ProjectName =?,  SupplierName =?,
-    MaterialClass =?,
-    Grade =?,
-    Quantity =?, 
-    Unit=?,
-      MaterialName =?,
-    MaterialId =?,
-    BrandName =?,
-    BrandApprovedName =?,
-    BrandApprovedId =?,
-    TestTypeName =?,
-    TestTypeId =?,
-    TestName =?,
-    TestValue =?,
-    TestResult =?,
-    ProcurmentName =?,
-    ProcurmentId =?,
-    Contractor =?,
-    WorkOrder =?,
-    Time =?,
-    Date =?,
-    ImagePath1 =?,
-    ImagePath2 =?,
-    ImagePath3  =? ,
-    Attachment =?,  
-    MultipleImage =?,
-    Camera =?
-    WHERE Id=${testRepo.Id}`;
-  }
+    const values = [
+      testRepo.ProjectID ?? null,
+      testRepo.ProjectName ?? null,
+      testRepo.SupplierName ?? null,
+      testRepo.MaterialClass ?? null,
+      testRepo.Grade ?? null,
+      testRepo.Quantity ?? null,
+      testRepo.Unit ?? null,
+      testRepo.MaterialName ?? null,
+      testRepo.MaterialId ?? null,
+      testRepo.BrandName ?? null,
+      testRepo.BrandApprovedName ?? null,
+      testRepo.BrandApprovedId ?? null,
+      testRepo.TestTypeName ?? null,
+      testRepo.TestTypeId ?? null,
+      testRepo.TestName ?? null,
+      testRepo.TestValue ?? null,
+      testRepo.TestResult ?? null,
+      testRepo.ProcurmentName ?? null,
+      testRepo.ProcurmentId ?? null,
+      testRepo.Contractor ?? null,
+      testRepo.WorkOrder ?? null,
+      testRepo.Time ?? null,
+      testRepo.Date ?? null,
+      testRepo.ImagePath1 ?? null,
+      testRepo.ImagePath2 ?? null,
+      testRepo.ImagePath3 ?? null,
+      testRepo.Attachment ?? null,
+      testRepo.MultipleImage ?? null,
+      testRepo.Camera ?? null,
+      Enums.TESTREPO_ENTRY_TYPE?.OFFLINE_ENTRY ?? null,
+      -1,
+    ];
 
-  const promise = new Promise((resolve, reject) => {
+    if (isUpdate) values.push(testRepo.Id);
+
     database.transaction(tx => {
       tx.executeSql(
         sqlQuery,
-        [
-          testRepo.ProjectID,
-          testRepo.ProjectName,
-          testRepo.SupplierName,
-          testRepo.MaterialClass,
-          testRepo.Grade,
-          testRepo.Quantity,
-          testRepo.Unit,
-          testRepo.MaterialName,
-          testRepo.MaterialId,
-          testRepo.BrandName,
-          testRepo.BrandApprovedName,
-          testRepo.BrandApprovedId,
-          testRepo.TestTypeName,
-          testRepo.TestTypeId,
-          testRepo.TestName,
-          testRepo.TestValue,
-          testRepo.TestResult,
-          testRepo.ProcurmentName,
-          testRepo.ProcurmentId,
-          testRepo.Contractor,
-          testRepo.WorkOrder,
-          testRepo.Time,
-          testRepo.Date,
-          testRepo.ImagePath1,
-          testRepo.ImagePath2,
-          testRepo.ImagePath3,
-          testRepo.Attachment,
-          testRepo.MultipleImage,
-          testRepo.Camera,
-          Enums.TESTREPO_ENTRY_TYPE.OFFLINE_ENTRY,
-          -1,
-        ],
+        values,
         (_, result) => {
+          console.log('SQL Execution Successful:', result);
           resolve(result);
         },
         (_, error) => {
-          console.error('SQL Error:', error);
+          console.error('SQL Execution Failed:', error.message);
           reject(error);
         },
       );
     });
   });
-
-  return promise;
 };
 
 export const downloadPendingTestRepoGPL = async (testRepo, entryType) => {

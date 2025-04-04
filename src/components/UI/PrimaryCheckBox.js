@@ -5,15 +5,15 @@ import {
   View,
   TextInput,
   FlatList,
-} from 'react-native'
-import React, {useEffect, useState} from 'react'
-import PrimaryText from './PrimaryText'
-import GlobalStyle from '../../constants/GlobalStyle'
-import * as stringManifest from '../../utils/string.utils'
+} from 'react-native';
+import React, {useEffect, useState} from 'react';
+import PrimaryText from './PrimaryText';
+import GlobalStyle from '../../constants/GlobalStyle';
+import * as stringManifest from '../../utils/string.utils';
 
-import AntDesign from 'react-native-vector-icons/AntDesign'
-import Ionicons from 'react-native-vector-icons/Ionicons'
-import {colors} from '../../utils/theme'
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import {colors} from '../../utils/theme';
 
 const PrimaryCheckBox = ({
   data,
@@ -24,11 +24,11 @@ const PrimaryCheckBox = ({
   onTapCheckBox,
   onSearchInputChange,
 }) => {
-  const [dropDown, setDropDown] = useState(false)
+  const [dropDown, setDropDown] = useState(false);
 
   const handleToggle = () => {
-    setDropDown(!dropDown)
-  }
+    setDropDown(!dropDown);
+  };
   const getSelectedTitles = data => {
     const selectedTitles = data
       .filter(item => item.isSelected)
@@ -39,10 +39,10 @@ const PrimaryCheckBox = ({
               ? item.title.slice(0, 30) + '...'
               : item.title
           }`,
-      )
+      );
 
-    return selectedTitles.length > 0 ? selectedTitles.join('\n') : '---'
-  }
+    return selectedTitles.length > 0 ? selectedTitles.join('\n') : '---';
+  };
 
   return (
     <View style={[styles.container]}>
@@ -71,12 +71,13 @@ const PrimaryCheckBox = ({
         <View style={styles.cardContainer}>
           <View style={styles.searchField}>
             <Ionicons
-              name='search'
+              name="search"
               size={20}
               color={GlobalStyle.Colors.Primary}
             />
             <TextInput
-              placeholder='Search Here'
+              placeholder="Search Here"
+              placeholderTextColor={colors.black}
               style={styles.searchInput}
               onChangeText={e => onSearchInputChange(e)}
             />
@@ -87,7 +88,7 @@ const PrimaryCheckBox = ({
             data={data}
             keyExtractor={item => `activities${item.id}`}
             renderItem={({item, index}) => {
-              const isSelected = item.isSelected
+              const isSelected = item.isSelected;
 
               return (
                 <TouchableOpacity
@@ -96,7 +97,7 @@ const PrimaryCheckBox = ({
                   <View style={styles.subContainer}>
                     {isSelected && (
                       <Ionicons
-                        name='checkmark'
+                        name="checkmark"
                         size={16}
                         color={GlobalStyle.Colors.Teal}
                       />
@@ -113,7 +114,7 @@ const PrimaryCheckBox = ({
                     {item.title}
                   </PrimaryText>
                 </TouchableOpacity>
-              )
+              );
             }}
             ListEmptyComponent={() => (
               <PrimaryText isCenter isSemiBold paddingVertical={20}>
@@ -124,10 +125,10 @@ const PrimaryCheckBox = ({
         </View>
       )}
     </View>
-  )
-}
+  );
+};
 
-export default PrimaryCheckBox
+export default PrimaryCheckBox;
 
 const styles = StyleSheet.create({
   container: {
@@ -160,6 +161,7 @@ const styles = StyleSheet.create({
   searchInput: {
     paddingLeft: 16,
     flex: 1,
+    color: colors.black,
   },
   itemCard: {
     paddingVertical: 8,
@@ -181,4 +183,4 @@ const styles = StyleSheet.create({
   itemText: {
     marginRight: 16,
   },
-})
+});

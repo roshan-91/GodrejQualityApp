@@ -90,8 +90,8 @@ packagingOptions {
         applicationId "com.godrejproperties.quality"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 84
-        versionName "v3.0.8"        
+        versionCode 85
+        versionName "v3.0.9"        
     }
     signingConfigs {
         debug {

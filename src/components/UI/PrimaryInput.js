@@ -1,16 +1,22 @@
-import {StyleSheet, Text, TextInput, View, TouchableOpacity} from 'react-native'
+import {
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  TouchableOpacity,
+} from 'react-native';
 import GlobalStyle, {
   neoFontFamily,
   size,
-} from './../../constants/GlobalStyle.js'
-import {useEffect, useState} from 'react'
-import {colors, commonStyles} from '../../utils/theme.js'
-import Ionicons from 'react-native-vector-icons/Ionicons.js'
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons.js'
-import Voice from '@react-native-voice/voice'
-import {requestAudioPermission} from '../../utils/permissions.js'
+} from './../../constants/GlobalStyle.js';
+import {useEffect, useState} from 'react';
+import {colors, commonStyles} from '../../utils/theme.js';
+import Ionicons from 'react-native-vector-icons/Ionicons.js';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons.js';
+import Voice from '@react-native-voice/voice';
+import {requestAudioPermission} from '../../utils/permissions.js';
 
-function PrimaryInput ({
+function PrimaryInput({
   label,
   invalid,
   customStyle,
@@ -20,60 +26,58 @@ function PrimaryInput ({
   multiline = false,
   placeholderTextColor,
   password,
-  voiceRecognitionIcon,  
+  voiceRecognitionIcon,
   voiceText,
 }) {
- 
-
-  const inputStyles = [styles.input]
-  const [showPassword, setShowPassword] = useState(false)
-  const [started, setStarted] = useState(false)
-  const [ended, setEnded] = useState('')
-  const [result, setResults] = useState([])
- 
+  const inputStyles = [styles.input];
+  const [showPassword, setShowPassword] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [ended, setEnded] = useState('');
+  const [result, setResults] = useState([]);
 
   useEffect(() => {
-    Voice.onSpeechStart = onSpeechStartHandler
-    Voice.onSpeechEnd = onSpeechEndHandler
-    Voice.onSpeechResults = onSpeechResultsHandler
+    Voice.onSpeechStart = onSpeechStartHandler;
+    Voice.onSpeechEnd = onSpeechEndHandler;
+    Voice.onSpeechResults = onSpeechResultsHandler;
 
     return () => {
-      Voice.destroy().then(Voice.removeAllListeners)
-    }
-  }, [])
+      Voice.destroy().then(Voice.removeAllListeners);
+    };
+  }, []);
 
-  const onSpeechStartHandler = e => {}
-  const onSpeechEndHandler = e => {setStarted(false)}
+  const onSpeechStartHandler = e => {};
+  const onSpeechEndHandler = e => {
+    setStarted(false);
+  };
 
   const onSpeechResultsHandler = e => {
-    let text = e.value[0]
+    let text = e.value[0];
 
-    voiceText(textInputConfig?.value + text)
-    setStarted(false)
-  }
+    voiceText(textInputConfig?.value + text);
+    setStarted(false);
+  };
 
   const startRecording = async () => {
-    await requestAudioPermission()
+    await requestAudioPermission();
 
-    setStarted(true)
-   
+    setStarted(true);
 
     try {
-      await Voice.start('en-Us')
+      await Voice.start('en-Us');
     } catch (error) {
-      console.log('error raised', error)
+      console.log('error raised', error);
     }
-  }
+  };
 
   const stopRecording = async () => {
-    setStarted(false)
+    setStarted(false);
     try {
-      await Voice.stop()
-      await Voice.destroy()
+      await Voice.stop();
+      await Voice.destroy();
     } catch (error) {
-      console.log('error raised', error)
+      console.log('error raised', error);
     }
-  }
+  };
 
   return (
     <View style={[styles.inputContainer, customStyle?.container]}>
@@ -87,10 +91,10 @@ function PrimaryInput ({
           {label}
         </Text>
       )}
-      <View style={[styles.row , commonStyles.shadowElevation_5]}>
+      <View style={[styles.row, commonStyles.shadowElevation_5]}>
         <View style={[{flex: 1}]}>
           <TextInput
-            selectionColor='#428AF8'
+            selectionColor="#428AF8"
             editable={!disabled}
             style={[
               inputStyles,
@@ -122,18 +126,18 @@ function PrimaryInput ({
             style={[styles.icon]}
             onPress={!started ? startRecording : stopRecording}>
             <MaterialIcons
-              name='keyboard-voice'
-              size={!started ?22:28}
-              color={!started ? colors.black:colors.btn}
+              name="keyboard-voice"
+              size={!started ? 22 : 28}
+              color={!started ? colors.black : colors.btn}
             />
           </TouchableOpacity>
         )}
       </View>
     </View>
-  )
+  );
 }
 
-export default PrimaryInput
+export default PrimaryInput;
 
 const styles = StyleSheet.create({
   inputContainer: {
@@ -179,4 +183,4 @@ const styles = StyleSheet.create({
     paddingRight: 4,
     opacity: 0.8,
   },
-})
+});

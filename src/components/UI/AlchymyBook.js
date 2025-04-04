@@ -15,25 +15,6 @@ import {RouteName} from '../../constants/RouteName';
 
 const AlcheymyBook = ({navigation, item}) => {
   const opacity = useRef(new Animated.Value(1)).current;
-  useEffect(() => {
-    const blink = Animated.loop(
-      Animated.sequence([
-        Animated.timing(opacity, {
-          toValue: 0,
-          duration: 1000,
-          useNativeDriver: true,
-        }),
-        Animated.timing(opacity, {
-          toValue: 1,
-          duration: 1000,
-          useNativeDriver: true,
-        }),
-      ]),
-    );
-    blink.start();
-
-    return () => blink.stop();
-  }, [opacity]);
 
   return (
     <TouchableOpacity
@@ -77,16 +58,14 @@ const AlcheymyBook = ({navigation, item}) => {
               marginBottom: 8,
             }}
             onPress={() => navigation.navigate(item.routeName)}>
-            <Animated.View style={{opacity}}>
-              <PrimaryText
-                isWhite
-                size_12
-                isBold
-                paddingTop={8}
-                paddingBottom={8}>
-                Access NOW
-              </PrimaryText>
-            </Animated.View>
+            <PrimaryText
+              isWhite
+              size_12
+              isBold
+              paddingTop={8}
+              paddingBottom={8}>
+              Access NOW
+            </PrimaryText>
           </TouchableOpacity>
         </View>
       </ImageBackground>

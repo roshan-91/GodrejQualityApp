@@ -44,6 +44,7 @@ const MenuItems = [
       Enums.EMPLOYEE_ROlE.GPL_PMC_USER,
       Enums.EMPLOYEE_ROlE.SQH,
       Enums.EMPLOYEE_ROlE.HO_USER,
+      Enums.EMPLOYEE_ROlE.PM,
     ],
 
     SubItems: [

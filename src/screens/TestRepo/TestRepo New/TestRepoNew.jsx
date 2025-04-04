@@ -88,7 +88,7 @@ export default function TestRepoNew({route, navigation}) {
         </View>
 
         <PrimaryDropdown
-          label="Project"
+          label="Project *"
           data={projectComboData}
           noDataFoundText="Select Valid Project"
           selectedItem={UIHelper.convertToDropdownValue(
@@ -101,7 +101,7 @@ export default function TestRepoNew({route, navigation}) {
           mandatory={true}
         />
         <PrimaryDropdown
-          label="Material"
+          label="Material *"
           data={materialComboData}
           noDataFoundText="Select Valid Project"
           selectedItem={UIHelper.convertToDropdownValue(
@@ -195,32 +195,29 @@ export default function TestRepoNew({route, navigation}) {
             autoCapitalize: 'sentences',
             //autoComplete: 'email',
             autoCorrect: true,
-            keyboardType: 'decimal-pad',
+            keyboardType: 'numbers-and-punctuation',
             onChangeText: text => {
-              const numericValue = text.replace(/[^0-9]/g, '');
-
-              onTextChanged('Quantity', numericValue);
+              onTextChanged('Quantity', text);
             },
             value: formValues?.Quantity?.value,
           }}
         />
-        <PrimaryDropdown
-          label="Select Unit"
-          data={[
-            {id: 0, title: 'Boxes'},
-            {id: 1, title: 'Sq.m'},
-            {id: 2, title: 'Kg'},
-            {id: 3, title: 'Litres'},
-            {id: 4, title: 'Numbers'},
-            {id: 5, title: 'MT'},
-            {id: 6, title: 'Bags'},
-          ]}
-          noDataFoundText="Select Valid Unit"
-          selectedItem={UIHelper.convertToDropdownValue(formValues.Unit.value)}
-          invalid={!formValues.Unit.isValid}
-          onSelectHandler={onItemSelected.bind(this, 'Unit')}
-          onClearHandler={onItemSelected.bind(this, 'Unit')}
-          selectedText={formValues?.Unit?.value?.Name}
+
+        <PrimaryInput
+          label="Unit"
+          customStyle={[styles.inputStyles, {flex: 1}]}
+          invalid={!formValues?.Unit?.isValid}
+          textInputConfig={{
+            placeholder: 'Enter Unit',
+            autoCapitalize: 'sentences',
+            //autoComplete: 'email',
+            autoCorrect: true,
+
+            onChangeText: text => {
+              onTextChanged('Unit', text);
+            },
+            value: formValues?.Unit?.value,
+          }}
         />
 
         <PrimaryDropdown

@@ -10,7 +10,7 @@ import * as UploaderService from '../../services/Uploader.service';
 import {useCallback, useEffect, useState} from 'react';
 import * as SqliteHelper from '../../utils/localStorage/sqlite.utils';
 import {GetData} from '../../store/LocalStorage';
-import Enums from '../../constants/Enums';
+import Enums, {androidVersion, iosVersion} from '../../constants/Enums';
 import {updateDashboardState} from '../../store/dashboard.store';
 import * as DashBoardHelper from '../../utils/dashBoard.utils';
 import * as AsyncStorageStoreData from '../../store/LocalStorage';
@@ -21,7 +21,6 @@ import {platformAndroid, platformIos} from '../../utils/theme';
 import {Platform, Linking, Alert} from 'react-native';
 import {Dynatrace} from '@dynatrace/react-native-plugin';
 import * as AsyncStorageHelper from './../../store/LocalStorage';
-import {Dynatrace} from '@dynatrace/react-native-plugin';
 
 export const useDashboard = (route, navigation) => {
   const SessionData = useSelector(state => state.Session);
@@ -336,8 +335,8 @@ export const useDashboard = (route, navigation) => {
         if (response?.success) {
           const appVersion = response?.data?.appVersion;
           if (
-            (platformIos && appVersion !== '3.0.8') ||
-            (platformAndroid && appVersion !== '3.0.8')
+            (platformIos && appVersion !== iosVersion) ||
+            (platformAndroid && appVersion !== androidVersion)
           ) {
             setIsVisible(true);
             setForceUpdate(response?.data?.isForceUpdate);

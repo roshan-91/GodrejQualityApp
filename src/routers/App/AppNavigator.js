@@ -83,6 +83,8 @@ import StrRepoNew from '../../screens/Str Repo/StrRepo New/StrRepoNew';
 import StrRepoNewStep2 from '../../screens/Str Repo/StrRepo New/StrRepoStep2/StrRepoNewStep2';
 import StrRepoList from '../../screens/Str Repo/Str List/StrRepoList';
 import Qsi from '../../screens/Qsi/qsi';
+import Top10Nc from '../../screens/Dashboard/Top10Nc/Top10Nc';
+import PmDashboared from '../../screens/Dashboard/PMDashbored/PmDashboared';
 const Stack = createStackNavigator();
 const AppNavigator = () => {
   return (
@@ -95,6 +97,8 @@ const AppNavigator = () => {
 
       <Stack.Screen name={RouteName.DashBoard} component={Dashboard} />
       <Stack.Screen name={RouteName.Qsi} component={Qsi} />
+      <Stack.Screen name={RouteName.Top10Nc} component={Top10Nc} />
+      <Stack.Screen name={RouteName.PmDashBoared} component={PmDashboared} />
       <Stack.Screen name={RouteName.Profile} component={Profile} />
       <Stack.Screen name={RouteName.Map} component={MapScreen} />
 

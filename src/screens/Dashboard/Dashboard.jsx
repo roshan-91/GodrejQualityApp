@@ -7,6 +7,7 @@ import {
   Animated,
   ImageBackground,
   ActivityIndicator,
+  ScrollView,
 } from 'react-native';
 import React, {useState, useEffect, useRef} from 'react';
 import PrimaryText from '../../components/UI/PrimaryText';
@@ -28,7 +29,9 @@ import DeleteVerificationModal from '../../components/UI/Modals/DeleteVerificati
 import Styles from '../Login/Login.style';
 import YoutubePlayers from '../../components/UI/YoutubePlayerCardItem';
 import AlcheymyBook from '../../components/UI/AlchymyBook';
-import PrimaryButton from '../../components/UI/PrimaryButton';
+
+import QsiCards from './components/QsiCards';
+import Enums from '../../constants/Enums';
 
 const Dashboard = ({route, navigation}) => {
   const [
@@ -150,297 +153,289 @@ const Dashboard = ({route, navigation}) => {
   return (
     <SafeView style={styles.root}>
       <HomeProfile navigation={navigation} SessionData={SessionData} />
-      <View style={[styles.qsiCard, commonStyles.shadowElevation_5]}>
-        <PrimaryText isSemiBold>Hey there! 👋</PrimaryText>
-        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-          <PrimaryText paddingTop={4}>Let's explore QSI!</PrimaryText>
+      <ScrollView>
+        <View>
+          <FlatList
+            data={datas}
+            horizontal
+            pagingEnabled
+            showsHorizontalScrollIndicator={false}
+            keyExtractor={(item, index) => index.toString()}
+            renderItem={({item}) => {
+              return (
+                <View style={{width: fullWidth}}>
+                  <AlcheymyBook navigation={navigation} item={item} />
+                </View>
+              );
+            }}
+            onMomentumScrollEnd={handleScroll}
+          />
+          <View style={styles.paginationContainer}>
+            {datas.map((_, index) => (
+              <TouchableOpacity key={index} style={styles.dotContainer}>
+                <View
+                  style={[
+                    styles.dot,
+                    index === currentIndex
+                      ? styles.activeDot
+                      : styles.inactiveDot,
+                  ]}
+                />
+              </TouchableOpacity>
+            ))}
+          </View>
+        </View>
 
-          <TouchableOpacity
-            onPress={() => navigation.navigate(RouteName.Qsi)}
-            style={[styles.qsiBtn, commonStyles.shadowElevation_5]}>
-            <PrimaryText size_10 isSemiBold isWhite>
-              View QSI
+        {SessionData.Category != Enums.USER_TYPE.CONTRACTOR && (
+          <QsiCards navigation={navigation} />
+        )}
+
+        {isDataLoading ? (
+          <View style={{paddingTop: 60}}>
+            <ActivityIndicator size={22} color={colors.pri} />
+            <PrimaryText isSemiBold isCenter paddingTop={20}>
+              Data is loading please wait.
             </PrimaryText>
-          </TouchableOpacity>
-        </View>
-      </View>
-
-      {isDataLoading ? (
-        <View style={{paddingTop: 60}}>
-          <ActivityIndicator size={22} color={colors.pri} />
-          <PrimaryText isSemiBold isCenter paddingTop={20}>
-            Data is loading please wait.
-          </PrimaryText>
-        </View>
-      ) : (
-        <>
-          <View style={styles.main}>
-            <View>
+          </View>
+        ) : (
+          <>
+            <View style={styles.main}>
               <FlatList
-                data={datas}
-                horizontal
-                pagingEnabled
-                showsHorizontalScrollIndicator={false}
-                keyExtractor={(item, index) => index.toString()}
-                renderItem={({item}) => {
+                data={[1, 2, 3]}
+                showsVerticalScrollIndicator={false}
+                style={styles.container}
+                renderItem={({index}) => {
                   return (
-                    <View style={{width: fullWidth}}>
-                      <AlcheymyBook navigation={navigation} item={item} />
-                    </View>
-                  );
-                }}
-                onMomentumScrollEnd={handleScroll}
-              />
-            </View>
-
-            <View style={styles.paginationContainer}>
-              {datas.map((_, index) => (
-                <TouchableOpacity key={index} style={styles.dotContainer}>
-                  <View
-                    style={[
-                      styles.dot,
-                      index === currentIndex
-                        ? styles.activeDot
-                        : styles.inactiveDot,
-                    ]}
-                  />
-                </TouchableOpacity>
-              ))}
-            </View>
-
-            <FlatList
-              data={[1, 2, 3]}
-              showsVerticalScrollIndicator={false}
-              style={styles.container}
-              renderItem={({index}) => {
-                return (
-                  <View>
-                    {index == 0 && (
-                      <View style={{marginVertical: 8}}>
-                        <SwipeButton
-                          onToggle={handleToggle}
-                          showDraftRefresh={showDraftRefresh}
-                        />
-                      </View>
-                    )}
-                    {index == 1 && !toggleState && (
-                      <View style={{alignSelf: 'center'}}>
-                        <TouchableOpacity
-                          onPress={handleMasterData}
-                          style={[
-                            styles.btn,
-                            {
-                              backgroundColor: colors.btn,
-                              width: 140,
-                            },
-                          ]}>
-                          <PrimaryText
-                            paddingRight={10}
-                            isSemiBold
-                            isWhite
-                            size_12>
-                            Master Data
-                          </PrimaryText>
-                          <AntDesign
-                            name="download"
-                            color={colors.white}
-                            size={12}
+                    <View>
+                      {index == 0 && (
+                        <View style={{marginVertical: 8}}>
+                          <SwipeButton
+                            onToggle={handleToggle}
+                            showDraftRefresh={showDraftRefresh}
                           />
-                        </TouchableOpacity>
-                      </View>
-                    )}
-                    {index == 2 && (
-                      <View>
-                        {!toggleState ? (
-                          <View>
-                            <View style={styles.btnCard}>
-                              <TouchableOpacity
-                                onPress={syncAllData}
-                                style={styles.sync}>
-                                <PrimaryText
-                                  size_12
-                                  paddingRight={4}
-                                  isSemiBold
-                                  isWhite>
-                                  {'Download'}
-                                </PrimaryText>
-                                <AntDesign
-                                  name="download"
-                                  color={colors.white}
-                                  size={16}
-                                />
-                              </TouchableOpacity>
-                              <TouchableOpacity
-                                onPress={uploadDraftData}
-                                style={styles.sync}>
-                                <PrimaryText
-                                  size_12
-                                  paddingRight={4}
-                                  isSemiBold
-                                  isWhite>
-                                  {'Upload'}
-                                </PrimaryText>
-                                <Ionicons
-                                  name="cloud-upload-outline"
-                                  color={colors.white}
-                                  size={16}
-                                />
-                              </TouchableOpacity>
-                            </View>
-                            <TouchableOpacity>
-                              <PrimaryText
-                                isCenter
-                                paddingTop={8}
-                                paddingBottom={8}
-                                isBold
-                                size_12>
-                                PENDING COUNT
-                              </PrimaryText>
-                            </TouchableOpacity>
-                            {showPendingRefresh ? (
-                              <View style={styles.refreshContainer}>
-                                <PrimaryText isSemiBold size_12>
-                                  No pending tasks found.
-                                </PrimaryText>
+                        </View>
+                      )}
+                      {index == 1 && !toggleState && (
+                        <View style={{alignSelf: 'center'}}>
+                          <TouchableOpacity
+                            onPress={handleMasterData}
+                            style={[
+                              styles.btn,
+                              {
+                                backgroundColor: colors.btn,
+                                width: 140,
+                              },
+                            ]}>
+                            <PrimaryText
+                              paddingRight={10}
+                              isSemiBold
+                              isWhite
+                              size_12>
+                              Master Data
+                            </PrimaryText>
+                            <AntDesign
+                              name="download"
+                              color={colors.white}
+                              size={12}
+                            />
+                          </TouchableOpacity>
+                        </View>
+                      )}
+                      {index == 2 && (
+                        <View>
+                          {!toggleState ? (
+                            <View>
+                              <View style={styles.btnCard}>
                                 <TouchableOpacity
-                                  style={{marginVertical: 12}}
-                                  onPress={syncAllData}>
+                                  onPress={syncAllData}
+                                  style={styles.sync}>
+                                  <PrimaryText
+                                    size_12
+                                    paddingRight={4}
+                                    isSemiBold
+                                    isWhite>
+                                    {'Download'}
+                                  </PrimaryText>
                                   <AntDesign
                                     name="download"
-                                    color={colors.black}
-                                    size={28}
-                                    style={styles.boldIcon}
+                                    color={colors.white}
+                                    size={16}
+                                  />
+                                </TouchableOpacity>
+                                <TouchableOpacity
+                                  onPress={uploadDraftData}
+                                  style={styles.sync}>
+                                  <PrimaryText
+                                    size_12
+                                    paddingRight={4}
+                                    isSemiBold
+                                    isWhite>
+                                    {'Upload'}
+                                  </PrimaryText>
+                                  <Ionicons
+                                    name="cloud-upload-outline"
+                                    color={colors.white}
+                                    size={16}
                                   />
                                 </TouchableOpacity>
                               </View>
-                            ) : (
-                              <>
-                                {renderDashboardItems(DashboardData)}
-                                {rejectedList.length > 0 && (
-                                  <View style={{paddingBottom: 80}}>
-                                    <PrimaryText
-                                      isBold
-                                      size_12
-                                      isCenter
-                                      paddingTop={8}
-                                      paddingBottom={8}>
-                                      REJECTED COUNT
-                                    </PrimaryText>
-
-                                    {showRejectedRefresh ? (
-                                      <View style={[styles.refreshContainer]}>
-                                        <PrimaryText isSemiBold size_12>
-                                          No rejected tasks found.
-                                        </PrimaryText>
-                                      </View>
-                                    ) : (
-                                      renderDashboardItems(rejectedList)
-                                    )}
-                                  </View>
-                                )}
-                              </>
-                            )}
-                          </View>
-                        ) : (
-                          <View>
-                            <PrimaryText isSemiBold size_12>
-                              Dashboard: Newly created module items only shown.
-                            </PrimaryText>
-                            <View style={styles.btnCard}>
-                              <TouchableOpacity
-                                onPress={uploadDraftData}
-                                style={styles.sync}>
+                              <TouchableOpacity>
                                 <PrimaryText
-                                  size_12
-                                  paddingRight={4}
-                                  isSemiBold
-                                  isWhite>
-                                  {'Upload'}
+                                  isCenter
+                                  paddingTop={8}
+                                  paddingBottom={8}
+                                  isBold
+                                  size_12>
+                                  PENDING COUNT
                                 </PrimaryText>
-                                <Ionicons
-                                  name="cloud-upload-outline"
-                                  color={colors.white}
-                                  size={14}
-                                />
                               </TouchableOpacity>
+                              {showPendingRefresh ? (
+                                <View style={styles.refreshContainer}>
+                                  <PrimaryText isSemiBold size_12>
+                                    No pending tasks found.
+                                  </PrimaryText>
+                                  <TouchableOpacity
+                                    style={{marginVertical: 12}}
+                                    onPress={syncAllData}>
+                                    <AntDesign
+                                      name="download"
+                                      color={colors.black}
+                                      size={28}
+                                      style={styles.boldIcon}
+                                    />
+                                  </TouchableOpacity>
+                                </View>
+                              ) : (
+                                <>
+                                  {renderDashboardItems(DashboardData)}
+                                  {rejectedList.length > 0 && (
+                                    <View style={{paddingBottom: 80}}>
+                                      <PrimaryText
+                                        isBold
+                                        size_12
+                                        isCenter
+                                        paddingTop={8}
+                                        paddingBottom={8}>
+                                        REJECTED COUNT
+                                      </PrimaryText>
+
+                                      {showRejectedRefresh ? (
+                                        <View style={[styles.refreshContainer]}>
+                                          <PrimaryText isSemiBold size_12>
+                                            No rejected tasks found.
+                                          </PrimaryText>
+                                        </View>
+                                      ) : (
+                                        renderDashboardItems(rejectedList)
+                                      )}
+                                    </View>
+                                  )}
+                                </>
+                              )}
                             </View>
-                            <TouchableOpacity>
-                              <PrimaryText
-                                isCenter
-                                paddingTop={8}
-                                paddingBottom={8}
-                                isBold
-                                size_12>
-                                DRAFT
+                          ) : (
+                            <View>
+                              <PrimaryText isSemiBold size_12>
+                                Dashboard: Newly created module items only
+                                shown.
                               </PrimaryText>
-                            </TouchableOpacity>
-                            {showDraftRefresh ? (
-                              <View style={styles.refreshContainer}>
-                                <PrimaryText
-                                  isSemiBold
-                                  size_12
-                                  paddingBottom={72}>
-                                  No draft tasks found.
-                                </PrimaryText>
+                              <View style={styles.btnCard}>
+                                <TouchableOpacity
+                                  onPress={uploadDraftData}
+                                  style={styles.sync}>
+                                  <PrimaryText
+                                    size_12
+                                    paddingRight={4}
+                                    isSemiBold
+                                    isWhite>
+                                    {'Upload'}
+                                  </PrimaryText>
+                                  <Ionicons
+                                    name="cloud-upload-outline"
+                                    color={colors.white}
+                                    size={14}
+                                  />
+                                </TouchableOpacity>
                               </View>
-                            ) : (
-                              renderDashboardItems(draftList)
-                            )}
-                          </View>
-                        )}
-                      </View>
-                    )}
-                  </View>
-                );
-              }}
-            />
-          </View>
-          {SessionData.IsBetaUser && (
-            <View style={[styles.bottomCard1, commonStyles.shadowElevation_5]}>
+                              <TouchableOpacity>
+                                <PrimaryText
+                                  isCenter
+                                  paddingTop={8}
+                                  paddingBottom={8}
+                                  isBold
+                                  size_12>
+                                  DRAFT
+                                </PrimaryText>
+                              </TouchableOpacity>
+                              {showDraftRefresh ? (
+                                <View style={styles.refreshContainer}>
+                                  <PrimaryText
+                                    isSemiBold
+                                    size_12
+                                    paddingBottom={72}>
+                                    No draft tasks found.
+                                  </PrimaryText>
+                                </View>
+                              ) : (
+                                renderDashboardItems(draftList)
+                              )}
+                            </View>
+                          )}
+                        </View>
+                      )}
+                    </View>
+                  );
+                }}
+              />
+            </View>
+            {SessionData.IsBetaUser && (
+              <View
+                style={[styles.bottomCard1, commonStyles.shadowElevation_5]}>
+                <TouchableOpacity
+                  onPress={() => navigation.navigate(RouteName.ChatBotHome)}>
+                  <Image
+                    source={require('../../assets/images/dhruv.jpg')}
+                    style={{width: 30, height: 30}}
+                  />
+                </TouchableOpacity>
+              </View>
+            )}
+
+            <View style={[styles.bottomCard, commonStyles.shadowElevation_5]}>
               <TouchableOpacity
-                onPress={() => navigation.navigate(RouteName.ChatBotHome)}>
+                onPress={() => navigation.navigate(RouteName.Menu)}>
                 <Image
-                  source={require('../../assets/images/dhruv.jpg')}
+                  source={require('../../assets/images/homed.png')}
                   style={{width: 30, height: 30}}
                 />
               </TouchableOpacity>
             </View>
-          )}
-
-          <View style={[styles.bottomCard, commonStyles.shadowElevation_5]}>
-            <TouchableOpacity
-              onPress={() => navigation.navigate(RouteName.Menu)}>
-              <Image
-                source={require('../../assets/images/homed.png')}
-                style={{width: 30, height: 30}}
-              />
-            </TouchableOpacity>
-          </View>
-          <View
-            style={{
-              flex: 1,
-              alignSelf: 'center',
-              position: 'absolute',
-              bottom: 0,
-            }}>
-            <PrimaryText isSemiBold paddingBottom={12}>
-              Powered By{' '}
-              <PrimaryText isBold isColor={colors.pri}>
-                GPL IT
+            <View
+              style={{
+                flex: 1,
+                alignSelf: 'center',
+                position: 'absolute',
+                bottom: 0,
+              }}>
+              <PrimaryText isSemiBold paddingBottom={12}>
+                Powered By{' '}
+                <PrimaryText isBold isColor={colors.pri}>
+                  GPL IT
+                </PrimaryText>
               </PrimaryText>
-            </PrimaryText>
-          </View>
+            </View>
 
-          {!isDataLoading && isVisible && (
-            <ForceUpdateModal
-              isVisible={isVisible}
-              onYesPress={onYesPress}
-              onNoPress={onNoPress}
-              forceUpdate={forceUpdate}
-            />
-          )}
-        </>
-      )}
+            {!isDataLoading && isVisible && (
+              <ForceUpdateModal
+                isVisible={isVisible}
+                onYesPress={onYesPress}
+                onNoPress={onNoPress}
+                forceUpdate={forceUpdate}
+              />
+            )}
+          </>
+        )}
+      </ScrollView>
     </SafeView>
   );
 };
@@ -474,6 +469,7 @@ const styles = StyleSheet.create({
   main: {
     justifyContent: 'space-between',
     flex: 1,
+    paddingBottom: 60,
   },
   btnCard: {
     flexDirection: 'row',
