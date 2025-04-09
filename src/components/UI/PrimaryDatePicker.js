@@ -61,7 +61,7 @@ export default function PrimaryDatePicker({
         <DateTimePickerModal
           isVisible={isDatePickerVisible}
           mode={dateMode}
-          maximumDate={new Date()}
+          // maximumDate={new Date()}
           date={defaultValueDate}
           onConfirm={submitHandler}
           onCancel={hideDatePicker}
