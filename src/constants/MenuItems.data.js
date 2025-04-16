@@ -1203,7 +1203,7 @@ const MenuItems = [
       {
         Id: 1,
         Path: RouteName.PDProjectList,
-        Icon: '',
+        Icon: require('../assets/Icons/new.png'),
         Title: 'Add New PD Review',
         AdditionalData: Enums.PDREVIEW_LIST_TYPE.NEW_ENTRY,
         Access: [
@@ -1215,7 +1215,7 @@ const MenuItems = [
       {
         Id: 2,
         Path: RouteName.PDReviewsList,
-        Icon: '',
+        Icon: require('../assets/Icons/pending.png'),
         Title: 'Pending PD Review',
         AdditionalData: Enums.PDREVIEW_LIST_TYPE.PENDING_PDREVIEW,
         Access: [
@@ -1227,7 +1227,7 @@ const MenuItems = [
       {
         Id: 3,
         Path: RouteName.PDReviewsList,
-        Icon: '',
+        Icon: require('../assets/Icons/old.png'),
         Title: 'PD Review History',
         AdditionalData: Enums.PDREVIEW_LIST_TYPE.PDREVIEW_HISTORY,
         Access: [

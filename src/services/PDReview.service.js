@@ -111,11 +111,11 @@ export const savePDReviewDetails = async pdData => {
   );
 };
 
-const extractTitles = data => {
+const extractIds = data => {
   if (data == undefined || data == '' || data == null) {
     return '';
   }
-  if (data) return data.map(item => item.title).join(', ');
+  if (data) return data.map(item => item.id).join(', ');
   return '';
 };
 
@@ -127,20 +127,20 @@ const savePDReviewItem = async (pdData, apiResult, userId) => {
     reviewRecordId: apiResult.reviewID,
     reviewId: pdData.reviewId,
     pdId: pdData.pdId,
-    reviewDate: dateTimeUtils.convertToISODate(pdData?.EntryDate?.date),
+    reviewDate: pdData?.EntryDate?.value,
     actiontoMeetQSI: pdData.ProgressAction.value,
     qualityIssuesDiscussed: pdData.FatalIssue.value,
     keyTakeaways: pdData.KeyAction.value,
-    attendees: pdData.Attendees.value,
+    attendees: extractIds(pdData.Attendees.value),
     comments: pdData.Comments.value,
-    fromDate: '2024-01-01T06:00:00.000Z',
-    toDate: '2024-01-01T06:00:00.000Z',
+
     month: monthNo,
     isPDLeave: pdData.PDLeave?.value.Name === 'Yes' ? true : false,
-    startTime: dateTimeUtils.convertTimeToISO(pdData?.StartTime?.time),
-    endTime: dateTimeUtils.convertTimeToISO(pdData?.EndTime?.time),
+    startTime: pdData?.StartTime?.time,
+    endTime: pdData?.EndTime?.time,
     progressOnIssue: pdData.ProgressAction.value,
     projectId: pdData.projectId,
+    ProgressStatus: pdData.ProgressAction.value,
   });
   console.log('revieeeeeee', reviewData);
 
@@ -228,7 +228,7 @@ export const getSingleReview = async monthNo => {
 export const getPDData = async monthNo => {
   const currentYear = new Date().getFullYear();
   const sessionData = await GetData('session');
-  console.log('data==========', sessionData.UserId, monthNo, currentYear);
+
   return AxiosRequest({
     url: `PD/Get?userId=${sessionData.UserId}&month=${monthNo}&year=${currentYear}`,
     method: 'GET',
@@ -360,6 +360,46 @@ export const getReviewList = async (Id, projectId) => {
         success: false,
         errorMessage: error.message,
         singleReviewItem: {},
+      };
+    });
+};
+
+export const getEmployeeAuditList = async Id => {
+  return AxiosRequest({
+    url: `AuditQT/Users`,
+    method: 'GET',
+    headers: {'Content-Type': 'application/json'},
+  })
+    .then(response => {
+      const returnData = {
+        success: true,
+        errorMessage: '',
+        employeeData: {},
+      };
+
+      if (response.status !== 200) {
+        //Alert.alert('Error', 'Something Went Wrong At Server Side.');
+        returnData.success = false;
+        returnData.errorMessage =
+          'Something Went Wrong (Unable To Communicate With Server)';
+        return returnData;
+      }
+      if (response.data.status === false) {
+        returnData.success = false;
+        returnData.errorMessage =
+          'Something Went Wrong (No Data Received From Server)';
+        return returnData;
+      }
+
+      returnData.employeeData = response.data.data;
+
+      return returnData;
+    })
+    .catch(error => {
+      return {
+        success: false,
+        errorMessage: error.message,
+        employeeData: {},
       };
     });
 };

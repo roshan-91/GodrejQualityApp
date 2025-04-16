@@ -4,6 +4,7 @@ import * as SuggestionService from '../../../services/Suggestion.service';
 import {
   ConvertToUserFormat,
   ConvertToUserFormatWithTime,
+  convertTo12HourFormat,
   convertToISODate,
   formatTime,
   getMonthNumber,
@@ -65,11 +66,11 @@ export default function usePDReviewNew(route, navigation) {
       isValid: true,
     },
     StartTime: {
-      time: formatTime(defaultValues?.startTime) || '',
+      time: defaultValues?.startTime + '' || '',
       isValid: true,
     },
     EndTime: {
-      time: formatTime(defaultValues?.endTime) || '',
+      time: defaultValues?.endTime + '' || '',
       isValid: true,
     },
     KeyAction: {
@@ -192,13 +193,19 @@ export default function usePDReviewNew(route, navigation) {
     });
   };
 
+  function convertToISODate(dateStr) {
+    const [day, month, year] = dateStr.split('-');
+    return `${year}-${month}-${day}`;
+  }
+
   const onDatePicked = date => {
     const dateIsValid = isDateIncludeInWeek(date, formValues.reviewId);
+
     if (dateIsValid) {
       setFormValues(prevFormValues => ({
         ...prevFormValues,
         EntryDate: {
-          value: date,
+          value: convertToISODate(date),
           isValid: true,
         },
       }));
@@ -233,6 +240,11 @@ export default function usePDReviewNew(route, navigation) {
           time: value,
           isValid: true,
         },
+        EndTime: {
+          time: '',
+          isValid: true,
+        },
+        EndTimeError: '',
       }));
     } else {
       const validationForEndTime = validateEndTime(
@@ -272,7 +284,7 @@ export default function usePDReviewNew(route, navigation) {
 
       const selectedTitles = updatedData
         .filter(item => item.isSelected)
-        .map(item => item.title); // Only save titles
+        .map(item => item); // Only save titles
 
       setFormValues(curInputs => ({
         ...curInputs,
@@ -421,51 +433,70 @@ export default function usePDReviewNew(route, navigation) {
   const handleNames = item => {};
 
   const getInitialComboSuggestions = async () => {
-    setIsDataLoading(true);
-    const sessionData = await GetData('session');
+    try {
+      setIsDataLoading(true);
 
-    const leaveData = [
-      {id: 0, title: 'No'},
-      {id: 1, title: 'Yes'},
-    ];
-    setPdLeaveComboData(leaveData);
-    setPdName(sessionData.UserName);
-    const monthNos = await getMonthNumber(formValues.reviewId);
-    setMonthNo(monthNos);
-    const weekNoData = await getWeekNumber();
-    const monthNo = await getMonthNumber(weekNoData);
-    const qsiRes = await PDReviewService.getPreviosQSI(
-      monthNo,
-      formValues.Project.value.Id,
-    );
+      const sessionData = await GetData('session');
+      setPdName(sessionData.UserName);
 
-    setIsDataLoading(false);
-  };
+      setPdLeaveComboData([
+        {id: 0, title: 'No'},
+        {id: 1, title: 'Yes'},
+      ]);
 
-  const getDependingComboSuggestions = async () => {
-    const _employeeData = [];
-    let tempData = await PDReviewService.getEmployeeList(
-      formValues?.Project?.value?.ID,
-    );
+      const monthNos = await getMonthNumber(formValues.reviewId);
+      setMonthNo(monthNos);
 
-    if (tempData.success) {
-      tempData = tempData?.employeeData?.items;
-      tempData?.forEach(element => {
-        _employeeData?.push({
-          id: element.employeeId,
-          title: element.firstName.trim() + ' ' + element.lastName.trim(),
-          isSelected: false,
+      const weekNoData = await getWeekNumber();
+      const monthNo = await getMonthNumber(weekNoData);
+
+      await PDReviewService.getPreviosQSI(monthNo, formValues.Project.value.Id);
+
+      const response = await PDReviewService.getEmployeeAuditList();
+
+      if (response.success) {
+        const employeeItems = response?.employeeData?.items || [];
+
+        const selectedIds = defaultValues?.attendees
+          ? defaultValues.attendees
+              .split(',')
+              .map(id => parseInt(id?.trim(), 10))
+          : [];
+
+        const _employeeData = employeeItems.map(emp => {
+          const isSelected = selectedIds.includes(emp.employeeId);
+          return {
+            id: emp.employeeId,
+            title: `${emp?.userName?.trim()}`,
+            isSelected,
+          };
         });
-      });
-      setAttendeesComboData(_employeeData);
-      return;
-    }
-    handleError('Employee list Error', tempData.errorMessage);
-  };
+        _employeeData.sort(
+          (a, b) => Number(b.isSelected) - Number(a.isSelected),
+        );
 
-  useEffect(() => {
-    getDependingComboSuggestions();
-  }, [formValues?.Project?.value?.Id]);
+        setAttendeesComboData(_employeeData);
+
+        const selectedTitles = _employeeData
+          .filter(item => item.isSelected)
+          .map(item => item);
+
+        setFormValues(prev => ({
+          ...prev,
+          Attendees: {
+            value: selectedTitles,
+            isValid: true,
+          },
+        }));
+      } else {
+        handleError('Employee list Error', response.errorMessage);
+      }
+    } catch (error) {
+      handleError('Initialization Error', error.message);
+    } finally {
+      setIsDataLoading(false);
+    }
+  };
 
   // Initially Get All The Suggestions
   useEffect(() => {

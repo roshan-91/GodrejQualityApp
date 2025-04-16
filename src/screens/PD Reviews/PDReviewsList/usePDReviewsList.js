@@ -1,22 +1,22 @@
-import { useEffect, useState } from "react";
-import Enums from "../../../constants/Enums";
-import * as PDReviewService from "../../../services/PDReview.service";
+import {useEffect, useState} from 'react';
+import Enums from '../../../constants/Enums';
+import * as PDReviewService from '../../../services/PDReview.service';
 import {
   getCurrentMonthNumber,
   getMonthNumber,
   getWeekNumber,
   isTimeDifferenceGreaterThan30Minutes,
-} from "../../../utils/datetime.utils";
-import { RouteName } from "../../../constants/RouteName";
-import { Alert } from "react-native";
+} from '../../../utils/datetime.utils';
+import {RouteName} from '../../../constants/RouteName';
+import {Alert} from 'react-native';
 
 export default function usePDReviewsList(route, navigation) {
   const [pdReviewListData, setPDReviewListData] = useState([]);
   const [isDataLoading, setIsDataLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [weekNo, setWeekNo] = useState("");
-  const [monthNo, setMonthNo] = useState("");
-  const [projectId, setProjectId] = useState("");
+  const [error, setError] = useState('');
+  const [weekNo, setWeekNo] = useState('');
+  const [monthNo, setMonthNo] = useState('');
+  const [projectId, setProjectId] = useState('');
   const [status, setStatus] = useState(null);
 
   let listType = route?.params?.type;
@@ -36,40 +36,40 @@ export default function usePDReviewsList(route, navigation) {
     setIsDataLoading(false);
   };
 
-  const handleAddReview = (item) => {
+  const handleAddReview = item => {
     navigation.navigate(RouteName.PDReviewsNew, {
       pdReviewData: item,
       status: status,
     });
   };
 
-  const handlePendingReview = (item) => {
+  const handlePendingReview = item => {
     navigation.navigate(RouteName.PDReviewsNew, {
       pdReviewData: item,
       status: status,
     });
   };
 
-  const handleAddPending = (item) => {
+  const handleAddPending = item => {
     navigation.navigate(RouteName.PDReviewsNew, {
       pdReviewData: item,
       status: status,
     });
   };
 
-  const handleHistory = (item) => {
-    navigation.navigate(RouteName.PDReviewsNew_Step2, (itemData = { item }));
+  const handleHistory = item => {
+    navigation.navigate(RouteName.PDReviewsNew_Step2, (itemData = {item}));
   };
 
   const getPDReviewList = async () => {
     const serverDate = await PDReviewService.GetServerDateForPd();
     const serverTimeMatch = await isTimeDifferenceGreaterThan30Minutes(
-      serverDate.serverDate
+      serverDate.serverDate,
     );
     if (serverTimeMatch) {
       Alert.alert(
-        "Time Error",
-        "The time on your device seems to be mismatched with the server. Please update your date and time settings."
+        'Time Error',
+        'The time on your device seems to be mismatched with the server. Please update your date and time settings.',
       );
       return;
     }
@@ -81,8 +81,10 @@ export default function usePDReviewsList(route, navigation) {
       setMonthNo(monthNo);
       const PDReviewListResult = await PDReviewService.getReviewListData(
         routeData.pdId,
-        routeData.projectId
+        routeData.projectId,
       );
+
+      console.log(PDReviewListResult);
 
       // setProjectId(PDReviewListResult?.pdData?.projectId);
       setPDReviewListData(PDReviewListResult?.pdData);
@@ -106,7 +108,7 @@ export default function usePDReviewsList(route, navigation) {
         PDReviewListResults.pdData[0].pdId,
         weekNoData,
         month,
-        isFirstReview
+        isFirstReview,
       );
 
       if (PDReviewListResult.success) {
@@ -118,25 +120,15 @@ export default function usePDReviewsList(route, navigation) {
     }
     //history
     if (listType == Enums.PDREVIEW_LIST_TYPE.PDREVIEW_HISTORY) {
+      const monthNo = await getMonthNumber();
 
-      const weekNoData = await getWeekNumber();
-      const monthNo = await getMonthNumber(weekNoData);
       const PDReviewListResult = await PDReviewService.getPDData(monthNo);
-      if(PDReviewListResult.success){
+      if (PDReviewListResult.success) {
         setPDReviewListData(PDReviewListResult?.pdData);
-  
-      }else{
-        Alert.alert("Error", PDReviewListResult.errorMessage)
+      } else {
+        Alert.alert('Error', PDReviewListResult.errorMessage);
       }
-    //   const PDReviewListResult = await PDReviewService.getPDReviewList();
-
-    //   if (PDReviewListResult.success) {
-    //     setPDReviewListData(PDReviewListResult?.pdReviewList);
-    //   } else {
-    //     Alert.alert(PDReviewListResult?.errorMessage);
-    //   }
     }
-
   };
 
   // first time data

@@ -44,28 +44,6 @@ const Menu = ({route, navigation}) => {
     setDeleteModal,
   ] = useMenu(route, navigation);
 
-  const opacity = useRef(new Animated.Value(1)).current;
-
-  useEffect(() => {
-    const blink = Animated.loop(
-      Animated.sequence([
-        Animated.timing(opacity, {
-          toValue: 0,
-          duration: 1000,
-          useNativeDriver: true,
-        }),
-        Animated.timing(opacity, {
-          toValue: 1,
-          duration: 1000,
-          useNativeDriver: true,
-        }),
-      ]),
-    );
-    blink.start();
-
-    return () => blink.stop();
-  }, [opacity]);
-
   const [currentIndex, setCurrentIndex] = useState(0);
 
   // Handle pagination
@@ -227,7 +205,7 @@ export default Menu;
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: colors.black,
+    // backgroundColor: colors.black,
   },
   container: {
     flex: 1,

@@ -1,13 +1,13 @@
-import React, { useState } from "react";
-import { StyleSheet, Text, View, TouchableHighlight } from "react-native";
-import GlobalStyle, { neoFontFamily, size } from "../../constants/GlobalStyle";
-import PrimaryButton from "../UI/PrimaryButton";
-import Enums from "../../constants/Enums";
-import * as StringHelper from "./../../utils/string.utils";
-import PrimaryText from "../UI/PrimaryText";
-import { getMonthName } from "../../utils/uiHelper.utils";
-import { ConvertToUserFormat } from "../../utils/datetime.utils";
-import { colors } from "../../utils/theme";
+import React, {useState} from 'react';
+import {StyleSheet, Text, View, TouchableHighlight} from 'react-native';
+import GlobalStyle, {neoFontFamily, size} from '../../constants/GlobalStyle';
+import PrimaryButton from '../UI/PrimaryButton';
+import Enums from '../../constants/Enums';
+import * as StringHelper from './../../utils/string.utils';
+import PrimaryText from '../UI/PrimaryText';
+import {getMonthName} from '../../utils/uiHelper.utils';
+import {ConvertToUserFormat} from '../../utils/datetime.utils';
+import {colors, commonStyles} from '../../utils/theme';
 
 export default function PDReview_Item({
   itemData,
@@ -19,8 +19,6 @@ export default function PDReview_Item({
 }) {
   itemData = itemData?.item;
 
- 
-
   const [detailsVisibility, setDetailsVisibility] = useState(false);
 
   let headerBorderColor = colors.pending;
@@ -29,15 +27,14 @@ export default function PDReview_Item({
     headerBorderColor = colors.approved;
   }
   const toggleVisibility = () => {
-    setDetailsVisibility((currData) => {
+    setDetailsVisibility(currData => {
       return !currData;
     });
   };
 
-
   let buttonGroup = weekNo === itemData.reviewId && (
     <PrimaryButton
-      title={itemData.isFilled ? "Edit Review" : "Add Review"}
+      title={itemData.isFilled ? 'Edit Review' : 'Add Review'}
       buttonStyles={styles.button}
       textStyles={styles.buttonText}
       onPress={handleAddReview}
@@ -46,7 +43,7 @@ export default function PDReview_Item({
   if (listType === Enums.PDREVIEW_LIST_TYPE.PENDING_PDREVIEW) {
     buttonGroup = (
       <PrimaryButton
-        title={"Add Pending Review"}
+        title={'Add Pending Review'}
         buttonStyles={styles.button}
         textStyles={styles.buttonText}
         onPress={handlePendingReview}
@@ -57,35 +54,41 @@ export default function PDReview_Item({
   return (
     <View style={styles.root}>
       <TouchableHighlight
-        style={{ ...styles.header, backgroundColor: headerBorderColor }}
-        onPress={toggleVisibility}
-      >
+        style={[
+          {
+            ...styles.header,
+            borderLeftWidth: 2,
+            borderLeftColor: headerBorderColor,
+          },
+          commonStyles.shadowElevation_5,
+        ]}
+        onPress={toggleVisibility}>
         <>
           <View>
-            <PrimaryText  isSemiBold isSizeMedium paddingBottom={4}>
+            <PrimaryText isSemiBold isSizeMedium paddingBottom={4}>
               Week No : {itemData?.reviewId}
             </PrimaryText>
 
-            <PrimaryText isSemiBold >
-              Project N. :{" "}
+            <PrimaryText isSemiBold>
+              Project N. :{' '}
               {itemData.projectName
                 ? StringHelper.GetMinifiedString(itemData?.projectName, 12)
-                : "---"}{" "}
+                : '---'}{' '}
             </PrimaryText>
           </View>
           <View>
-            <PrimaryText  isSemiBold paddingBottom={4}>
-              Filled : {itemData?.isFilled ? "Yes" : "No"}
+            <PrimaryText isSemiBold paddingBottom={4}>
+              Filled : {itemData?.isFilled ? 'Yes' : 'No'}
             </PrimaryText>
 
-            <PrimaryText  isSemiBold paddingBottom={4}>
+            <PrimaryText isSemiBold paddingBottom={4}>
               PD ID : {itemData.pdId}
             </PrimaryText>
           </View>
         </>
       </TouchableHighlight>
       {detailsVisibility && (
-        <TouchableHighlight style={{backgroundColor:colors.white}}>
+        <TouchableHighlight style={{backgroundColor: colors.white}}>
           <>
             <View style={styles.body}>
               <PrimaryText isSemiBold>
@@ -94,23 +97,23 @@ export default function PDReview_Item({
             </View>
             <View style={styles.body}>
               <PrimaryText isSemiBold>
-                PD on Leave : {itemData.isPDOnLeave  ? "Yes" : "No" }
+                PD on Leave : {itemData.isPDOnLeave ? 'Yes' : 'No'}
               </PrimaryText>
               <PrimaryText isSemiBold>
-                Review Date :{" "}
+                Review Date :{' '}
                 {itemData.reviewDate
                   ? ConvertToUserFormat(itemData.reviewDate)
-                  : "--/--/----"}
+                  : '--/--/----'}
               </PrimaryText>
             </View>
             <View style={styles.body}>
               <PrimaryText isSemiBold>
-                Previous QSI :{" "}
-                {itemData.previousQSI > 1 ? itemData.previousQSI : "0.00"}
+                Previous QSI :{' '}
+                {itemData.previousQSI > 1 ? itemData.previousQSI : '0.00'}
               </PrimaryText>
               <PrimaryText isSemiBold>
-                Targeted QSI :{" "}
-                {itemData.targetedQSI ? itemData.targetedQSI : "---"}
+                Targeted QSI :{' '}
+                {itemData.targetedQSI ? itemData.targetedQSI : '---'}
               </PrimaryText>
             </View>
             {/* <View style={styles.body}>
@@ -123,37 +126,40 @@ export default function PDReview_Item({
             </View> */}
             <View style={styles.body}>
               <PrimaryText isSemiBold>
-                Issues Discussed :{" "}
+                Issues Discussed :{' '}
                 {itemData.qualityIssuesDiscussed
                   ? StringHelper.GetMinifiedString(
                       itemData?.qualityIssuesDiscussed,
-                      28
+                      28,
                     )
-                  : "---"}
+                  : '---'}
               </PrimaryText>
             </View>
             <View style={styles.body}>
               <PrimaryText isSemiBold>
-                Progress on Issues:{" "}
-                {itemData.qualityIssuesDiscussed
-                  ? StringHelper.GetMinifiedString(itemData?.actionPoints, 28)
-                  : "---"}
+                Progress on Issues:{' '}
+                {itemData.progressOnIssue
+                  ? StringHelper.GetMinifiedString(
+                      itemData?.progressOnIssue,
+                      28,
+                    )
+                  : '---'}
               </PrimaryText>
             </View>
             <View style={styles.body}>
               <PrimaryText isSemiBold>
-                Attendees:{" "}
+                Attendees:{' '}
                 {itemData.attendees
                   ? StringHelper.GetMinifiedString(itemData?.attendees, 28)
-                  : "---"}
+                  : '---'}
               </PrimaryText>
             </View>
             <View style={styles.body}>
               <PrimaryText isSemiBold>
-                Comments:{" "}
+                Comments:{' '}
                 {itemData.comments
                   ? StringHelper.GetMinifiedString(itemData?.comments, 28)
-                  : "---"}
+                  : '---'}
               </PrimaryText>
             </View>
 
@@ -169,60 +175,54 @@ const styles = StyleSheet.create({
   root: {
     flex: 1,
 
-  
-
     borderRadius: 8,
   },
   header: {
-    
-    
+    backgroundColor: colors.white,
     paddingHorizontal: 10,
     paddingVertical: 8,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    borderRadius:4
-    
-   
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderRadius: 4,
   },
   headerTextPrimary: {
     color: GlobalStyle.Colors.Secondary,
-    fontFamily: "open-sans-bold",
+    fontFamily: 'open-sans-bold',
     fontSize: 18,
     paddingBottom: 5,
-    borderBottomColor: "#CCCCCC",
+    borderBottomColor: '#CCCCCC',
     borderBottomWidth: 1,
   },
   headerTextSecondary: {
     color: GlobalStyle.Colors.Secondary,
-    fontFamily: "open-sans-bold",
+    fontFamily: 'open-sans-bold',
     fontSize: 16,
   },
   body: {
     paddingHorizontal: 10,
     paddingVertical: 6,
-    borderColor: "#CDCDCD",
+    borderColor: '#CDCDCD',
     borderBottomWidth: 2,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   bodyText: {
     color: GlobalStyle.Colors.Accent,
-    fontFamily: "open-sans",
+    fontFamily: 'open-sans',
     fontSize: 16,
   },
   bodyTextBold: {
     color: GlobalStyle.Colors.Accent,
-    fontFamily: "open-sans-bold",
+    fontFamily: 'open-sans-bold',
     fontSize: 16,
   },
   button: {
- 
     borderRadius: 8,
-    width: "48%",
-    alignSelf: "center",
-  
+    width: '48%',
+    alignSelf: 'center',
+
     paddingVertical: 8,
     marginVertical: 8,
   },
@@ -232,10 +232,10 @@ const styles = StyleSheet.create({
     fontSize: size.sm,
   },
   buttonDelete: {
-    backgroundColor: "transparent",
+    backgroundColor: 'transparent',
     borderRadius: 8,
-    width: "48%",
-    alignSelf: "center",
+    width: '48%',
+    alignSelf: 'center',
     borderColor: GlobalStyle.Colors.Error,
     borderWidth: 1.2,
     paddingVertical: 8,
@@ -243,27 +243,27 @@ const styles = StyleSheet.create({
   },
   buttonTextDelete: {
     color: GlobalStyle.Colors.Error,
-    fontFamily: "open-sans",
+    fontFamily: 'open-sans',
     fontSize: 16,
   },
   buttonSecondary: {
-    backgroundColor: "transparent",
+    backgroundColor: 'transparent',
     borderRadius: 3,
-    width: "48%",
-    alignSelf: "center",
+    width: '48%',
+    alignSelf: 'center',
     borderColor: GlobalStyle.Colors.Accent,
     borderWidth: 1.5,
     padding: 3,
   },
   buttonTextSecondary: {
     color: GlobalStyle.Colors.Accent,
-    fontFamily: "open-sans",
+    fontFamily: 'open-sans',
     fontSize: 20,
   },
   onlineStatusContainer: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   onlineIndicator: {
     minHeight: 20,

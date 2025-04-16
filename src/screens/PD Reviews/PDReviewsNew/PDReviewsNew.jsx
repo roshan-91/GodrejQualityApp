@@ -134,7 +134,7 @@ const PDReviewsNew = ({route, navigation}) => {
               selectedText={"0.000"}
               disabled={true}
             /> */}
-        {formValues.reviewId < 2 && (
+        {formValues?.reviewId < 2 && (
           <View>
             <PrimaryInput
               label="QSI CBE"
@@ -298,6 +298,7 @@ const styles = StyleSheet.create({
   },
   container: {
     paddingHorizontal: 20,
+    marginBottom: 20,
   },
   button: {
     marginTop: 10,

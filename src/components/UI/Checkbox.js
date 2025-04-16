@@ -31,7 +31,7 @@ const Checkbox = ({
   const displayValue = data?.length
     ? data
         .filter(item => item.isSelected)
-        .map(item => item.title)
+        .map((item, index) => `${index + 1}. ${item.title}`)
         .join(', ')
     : '---';
 
@@ -63,9 +63,7 @@ const Checkbox = ({
       </PrimaryText>
       <TouchableOpacity style={styles.labelContainer} onPress={handleToggle}>
         <PrimaryText isBold paddingLeft={8} paddingRight={12} isSizeMedium>
-          {value
-            ? stringManifest.GetMinifiedString(displayValue, 80)
-            : `Select ${label}`}
+          {value ? displayValue : `Select ${label}`}
         </PrimaryText>
         <AntDesign
           name={dropDown ? 'caretup' : 'caretdown'}

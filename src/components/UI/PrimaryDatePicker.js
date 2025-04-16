@@ -62,7 +62,7 @@ export default function PrimaryDatePicker({
           isVisible={isDatePickerVisible}
           mode={dateMode}
           // maximumDate={new Date()}
-          date={defaultValueDate}
+          // date={new }
           onConfirm={submitHandler}
           onCancel={hideDatePicker}
         />

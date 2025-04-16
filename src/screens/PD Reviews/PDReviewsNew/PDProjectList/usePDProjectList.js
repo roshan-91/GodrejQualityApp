@@ -68,6 +68,7 @@ export default function usePDProjectList(route, navigation) {
     const weekNoData = await getWeekNumber();
     const monthNo = await getMonthNumber(weekNoData);
     const PDReviewListResult = await PDReviewService.getPDData(monthNo);
+
     if (PDReviewListResult.success) {
       setPDReviewListData(PDReviewListResult?.pdData);
     } else {

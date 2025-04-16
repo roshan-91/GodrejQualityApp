@@ -37,25 +37,10 @@ export default function SubMenu({route, navigation}) {
   return (
     <SafeView style={styles.root}>
       <Header title={menuTitle} />
-      {/* <Modal 
-        animationType="slide"
-        transparent={false}
-        visible={isDataLoading}
-        onRequestClose={() => {
-          Alert.alert("Please Wait", "App Will Start Once Data Is Updated.");
-        }}
-      >
-        <View style={styles.centeredView}>
-          <View style={styles.modalView}>
-            <ActivityIndicator size={62} color={GlobalStyle.Colors.Secondary} />
-            <Text style={styles.modelText}>{loadingDataText}</Text>
-          </View>
-        </View>
-      </Modal> */}
 
       <View style={styles.menuItemContainer}>
-      {menuItems
-          .filter((menuItem) => {
+        {menuItems
+          .filter(menuItem => {
             // If EmployeeRole is defined, check if it includes the current user's role
             if (menuItem.EmployeeRole) {
               return menuItem.EmployeeRole.includes(SessionData.UserRole);
@@ -69,7 +54,7 @@ export default function SubMenu({route, navigation}) {
             // Check if the user's category is in the Access list
             return menuItem.Access.includes(SessionData.Category);
           })
-          .map((menuItem) => (
+          .map(menuItem => (
             <MenuItem
               temp={isDataLoading}
               navigation={navigation}
@@ -79,7 +64,6 @@ export default function SubMenu({route, navigation}) {
               isDataLoading={isDataLoading}
             />
           ))}
-
       </View>
       <Loader
         loading={isDataLoading}
@@ -93,8 +77,8 @@ export default function SubMenu({route, navigation}) {
         handleDate={handleDate}
         formValues={formValues}
         handleEndDates={handleEndDates}
-        handleClear ={handleClear}
-        closeModal={()=>setDateValidationModal(false)}
+        handleClear={handleClear}
+        closeModal={() => setDateValidationModal(false)}
       />
     </SafeView>
   );
@@ -103,6 +87,7 @@ export default function SubMenu({route, navigation}) {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
+    backgroundColor: colors.app_bg,
   },
   menuItemContainer: {
     paddingTop: 20,

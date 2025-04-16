@@ -6,7 +6,7 @@ import GlobalStyle, {
 } from './../../constants/GlobalStyle.js';
 import * as SqliteHelper from './../../utils/localStorage/sqlite.utils';
 import PrimaryText from './PrimaryText.js';
-import {colors} from '../../utils/theme.js';
+import {colors, commonStyles} from '../../utils/theme.js';
 
 export default function MenuItem({
   menuData,
@@ -74,7 +74,7 @@ export default function MenuItem({
 
   return (
     <Pressable
-      style={styles.container}
+      style={[styles.container, commonStyles.shadowElevation_2]}
       android_ripple={{color: GlobalStyle.Colors.Accent}}
       onPress={() => handlePress()}>
       <View style={{flexDirection: 'row'}}>

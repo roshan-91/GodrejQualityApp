@@ -69,7 +69,7 @@ export const colors = {
 
   black: '#363636',
   white: '#FFFFFF',
-  bg: '#EDF2F9',
+  bg: '#F5F5F5',
 
   light_blue: '#e1f5fe',
 
@@ -97,7 +97,7 @@ export const colors = {
 
   amber_400: '#ffca28',
 
-  app_bg: '#FFFBFD',
+  app_bg: '#F5F5F5',
 
   approvedBubble: '#e8f5e9',
   rejectedBubble: '#ffebee',
