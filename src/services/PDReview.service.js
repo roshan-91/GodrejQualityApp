@@ -51,136 +51,120 @@ export const getPDReviewList = async () => {
 };
 
 export const savePDReviewDetails = async pdData => {
-  const sessionData = await GetData('session');
+  try {
+    const sessionData = await GetData('session');
 
-  const reqBody = JSON.stringify({
-    pdId: pdData?.pdId,
-    pdName: sessionData?.UserName,
-    projectId: pdData?.projectId?.toString(),
-    prviousQSI: '0',
-    targetedQSI: pdData?.TargetQSI?.value?.toString(),
-    insertedBy: sessionData?.UserId,
-    updatedBy: 0,
-    isActive: true,
-  });
+    const reqBody = {
+      pdId: pdData?.pdId,
+      pdName: sessionData?.UserName,
+      projectId: pdData?.projectId?.toString(),
+      prviousQSI: '0',
+      targetedQSI: pdData?.TargetQSI?.value?.toString(),
+      insertedBy: sessionData?.UserId,
+      updatedBy: 0,
+      isActive: true,
+    };
 
-  const apiResult = await AxiosRequest({
-    url: '/PD/Save',
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    data: reqBody,
-  })
-    .then(response => {
-      const returnData = {
-        success: true,
-        errorMessage: '',
-        reviewID: {},
-      };
-
-      if (response.status !== 200) {
-        //Alert.alert('Error', 'Something Went Wrong At Server Side.');
-        returnData.success = false;
-        returnData.errorMessage =
-          'Something Went Wrong (Unable To Communicate With Server)';
-        return returnData;
-      }
-      if (response.data.status === false) {
-        returnData.success = false;
-        returnData.errorMessage =
-          'Something Went Wrong (No Data Received From Server)';
-        return returnData;
-      }
-
-      returnData.reviewID = response.data.data;
-
-      return returnData;
-    })
-    .catch(error => {
-      return {
-        success: false,
-        errorMessage: error.message,
-        reviewID: {},
-      };
+    const response = await AxiosRequest({
+      url: '/PD/Save',
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      data: JSON.stringify(reqBody),
     });
 
-  return await savePDReviewItem(
-    pdData,
-    apiResult,
+    if (response.status !== 200 || response.data.status === false) {
+      return {
+        success: false,
+        errorMessage:
+          'Something Went Wrong (Unable To Communicate With Server)',
+        reviewID: {},
+      };
+    }
 
-    sessionData.UserId,
-  );
+    const apiResult = {
+      success: true,
+      errorMessage: '',
+      reviewID: response.data.data,
+    };
+
+    // ✅ Return the result from savePDReviewItem
+    return await savePDReviewItem(pdData, apiResult, sessionData.UserId);
+  } catch (error) {
+    return {
+      success: false,
+      errorMessage: error.message,
+      reviewID: {},
+    };
+  }
 };
 
 const extractIds = data => {
-  if (data == undefined || data == '' || data == null) {
-    return '';
+  if (!data || !Array.isArray(data)) return '';
+  return data.map(item => item.id).join(', ');
+};
+const convertDDMMYYYYtoYYYYMMDD = dateStr => {
+  if (!dateStr) {
+    return null;
   }
-  if (data) return data.map(item => item.id).join(', ');
-  return '';
+  const [day, month, year] = dateStr.split('-');
+  return `${year}-${month}-${day}`;
 };
 
 const savePDReviewItem = async (pdData, apiResult, userId) => {
-  const weekNoData = await dateTimeUtils.getWeekNumber();
-  const monthNo = await dateTimeUtils.getMonthNumber(weekNoData);
+  try {
+    const weekNo = await dateTimeUtils.getWeekNumber();
+    const monthNo = await dateTimeUtils.getMonthNumber(weekNo);
 
-  const reviewData = JSON.stringify({
-    reviewRecordId: apiResult.reviewID,
-    reviewId: pdData.reviewId,
-    pdId: pdData.pdId,
-    reviewDate: pdData?.EntryDate?.value,
-    actiontoMeetQSI: pdData.ProgressAction.value,
-    qualityIssuesDiscussed: pdData.FatalIssue.value,
-    keyTakeaways: pdData.KeyAction.value,
-    attendees: extractIds(pdData.Attendees.value),
-    comments: pdData.Comments.value,
+    const reviewData = {
+      reviewRecordId: apiResult.reviewID,
+      reviewId: pdData.reviewId,
+      pdId: pdData.pdId,
+      reviewDate: pdData?.EntryDate?.value,
+      actiontoMeetQSI: pdData.ProgressAction?.value,
+      qualityIssuesDiscussed: pdData.FatalIssue?.value,
+      keyTakeaways: pdData.KeyAction?.value,
+      attendees: extractIds(pdData.Attendees?.value),
+      comments: pdData.Comments?.value,
+      month: monthNo,
+      isPDLeave: pdData.PDLeave?.value?.Name === 'Yes',
+      startTime: pdData?.StartTime?.time,
+      endTime: pdData?.EndTime?.time,
+      progressOnIssue: pdData.ProgressAction?.value,
+      projectId: pdData.projectId,
+      ProgressStatus: pdData.ProgressAction?.value,
+    };
 
-    month: monthNo,
-    isPDLeave: pdData.PDLeave?.value.Name === 'Yes' ? true : false,
-    startTime: pdData?.StartTime?.time,
-    endTime: pdData?.EndTime?.time,
-    progressOnIssue: pdData.ProgressAction.value,
-    projectId: pdData.projectId,
-    ProgressStatus: pdData.ProgressAction.value,
-  });
-  console.log('revieeeeeee', reviewData);
+    console.log('----- recview data, ', reviewData);
 
-  let review = await AxiosRequest({
-    url: '/PD/SaveReview',
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    data: reviewData,
-  })
-    .then(response => {
-      const returnData = {
-        success: true,
-        errorMessage: '',
-        reviewItemData: {},
-      };
-
-      if (response.status !== 200) {
-        returnData.success = false;
-        returnData.errorMessage =
-          'Something Went Wrong (Unable To Communicate With Server)';
-        return returnData;
-      }
-      if (response.data.status === false) {
-        returnData.success = false;
-        returnData.errorMessage =
-          'Something Went Wrong (No Data Received From Server)';
-        return returnData;
-      }
-
-      console.log('Child review result', returnData);
-    })
-    .catch(error => {
-      return {
-        success: false,
-        errorMessage: error.message,
-        reviewItemData: {},
-      };
+    const response = await AxiosRequest({
+      url: '/PD/SaveReview',
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      data: JSON.stringify(reviewData),
     });
 
-  return apiResult;
+    if (response.status !== 200 || response.data.status === false) {
+      return {
+        success: false,
+        errorMessage:
+          'Something Went Wrong (Unable To Communicate With Server)',
+        reviewID: apiResult.reviewID,
+      };
+    }
+
+    // ✅ Return final result only after second API call succeeds
+    return {
+      success: true,
+      errorMessage: '',
+      reviewID: apiResult.reviewID,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      errorMessage: error.message,
+      reviewID: apiResult.reviewID,
+    };
+  }
 };
 
 //later delete

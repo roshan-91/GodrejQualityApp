@@ -58,7 +58,7 @@ export default function usePDReviewNew(route, navigation) {
       isValid: true,
     },
     EntryDate: {
-      value: ConvertToUserFormat(defaultValues?.reviewDate) || '',
+      value: defaultValues?.reviewDate?.substring(0, 10) || '',
       isValid: true,
     },
     TargetQSI: {
@@ -122,6 +122,7 @@ export default function usePDReviewNew(route, navigation) {
           ProgressAction: true,
           Attendees: true,
           Comments: true,
+          EntryDate: true,
         },
 
         TargetQSI: {
@@ -156,7 +157,17 @@ export default function usePDReviewNew(route, navigation) {
           value: '',
           isValid: true,
         },
+        EntryDate: {
+          value: null,
+          isValid: true,
+        },
       }));
+
+      const updatedEmployees = attendeesComboData.map(item => ({
+        ...item,
+        isSelected: false,
+      }));
+      setAttendeesComboData(updatedEmployees);
     } else {
       setFormValues(curInputs => {
         return {
@@ -314,19 +325,14 @@ export default function usePDReviewNew(route, navigation) {
     // Validation
     if (formValues.PDLeave.value.Name == 'Yes') {
       const projectIsValid = formValues.Project.value.Name.trim().length > 1;
-      const entryIsValid = formValues?.EntryDate?.value?.length > 1;
 
-      if (!projectIsValid || !entryIsValid) {
+      if (!projectIsValid) {
         setFormValues(curInputs => {
           return {
             ...curInputs,
             Project: {
               value: curInputs?.Project?.value,
               isValid: projectIsValid,
-            },
-            EntryDate: {
-              value: curInputs?.EntryDate?.value,
-              isValid: entryIsValid,
             },
           };
         });

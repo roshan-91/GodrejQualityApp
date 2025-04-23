@@ -251,6 +251,7 @@ const PDReviewsNew = ({route, navigation}) => {
         />
 
         <Checkbox
+          disabled={formValues.formFreezeControls.Attendees}
           onTapItem={onTapItem}
           label={'Attendees'}
           data={attendeesComboData}

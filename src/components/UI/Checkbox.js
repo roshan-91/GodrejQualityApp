@@ -23,6 +23,7 @@ const Checkbox = ({
   invalid,
   value = [],
   onTapItem,
+  disabled,
 }) => {
   const [dropDown, setDropDown] = useState(false);
 
@@ -36,6 +37,9 @@ const Checkbox = ({
     : '---';
 
   const handleToggle = () => {
+    if (disabled) {
+      return;
+    }
     setDropDown(!dropDown);
   };
 

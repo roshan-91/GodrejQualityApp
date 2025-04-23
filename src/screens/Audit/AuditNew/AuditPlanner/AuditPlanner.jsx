@@ -4,23 +4,29 @@ import {
   View,
   ActivityIndicator,
   FlatList,
-} from "react-native";
-import React, { useState } from "react";
-import PrimaryButton from "../../../../components/UI/PrimaryButton";
+  TouchableOpacity,
+  Alert,
+} from 'react-native';
+import React, {useState} from 'react';
+import PrimaryButton from '../../../../components/UI/PrimaryButton';
 import GlobalStyle, {
   neoFontFamily,
   size,
-} from "../../../../constants/GlobalStyle";
-import FilterModel from "../../../../components/UI/FilterModel";
+} from '../../../../constants/GlobalStyle';
+import FilterModel from '../../../../components/UI/FilterModel';
 
-import useUpcomingAuditList from "./useAuditPlanner";
-import UpcomingAudit_list_Item from "../../../../components/UpcomingAudit_list_Item/UpcomingAudit_list_Item";
-import PrimaryText from "../../../../components/UI/PrimaryText";
-import SafeView from "../../../../components/UI/SafeView";
-import Header from "../../../../components/UI/Header";
-import Loader from "../../../../components/UI/Loader";
+import useUpcomingAuditList from './useAuditPlanner';
+import UpcomingAudit_list_Item from '../../../../components/UpcomingAudit_list_Item/UpcomingAudit_list_Item';
+import PrimaryText from '../../../../components/UI/PrimaryText';
+import SafeView from '../../../../components/UI/SafeView';
+import Header from '../../../../components/UI/Header';
+import Loader from '../../../../components/UI/Loader';
+import {colors, commonStyles} from '../../../../utils/theme';
+import {RouteName} from '../../../../constants/RouteName';
+import {requestStoragePermission} from '../../../../utils/permissions';
+import RNFetchBlob from 'react-native-blob-util';
 
-const AuditPlanner = ({ route, navigation }) => {
+const AuditPlanner = ({route, navigation}) => {
   const [
     auditDataList,
     isDataLoading,
@@ -35,7 +41,6 @@ const AuditPlanner = ({ route, navigation }) => {
     handleRefresh,
   ] = useUpcomingAuditList(route, navigation);
 
-
   const [isModelOpen, setIsModelOpen] = useState(false);
 
   function onFilterPress(filterData) {
@@ -46,12 +51,10 @@ const AuditPlanner = ({ route, navigation }) => {
     setIsModelOpen(false);
   };
 
-  
-
   if (error) {
     return (
       <View style={styles.loader}>
-        <Text style={{ ...styles.loaderText, color: GlobalStyle.Colors.Error }}>
+        <Text style={{...styles.loaderText, color: GlobalStyle.Colors.Error}}>
           Error : {error.toString()}
         </Text>
       </View>
@@ -61,17 +64,17 @@ const AuditPlanner = ({ route, navigation }) => {
   let mainContent = (
     <>
       <FlatList
-      showsVerticalScrollIndicator={false}
+        showsVerticalScrollIndicator={false}
         style={styles.list}
         data={auditDataList}
-        keyExtractor={(auditData) => auditData.OnlineId}
-        renderItem={({ item }) => {
+        keyExtractor={auditData => auditData.OnlineId}
+        renderItem={({item}) => {
           return (
             <View style={styles.listItem}>
               <UpcomingAudit_list_Item
-                itemData={{ item }}
+                itemData={{item}}
                 onNextPress={() =>
-                  navigation.navigate("AUDITNew", { auditData: item })
+                  navigation.navigate('AUDITNew', {auditData: item})
                 }
               />
             </View>
@@ -80,23 +83,69 @@ const AuditPlanner = ({ route, navigation }) => {
       />
     </>
   );
- 
+
   if (auditDataList?.length === 0) {
     mainContent = (
       <View style={styles.loader}>
-        <PrimaryText isCenter isSizeMedium isBold>No Details Available</PrimaryText>
+        <PrimaryText isCenter isSizeMedium isBold>
+          No Details Available
+        </PrimaryText>
       </View>
     );
   }
-  
+
+  const handlePdf = () => {
+    navigation.navigate(RouteName.PdfShow, {
+      url: 'https://quality.godrejproperties.com:8092/api/ContentFiles/AuditPDF/Geometric Tolerance and Acceptance Criteria (2).pdf',
+    });
+  };
+
+  const handleDownload = async item => {
+    const uri =
+      'https://quality.godrejproperties.com:8092/api/ContentFiles/AuditPDF/Geometric Tolerance and Acceptance Criteria (2).pdf';
+    const fileName = 'Tolerance and Acceptance Criteria (2).pdf';
+
+    const {dirs} = RNFetchBlob.fs;
+    const downloadPath =
+      Platform.OS === 'ios'
+        ? `${dirs.DocumentDir}/${fileName}`
+        : `${dirs.DownloadDir}/${fileName}`;
+
+    try {
+      const res = await RNFetchBlob.config({
+        fileCache: true,
+        path: downloadPath,
+        addAndroidDownloads: {
+          useDownloadManager: true,
+          notification: true,
+          title: fileName,
+          description: 'Downloading file...',
+          mime: 'application/pdf',
+          mediaScannable: true,
+          path: downloadPath,
+        },
+      }).fetch('GET', uri);
+
+      Alert.alert('Success', `File downloaded to: ${res.path()}`);
+    } catch (error) {
+      console.error('Download error:', error);
+      Alert.alert('Error', 'Failed to download PDF');
+    }
+  };
+
   return (
     <SafeView style={styles.root}>
-    <Header title={'Audit Planner List' } refreshBtn={true} onTapRefresh={handleRefresh} onTapFilter={() => setIsModelOpen(true)}/>
-     
+      <Header
+        title={'Audit Planner List'}
+        refreshBtn={true}
+        onTapRefresh={handleRefresh}
+        onTapFilter={() => setIsModelOpen(true)}
+      />
+
       <FilterModel
         isVisible={isModelOpen}
         onClosePressed={() => {
-          setIsModelOpen(false); 
+          setIsModelOpen(false);
         }}
         activityComboDataDefault={activityComboData}
         onSavePressed={onFilterPress}
@@ -104,11 +153,26 @@ const AuditPlanner = ({ route, navigation }) => {
         upcomingAuditModal={true}
         closeModal={closeModal}
       />
-  
-        <View style={styles.container}>{mainContent}</View>
-  
-            <Loader loading={isDataLoading} />
+      <View style={[styles.card, commonStyles.shadowElevation_2]}>
+        <PrimaryText isSemiBold>Geometric Tolerance Audit Sheet</PrimaryText>
+        <View
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            marginTop: 12,
+          }}>
+          <TouchableOpacity style={styles.btn} onPress={handleDownload}>
+            <PrimaryText isWhite>Download</PrimaryText>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.btn} onPress={handlePdf}>
+            <PrimaryText isWhite>View</PrimaryText>
+          </TouchableOpacity>
+        </View>
+      </View>
 
+      <View style={styles.container}>{mainContent}</View>
+
+      <Loader loading={isDataLoading} />
     </SafeView>
   );
 };
@@ -129,24 +193,23 @@ const styles = StyleSheet.create({
   listItem: {
     marginBottom: 20,
   },
-  loader: {   
-    alignContent: "center",
-    justifyContent: "center",
-    minHeight: "100%",
-    paddingBottom:100
-   
+  loader: {
+    alignContent: 'center',
+    justifyContent: 'center',
+    minHeight: '100%',
+    paddingBottom: 100,
   },
-  buttonContainer:{
+  buttonContainer: {
     marginTop: 20,
-    flexDirection: "row",
-    justifyContent: "space-evenly",
-    width: "90%",
-    alignSelf: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+    width: '90%',
+    alignSelf: 'center',
   },
   loaderText: {
-    alignContent: "center",
-    textAlign: "center",
-    fontFamily: "open-sans",
+    alignContent: 'center',
+    textAlign: 'center',
+    fontFamily: 'open-sans',
     fontSize: 20,
     marginTop: 20,
   },
@@ -154,7 +217,22 @@ const styles = StyleSheet.create({
     backgroundColor: GlobalStyle.Colors.Success,
     height: 40,
     borderRadius: 3,
-    width: "80%",
+    width: '80%',
     flex: 1,
+  },
+  card: {
+    margin: 16,
+
+    backgroundColor: colors.white,
+    padding: 8,
+    borderRadius: 8,
+  },
+  btn: {
+    backgroundColor: colors.btn,
+    width: 80,
+    padding: 4,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 4,
   },
 });

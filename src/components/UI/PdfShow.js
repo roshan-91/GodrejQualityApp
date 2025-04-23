@@ -1,42 +1,49 @@
-import {StyleSheet, Text, View} from 'react-native'
-import React from 'react'
-import SafeView from './SafeView'
-import Header from './Header'
-import PrimaryText from './PrimaryText'
-import Environment from '../../constants/Environment'
-import Pdf from 'react-native-pdf'
-import {fullHeight, fullWidth} from '../../utils/theme'
-import {handleError} from '../../utils/flashMsg'
+import {StyleSheet, Text, View} from 'react-native';
+import React from 'react';
+import SafeView from './SafeView';
+import Header from './Header';
+import PrimaryText from './PrimaryText';
+import Environment from '../../constants/Environment';
+import Pdf from 'react-native-pdf';
+import {fullHeight, fullWidth} from '../../utils/theme';
+import {handleError} from '../../utils/flashMsg';
 
 const PdfShow = ({route}) => {
-  const {data} = route.params
-  const source = Environment.Backend_URL_IMAGE + data
+  const {data, url} = route.params;
+
+  const isDataValid = data !== null && data !== undefined && data !== '';
+  const isUrlValid = url !== null && url !== undefined && url !== '';
+
+  const source = isDataValid
+    ? Environment.Backend_URL_IMAGE + data
+    : isUrlValid
+    ? url
+    : null;
 
   return (
     <SafeView style={styles.root}>
-      <Header title={'Pdf View'} />
+      <Header title={'PDF View'} />
       <View style={styles.mainContent}>
-        {data == '' || data == null || data == undefined ? (
-          <View>
-            <PrimaryText isSemiBold paddingTop={30} isCenter>
-              No Pdf Found.
-            </PrimaryText>
-          </View>
+        {!source ? (
+          <PrimaryText isSemiBold paddingTop={30} isCenter>
+            No PDF found. Please check the link or file.
+          </PrimaryText>
         ) : (
           <Pdf
             trustAllCerts={false}
             source={{uri: source}}
             onLoadComplete={(numberOfPages, filePath) => {
-              console.log(`Number of pages: ${numberOfPages}`)
+              console.log(`Number of pages: ${numberOfPages}`);
             }}
             onPageChanged={(page, numberOfPages) => {
-              console.log(`Current page: ${page}`)
+              console.log(`Current page: ${page}`);
             }}
             onError={error => {
-              handleError('Error', 'Load PDF Failed')
+              console.log('PDF Load Error:', error);
+              handleError('Error', 'Failed to load PDF.');
             }}
             onPressLink={uri => {
-              console.log(`Link pressed: ${uri}`)
+              console.log(`Link pressed: ${uri}`);
             }}
             style={styles.pdf}
             enablePaging={true}
@@ -46,10 +53,10 @@ const PdfShow = ({route}) => {
         )}
       </View>
     </SafeView>
-  )
-}
+  );
+};
 
-export default PdfShow
+export default PdfShow;
 
 const styles = StyleSheet.create({
   root: {
@@ -63,4 +70,4 @@ const styles = StyleSheet.create({
     width: fullWidth,
     height: fullHeight,
   },
-})
+});

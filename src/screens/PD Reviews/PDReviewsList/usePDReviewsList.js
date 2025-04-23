@@ -84,8 +84,6 @@ export default function usePDReviewsList(route, navigation) {
         routeData.projectId,
       );
 
-      console.log(PDReviewListResult);
-
       // setProjectId(PDReviewListResult?.pdData?.projectId);
       setPDReviewListData(PDReviewListResult?.pdData);
     }

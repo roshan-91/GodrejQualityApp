@@ -146,14 +146,14 @@ export default function PDReview_Item({
                   : '---'}
               </PrimaryText>
             </View>
-            <View style={styles.body}>
+            {/* <View style={styles.body}>
               <PrimaryText isSemiBold>
                 Attendees:{' '}
                 {itemData.attendees
                   ? StringHelper.GetMinifiedString(itemData?.attendees, 28)
                   : '---'}
               </PrimaryText>
-            </View>
+            </View> */}
             <View style={styles.body}>
               <PrimaryText isSemiBold>
                 Comments:{' '}
