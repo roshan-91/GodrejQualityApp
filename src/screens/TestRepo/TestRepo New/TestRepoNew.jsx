@@ -225,6 +225,7 @@ export default function TestRepoNew({route, navigation}) {
           data={[
             {id: 0, title: 'MTC'},
             {id: 1, title: '3rd party test'},
+            {id: 2, title: 'Others'},
           ]}
           noDataFoundText="Select Valid Project"
           selectedItem={UIHelper.convertToDropdownValue(

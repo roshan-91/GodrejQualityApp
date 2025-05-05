@@ -1,40 +1,36 @@
 import React from 'react';
-import {
-  ImageBackground,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import {ImageBackground, StyleSheet, Text, View} from 'react-native';
 import Modal from 'react-native-modal';
 import PrimaryButton from './PrimaryButton';
 import PrimaryText from './PrimaryText';
-import { LinearGradient } from 'react-native-linear-gradient';
-import GlobalStyle, { neoFontFamily, size } from '../../constants/GlobalStyle';
-import { colors, fullHeight, platformAndroid } from '../../utils/theme';
+import {LinearGradient} from 'react-native-linear-gradient';
+import GlobalStyle, {neoFontFamily, size} from '../../constants/GlobalStyle';
+import {colors, fullHeight, platformAndroid} from '../../utils/theme';
 
-const ForceUpdateModal = ({isVisible=false , onYesPress , onNoPress ,forceUpdate =false}) => {
-
-  
+const ForceUpdateModal = ({
+  isVisible = false,
+  onYesPress,
+  onNoPress,
+  forceUpdate = false,
+}) => {
   return (
     <Modal
       isVisible={isVisible}
       backdropOpacity={0.5}
       style={styles.modal}
-      animationIn='zoomInUp'
-      animationOut='zoomOutDown'
+      animationIn="zoomInUp"
+      animationOut="zoomOutDown"
       animationInTiming={800}
       animationOutTiming={800}
-      useNativeDriver={true}
-    >
+      useNativeDriver={true}>
       <View style={styles.modalContent}>
         <ImageBackground
           source={require('../../assets/images/update.jpg')}
-          imageStyle={styles.image}
-        >
+          imageStyle={styles.image}>
           <LinearGradient
             colors={[
-              'rgba(0, 0, 0, 0.9)', 
-              'rgba(0, 0, 0, 0.7)', 
+              'rgba(0, 0, 0, 0.9)',
+              'rgba(0, 0, 0, 0.7)',
               'rgba(0, 0, 0, 0.5)',
               'transparent',
             ]}
@@ -43,32 +39,36 @@ const ForceUpdateModal = ({isVisible=false , onYesPress , onNoPress ,forceUpdate
             style={styles.gradientOverlay}
           />
           <View style={styles.modalContainer}>
-            <PrimaryText isCenter isSemiBold isWhite >
-              A new version of the app is now available. Please update from the{' '}
-              {platformAndroid ? 'Play' : 'App'} store to enjoy the latest
+            <PrimaryText isCenter isSemiBold isWhite>
+              A new version of the app is available. To ensure the latest
+              updates are applied correctly, please uninstall and reinstall the
+              app to avoid any cache-related issues. Update it now from the{' '}
+              {platformAndroid ? 'Play Store' : 'App Store'} to enjoy the latest
               enhancements.
             </PrimaryText>
+
             <View style={styles.buttonContainer}>
               <PrimaryButton
-                title='Update Now'
+                title="Update Now"
                 buttonStyles={styles.button}
                 textStyles={styles.buttonText}
                 onPress={onYesPress}
               />
-              {!forceUpdate  && <PrimaryButton
-                title='Later'
-                buttonStyles={styles.button}
-                textStyles={styles.buttonText}
-                onPress={onNoPress}
-              />}
-             
+              {!forceUpdate && (
+                <PrimaryButton
+                  title="Later"
+                  buttonStyles={styles.button}
+                  textStyles={styles.buttonText}
+                  onPress={onNoPress}
+                />
+              )}
             </View>
           </View>
         </ImageBackground>
       </View>
     </Modal>
   );
-}
+};
 
 export default ForceUpdateModal;
 
@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   modalContent: {
-    borderRadius: 10, 
+    borderRadius: 10,
     overflow: 'hidden',
     width: '100%',
   },

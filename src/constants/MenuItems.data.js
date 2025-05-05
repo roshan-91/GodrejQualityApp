@@ -642,7 +642,7 @@ const MenuItems = [
         Icon: require('../assets/Icons/nc.png'),
         Module: 'ch',
         Path: '',
-        Title: 'CH Q-Hour',
+        Title: 'CH/ROH Q-Hour',
         Role: allRole,
         EmployeeRole: [
           Enums.EMPLOYEE_ROlE.SUPER_ADMIN,
@@ -650,6 +650,7 @@ const MenuItems = [
           Enums.EMPLOYEE_ROlE.CQO,
           Enums.EMPLOYEE_ROlE.HO_USER,
           Enums.EMPLOYEE_ROlE.CH,
+          Enums.EMPLOYEE_ROlE.ROH,
         ],
         SubItems: [
           {
@@ -657,7 +658,7 @@ const MenuItems = [
             Path: 'CHCHECKNew',
             Icon: require('../assets/Icons/new.png'),
             Module: 'new',
-            Title: 'Add CH Q-Hour',
+            Title: 'Add CH/ROH Q-Hour',
             Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
           },
           {
@@ -665,7 +666,7 @@ const MenuItems = [
             Path: 'CHCHECKList',
             Icon: require('../assets/Icons/draft.png'),
             Module: 'draft',
-            Title: 'Draft CH Q-Hour',
+            Title: 'Draft CH/ROH Q-Hour',
             AdditionalData: Enums.OHCHECK_LIST_TYPE.OFFLINE_ENTRY,
             Access: [Enums.USER_TYPE.Employee, Enums.USER_TYPE.PMC],
           },
@@ -674,7 +675,7 @@ const MenuItems = [
             Path: 'CHCHECKList',
             Icon: require('../assets/Icons/old.png'),
             Module: 'old',
-            Title: 'CH Q-Hour Data List',
+            Title: 'CH/ROH Q-Hour Data List',
             AdditionalData: Enums.OHCHECK_LIST_TYPE.ONLINE_HISTORY,
             Access: [
               Enums.USER_TYPE.PMC,
@@ -688,7 +689,7 @@ const MenuItems = [
             Path: 'UploadCHCheckData',
             Icon: require('../assets/Icons/upload.png'),
             Module: 'upload',
-            Title: 'Upload CH Q-Hour',
+            Title: 'Upload CH/ROH Q-Hour',
             IsFunction: true,
           },
         ],

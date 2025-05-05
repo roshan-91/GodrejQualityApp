@@ -207,7 +207,7 @@ export default function useTestRepoNew(route, navigation) {
           BrandApprovedName: data.isBrandApproved ? 'Approved' : 'Not Approved',
           BrandApprovedId: null,
           TestTypeName: data.testType,
-          TestTypeId: null,
+          TestTypeId: data?.testType ?? 0,
           TestName: data.testNames,
           TestValue: null,
 
@@ -305,7 +305,7 @@ export default function useTestRepoNew(route, navigation) {
         setIsDataLoading(false);
       });
   };
-
+  console.log(testRepoList);
   useEffect(() => {
     async function getGeoFensList() {
       await getTestRepoFromDataBase();

@@ -232,7 +232,7 @@ export default function NCList_Item({
     moduleType = 'PM Q-Hour';
   }
   if (+itemData?.Category == 2) {
-    moduleType = 'CH Q-Hour';
+    moduleType = 'CH/ROH Q-Hour';
   }
   if (+itemData?.Category == 3) {
     moduleType = 'OH Q-Hour';

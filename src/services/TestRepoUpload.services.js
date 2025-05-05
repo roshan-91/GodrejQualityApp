@@ -16,8 +16,8 @@ export const uploadTestRepoList = async (data, sessionId) => {
     );
     formData.append('TestType', data.TestTypeId);
     formData.append('MaterialClass', data.MaterialClass);
-    // formData.append('Quantity', data.Quantity + ' ' + data.Unit);
-    formData.append('Quantity', data.Quantity);
+    formData.append('Quantity', data.Quantity + ' ' + data.Unit);
+    // formData.append('Quantity', data.Quantity);
     formData.append('Supplier', data.SupplierName);
 
     formData.append('ProcurementBy', data.ProcurmentName);

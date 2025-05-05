@@ -44,7 +44,7 @@ export default function CHCheckNew({ route, navigation }) {
     return (
         <View style={styles.root}>
       <SafeView >
-            <Header title={'CH Check Details'}/>
+            <Header title={'CH/ROH Check Details'}/>
             <ScrollView style={styles.container}>
                 <PrimaryDropdown
                     label="Project"

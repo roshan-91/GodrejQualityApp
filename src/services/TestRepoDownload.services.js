@@ -186,6 +186,7 @@ export const downloadTestRepoHistory = async id => {
 
 export const downloadOnlineHistory = async () => {
   const sessionData = await GetData('session');
+
   return AxiosRequest({
     url: '/TestRepository/test-repo-User-history',
     method: 'GET',

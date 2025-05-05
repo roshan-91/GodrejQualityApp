@@ -4,23 +4,20 @@ import {
   FlatList,
   Text,
   ActivityIndicator,
-} from "react-native";
-import useCHCheckList from "./useCHCheckList";
-import GlobalStyle, {
-  neoFontFamily,
-  size,
-} from "../../../constants/GlobalStyle";
-import AuditList_Item from "../../../components/AuditList_Item/AuditList_Item";
-import { useEffect, useState } from "react";
-import PrimaryButton from "./../../../components/UI/PrimaryButton";
-import FilterModel from "./../../../components/UI/FilterModel";
-import PrimaryText from "../../../components/UI/PrimaryText";
-import SafeView from "../../../components/UI/SafeView";
-import Header from "../../../components/UI/Header";
-import Loader from "../../../components/UI/Loader";
-import { colors } from "../../../utils/theme";
+} from 'react-native';
+import useCHCheckList from './useCHCheckList';
+import GlobalStyle, {neoFontFamily, size} from '../../../constants/GlobalStyle';
+import AuditList_Item from '../../../components/AuditList_Item/AuditList_Item';
+import {useEffect, useState} from 'react';
+import PrimaryButton from './../../../components/UI/PrimaryButton';
+import FilterModel from './../../../components/UI/FilterModel';
+import PrimaryText from '../../../components/UI/PrimaryText';
+import SafeView from '../../../components/UI/SafeView';
+import Header from '../../../components/UI/Header';
+import Loader from '../../../components/UI/Loader';
+import {colors} from '../../../utils/theme';
 
-export default function CHCheckList({ route, navigation }) {
+export default function CHCheckList({route, navigation}) {
   const [
     chcheckDataList,
     isDataLoading,
@@ -35,10 +32,7 @@ export default function CHCheckList({ route, navigation }) {
     handleRefresh,
   ] = useCHCheckList(route, navigation);
 
-
   const [isModelOpen, setIsModelOpen] = useState(false);
-
-  
 
   function onFilterPress(filterData) {
     setIsModelOpen(false);
@@ -51,7 +45,7 @@ export default function CHCheckList({ route, navigation }) {
   if (error) {
     return (
       <View style={styles.loader}>
-        <Text style={{ ...styles.loaderText, color: GlobalStyle.Colors.Error }}>
+        <Text style={{...styles.loaderText, color: GlobalStyle.Colors.Error}}>
           Error : {error.toString()}
         </Text>
       </View>
@@ -63,15 +57,14 @@ export default function CHCheckList({ route, navigation }) {
       <FlatList
         style={styles.list}
         data={chcheckDataList}
-        keyExtractor={(chcheckData) => chcheckData.Id}
-        renderItem={({ item }) => (
+        keyExtractor={chcheckData => chcheckData.Id}
+        renderItem={({item}) => (
           <View style={styles.listItem}>
             <AuditList_Item
               onEditPress={onEditPress}
               onDeletePress={onDeletePress}
-              itemData={{ item }}
+              itemData={{item}}
               type={listType}
-            
             />
           </View>
         )}
@@ -79,18 +72,25 @@ export default function CHCheckList({ route, navigation }) {
     </>
   );
 
-  if (chcheckDataList.length === 0 && isDataLoading== false) {
+  if (chcheckDataList.length === 0 && isDataLoading == false) {
     mainContent = (
       <View style={styles.loader}>
-        <PrimaryText isSemiBold isCenter>No Details Available.</PrimaryText>
+        <PrimaryText isSemiBold isCenter>
+          No Details Available.
+        </PrimaryText>
       </View>
     );
   }
 
   return (
     <SafeView style={styles.root}>
-      <Header title={"CH Check List"} refreshBtn={true} onTapFilter={() => setIsModelOpen(true)} onTapRefresh={handleRefresh}/>
-     
+      <Header
+        title={'CH/ROH Check List'}
+        refreshBtn={true}
+        onTapFilter={() => setIsModelOpen(true)}
+        onTapRefresh={handleRefresh}
+      />
+
       <FilterModel
         isVisible={isModelOpen}
         onClosePressed={() => {
@@ -101,16 +101,14 @@ export default function CHCheckList({ route, navigation }) {
         afterSelectData={filterData}
         closeModal={closeModal}
       />
-       
-       {isDataLoading ? (
-          <View style={styles.loader}>
-            <ActivityIndicator size={80} color={colors.pri} />
-          </View>
-        ) : (
-          <View style={styles.container}>{mainContent}</View>
-        )}
 
-
+      {isDataLoading ? (
+        <View style={styles.loader}>
+          <ActivityIndicator size={80} color={colors.pri} />
+        </View>
+      ) : (
+        <View style={styles.container}>{mainContent}</View>
+      )}
     </SafeView>
   );
 }
@@ -130,22 +128,22 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   loader: {
-    alignContent: "center",
-    justifyContent: "center",
-    minHeight: "100%",
+    alignContent: 'center',
+    justifyContent: 'center',
+    minHeight: '100%',
     paddingBottom: 100,
   },
   buttonContainer: {
     marginTop: 20,
-    flexDirection: "row",
-    justifyContent: "space-evenly",
-    width: "90%",
-    alignSelf: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+    width: '90%',
+    alignSelf: 'center',
   },
   loaderText: {
-    alignContent: "center",
-    textAlign: "center",
-    fontFamily: "open-sans",
+    alignContent: 'center',
+    textAlign: 'center',
+    fontFamily: 'open-sans',
     fontSize: 20,
     marginTop: 20,
   },
@@ -153,7 +151,7 @@ const styles = StyleSheet.create({
     backgroundColor: GlobalStyle.Colors.Success,
     height: 40,
     borderRadius: 3,
-    width: "80%",
+    width: '80%',
     flex: 1,
   },
 });

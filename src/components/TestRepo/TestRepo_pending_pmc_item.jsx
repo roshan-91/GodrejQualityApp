@@ -208,7 +208,12 @@ const TestRepo_Pendging_Pmc_Item = ({
               <PrimaryText size_12>
                 Test Type
                 <PrimaryText size_12 isSemiBold isColor={colors.pri}>
-                  : {itemData.TestTypeId == 0 ? 'MTC' : '3rd party test'}
+                  :{' '}
+                  {itemData.TestTypeId == 0
+                    ? 'MTC'
+                    : itemData.TestTypeId == 1
+                    ? '3rd party test'
+                    : "Other's"}
                 </PrimaryText>
               </PrimaryText>
             </View>

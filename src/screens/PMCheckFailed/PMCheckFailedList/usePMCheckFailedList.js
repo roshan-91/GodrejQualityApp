@@ -17,7 +17,7 @@ export default function usePMCheckFailedList(route, navigation) {
   const [filterData, setFilterData] = useState('');
   const [qHourList, setQHourList] = useState([
     {id: 1, title: 'PM', isSelected: false},
-    {id: 2, title: 'CH', isSelected: false},
+    {id: 2, title: 'CH/ROH', isSelected: false},
     {id: 3, title: 'OH', isSelected: false},
     {id: 4, title: 'ARCHITECT', isSelected: false},
     {id: 5, title: 'CC', isSelected: false},
