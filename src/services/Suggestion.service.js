@@ -55,6 +55,7 @@ export const GetAuditCheckListSuggestion = async (
   groupId = 0,
   counter,
   moduleName,
+  auditType,
 ) => {
   let suggestionData = await LocalStorage.GetData(SUGGESTION_CHECKLIST);
   if (suggestionData === null || suggestionData?.length <= 0) {
@@ -72,7 +73,7 @@ export const GetAuditCheckListSuggestion = async (
         ActivityId: data.checklistGroupId,
         GroupId: data.catergoryId,
         GroupName: data.categoryName.trim(),
-        Answer: '',
+        Answer: auditType == 2 ? 'NA' : '',
         Remarks: '',
         PMCDescription: '',
         ImagePath1: '',

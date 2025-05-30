@@ -25,6 +25,7 @@ export default function usePMCheckFailedList(route, navigation) {
     {id: 7, title: 'RH', isSelected: false},
     {id: 8, title: 'ZCEO', isSelected: false},
     {id: 9, title: 'AUDIT', isSelected: false},
+    {id: 10, title: 'SNAG AUDIT', isSelected: false},
   ]);
 
   const listType = route.params.type;

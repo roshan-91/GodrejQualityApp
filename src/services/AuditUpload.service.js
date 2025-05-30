@@ -139,7 +139,10 @@ export const UploadAuditDetails = async (auditData, SessionData) => {
     activityName: auditData.ActivityName,
     insertedBy: SessionData.UserId,
     AuditPlannerId: auditData.PlannerId,
+    SqftArea: auditData?.SqftArea > 0 ? auditData?.SqftArea : 0,
   });
+
+  const moduleType = auditData.AuditPlannerTypeId == 2 ? 10 : 9;
 
   try {
     const response = await AxiosRequest({
@@ -176,7 +179,6 @@ export const UploadAuditDetails = async (auditData, SessionData) => {
       `Audit master upload successful id ${auditData.Id}`,
     );
     returnData.data = response.data.data;
-    console.log('Audit data upload', returnData);
 
     await SqliteHelper.deleteAudit(auditData.Id);
     return await UploadAuditDetails_Child(
@@ -184,6 +186,7 @@ export const UploadAuditDetails = async (auditData, SessionData) => {
       returnData,
       'insert',
       SessionData.UserId,
+      moduleType,
     );
   } catch (errorDetails) {
     console.log(errorDetails);
@@ -309,6 +312,7 @@ const UploadAuditDetails_Child = async (
   apiResult,
   operationPerformed,
   userId,
+  moduleType,
 ) => {
   const masterId = apiResult.data;
 
@@ -341,6 +345,7 @@ const UploadAuditDetails_Child = async (
     formData.append('GroupName', singleCheckListItem.GroupName);
     formData.append('OprationPerformed', operationPerformed);
     formData.append('OprationByUserId', userId);
+    formData.append('ModuleType', moduleType);
 
     // Attach images
     for (let j = 1; j <= 3; j++) {

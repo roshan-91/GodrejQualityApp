@@ -31,17 +31,14 @@ export default function useAuditNewStep2(route, navigation) {
 
   const getCheckListGroupSuggestion = async () => {
     setIsDataLoading(true);
-    let a = await SuggestionService.GetCheckListGroupSuggestion(
-      formDataStep1.Activity.value.Id,
-      'auditQT_V2',
-    );
+    //for snag audit
 
-    setCheckListGroupData(
-      await SuggestionService.GetCheckListGroupSuggestion(
-        formDataStep1.Activity.value.Id,
-        'auditQT_V2',
-      ),
+    const type = formValues?.AuditPlannerTypeId === 2 ? 'snag' : 'auditQT_V2';
+    const checkListData = await SuggestionService.GetCheckListGroupSuggestion(
+      formDataStep1.Activity.value.Id,
+      type,
     );
+    setCheckListGroupData(checkListData);
     setIsDataLoading(false);
   };
 
@@ -166,9 +163,10 @@ export default function useAuditNewStep2(route, navigation) {
       ContractorName: formValues.Contractor.value.Name,
       ActivityId: formValues.Activity.value.Id,
       ActivityName: formValues.Activity.value.Name,
+      SqftArea: formValues.SqftArea.value.trim(),
+      AuditPlannerTypeId: formValues.AuditPlannerTypeId,
       CheckListData: checkListData,
     };
-    console.log(auditData);
 
     //  Saving Data To Sqlite Database
     setIsDataLoading(true);
@@ -179,7 +177,6 @@ export default function useAuditNewStep2(route, navigation) {
         if (formValues.Id > 0) {
           masterId = formValues.Id;
         }
-        console.log('---------- mastr is', masterId);
 
         for (let i = 0; i < auditData.CheckListData.length; i++) {
           await SqliteHelper.saveAudit_Child(
@@ -221,6 +218,8 @@ export default function useAuditNewStep2(route, navigation) {
         ContractorName: auditData.ContractorName,
         ActivityId: auditData.ActivityId,
         ActivityName: auditData.ActivityName,
+        SqftArea: auditData.SqftArea,
+        AuditPlannerTypeId: auditData?.AuditPlannerTypeId,
         CheckListData: [],
       };
 
@@ -276,6 +275,8 @@ export default function useAuditNewStep2(route, navigation) {
 
   const getCheckListSuggestion = async () => {
     setIsDataLoading(true);
+    const auditType =
+      formValues?.AuditPlannerTypeId === 2 ? 'snag' : 'auditQT_V2';
     const displayData = [];
     const finalData = [];
 
@@ -285,7 +286,8 @@ export default function useAuditNewStep2(route, navigation) {
         const data = await SuggestionService.GetAuditCheckListSuggestion(
           checkListGroupData[i].id,
           counter,
-          'auditQT_V2',
+          auditType,
+          formValues?.AuditPlannerTypeId,
         );
 
         displayData.push({
@@ -358,6 +360,8 @@ export default function useAuditNewStep2(route, navigation) {
     }
     getAsyncDetails();
   }, []);
+
+  console.log(checkListData);
 
   //Initially Get All The Suggestions
   useEffect(() => {

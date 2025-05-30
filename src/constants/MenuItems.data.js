@@ -358,6 +358,20 @@ const MenuItems = [
         FunctionName: 'NCPendingQAApproveCount',
       },
       {
+        Id: 10,
+        Path: RouteName.NCCheckStatus,
+        Icon: require('../assets/Icons/new.png'),
+        Module: 'new',
+        Title: 'NC Check Status',
+        AdditionalData: Enums.NC_LIST_TYPE.CHECK_STATUS,
+        Access: [
+          Enums.USER_TYPE.PMC,
+          Enums.USER_TYPE.Employee,
+          Enums.USER_TYPE.CONTRACTOR,
+        ],
+        FunctionName: '',
+      },
+      {
         Id: 8,
         Path: 'DownloadNCData',
         Icon: require('../assets/Icons/download.png'),

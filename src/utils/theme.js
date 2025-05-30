@@ -103,7 +103,7 @@ export const colors = {
   rejectedBubble: '#ffebee',
 
   blue: '#023e8a',
-  draft: '#e3f2fd', //'#12A8C4',
+  draft: '#bbdefb', //'#12A8C4',
   pending: '#F4C842', //'#ffdd57',
   approved: '#8bc34a', // '#e8f5e9',
   rejected: '#ff3860', //'#ffebee', //'#ff3860', //#e9504b

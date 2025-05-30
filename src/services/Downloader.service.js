@@ -1077,6 +1077,7 @@ export async function DownloadAuditData() {
         AuditDate: _data.auditDate,
         EndDate: _data.endDate,
         StartDate: _data.startDate,
+        AuditPlannerTypeId: _data.auditPlannerTypeId,
       };
 
       await SqliteHelper.saveAuditPlannerForPMC(auditPlannerData)

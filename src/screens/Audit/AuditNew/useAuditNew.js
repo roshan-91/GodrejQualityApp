@@ -1,10 +1,10 @@
-import { useState, useEffect } from "react";
-import * as SuggestionService from "../../../services/Suggestion.service";
-import Enums from "../../../constants/Enums";
+import {useState, useEffect} from 'react';
+import * as SuggestionService from '../../../services/Suggestion.service';
+import Enums from '../../../constants/Enums';
 
 export default function useAuditNew(route, navigation) {
   const [isDataLoading, setIsDataLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
 
   //  To Store All The Combo Suggestion Data
   const [projectComboData, setProjectComboData] = useState([]);
@@ -18,7 +18,6 @@ export default function useAuditNew(route, navigation) {
 
   //  Getting Data From Navigation Parameters For Edit Form And Form Type
   const routeParams = route.params;
-
 
   let defaultValues = null;
 
@@ -40,66 +39,75 @@ export default function useAuditNew(route, navigation) {
     Project: {
       value: {
         Id: defaultValues?.ProjectID || 0,
-        Name: defaultValues?.ProjectName || "",
+        Name: defaultValues?.ProjectName || '',
       },
       isValid: true,
     },
     Phase: {
       value: {
         Id: defaultValues?.PhaseId || 0,
-        Name: defaultValues?.PhaseName || "",
+        Name: defaultValues?.PhaseName || '',
       },
       isValid: true,
     },
     Tower: {
       value: {
         Id: defaultValues?.TowerId || 0,
-        Name: defaultValues?.TowerName || "",
+        Name: defaultValues?.TowerName || '',
       },
       isValid: true,
     },
     Floor: {
       value: {
         Id: defaultValues?.FloorId || 0,
-        Name: defaultValues?.FloorName || "",
+        Name: defaultValues?.FloorName || '',
       },
       isValid: true,
     },
     Flat: {
       value: {
         Id: defaultValues?.FlatId || 0,
-        Name: defaultValues?.FlatNo || "",
+        Name: defaultValues?.FlatNo || '',
       },
       isValid: true,
     },
     MasterLocation: {
-      value: defaultValues?.MasterLocation || "",
+      value: defaultValues?.MasterLocation || '',
+      isValid: true,
+    },
+
+    SqftArea: {
+      value: defaultValues?.SqftArea || '',
       isValid: true,
     },
     Contractor: {
       value: {
         Id: defaultValues?.ContractorId || 0,
-        Name: defaultValues?.ContractorName || "",
+        Name: defaultValues?.ContractorName || '',
       },
       isValid: true,
     },
     Activity: {
       value: {
         Id: defaultValues?.ActivityId || 0,
-        Name: defaultValues?.ActivityName || "",
+        Name: defaultValues?.ActivityName || '',
       },
+      isValid: true,
+    },
+    SqftArea: {
+      value: defaultValues?.SqftArea || '',
       isValid: true,
     },
   });
 
   async function onItemSelected(inputIdentifier, enteredValue) {
-    setFormValues((curInputs) => {
+    setFormValues(curInputs => {
       return {
         ...curInputs,
         [inputIdentifier]: {
           value: {
-            Id: enteredValue ? enteredValue.id : "",
-            Name: enteredValue ? enteredValue.title : "",
+            Id: enteredValue ? enteredValue.id : '',
+            Name: enteredValue ? enteredValue.title : '',
           },
           isValid: true,
         },
@@ -107,72 +115,72 @@ export default function useAuditNew(route, navigation) {
     });
 
     // reset other inputs
-    if (inputIdentifier === "Project") {
-      console.log("Project So Phase Reset.");
-      setFormValues((curInputs) => {
+    if (inputIdentifier === 'Project') {
+      console.log('Project So Phase Reset.');
+      setFormValues(curInputs => {
         return {
           ...curInputs,
           Phase: {
             value: {
               Id: 0,
-              Name: "",
+              Name: '',
             },
             isValid: false,
           },
         };
       });
-      inputIdentifier = "Phase";
+      inputIdentifier = 'Phase';
     }
 
-    if (inputIdentifier === "Phase") {
-      console.log("Phase So Tower Reset.");
-      setFormValues((curInputs) => {
+    if (inputIdentifier === 'Phase') {
+      console.log('Phase So Tower Reset.');
+      setFormValues(curInputs => {
         return {
           ...curInputs,
           Tower: {
             value: {
               Id: 0,
-              Name: "",
+              Name: '',
             },
             isValid: false,
           },
         };
       });
-      inputIdentifier = "Tower";
+      inputIdentifier = 'Tower';
     }
 
-    if (inputIdentifier === "Tower") {
-      console.log("Tower So Floor Reset.");
-      setFormValues((curInputs) => {
+    if (inputIdentifier === 'Tower') {
+      console.log('Tower So Floor Reset.');
+      setFormValues(curInputs => {
         return {
           ...curInputs,
           Floor: {
             value: {
               Id: 0,
-              Name: "",
+              Name: '',
             },
             isValid: false,
           },
         };
       });
-      inputIdentifier = "Floor";
+      inputIdentifier = 'Floor';
     }
 
-    if (inputIdentifier === "Floor") {
-      console.log("Floor So Flat Reset.");
-      setFormValues((curInputs) => {
+    if (inputIdentifier === 'Floor') {
+      console.log('Floor So Flat Reset.');
+      setFormValues(curInputs => {
         return {
           ...curInputs,
           Flat: {
             value: {
               Id: 0,
-              Name: "",
+              Name: '',
             },
             isValid: false,
           },
         };
       });
-      inputIdentifier = "Flat";
+      inputIdentifier = 'Flat';
     }
     // if (inputIdentifier === "Activity") {
     //   console.log("Activity So Contractor Reset.");
@@ -194,7 +202,7 @@ export default function useAuditNew(route, navigation) {
   }
 
   function onTextChanged(inputIdentifier, enteredValue) {
-    setFormValues((curInputs) => {
+    setFormValues(curInputs => {
       return {
         ...curInputs,
         [inputIdentifier]: {
@@ -217,6 +225,10 @@ export default function useAuditNew(route, navigation) {
     const contractorIsValid =
       formValues.Contractor.value.Name.trim().length > 1;
     const activityIsValid = formValues.Activity.value.Name.trim().length > 1;
+    let squareFootAreaIsValid = true;
+    if (formValues?.AuditPlannerTypeId == 2) {
+      squareFootAreaIsValid = formValues?.SqftArea?.value?.trim().length > 1;
+    }
 
     if (
       !projectIsValid ||
@@ -225,10 +237,11 @@ export default function useAuditNew(route, navigation) {
       !floorIsValid ||
       !flatIsValid ||
       !masterLocationIsValid ||
+      !squareFootAreaIsValid ||
       !contractorIsValid ||
       !activityIsValid
     ) {
-      setFormValues((curInputs) => {
+      setFormValues(curInputs => {
         return {
           ...curInputs,
           Project: {
@@ -255,6 +268,10 @@ export default function useAuditNew(route, navigation) {
             value: curInputs.MasterLocation.value,
             isValid: masterLocationIsValid,
           },
+          SqftArea: {
+            value: curInputs.SqftArea.value,
+            isValid: squareFootAreaIsValid,
+          },
           Contractor: {
             value: curInputs.Contractor.value,
             isValid: contractorIsValid,
@@ -267,7 +284,7 @@ export default function useAuditNew(route, navigation) {
       });
       return;
     }
-    navigation.navigate("AUDITNew_Step2", {
+    navigation.navigate('AUDITNew_Step2', {
       formDataStep1: formValues,
       type: type,
     });
@@ -278,7 +295,7 @@ export default function useAuditNew(route, navigation) {
 
     const _projectData = [];
     let tempData = await SuggestionService.GetProjectSuggestion();
-    tempData.forEach((element) => {
+    tempData.forEach(element => {
       _projectData.push({
         id: element.id,
         title: element.title.trim(),
@@ -288,86 +305,58 @@ export default function useAuditNew(route, navigation) {
 
     //setProjectComboData(await SuggestionService.GetProjectSuggestion());
     setMasterLocationComboData(await SuggestionService.GetLocationSuggestion());
-    setActivityComboData(
-      await SuggestionService.GetActivitySuggestionForAudit()
-    );
+
+    // Load all snag or audit activities based on planner type
+    const activityData =
+      formValues?.AuditPlannerTypeId === 2
+        ? await SuggestionService.GetActivitySuggestionForSnagging()
+        : await SuggestionService.GetActivitySuggestionForAudit();
+
+    setActivityComboData(activityData);
+
     setIsDataLoading(false);
   };
 
   const getDependingComboSuggestions = async () => {
     //setIsDataLoading(true);
     let phaseFilter = await SuggestionService?.GetPhaseSuggestion(
-      formValues?.Project?.value?.Id
+      formValues?.Project?.value?.Id,
     );
-    phaseFilter = phaseFilter.filter((data) => data.discipline == false);
+    phaseFilter = phaseFilter.filter(data => data.discipline == false);
 
     if (phaseFilter.length == 0) {
       setPhaseComboData([]);
     } else {
       setPhaseComboData(phaseFilter);
     }
-  
+
     setTowerComboData(
       await SuggestionService.GetTowerSuggestion(
         formValues.Project.value.Id,
-        formValues.Phase.value.Id
-      )
+        formValues.Phase.value.Id,
+      ),
     );
     setFloorComboData(
       await SuggestionService.GetFloorSuggestion(
         formValues.Project.value.Id,
         formValues.Phase.value.Id,
-        formValues.Tower.value.Id
-      )
+        formValues.Tower.value.Id,
+      ),
     );
     setFlatComboData(
       await SuggestionService.GetFlatSuggestion(
         formValues.Project.value.Id,
         formValues.Phase.value.Id,
         formValues.Tower.value.Id,
-        formValues.Floor.value.Id
-      )
+        formValues.Floor.value.Id,
+      ),
     );
     setContractorComboData(
       await SuggestionService.GetContractorSuggestion_WIR(
-        formValues.Project.value.Id
-      )
+        formValues.Project.value.Id,
+      ),
     );
-    // setContractorComboData(
-    //   await SuggestionService.GetContractorSuggestionBasedActivityAndTower(
-    //     formValues.Project.value.Id,
-    //     formValues.Phase.value.Id,
-    //     formValues.Tower.value.Id,
-    //     formValues.Activity.value.Id,
-    //     "audit"
-    //   )
-    // );
-
-   
-    //setIsDataLoading(false);
   };
-
-  // useEffect(()=>{
-  //   if(contractorComboData.length == 1){
-  //     setFormValues((curInputs) => {
-  //       return {
-  //         ...curInputs,
-  //         Contractor:{
-  //           value:{
-  //             Name:contractorComboData[0].title,
-  //             Id:contractorComboData[0].id
-  //           },
-  //           isValid:true
-  //         }
-  //       };
-  //     });
-
-  //   }
-
-  // },[contractorComboData])
-
-
-
 
   // Getting Combo Box Suggestion As Per Selection
   useEffect(() => {
@@ -399,6 +388,5 @@ export default function useAuditNew(route, navigation) {
     error,
     freezeControls,
     onTextChanged,
-    
   ];
 }

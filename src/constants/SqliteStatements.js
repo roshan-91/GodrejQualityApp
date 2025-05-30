@@ -267,6 +267,47 @@ const SqlStatements = {
        
     );
     `,
+  Create_Table_AUDIT_MASTER1: `
+    CREATE TABLE IF NOT EXISTS Audit_Master1 (
+        Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+        SubmitLat INTEGER, 
+        SubmitLong INTEGER, 
+        UserWithinFence BOOLEAN , 
+        Address  TEXT,
+        Distance INTEGER,  
+        PlannerId INTEGER,   
+        ProjectID	INTEGER,
+        ProjectName	TEXT,
+        PhaseId	INTEGER,
+        PhaseName	TEXT,
+        TowerId	INTEGER,
+        TowerName	TEXT,
+        FloorId	INTEGER,
+        FloorName	TEXT,
+        FlatId	INTEGER,
+        FlatNo	TEXT,
+        MasterLocationId	INTEGER,
+        MasterLocation	TEXT,
+        ContractorId	INTEGER,
+        ContractorName	TEXT,
+        ActivityId	INTEGER,
+        ActivityName	TEXT,
+        RejectionReason TEXT,
+        RootCause	TEXT,
+        CorrectiveAction	TEXT,
+        PreventiveAction	TEXT,
+        ImagePathContractor	TEXT,
+        IsRejected		INTEGER,
+        OnlineDataId	INTEGER,
+        RejectionSolved		INTEGER,
+        EntryDate TEXT,        
+        ENTRY_TYPE	TEXT,
+        ReFixed INTEGER,
+        SqftArea TEXT,
+        AuditPlannerTypeId INTEGER
+       
+    );
+    `,
   Create_Table_AUDIT_CHILD: `
     CREATE TABLE IF NOT EXISTS Audit_Child (
         Id	INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
@@ -300,6 +341,22 @@ const SqlStatements = {
       EndDate TEXT
     );
   `,
+  Create_Table_AUDIT_PLANNER1: `
+  CREATE TABLE IF NOT EXISTS Audit_Planner1 (
+    Id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    ProjectID INTEGER,
+    ProjectName TEXT,
+    PhaseId INTEGER,
+    PhaseName TEXT,
+    EntryDate TEXT,
+    TowerId INTEGER,
+    TowerName TEXT,
+    OnlineId INTEGER,
+    StartDate TEXT,
+    EndDate TEXT,
+    AuditPlannerTypeId INTEGER
+  );
+`,
 
   Create_Table_SNAGGING_MASTER: `
     CREATE TABLE IF NOT EXISTS Snagging_Master (

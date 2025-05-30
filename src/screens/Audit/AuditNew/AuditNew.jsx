@@ -122,16 +122,6 @@ export default function AuditNew({route, navigation}) {
           onClearHandler={onItemSelected.bind(this, 'Flat')}
         />
 
-        {/* <PrimaryDropdown
-                    label="Master Location"
-                    data={masterLocationComboData}
-                    disabled={freezeControls}
-                    selectedItem={UIHelper.convertToDropdownValue(formValues.MasterLocation.value)}
-                    invalid={!formValues.MasterLocation.isValid}
-                    onSelectHandler={onItemSelected.bind(this, 'MasterLocation')}
-                    onClearHandler={onItemSelected.bind(this, 'MasterLocation')}
-                /> */}
-
         <PrimaryInput
           label="Master Location"
           disabled={freezeControls}
@@ -147,6 +137,29 @@ export default function AuditNew({route, navigation}) {
             value: formValues.MasterLocation.value,
           }}
         />
+
+        {formValues?.AuditPlannerTypeId == 2 && (
+          <PrimaryInput
+            label="Total Area (Sq.Ft)"
+            disabled={freezeControls}
+            customStyle={styles.inputStyles}
+            invalid={!formValues.SqftArea.isValid}
+            textInputConfig={{
+              placeholder: 'Enter Total Area',
+              autoCapitalize: 'sentences',
+              //autoComplete: 'email',
+              autoCorrect: true,
+              keyboardType: 'decimal-pad',
+              onChangeText: text => {
+                if (!/^\d*\.?\d*$/.test(text)) return;
+                onTextChanged('SqftArea', text);
+              },
+
+              value: formValues.SqftArea.value,
+            }}
+          />
+        )}
+
         <PrimaryDropdown
           label="Activity"
           data={activityComboData}

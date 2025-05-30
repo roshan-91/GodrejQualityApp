@@ -187,6 +187,7 @@ export default function useAuditList(route, navigation) {
           ENTRY_TYPE: Enums.AUDIT_ENTRY_TYPE.ONLINE_HISTORY,
           CheckListData: [],
           PlannerId: _data.auditPlannerId,
+          AuditPlannerTypeId: _data?.auditPlannerTypeId,
         };
         _data.lstchl.forEach(_childData => {
           auditData.CheckListData.push({

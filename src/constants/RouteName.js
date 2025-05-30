@@ -29,6 +29,9 @@ export const RouteName = {
 
   QStart: 'QStart',
 
+  //nc
+  NCCheckStatus: 'NCCheckStatus',
+
   //  PD Q hour
 
   StrRepoNew: 'StrRepoNew',

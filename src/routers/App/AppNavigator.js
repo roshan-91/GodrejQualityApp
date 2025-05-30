@@ -85,6 +85,7 @@ import StrRepoList from '../../screens/Str Repo/Str List/StrRepoList';
 import Qsi from '../../screens/Qsi/qsi';
 import Top10Nc from '../../screens/Dashboard/Top10Nc/Top10Nc';
 import PmDashboared from '../../screens/Dashboard/PMDashbored/PmDashboared';
+import NCCheckStatus from '../../screens/NonCompliance/NCCehckStatus/NCCheckStatus';
 const Stack = createStackNavigator();
 const AppNavigator = () => {
   return (
@@ -242,6 +243,7 @@ const AppNavigator = () => {
           title: 'NC Fait Accompli',
         }}
       />
+      <Stack.Screen name={RouteName.NCCheckStatus} component={NCCheckStatus} />
       <Stack.Screen
         name="NCList"
         component={NCList}

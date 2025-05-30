@@ -255,6 +255,9 @@ export default function NCList_Item({
   if (+itemData?.Category == 9) {
     moduleType = 'Audit Q-Hour';
   }
+  if (+itemData?.Category == 10) {
+    moduleType = 'Snag A. Q-Hour';
+  }
 
   return (
     <Swipeable>

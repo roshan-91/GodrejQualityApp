@@ -1,23 +1,17 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  TouchableHighlight,
-  Alert,
-} from "react-native";
-import React, { useState } from "react";
-import GlobalStyle, { neoFontFamily } from "../../constants/GlobalStyle";
-import * as StringHelper from "./../../utils/string.utils";
-import PrimaryButton from "../UI/PrimaryButton";
-import { ConvertToUserFormat } from "../../utils/datetime.utils";
-import PrimaryText from "../UI/PrimaryText";
-import { colors, commonStyles } from "../../utils/theme";
+import {StyleSheet, Text, View, TouchableHighlight, Alert} from 'react-native';
+import React, {useState} from 'react';
+import GlobalStyle, {neoFontFamily} from '../../constants/GlobalStyle';
+import * as StringHelper from './../../utils/string.utils';
+import PrimaryButton from '../UI/PrimaryButton';
+import {ConvertToUserFormat} from '../../utils/datetime.utils';
+import PrimaryText from '../UI/PrimaryText';
+import {colors, commonStyles} from '../../utils/theme';
 
-const UpcomingAudit_list_Item = ({ itemData, onNextPress }) => {
+const UpcomingAudit_list_Item = ({itemData, onNextPress}) => {
   itemData = itemData.item;
   const [detailsVisibility, setDetailsVisibility] = useState(false);
   const toggleVisibility = () => {
-    setDetailsVisibility((currData) => {
+    setDetailsVisibility(currData => {
       return !currData;
     });
   };
@@ -27,43 +21,49 @@ const UpcomingAudit_list_Item = ({ itemData, onNextPress }) => {
 
   if (endDate < currentDate.toISOString()) {
     Alert.alert(
-      "End Date Error",
-      "Please refresh all the data from main menu as the end date of planner is earlier than the current date."
+      'End Date Error',
+      'Please refresh all the data from main menu as the end date of planner is earlier than the current date.',
     );
   }
 
   return (
     <View style={styles.root}>
-      <TouchableHighlight 
+      <TouchableHighlight
         style={[
           commonStyles.shadowElevation_2,
-          {...styles.header, backgroundColor: colors.draft},
+          {...styles.header, borderLeftColor: colors.draft},
         ]}
-        onPress={toggleVisibility}
-        
-      >
-          <View style={styles.card}>
+        onPress={toggleVisibility}>
+        <View style={styles.card}>
           <View>
-            <PrimaryText isSemiBold  paddingBottom={4}>
-        
+            <PrimaryText
+              size_12
+              isSemiBold
+              isColor={
+                itemData.AuditPlannerTypeId == 1 ? colors.pri : colors.btn
+              }
+              paddingBottom={4}>
+              {itemData.AuditPlannerTypeId == 1 ? 'Normal' : 'Snag'}
+            </PrimaryText>
+            <PrimaryText isSemiBold paddingBottom={4}>
               {StringHelper.GetMinifiedString(itemData.ProjectName, 15)}
             </PrimaryText>
-            <PrimaryText isSemiBold >
+            <PrimaryText isSemiBold>
               Start D. : {ConvertToUserFormat(itemData.StartDate)}
             </PrimaryText>
           </View>
           <View>
-            <PrimaryText isSemiBold  paddingBottom={4}>
+            <PrimaryText isSemiBold paddingBottom={4}>
               ID : {itemData.OnlineId}
             </PrimaryText>
-            <PrimaryText isSemiBold >
+            <PrimaryText isSemiBold>
               End D. : {ConvertToUserFormat(itemData.EndDate)}
             </PrimaryText>
           </View>
-          </View>
+        </View>
       </TouchableHighlight>
       {detailsVisibility && (
-        <TouchableHighlight style={{backgroundColor:colors.white}}>
+        <TouchableHighlight style={{backgroundColor: colors.white}}>
           <>
             <View style={styles.body}>
               <PrimaryText>Phase : {itemData.PhaseName}</PrimaryText>
@@ -98,6 +98,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     justifyContent: 'space-between',
     borderRadius: 4,
+    borderLeftWidth: 4,
   },
 
   headerTextSecondary: {
@@ -180,7 +181,7 @@ const styles = StyleSheet.create({
   },
   card: {
     flexDirection: 'row',
-    justifyContent:"space-between"
+    justifyContent: 'space-between',
   },
   radio: {
     height: 12,

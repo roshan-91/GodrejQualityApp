@@ -39,6 +39,9 @@ const AuditPlanner = ({route, navigation}) => {
     filterParams,
     filterData,
     handleRefresh,
+    auditType,
+    handleAuditType,
+    typeFilterList,
   ] = useUpcomingAuditList(route, navigation);
 
   const [isModelOpen, setIsModelOpen] = useState(false);
@@ -61,38 +64,62 @@ const AuditPlanner = ({route, navigation}) => {
     );
   }
 
-  let mainContent = (
-    <>
-      <FlatList
-        showsVerticalScrollIndicator={false}
-        style={styles.list}
-        data={auditDataList}
-        keyExtractor={auditData => auditData.OnlineId}
-        renderItem={({item}) => {
-          return (
-            <View style={styles.listItem}>
-              <UpcomingAudit_list_Item
-                itemData={{item}}
-                onNextPress={() =>
-                  navigation.navigate('AUDITNew', {auditData: item})
-                }
-              />
-            </View>
-          );
-        }}
-      />
-    </>
+  const renderButton = (label, type) => (
+    <TouchableOpacity
+      key={type}
+      style={[
+        styles.button,
+        {
+          backgroundColor: auditType === type ? colors.pri : 'transparent',
+          borderColor: auditType === type ? colors.pri : colors.gray,
+        },
+      ]}
+      onPress={() => handleAuditType(type)}>
+      <PrimaryText
+        isSemiBold
+        size_12
+        isColor={auditType === type ? colors.white : colors.black}>
+        {label}
+      </PrimaryText>
+    </TouchableOpacity>
   );
 
-  if (auditDataList?.length === 0) {
-    mainContent = (
-      <View style={styles.loader}>
-        <PrimaryText isCenter isSizeMedium isBold>
-          No Details Available
-        </PrimaryText>
+  let mainContent = (
+    <>
+      <View style={styles.btnContainer}>
+        {renderButton('All', 0)}
+        {renderButton('Normal', 1)}
+        {renderButton('Snag', 2)}
       </View>
-    );
-  }
+      {typeFilterList?.length === 0 ? (
+        <View style={styles.loader}>
+          <PrimaryText isCenter isSizeMedium isSemiBold>
+            No Details Available
+          </PrimaryText>
+        </View>
+      ) : (
+        <FlatList
+          showsVerticalScrollIndicator={false}
+          style={styles.list}
+          data={typeFilterList}
+          keyExtractor={auditData => auditData.OnlineId}
+          contentContainerStyle={{paddingBottom: 200}}
+          renderItem={({item}) => {
+            return (
+              <View style={styles.listItem}>
+                <UpcomingAudit_list_Item
+                  itemData={{item}}
+                  onNextPress={() =>
+                    navigation.navigate('AUDITNew', {auditData: item})
+                  }
+                />
+              </View>
+            );
+          }}
+        />
+      )}
+    </>
+  );
 
   const handlePdf = () => {
     navigation.navigate(RouteName.PdfShow, {
@@ -154,7 +181,7 @@ const AuditPlanner = ({route, navigation}) => {
         closeModal={closeModal}
       />
       <View style={[styles.card, commonStyles.shadowElevation_2]}>
-        <PrimaryText isSemiBold>Geometric Tolerance Audit Sheet</PrimaryText>
+        <PrimaryText isSemiBold>Geometric Tolerance</PrimaryText>
         <View
           style={{
             flexDirection: 'row',
@@ -184,7 +211,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   container: {
-    paddingBottom: 20,
+    marginBottom: 200,
   },
   list: {
     paddingHorizontal: 20,
@@ -234,5 +261,18 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 4,
+  },
+  btnContainer: {
+    justifyContent: 'space-around',
+    flexDirection: 'row',
+  },
+  button: {
+    borderWidth: 1.2,
+    borderRadius: 4,
+    padding: 4,
+    paddingHorizontal: 8,
+    justifyContent: 'center',
+    alignItems: 'center',
+    minWidth: 80,
   },
 });

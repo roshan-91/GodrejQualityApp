@@ -337,6 +337,50 @@ export const downloadNcForComply = async ncId => {
       };
     });
 };
+export const downloadNcStatus = async ncId => {
+  const sessionData = await GetData('session');
+  return AxiosRequest({
+    url: '/NC/NcDetailStatus',
+    method: 'GET',
+    headers: {'Content-Type': 'application/json'},
+    params: {
+      NcId: ncId,
+      userId: sessionData.UserId,
+    },
+  })
+    .then(response => {
+      const returnData = {
+        success: true,
+        errorMessage: '',
+        ncData: {},
+      };
+
+      if (response.status !== 200) {
+        //Alert.alert('Error', 'Something Went Wrong At Server Side.');
+        returnData.success = false;
+        returnData.errorMessage =
+          'Something Went Wrong (Unable To Communicate With Server)';
+        return returnData;
+      }
+      if (response.data.status === false) {
+        returnData.success = false;
+        returnData.errorMessage =
+          'Something Went Wrong (No Data Received From Server)';
+        return returnData;
+      }
+
+      returnData.ncData = response.data.data;
+
+      return returnData;
+    })
+    .catch(error => {
+      return {
+        success: false,
+        errorMessage: error.message,
+        ncData: {},
+      };
+    });
+};
 
 export const downloadRegionData = async () => {
   const sessionData = await GetData('session');

@@ -15,8 +15,23 @@ export default function useUpcomingAuditList(route, navigation) {
   const [activityComboData, setActivityComboData] = useState([]);
   const [filterParams, setFilterParams] = useState('');
   const [filterData, setFilterData] = useState('');
+  const [auditType, setAuditType] = useState(0);
+  const [typeFilterList, setTypeFilterList] = useState([]);
 
   const listType = route.params.type;
+
+  const handleAuditType = type => {
+    setAuditType(type);
+
+    if (type === 0) {
+      setTypeFilterList(auditDataList);
+    } else {
+      const filtered = auditDataList.filter(
+        item => item.AuditPlannerTypeId === type,
+      );
+      setTypeFilterList(filtered);
+    }
+  };
 
   const onEditPress = async itemData => {
     let historicData = undefined;
@@ -143,6 +158,7 @@ export default function useUpcomingAuditList(route, navigation) {
         let filteredList = removeItemsAsPerFilter(filtersOffline, data);
 
         setAuditDataList(filteredList);
+        setTypeFilterList(filteredList);
       })
       .catch(error => {
         setError(error.toString());
@@ -171,5 +187,8 @@ export default function useUpcomingAuditList(route, navigation) {
     filterParams,
     filterData,
     handleRefresh,
+    auditType,
+    handleAuditType,
+    typeFilterList,
   ];
 }

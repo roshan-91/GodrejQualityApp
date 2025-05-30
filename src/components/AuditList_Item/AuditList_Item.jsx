@@ -122,7 +122,7 @@ export default function AuditList_Item({
           ...styles.body,
           borderBottomWidth: 0,
           justifyContent: 'center',
-        }}> 
+        }}>
         <PrimaryButton
           title="Fix It"
           buttonStyles={styles.button}
@@ -156,11 +156,20 @@ export default function AuditList_Item({
       <TouchableHighlight
         style={[
           commonStyles.shadowElevation_2,
-          {...styles.header, backgroundColor: headerBorderColor},
+          {...styles.header, borderLeftColor: headerBorderColor},
         ]}
         onPress={toggleVisibility}>
         <View style={styles.card}>
           <View>
+            <PrimaryText
+              size_12
+              isSemiBold
+              isColor={
+                itemData.AuditPlannerTypeId == 1 ? colors.pri : colors.btn
+              }
+              paddingBottom={4}>
+              {itemData.AuditPlannerTypeId == 1 ? 'Normal' : 'Snag'}
+            </PrimaryText>
             <PrimaryText isSemiBold isSizeMedium paddingBottom={4}>
               {itemData.ProjectName}
             </PrimaryText>
@@ -170,46 +179,63 @@ export default function AuditList_Item({
                 Audit Id : {itemData.OnlineDataId}
               </PrimaryText>
             ) : (
-              <PrimaryText isSemiBold >
+              <PrimaryText isSemiBold>
                 {StringHelper.GetMinifiedString(itemData.ActivityName, 18)}
               </PrimaryText>
             )}
           </View>
-          <View style={{flexDirection:"row"}} >
+          <View style={{flexDirection: 'row'}}>
             {planItem ? (
               <PrimaryText isSemiBold isSizeMedium paddingBottom={4}>
                 Planner Id :{itemData.PlannerId}
               </PrimaryText>
             ) : (
               <PrimaryText isSemiBold isSizeMedium paddingBottom={4}>
-                ID : {itemData.OnlineDataId?itemData.OnlineDataId:itemData.Id}
+                ID :{' '}
+                {itemData.OnlineDataId ? itemData.OnlineDataId : itemData.Id}
               </PrimaryText>
             )}
             <PrimaryText isSemiBold paddingBottom={4}>
-            {'  |  '}{itemData.EntryDate}
+              {'  |  '}
+              {itemData.EntryDate}
             </PrimaryText>
           </View>
         </View>
       </TouchableHighlight>
       {detailsVisibility && (
-        <TouchableHighlight style={{backgroundColor:colors.white}}>
+        <TouchableHighlight style={{backgroundColor: colors.white}}>
           <>
             <View style={styles.body}>
-              <PrimaryText >
-                Phase : < PrimaryText isSemiBold> {StringHelper.GetMinifiedString(itemData.PhaseName, 12)} </PrimaryText>
+              <PrimaryText>
+                Phase :{' '}
+                <PrimaryText isSemiBold>
+                  {' '}
+                  {StringHelper.GetMinifiedString(itemData.PhaseName, 12)}{' '}
+                </PrimaryText>
               </PrimaryText>
 
-              <PrimaryText >
-                Tower :<PrimaryText isSemiBold> {StringHelper.GetMinifiedString(itemData.TowerName, 12)} </PrimaryText>
+              <PrimaryText>
+                Tower :
+                <PrimaryText isSemiBold>
+                  {' '}
+                  {StringHelper.GetMinifiedString(itemData.TowerName, 12)}{' '}
+                </PrimaryText>
               </PrimaryText>
             </View>
             <View style={styles.body}>
-            
-              <PrimaryText >
-                Flat: <PrimaryText isSemiBold> {StringHelper.GetMinifiedString(itemData.FlatNo, 14)} </PrimaryText>
+              <PrimaryText>
+                Flat:{' '}
+                <PrimaryText isSemiBold>
+                  {' '}
+                  {StringHelper.GetMinifiedString(itemData.FlatNo, 14)}{' '}
+                </PrimaryText>
               </PrimaryText>
-              <PrimaryText >
-                Status: <PrimaryText isSemiBold> {StringHelper.GetMinifiedString(recordStatus, 14)} </PrimaryText>
+              <PrimaryText>
+                Status:{' '}
+                <PrimaryText isSemiBold>
+                  {' '}
+                  {StringHelper.GetMinifiedString(recordStatus, 14)}{' '}
+                </PrimaryText>
               </PrimaryText>
             </View>
             <View style={styles.body}>
@@ -256,6 +282,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     justifyContent: 'space-between',
     borderRadius: 4,
+    borderLeftWidth: 4,
   },
 
   headerTextSecondary: {
@@ -291,7 +318,6 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
 
     marginVertical: 4,
-    
   },
   buttonText: {
     color: GlobalStyle.Colors.Secondary,
@@ -339,7 +365,7 @@ const styles = StyleSheet.create({
   },
   card: {
     // flexDirection: 'row',
-    justifyContent:"space-between"
+    justifyContent: 'space-between',
   },
   radio: {
     height: 12,

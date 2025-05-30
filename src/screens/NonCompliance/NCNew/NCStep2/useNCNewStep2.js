@@ -168,10 +168,10 @@ export default function useNCNewStep2(route, navigation) {
 
       return;
     }
-    // if (formValues?.ImagePath?.value == '') {
-    //   handleError('Error', 'Image 1 is mandatory. Kindly upload an image');
-    //   return;
-    // }
+    if (formValues?.ImagePath?.value == '') {
+      handleError('Error', 'Image 1 is mandatory. Kindly upload an image');
+      return;
+    }
 
     setSaveLoading(true);
 

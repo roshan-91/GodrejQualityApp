@@ -8,6 +8,7 @@ import * as SnaggingDownloader from '../../../../services/SnaggingDownload.servi
 import Enums from '../../../../constants/Enums';
 import {GetData} from './../../../../store/LocalStorage';
 import * as GeoLocations from '../../../../utils/geoLocation.utils';
+import {handleError} from '../../../../utils/flashMsg';
 
 export default function useSnaggingNewStep2(route, navigation) {
   const [isDataLoading, setIsDataLoading] = useState(false);
@@ -32,7 +33,6 @@ export default function useSnaggingNewStep2(route, navigation) {
     ...formDataStep1,
   });
 
-  console.log('formValues.HistoricData : ');
   console.log(formValues.HistoricData);
 
   const getCheckListGroupSuggestion = async () => {
@@ -137,6 +137,7 @@ export default function useSnaggingNewStep2(route, navigation) {
           'Missing Details',
           `Please Select Data At Question Number ${singleItem.SerialNo}`,
         );
+        setSaveLoading(false);
         return;
       }
       if (
@@ -148,9 +149,16 @@ export default function useSnaggingNewStep2(route, navigation) {
           'Missing Details',
           `Can Not Select 'FAIL' At Question Number ${singleItem.SerialNo}`,
         );
+        setSaveLoading(false);
+        return;
+      }
+      if (singleItem.Answer === 'FAIL' && singleItem?.ImagePath1 == '') {
+        handleError('Error', `Image 1 is mandatory at each fail question's.`);
+        setSaveLoading(false);
         return;
       }
     }
+    setSaveLoading(true);
 
     setFormValues(curInputs => {
       return {

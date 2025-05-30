@@ -24,8 +24,10 @@ export function InitializeDatabase() {
         SqlStatements.Create_Table_WIR_MASTER,
         SqlStatements.Create_Table_WIR_CHILD,
         SqlStatements.Create_Table_AUDIT_MASTER,
+        SqlStatements.Create_Table_AUDIT_MASTER1,
         SqlStatements.Create_Table_AUDIT_CHILD,
         SqlStatements.Create_Table_AUDIT_PLANNER,
+        SqlStatements.Create_Table_AUDIT_PLANNER1,
         SqlStatements.Create_Table_SNAGGING_MASTER,
         SqlStatements.Create_Table_SNAGGING_CHILD,
         SqlStatements.Create_Table_PMCHECK_MASTER,
@@ -1834,7 +1836,7 @@ export async function saveAuditPlannerForPMC(auditPlannerData) {
   }
 
   let sqlQuery = `
-    INSERT INTO Audit_Planner (
+    INSERT INTO Audit_Planner1 (
       ProjectID,
       ProjectName,
       PhaseId,
@@ -1844,8 +1846,9 @@ export async function saveAuditPlannerForPMC(auditPlannerData) {
       TowerName,
       OnlineId,      
       StartDate,
-      EndDate
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      EndDate,
+      AuditPlannerTypeId
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ? ,?)
   `;
 
   const promise = new Promise((resolve, reject) => {
@@ -1863,6 +1866,7 @@ export async function saveAuditPlannerForPMC(auditPlannerData) {
           auditPlannerData.OnlineId,
           auditPlannerData.StartDate,
           auditPlannerData.EndDate,
+          auditPlannerData.AuditPlannerTypeId,
         ],
         (_, result) => {
           resolve(result);
@@ -1881,12 +1885,12 @@ export async function saveAuditPlannerForPMC(auditPlannerData) {
 export async function saveAudit_Master(auditData) {
   let currentDate = DateHelper.GetCurrentDate();
 
-  let sqlQuery = ` INSERT INTO Audit_Master (PlannerId,ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
+  let sqlQuery = ` INSERT INTO Audit_Master1 (AuditPlannerTypeId, SqftArea, PlannerId,ProjectID, ProjectName, PhaseId, PhaseName, TowerId, TowerName, 
       FloorId, FloorName, FlatId, FlatNo, MasterLocationId, MasterLocation, ContractorId, ContractorName, ActivityId, 
       ActivityName, RejectionReason, IsRejected, OnlineDataId, ENTRY_TYPE, EntryDate, RootCause, CorrectiveAction, PreventiveAction, ImagePathContractor, ReFixed) 
-      VALUES (?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.AUDIT_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `;
+      VALUES (?,?,?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '-1', '0', '${Enums.AUDIT_ENTRY_TYPE.OFFLINE_ENTRY}', '${currentDate}', ?, ?, ?, ?, -1) `;
   if (auditData.Id > 0) {
-    sqlQuery = `UPDATE Audit_Master SET PlannerId=?, ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
+    sqlQuery = `UPDATE Audit_Master1 SET AuditPlannerTypeId = ?, SqftArea=?, PlannerId=?, ProjectID=?, ProjectName=?, PhaseId=?, PhaseName=?, TowerId=?, TowerName=?, 
         FloorId=?, FloorName=?, FlatId=?, FlatNo=?, MasterLocationId=?, MasterLocation=?, ContractorId=?, ContractorName=?, 
         ActivityId=?, ActivityName=?, RejectionSolved=1, EntryDate='${currentDate}', RootCause=?, CorrectiveAction=?, 
         PreventiveAction=?, ImagePathContractor=? WHERE Id=${auditData.Id}`;
@@ -1896,6 +1900,8 @@ export async function saveAudit_Master(auditData) {
       tx.executeSql(
         sqlQuery,
         [
+          auditData.AuditPlannerTypeId,
+          auditData.SqftArea,
           auditData.PlannerId,
           auditData.ProjectID,
           auditData.ProjectName,
@@ -2122,7 +2128,7 @@ export function updateAuditChildImagePath(id, imagePathKey, key) {
 }
 
 export function getAuditList(filters = '', orderBy = 'Id DESC') {
-  let sqlQuery = ` SELECT * FROM Audit_Master `;
+  let sqlQuery = ` SELECT * FROM Audit_Master1 `;
   if (filters.length > 0) {
     sqlQuery += ` WHERE ${filters} `;
   }
@@ -2169,6 +2175,8 @@ export function getAuditList(filters = '', orderBy = 'Id DESC') {
               EntryDate: data.EntryDate,
               ENTRY_TYPE: data.ENTRY_TYPE,
               ReFixed: data.ReFixed,
+              SqftArea: data.SqftArea,
+              AuditPlannerTypeId: data.AuditPlannerTypeId,
               CheckListData: [],
             });
           }
@@ -2213,7 +2221,7 @@ export function deleteAuditChild(Id) {
 
 // audit planner check
 export function getAuditPlannerList(filters = '', orderBy = 'OnlineId DESC') {
-  let sqlQuery = ` SELECT * FROM Audit_Planner `;
+  let sqlQuery = ` SELECT * FROM Audit_Planner1 `;
   if (filters.length > 0) {
     sqlQuery += ` WHERE ${filters} `;
   }
@@ -2242,6 +2250,7 @@ export function getAuditPlannerList(filters = '', orderBy = 'OnlineId DESC') {
               OnlineId: data.OnlineId,
               StartDate: data.StartDate,
               EndDate: data.EndDate,
+              AuditPlannerTypeId: data.AuditPlannerTypeId,
             });
           }
 
@@ -2258,7 +2267,7 @@ export function getAuditPlannerList(filters = '', orderBy = 'OnlineId DESC') {
 }
 
 export function deleteAudit(Id) {
-  let sqlQuery = `DELETE FROM Audit_Master WHERE Id=${Id}`;
+  let sqlQuery = `DELETE FROM Audit_Master1 WHERE Id=${Id}`;
 
   const promise = new Promise((resolve, reject) => {
     database.transaction(tx => {
@@ -6122,6 +6131,19 @@ export async function clearEntireDatabase() {
       );
 
       tx.executeSql(
+        `DELETE FROM Audit_Master1 WHERE Id > 0 `,
+        [],
+        (_, result) => {
+          console.log('Cleared Audit_Master Table');
+          //resolve(result);
+        },
+        (_, error) => {
+          console.log('ERR - Audit_Master Clear Table', error);
+          reject(error);
+        },
+      );
+
+      tx.executeSql(
         `DELETE FROM Audit_Child WHERE Id > 0 `,
         [],
         (_, result) => {
@@ -6136,6 +6158,18 @@ export async function clearEntireDatabase() {
 
       tx.executeSql(
         `DELETE FROM Audit_Planner WHERE Id > 0 `,
+        [],
+        (_, result) => {
+          console.log('Cleared Audit_Planner Table');
+          //resolve(result);
+        },
+        (_, error) => {
+          console.log('ERR - Audit_Planner Clear Table', error);
+          reject(error);
+        },
+      );
+      tx.executeSql(
+        `DELETE FROM Audit_Planner1 WHERE Id > 0 `,
         [],
         (_, result) => {
           console.log('Cleared Audit_Planner Table');
