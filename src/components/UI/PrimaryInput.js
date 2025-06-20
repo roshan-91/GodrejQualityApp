@@ -99,7 +99,7 @@ function PrimaryInput({
             style={[
               inputStyles,
               customStyle?.input,
-              multiline && {maxHeight: 80},
+              // multiline && {maxHeight: 80},
             ]}
             placeholderTextColor={
               placeholderTextColor ? placeholderTextColor : colors.placeholder
@@ -165,7 +165,7 @@ const styles = StyleSheet.create({
     padding: 4,
     fontSize: 14,
     width: '100%',
-    height: 48,
+    minHeight: 48,
     borderRadius: 8,
     paddingHorizontal: 8,
   },

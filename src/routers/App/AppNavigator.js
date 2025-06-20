@@ -86,6 +86,11 @@ import Qsi from '../../screens/Qsi/qsi';
 import Top10Nc from '../../screens/Dashboard/Top10Nc/Top10Nc';
 import PmDashboared from '../../screens/Dashboard/PMDashbored/PmDashboared';
 import NCCheckStatus from '../../screens/NonCompliance/NCCehckStatus/NCCheckStatus';
+import LidarNcList from '../../screens/LidarNc/LidarNcList/LidarNcList';
+import LidarNcNewStep2 from '../../screens/LidarNc/LidarNcNew/LidarNCStep2/LidarNcNewStep2';
+import LidarNcNew from '../../screens/LidarNc/LidarNcNew/LidarNcNew';
+import LidarNcRemarks from '../../screens/LidarNc/LidarNcNew/LidarNcRemarks/LidarNcRemarks';
+
 const Stack = createStackNavigator();
 const AppNavigator = () => {
   return (
@@ -113,6 +118,18 @@ const AppNavigator = () => {
       <Stack.Screen name={RouteName.TestRepoList} component={TestRepoList} />
       <Stack.Screen name={RouteName.ChatBot} component={ChatBot} />
       <Stack.Screen name={RouteName.ChatBotHome} component={ChatBotHome} />
+
+      {/* Lidar nc  */}
+      <Stack.Screen name={RouteName.LidarNcList} component={LidarNcList} />
+      <Stack.Screen name={RouteName.LidarNcNew} component={LidarNcNew} />
+      <Stack.Screen
+        name={RouteName.LidarNcNew_Step2}
+        component={LidarNcNewStep2}
+      />
+      <Stack.Screen
+        name={RouteName.LidarNcRemarks}
+        component={LidarNcRemarks}
+      />
 
       {/* ==== Structural Report ==== */}
       <Stack.Screen

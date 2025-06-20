@@ -29,7 +29,14 @@ export const RouteName = {
 
   QStart: 'QStart',
 
+  //lidar nc
+  LidarNcList: 'LidarNcList',
+  LidarNcNew: 'LidarNcNew',
+  LidarNcRemarks: 'LidarNcRemarks',
+  LidarNcNew_Step2: 'LidarNcNew_Step2',
+
   //nc
+
   NCCheckStatus: 'NCCheckStatus',
 
   //  PD Q hour
