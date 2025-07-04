@@ -6,6 +6,7 @@ import mime from 'mime';
 
 export const downloadLidarVerificationList = async (reportType, status) => {
   const sessionData = await GetData('session');
+  console.log(reportType, status);
 
   return AxiosRequest({
     url: '/LiderNc/ListLiderNC',
@@ -287,4 +288,51 @@ export const GplApproveRejectLidarNc = async ncData => {
       data: {},
     };
   }
+};
+
+export const downloadHistoricalLidarNc = async ncId => {
+  const sessionData = await GetData('session');
+
+  return AxiosRequest({
+    url: '/LiderNc/List',
+    method: 'GET',
+    headers: {'Content-Type': 'application/json'},
+    params: {
+      pageNumber: 0,
+      pageSize: -1,
+      userId: sessionData.UserId,
+      liderNcId: ncId,
+    },
+  })
+    .then(response => {
+      const returnData = {
+        success: true,
+        errorMessage: '',
+        ncData: {},
+      };
+      if (response.status !== 200) {
+        //Alert.alert('Error', 'Something Went Wrong At Server Side.');
+        returnData.success = false;
+        returnData.errorMessage =
+          'Something Went Wrong (Unable To Communicate With Server)';
+        return returnData;
+      }
+      if (response.data.status === false) {
+        returnData.success = false;
+        returnData.errorMessage =
+          'Something Went Wrong (No Data Received From Server)';
+        return returnData;
+      }
+
+      returnData.ncData = response.data.data;
+
+      return returnData;
+    })
+    .catch(error => {
+      return {
+        success: false,
+        errorMessage: error.message,
+        ncData: {},
+      };
+    });
 };

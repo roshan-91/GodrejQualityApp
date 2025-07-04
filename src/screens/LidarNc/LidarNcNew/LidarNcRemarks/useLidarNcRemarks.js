@@ -1,7 +1,6 @@
 import {useState} from 'react';
 import {StackActions} from '@react-navigation/native';
 
-import * as SqliteHelper from '../../../../utils/localStorage/sqlite.utils';
 import Enums from '../../../../constants/Enums';
 import {Alert} from 'react-native';
 import * as NcDownloader from '../../../../services/NcDownload.service';
@@ -93,9 +92,12 @@ export default function useLidarNcRemarks(route, navigation) {
   }
 
   const onHistoryPress = async () => {
-    if (+ncData.OnlineDataId > 0) {
+    if (+ncData.liderDataId > 0) {
       setIsDataLoading(true);
-      const ncRequestResult = await getHistoricData(ncData.OnlineDataId);
+      // const ncRequestResult = await getHistoricData(ncData.OnlineDataId);
+      const ncRequestResult = await LidarNcServices.downloadHistoricalLidarNc(
+        ncData.liderDataId,
+      );
 
       setIsDataLoading(false);
       if (ncRequestResult.success === false) {
@@ -111,10 +113,6 @@ export default function useLidarNcRemarks(route, navigation) {
     }
     setIsHistoryModelOpen(true);
   };
-
-  async function getHistoricData(ncId) {
-    return await NcDownloader.downloadHistoricalNCData(ncId);
-  }
 
   const onImageSelected = async (number, imageData) => {
     if (number === 1) {

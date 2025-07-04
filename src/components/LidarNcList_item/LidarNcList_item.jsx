@@ -6,6 +6,7 @@ import {
   TouchableHighlight,
   TouchableOpacity,
   Image,
+  Linking,
 } from 'react-native';
 import GlobalStyle, {neoFontFamily} from './../../constants/GlobalStyle';
 import PrimaryButton from '../UI/PrimaryButton';
@@ -18,6 +19,7 @@ import ImageViewer from '../UI/ImageViewer';
 import PrimaryInput from '../UI/PrimaryInput';
 import ImageZoomModel from '../UI/Modals/ImageZoomModal';
 import Environment from '../../constants/Environment';
+import {pdfDownloadFunction} from '../../utils/pdf_download';
 
 export default function LidarNcList_Item({
   itemData,
@@ -292,68 +294,66 @@ export default function LidarNcList_Item({
             </View>
             <View style={{...styles.body}}>
               <PrimaryText isSemiBold>
-                Nc Number : {itemData.sectionNumber}
+                Nc Number : {itemData.defectMeasuredCount}
               </PrimaryText>
             </View>
             <View style={{...styles.body}}>
               <PrimaryText isSemiBold>
-                Nc Out Of Tolerance : {itemData.sectionNumber}
+                Nc Out Of Tolerance : {itemData.defectToleranceCount}
               </PrimaryText>
             </View>
             {Enums.LIDAR_NC_LIST_TYPE.LIDAR_VERIFICATION == type && (
               <View>
-                <View style={styles.imageRow}>
-                  {itemData?.liderImages?.slice(0, 2).map(
-                    (img, index) =>
-                      img?.imagePath && (
+                {itemData.liderAttachemnts.map((item, index) => {
+                  const filePath = item.attachmentFilePath;
+                  const isPDF = filePath.toLowerCase().endsWith('.pdf');
+                  const fileUrl = `${Environment.Backend_URL_IMAGE}${filePath}`;
+
+                  return (
+                    <View key={index} style={{marginVertical: 10}}>
+                      {isPDF ? (
+                        <TouchableOpacity
+                          onPress={() =>
+                            // univercel function
+                            pdfDownloadFunction(item.attachmentFilePath)
+                          }>
+                          <Text
+                            style={{
+                              color: 'blue',
+                              textDecorationLine: 'underline',
+                            }}>
+                            📄 {item?.attachmentFilePath?.split('/').pop()}
+                          </Text>
+                        </TouchableOpacity>
+                      ) : (
                         <TouchableOpacity
                           style={[
-                            commonStyles.shadowElevation_2,
-                            {borderRadius: 4},
+                            {
+                              borderRadius: 4,
+                              alignItems: 'center',
+                            },
                           ]}
                           key={index}
                           onPress={() => {
-                            setModalData(
-                              `${Environment.Backend_URL_IMAGE}${img.imagePath}`,
-                            );
+                            setModalData(fileUrl);
                             setImgZoomModal(true);
                           }}>
                           <ImageViewer
-                            imagePath={img?.imagePath}
+                            imagePath={filePath}
                             style={styles.image}
                           />
                         </TouchableOpacity>
-                      ),
-                  )}
-                </View>
-
-                {itemData?.liderImages?.[2]?.imagePath && (
-                  <View style={{alignItems: 'center'}}>
-                    <TouchableOpacity
-                      onPress={() => {
-                        setModalData(
-                          `${Environment.Backend_URL_IMAGE}${imagePath}${itemData.liderImages[2].imagePath}`,
-                        );
-                        setImgZoomModal(true);
-                      }}
-                      style={[
-                        commonStyles.shadowElevation_5,
-                        {borderRadius: 4},
-                      ]}>
-                      <ImageViewer
-                        imagePath={itemData.liderImages[2].imagePath}
-                        style={styles.image}
-                      />
-                    </TouchableOpacity>
-                  </View>
-                )}
+                      )}
+                    </View>
+                  );
+                })}
               </View>
             )}
 
             {type === Enums.NC_LIST_TYPE.REJECTED_CONTRACTOR && (
               <View style={styles.body}>
                 <PrimaryText isSemiBold isDanger>
-                  Reason: {itemData.RejectionReason}
+                  Reason: {itemData.rejectReason}
                 </PrimaryText>
               </View>
             )}

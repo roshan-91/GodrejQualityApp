@@ -29,8 +29,6 @@ export default function NCHistoryModel({
   };
 
   useEffect(() => {
-    console.log('-> HistoricData : ');
-
     if (HistoricData !== undefined && HistoricData !== null) {
       let tempData = HistoricData.map((data, index) => {
         return {
@@ -39,7 +37,7 @@ export default function NCHistoryModel({
         };
       });
       setHistoricData_final(tempData);
-      console.log(tempData)
+      console.log(tempData);
     }
   }, [HistoricData]);
 

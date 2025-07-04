@@ -143,6 +143,7 @@ const AuditPlanner = ({route, navigation}) => {
         fileCache: true,
         path: downloadPath,
         addAndroidDownloads: {
+          storeInDownloads: true,
           useDownloadManager: true,
           notification: true,
           title: fileName,

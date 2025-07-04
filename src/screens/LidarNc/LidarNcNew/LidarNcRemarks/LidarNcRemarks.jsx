@@ -17,6 +17,7 @@ import NCHistoryModel from '../../../../components/NCHistory/NCHistoryModel';
 import SafeView from '../../../../components/UI/SafeView';
 import Header from '../../../../components/UI/Header';
 import YesNoModal from '../../../../components/UI/YesNoModal';
+import LidarNCHistoryModel from '../../../../components/LidarNcList_item/LidarNCHistory_modal';
 
 export default function LidarNcRemarks({route, navigation}) {
   const [
@@ -228,19 +229,22 @@ export default function LidarNcRemarks({route, navigation}) {
               }}
             />
           )}
-
-          {/* <PrimaryButton
-            title="History"
-            buttonStyles={{...styles.buttonCamera, width: '60%'}}
-            textStyles={{
-              ...styles.buttonText,
-              fontFamily: 'open-sans',
-              fontSize: 18,
-            }}
-            iconName="documents-outline"
-            onPress={onHistoryPress}
-          /> */}
         </View>
+        <PrimaryButton
+          title="History"
+          buttonStyles={{
+            ...styles.buttonCamera,
+            width: '60%',
+            alignSelf: 'center',
+          }}
+          textStyles={{
+            ...styles.buttonText,
+            fontFamily: 'open-sans',
+            fontSize: 18,
+          }}
+          iconName="documents-outline"
+          onPress={onHistoryPress}
+        />
 
         <MultipleImageModel
           mandatory={
@@ -259,7 +263,7 @@ export default function LidarNcRemarks({route, navigation}) {
           onImageSelected={onImageSelected}
         />
 
-        <NCHistoryModel
+        <LidarNCHistoryModel
           isVisible={isHistoryModelOpen}
           onClosePressed={() => {
             setIsHistoryModelOpen(false);
