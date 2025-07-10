@@ -1,4 +1,4 @@
-export const androidVersion = '3.0.14';
+export const androidVersion = '3.0.15';
 export const iosVersion = '3.0.14';
 
 const Enums = {
