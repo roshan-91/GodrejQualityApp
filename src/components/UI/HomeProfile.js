@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
     paddingTop: 16,
 
     minHeight: 72,
-    // maxHeight: 72,
+    maxHeight: 72,
     justifyContent: 'center',
   },
   profileContainer: {

@@ -1110,6 +1110,8 @@ export async function DownloadSuggestionData() {
   const dataCheckList = await SuggestionService.GetCheckListData();
   await SuggestionService.LoadCheckListSuggestion(dataCheckList.data);
 
+  await SuggestionService.GetWirCheckListData();
+
   await SuggestionService.LoadEmployeeSuggestion(sessionData.UserId);
   await TestRepoMaterial.downloadMaterialList();
 
