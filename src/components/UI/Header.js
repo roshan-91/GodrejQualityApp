@@ -79,7 +79,7 @@ const Header = ({
 const styles = StyleSheet.create({
   root: {
     backgroundColor: colors.bg,
-    minHeight: 50,
+    minHeight: 60,
     paddingTop: 28,
 
     shadowColor: 'black',
