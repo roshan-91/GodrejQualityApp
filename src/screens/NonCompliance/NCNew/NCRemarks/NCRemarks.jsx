@@ -85,6 +85,7 @@ export default function NCRemarks({route, navigation}) {
       <View style={{paddingVertical: 50}}>
         <PrimaryInput
           label="Rejection Reasons"
+          multiline={true}
           disabled={type === Enums.NC_LIST_TYPE.REJECTED_CONTRACTOR}
           customStyle={styles.inputStyles}
           invalid={!formValues.RootCause.isValid}
@@ -156,6 +157,7 @@ export default function NCRemarks({route, navigation}) {
           disabled={freezeControls}
           customStyle={styles.inputStyles}
           invalid={!formValues.RootCause.isValid}
+          multiline={true}
           textInputConfig={{
             placeholder: 'Enter Root Cause',
             autoCapitalize: 'sentences',
@@ -171,6 +173,7 @@ export default function NCRemarks({route, navigation}) {
 
         <PrimaryInput
           label="Correction"
+          multiline={true}
           disabled={freezeControls}
           customStyle={styles.inputStyles}
           invalid={!formValues.CorrectiveAction.isValid}
@@ -187,6 +190,7 @@ export default function NCRemarks({route, navigation}) {
 
         <PrimaryInput
           label="Corrective Action"
+          multiline={true}
           disabled={freezeControls}
           customStyle={styles.inputStyles}
           invalid={!formValues.PreventiveAction.isValid}

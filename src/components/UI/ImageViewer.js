@@ -1,13 +1,14 @@
-import { StyleSheet, Text, View, Modal, Image, Alert, Animated, Dimensions } from 'react-native';
+import React from 'react';
+import {Image, StyleSheet} from 'react-native';
 import Environment from './../../constants/Environment';
 
+export default function ImageViewer({imagePath, style}) {
+  if (!imagePath) return null;
 
-export default function ImageViewer({ imagePath, style }) {
-    let imageURI = imagePath;
-    if (imageURI && imageURI.toString().includes('ContentFiles')) {
-        imageURI = Environment.Backend_URL_IMAGE +  imageURI;
-  
-    }
+  const isServerImage = imagePath.includes('ContentFiles');
+  const imageURI = isServerImage
+    ? `${Environment.Backend_URL_IMAGE}${imagePath}`
+    : imagePath;
 
-    return <Image style={style} source={{ uri: imageURI }} />;
+  return <Image style={style} source={{uri: imageURI}} />;
 }

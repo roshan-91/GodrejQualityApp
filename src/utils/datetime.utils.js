@@ -381,3 +381,11 @@ export const getCurrentDateTime = () => {
 
   return formattedDateTime; // Output: "22 Oct 2024 - 8.22 PM"
 };
+
+export const convertToISO = dateStr => {
+  // Input format: "10-06-2025"
+  // Output format : "2025-06-10T06:36:59.800Z"
+  const [day, month, year] = dateStr.split('-');
+  const date = new Date(`${year}-${month}-${day}T00:00:00Z`);
+  return date.toISOString();
+};

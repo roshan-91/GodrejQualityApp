@@ -19,7 +19,11 @@ const Environment = {
   // Backend_URL: 'http://godrejquality.fieldforceconnect.com:5051/api/api',
   // Backend_URL_IMAGE: 'http://godrejquality.fieldforceconnect.com:5051/api/',
 
+
+  // godrej UAT
+
   //load balnacer
+
 
   Backend_URL: 'https://qualityuat.godrejproperties.com/api/api',
   Backend_URL_IMAGE: 'https://qualityuat.godrejproperties.com/api/',
