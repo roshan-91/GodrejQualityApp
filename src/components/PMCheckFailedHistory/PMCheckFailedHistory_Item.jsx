@@ -46,15 +46,15 @@ export default function PMCheckFailedHistory_Item({item}) {
   }
   if (item.opration === 'AuditFix') {
     headerTitle = 'Compliance By';
-    date = item?.FixedOn;
+    date = item?.fixedOn;
   }
   if (item.opration === 'AuditReject') {
     headerTitle = 'Rejected By';
-    date = item?.RejectedOn;
+    date = item?.rejectedOn;
   }
   if (item.opration === 'approve') {
     headerTitle = 'Approved By';
-    date = item?.FixedOn;
+    date = item?.approvedOn;
   }
 
   let bodyContent = (

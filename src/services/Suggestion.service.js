@@ -17,6 +17,7 @@ export const SUGGESTION_ACTIVITY_ArchitectQHour =
   'Suggestion_Activity_ArchitectQHour';
 export const SUGGESTION_ACTIVITY_SNAGGING = 'Suggestion_Activity_Snagging';
 export const SUGGESTION_CHECKLIST = 'Suggestion_CheckList';
+export const SUGGESTION_WIR_CHECKLIST = 'Suggestion_Wir_CheckList';
 export const WIR_VALIDATION_DATA = 'WIR_VALIDATION_DATA';
 export const SUGGESTION_PROJECT = 'Suggestion_Project';
 export const SUGGESTION_NC = 'Suggestion_NC';
@@ -30,8 +31,11 @@ export const TESTREPO_MATERIAL = 'TestRepo_Material';
 export const GetCheckListGroupSuggestion = async (
   activityId = 0,
   moduleName,
+  iswir = false,
 ) => {
-  let suggestionData = await LocalStorage.GetData(SUGGESTION_CHECKLIST);
+  let suggestionData = iswir
+    ? await LocalStorage.GetData(SUGGESTION_WIR_CHECKLIST)
+    : await LocalStorage.GetData(SUGGESTION_CHECKLIST);
 
   if (suggestionData === null || suggestionData?.length <= 0) {
     return [];
@@ -91,8 +95,11 @@ export const GetCheckListSuggestion = async (
   groupId = 0,
   counter,
   moduleName,
+  isWir = false,
 ) => {
-  let suggestionData = await LocalStorage.GetData(SUGGESTION_CHECKLIST);
+  let suggestionData = isWir
+    ? await LocalStorage.GetData(SUGGESTION_WIR_CHECKLIST)
+    : await LocalStorage.GetData(SUGGESTION_CHECKLIST);
   if (suggestionData === null || suggestionData?.length <= 0) {
     return [];
   }
@@ -157,6 +164,54 @@ export const GetCheckListData = () => {
       }
       returnData.data = response.data.data;
       return returnData;
+    })
+    .catch(error => {
+      Alert.alert('Error DL', error.message);
+      console.log('Error : ', JSON.stringify(error));
+      return {
+        success: false,
+        errorMessage: error.message,
+      };
+    });
+};
+
+//in this you only get wir data
+
+export const LoadWirCheckListSuggestion = async data => {
+  await LocalStorage.RemoveData(SUGGESTION_WIR_CHECKLIST);
+  await LocalStorage.StoreData(SUGGESTION_WIR_CHECKLIST, data);
+  return {
+    success: true,
+    errorMessage: '',
+  };
+};
+
+export const GetWirCheckListData = () => {
+  return AxiosRequest({
+    url: '/Checklist/GetWirChecklistAll',
+    method: 'GET',
+  })
+    .then(async response => {
+      const returnData = {
+        success: true,
+        errorMessage: '',
+      };
+
+      if (response.status !== 200) {
+        Alert.alert('Error', 'Something Went Wrong At Server Side.');
+        returnData.success = false;
+        returnData.errorMessage =
+          'Something Went Wrong (Unable To Communicate With Server)';
+        return returnData;
+      }
+      if (response.data.status === false) {
+        Alert.alert('Error', response.data.message);
+        returnData.success = false;
+        returnData.errorMessage = response.data.message;
+        return returnData;
+      }
+
+      LoadWirCheckListSuggestion(response.data.data);
     })
     .catch(error => {
       Alert.alert('Error DL', error.message);

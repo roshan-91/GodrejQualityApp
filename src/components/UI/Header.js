@@ -1,13 +1,13 @@
-import React from 'react'
-import {View, TouchableOpacity, StyleSheet, Platform} from 'react-native'
-import Ionicons from 'react-native-vector-icons/Ionicons'
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons'
-import {StackActions, useNavigation} from '@react-navigation/native'
+import React from 'react';
+import {View, TouchableOpacity, StyleSheet, Platform} from 'react-native';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import {StackActions, useNavigation} from '@react-navigation/native';
 
-import {colors} from '../../utils/theme'
-import PrimaryText from './PrimaryText'
-import { useSelector } from 'react-redux'
-import NetworkStatus from './NetworkStatus'
+import {colors} from '../../utils/theme';
+import PrimaryText from './PrimaryText';
+import {useSelector} from 'react-redux';
+import NetworkStatus from './NetworkStatus';
 
 const Header = ({
   title,
@@ -16,21 +16,18 @@ const Header = ({
   onTapFilter,
   historyBtn,
   onTapHistory,
-  refreshScreen
+  refreshScreen,
 }) => {
-  const navigation = useNavigation()
+  const navigation = useNavigation();
 
-  const defaultValues = useSelector((state) => state.FilterStore);
-
-
+  const defaultValues = useSelector(state => state.FilterStore);
 
   const handleBack = () => {
-  
-      const popAction = StackActions.pop(0);
-      navigation.dispatch(popAction);
-    
-    navigation.goBack()
-  }
+    const popAction = StackActions.pop(0);
+    navigation.dispatch(popAction);
+
+    navigation.goBack();
+  };
 
   return (
     <View style={styles.root}>
@@ -44,7 +41,7 @@ const Header = ({
         <TouchableOpacity
           onPress={handleBack}
           style={styles.backButtonContainer}>
-          <Ionicons name='chevron-back' size={20} color={colors.black} />
+          <Ionicons name="chevron-back" size={20} color={colors.black} />
           <PrimaryText isBold style={styles.titleText}>
             {title}
           </PrimaryText>
@@ -52,34 +49,38 @@ const Header = ({
         {refreshBtn && (
           <View style={styles.refreshContainer}>
             <TouchableOpacity style={styles.refreshCard} onPress={onTapFilter}>
-              <Ionicons name='filter' size={20} color={ defaultValues.FilterStatus ? colors.pri : colors.black} />
+              <Ionicons
+                name="filter"
+                size={20}
+                color={defaultValues.FilterStatus ? colors.pri : colors.black}
+              />
             </TouchableOpacity>
             <TouchableOpacity style={styles.refreshCard} onPress={onTapRefresh}>
-              <MaterialIcons name='refresh' size={22} color={colors.black} />
+              <MaterialIcons name="refresh" size={22} color={colors.black} />
             </TouchableOpacity>
           </View>
         )}
-        {historyBtn && ( 
+        {historyBtn && (
           <TouchableOpacity style={styles.refreshCard} onPress={onTapHistory}>
-            <MaterialIcons name='history' size={22} color={colors.black} />
+            <MaterialIcons name="history" size={22} color={colors.black} />
           </TouchableOpacity>
         )}
       </View>
-      <NetworkStatus style={styles.networkStatus}/>
+      <NetworkStatus style={styles.networkStatus} />
       <View style={styles.colorBlocksContainer}>
         <View style={styles.colorBlockBlack} />
         <View style={styles.colorBlockWhite} />
         <View style={styles.colorBlockGrey} />
       </View>
     </View>
-  )
-}
+  );
+};
 
 const styles = StyleSheet.create({
   root: {
     backgroundColor: colors.bg,
-    height: 50,
-    paddingTop: 8,
+    minHeight: 60,
+    paddingTop: 28,
 
     shadowColor: 'black',
     shadowOffset: {width: 0, height: 2},
@@ -121,14 +122,14 @@ const styles = StyleSheet.create({
     backgroundColor: colors.info,
     flex: 1,
   },
-  networkStatus:{
-    justifyContent:'center',
+  networkStatus: {
+    justifyContent: 'center',
     // flex:1,
-    alignSelf:"flex-end",
+    alignSelf: 'flex-end',
 
-    padding:2,
-    borderRadius:4
-  }
-})
+    padding: 2,
+    borderRadius: 4,
+  },
+});
 
-export default Header
+export default Header;

@@ -1,29 +1,33 @@
-import React, {useState, useEffect} from 'react'
-import {View, Text, TouchableOpacity, StyleSheet} from 'react-native'
-import NetInfo from '@react-native-community/netinfo'
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons'
-import SafeView from './SafeView'
-import PrimaryText from './PrimaryText'
-import { colors } from '../../utils/theme'
+import React, {useState, useEffect} from 'react';
+import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
+import NetInfo from '@react-native-community/netinfo';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import SafeView from './SafeView';
+import PrimaryText from './PrimaryText';
+import {colors} from '../../utils/theme';
 
 const NetworkStatus = ({style}) => {
-  const [isConnected, setIsConnected] = useState(false)
+  const [isConnected, setIsConnected] = useState(false);
 
   useEffect(() => {
     const unsubscribe = NetInfo.addEventListener(state => {
-      setIsConnected(state.isConnected)
-    })
+      setIsConnected(state.isConnected);
+    });
 
     return () => {
-      unsubscribe()
-    }
-  }, [])
-
+      unsubscribe();
+    };
+  }, []);
 
   return (
-    <View style={[styles.container, style , {backgroundColor:isConnected?colors.green:colors.error}]}>
+    <View
+      style={[
+        styles.container,
+        style,
+        {backgroundColor: isConnected ? colors.green : colors.error},
+      ]}>
       {isConnected ? (
-        <PrimaryText isSemiBold isWhite size_10>    
+        <PrimaryText isSemiBold isWhite size_10>
           Connected
         </PrimaryText>
       ) : (
@@ -32,8 +36,8 @@ const NetworkStatus = ({style}) => {
         </PrimaryText>
       )}
     </View>
-  )
-}
+  );
+};
 
 const styles = StyleSheet.create({
   container: {},
@@ -68,6 +72,6 @@ const styles = StyleSheet.create({
     marginTop: 20,
     fontSize: 16,
   },
-})
+});
 
-export default NetworkStatus
+export default NetworkStatus;

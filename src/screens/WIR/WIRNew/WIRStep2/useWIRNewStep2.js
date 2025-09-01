@@ -40,6 +40,7 @@ export default function useWIRNewStep2(route, navigation) {
       await SuggestionService.GetCheckListGroupSuggestion(
         formDataStep1.Activity.value.Id,
         'wir',
+        true,
       ),
     );
 
@@ -398,6 +399,7 @@ export default function useWIRNewStep2(route, navigation) {
           checkListGroupData[i].id,
           counter,
           'wir',
+          true,
         );
         displayData.push({
           title: checkListGroupData[i].title,

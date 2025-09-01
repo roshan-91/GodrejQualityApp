@@ -1,4 +1,11 @@
-import {StyleSheet, Image, View, Animated, ImageBackground, TouchableOpacity} from 'react-native';
+import {
+  StyleSheet,
+  Image,
+  View,
+  Animated,
+  ImageBackground,
+  TouchableOpacity,
+} from 'react-native';
 import React, {useEffect, useRef, useState} from 'react';
 import {useDispatch} from 'react-redux';
 import {LinearGradient} from 'react-native-linear-gradient';
@@ -12,7 +19,8 @@ import {neoFontFamily, size} from '../../constants/GlobalStyle';
 import PrimaryText from '../../components/UI/PrimaryText';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
-const AppIcon = require('../../assets/images/logo.png');
+// const AppIcon = require('../../assets/images/logo.png');
+const AppIcon = require('../../assets/images/gplLogoBlack.png');
 
 const Splash = ({navigation}) => {
   const dispatch = useDispatch();
@@ -97,16 +105,14 @@ const Splash = ({navigation}) => {
     const timer = setTimeout(() => {
       asyncFunction();
     }, 2000);
-    return () => clearTimeout(timer); 
+    return () => clearTimeout(timer);
   }, [dispatch, navigation]);
-
 
   return (
     <View style={styles.container}>
       <FadeInView duration={3000}>
         <View>
           <Image source={AppIcon} style={styles.appIcon} />
-          
         </View>
       </FadeInView>
 
@@ -217,13 +223,13 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     padding: 12,
     justifyContent: 'space-between',
-
   },
 
   appIcon: {
-    width: fullWidth * 0.38,
-    height: fullWidth * 0.38,
+    width: fullWidth * 0.85,
+    height: fullWidth * 0.85,
     backgroundColor: 'transparent',
+    resizeMode: 'contain',
   },
   bottomText: {
     flexDirection: 'row',

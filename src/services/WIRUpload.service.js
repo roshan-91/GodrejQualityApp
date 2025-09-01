@@ -38,52 +38,54 @@ export const UploadWIRDetails = async (wirData, SessionData) => {
     distance: wirData?.Distance,
   });
 
-  console.log(
-    '=============================== , request body --------',
-    requestBody,
-  );
-  let apiResult = await AxiosRequest({
-    url: '/WIR/Save',
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    data: requestBody,
-  })
-    .then(async response => {
-      const returnData = {
-        success: true,
-        errorMessage: '',
-        data: {},
-      };
+  let apiResult = {
+    success: false,
+    errorMessage: '',
+    data: {},
+  };
 
-      if (response.status !== 200) {
-        //Alert.alert('Error', 'Something Went Wrong At Server Side.');
-        returnData.success = false;
-        returnData.errorMessage =
-          'Something Went Wrong (Unable To Communicate With Server)';
-        return returnData;
-      }
-      if (response.data.status === false) {
-        returnData.success = false;
-        returnData.errorMessage = 'Some Error Occurred At Server Side.';
-        return returnData;
-      }
-      returnData.data = response.data.data;
-      return returnData;
-    })
-    .catch(errorDetails => {
-      console.log('Error : ', JSON.stringify(errorDetails));
-      return {
-        success: false,
-        errorMessage: errorDetails.message,
-        data: {},
-      };
+  console.log('wir req body', requestBody);
+  try {
+    const response = await AxiosRequest({
+      url: '/WIR/Save',
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      data: requestBody,
     });
-  return await UploadWIRDetails_Child(
-    wirData.CheckListData,
-    apiResult,
-    'insert',
-    SessionData.UserId,
-  );
+
+    console.log(response);
+
+    if (response.status !== 200) {
+      apiResult.errorMessage = 'Something went wrong (Server issue)';
+      return apiResult;
+    }
+
+    if (response.data.status === false) {
+      apiResult.errorMessage =
+        response?.data?.message || 'Server returned error';
+      return apiResult;
+    }
+
+    // Success case
+    apiResult.success = true;
+    apiResult.data = response?.data?.data;
+  } catch (errorDetails) {
+    apiResult.errorMessage = errorDetails.message;
+    console.log('Error:', errorDetails);
+    return apiResult;
+  }
+
+  // ✅ Only call child if parent API successful
+  if (apiResult.success) {
+    return await UploadWIRDetails_Child(
+      wirData.CheckListData,
+      apiResult,
+      'insert',
+      SessionData.UserId,
+    );
+  } else {
+    return apiResult;
+  }
 };
 
 export const UploadRejectedWIRDetails = async (
@@ -383,41 +385,41 @@ const UploadWIRDetails_Child = async (
   }
 
   // Calling Generate PDF As Per Requirement
-  let generatePDFResult = await AxiosRequest({
-    url: `/PDF/GeneratePDF?WIRId=${masterId}`,
-    method: 'GET',
-  })
-    .then(async response => {
-      const returnData = {
-        success: true,
-        errorMessage: '',
-        data: {},
-      };
+  // let generatePDFResult = await AxiosRequest({
+  //   url: `/PDF/GeneratePDF?WIRId=${masterId}`,
+  //   method: 'GET',
+  // })
+  //   .then(async response => {
+  //     const returnData = {
+  //       success: true,
+  //       errorMessage: '',
+  //       data: {},
+  //     };
 
-      if (response.status !== 200) {
-        //Alert.alert('Error', 'Something Went Wrong At Server Side.');
-        returnData.success = false;
-        returnData.errorMessage =
-          'Something Went Wrong (Unable To Communicate With Server)';
-        return returnData;
-      }
-      if (response.data.status === false) {
-        returnData.success = false;
-        returnData.errorMessage = 'Some Error Occurred At Server Side.';
-        return returnData;
-      }
-      returnData.data = response.data.data;
-      return returnData;
-    })
-    .catch(errorDetails => {
-      console.log('Error [GENERATE WIR PDF] : ', JSON.stringify(errorDetails));
-      return {
-        success: false,
-        errorMessage: errorDetails.message,
-        data: {},
-      };
-    });
-  console.log('GENERATE WIR PDF (', masterId, ') : ', generatePDFResult);
+  //     if (response.status !== 200) {
+  //       //Alert.alert('Error', 'Something Went Wrong At Server Side.');
+  //       returnData.success = false;
+  //       returnData.errorMessage =
+  //         'Something Went Wrong (Unable To Communicate With Server)';
+  //       return returnData;
+  //     }
+  //     if (response.data.status === false) {
+  //       returnData.success = false;
+  //       returnData.errorMessage = 'Some Error Occurred At Server Side.';
+  //       return returnData;
+  //     }
+  //     returnData.data = response.data.data;
+  //     return returnData;
+  //   })
+  //   .catch(errorDetails => {
+  //     console.log('Error [GENERATE WIR PDF] : ', JSON.stringify(errorDetails));
+  //     return {
+  //       success: false,
+  //       errorMessage: errorDetails.message,
+  //       data: {},
+  //     };
+  //   });
+  // console.log('GENERATE WIR PDF (', masterId, ') : ', generatePDFResult);
 
   return apiResult;
 };

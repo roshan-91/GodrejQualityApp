@@ -22,6 +22,7 @@ import {DownloadWIRValidationData} from './Downloader.service';
 import * as StrRepoHelper from '../utils/localStorage/strRepo_local';
 
 import * as AsyncStorage from '../store/LocalStorage';
+import {handleError} from '../utils/flashMsg';
 
 export async function UploadStrRepoData() {
   const SessionData = await GetData('session');
@@ -851,15 +852,17 @@ async function UploadWIRList(SessionData) {
           );
           let deleteResult = await SqliteHelper.deleteWIR(wirData.Id);
         } else {
-          Alert.alert(
-            'WIR Upload Error',
-            `ID : ${wirData.Id} Failed To Upload (Fresh Entry)`,
-          );
+          // Alert.alert(
+          //   'WIR Upload Error',
+          //   `ID : ${wirData.Id} Failed To Upload (Fresh Entry)`,
+          // );
+          handleError('Error ', uploadResult.errorMessage.toString());
         }
       }
     })
     .catch(error => {
-      Alert.alert('WIR Upload Error', `${error.message.toString()}`);
+      handleError('Error ', `${error.message.toString()}`);
+      // Alert.alert('WIR Upload Error', `${error.message.toString()}`);
     });
 }
 

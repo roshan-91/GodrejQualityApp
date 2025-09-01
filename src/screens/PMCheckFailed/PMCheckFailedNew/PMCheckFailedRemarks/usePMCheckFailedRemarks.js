@@ -89,6 +89,8 @@ export default function usePMCheckFailedRemarks(route, navigation) {
     if (+ncData.OnlineDataId > 0) {
       setIsDataLoading(true);
       const ncRequestResult = await getHistoricData(ncData.OnlineDataId);
+      console.log(ncRequestResult);
+
       setIsDataLoading(false);
       if (ncRequestResult.success === false) {
         Alert.alert(
