@@ -153,7 +153,7 @@ export default function LidarNcList_Item({
           justifyContent: 'center',
         }}>
         <PrimaryButton
-          title="Verify FIxed Nc"
+          title="Verify Fixed Nc"
           buttonStyles={styles.button}
           textStyles={styles.buttonText}
           // it work same as validation of nc

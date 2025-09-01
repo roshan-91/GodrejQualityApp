@@ -246,14 +246,15 @@ export default function useLidarNcNew(route, navigation) {
       formValues.TowerIncharge.value.Name.trim().length > 1;
 
     if (
-      !projectIsValid ||
-      !phaseIsValid ||
-      !towerIsValid ||
+      // !projectIsValid ||
+      // !phaseIsValid ||
+      // !towerIsValid ||
       // !floorIsValid ||
-      !flatIsValid ||
-      !masterLocationIsValid ||
+      // !flatIsValid ||
+      // !masterLocationIsValid ||
       !contractorIsValid ||
-      !activityIsValid
+      !activityIsValid ||
+      !towerInchargeIsValid
     ) {
       setFormValues(curInputs => {
         return {

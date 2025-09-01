@@ -299,7 +299,7 @@ export const downloadHistoricalLidarNc = async ncId => {
     headers: {'Content-Type': 'application/json'},
     params: {
       pageNumber: 0,
-      pageSize: -1,
+      pageSize: 100,
       userId: sessionData.UserId,
       liderNcId: ncId,
     },

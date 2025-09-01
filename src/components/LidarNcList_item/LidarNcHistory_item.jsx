@@ -1,22 +1,23 @@
 import React, {useState} from 'react';
 import {
   StyleSheet,
-  Text,
   View,
   TouchableOpacity,
-  Dimensions,
   Image,
+  Linking,
+  Text,
 } from 'react-native';
 import GlobalStyle from '../../constants/GlobalStyle';
-import PrimaryButton from '../UI/PrimaryButton';
-import Enums from '../../constants/Enums';
+import PrimaryText from '../UI/PrimaryText';
 import * as DateTimeHelper from '../../utils/datetime.utils';
 import CameraModel from './../UI/CameraModel';
 import ImageViewer from './../UI/ImageViewer';
-import PrimaryText from '../UI/PrimaryText';
 import {colors, fullWidth} from '../../utils/theme';
+import Environment from '../../constants/Environment'; //  your BASE URL config
 
 export default function LidarNCHistory_Item({item}) {
+  console.log('HistoryItem', item);
+
   const [isImageModel1Open, setIsImageModel1Open] = useState(false);
   const [isImageModel2Open, setIsImageModel2Open] = useState(false);
   const [isImageModel3Open, setIsImageModel3Open] = useState(false);
@@ -31,27 +32,17 @@ export default function LidarNCHistory_Item({item}) {
   }
 
   let headerTitle = 'Created By';
-  if (item.oprationPerformed === 'insert') {
-    // return <></>;
-    headerTitle = 'Created By';
-  }
-  if (item.oprationPerformed === 'compliance') {
-    headerTitle = 'Compliance By';
-  }
-  if (item.oprationPerformed === 'rejected') {
-    headerTitle = 'Rejected By';
-  }
-  if (item.oprationPerformed === 'approve') {
-    headerTitle = 'Approved By';
-  }
+  if (item.oprationPerformed === 'compliance') headerTitle = 'Compliance By';
+  if (item.oprationPerformed === 'rejected') headerTitle = 'Rejected By';
+  if (item.oprationPerformed === 'approve') headerTitle = 'Approved By';
 
   let bodyContent = (
     <>
       <PrimaryText>
-        Activity :<PrimaryText isSemiBold> {item.activityNCName} </PrimaryText>{' '}
+        Activity : <PrimaryText isSemiBold> {item.activityNCName} </PrimaryText>
       </PrimaryText>
       <PrimaryText>
-        NC : <PrimaryText isSemiBold>{item.ncName}</PrimaryText>{' '}
+        NC : <PrimaryText isSemiBold>{item.sectionName}</PrimaryText>
       </PrimaryText>
     </>
   );
@@ -61,12 +52,10 @@ export default function LidarNCHistory_Item({item}) {
         <PrimaryText>
           Root Cause <PrimaryText isSemiBold> : {item.rootCause}</PrimaryText>
         </PrimaryText>
-
         <PrimaryText>
           Correction :{' '}
           <PrimaryText isSemiBold>{item.correctiveAction}</PrimaryText>
         </PrimaryText>
-
         <PrimaryText>
           Corrective Action :
           <PrimaryText isSemiBold> {item.prventiveAction}</PrimaryText>
@@ -76,19 +65,27 @@ export default function LidarNCHistory_Item({item}) {
   }
   if (item.oprationPerformed === 'rejected') {
     bodyContent = (
-      <>
-        <PrimaryText isBold>
-          <PrimaryText>Reason</PrimaryText> : {item.reason}
-        </PrimaryText>
-      </>
+      <PrimaryText isBold>
+        <PrimaryText>Reason</PrimaryText> : {item.reason}
+      </PrimaryText>
     );
   }
 
+  // ✅ check for PDF attachments in JSON
+  const pdfAttachments =
+    item?.liderAttachemnts?.filter(att =>
+      att.attachmentFilePath?.toLowerCase().endsWith('.pdf'),
+    ) || [];
+
   return (
     <View style={styles.root}>
+      {/* Header */}
       <View style={styles.headerCard}>
         <PrimaryText paddingLeft={4}>
           {headerTitle} :{' '}
+          <PrimaryText paddingLeft={4} isSemiBold>
+            {item.insertedby}
+          </PrimaryText>
           <PrimaryText paddingLeft={4} isSemiBold>
             {item.employeeName}
           </PrimaryText>
@@ -97,64 +94,73 @@ export default function LidarNCHistory_Item({item}) {
           On
           <PrimaryText isSemiBold>
             {' '}
-            {DateTimeHelper.ConvertToUserFormatWithTime(item.backupDate)}
+            {DateTimeHelper.ConvertToUserFormatWithTime(item.insertedOn)}
           </PrimaryText>
         </PrimaryText>
       </View>
+
+      {/* Body */}
       <View>{bodyContent}</View>
+
+      {/* Images */}
       <View style={styles.imageContainer}>
         {imagePath1 && (
-          <TouchableOpacity
-            activeOpacity={0.4}
-            onPress={() => {
-              setIsImageModel1Open(true);
-            }}>
+          <TouchableOpacity onPress={() => setIsImageModel1Open(true)}>
             <ImageViewer style={styles.image} imagePath={imagePath1} />
             <CameraModel
               isVisible={isImageModel1Open}
               disabled={true}
-              onClosePressed={() => {
-                setIsImageModel1Open(false);
-              }}
+              onClosePressed={() => setIsImageModel1Open(false)}
               defaultImage={imagePath1}
             />
           </TouchableOpacity>
         )}
         {imagePath2 && (
-          <TouchableOpacity
-            activeOpacity={0.4}
-            onPress={() => {
-              setIsImageModel2Open(true);
-            }}>
+          <TouchableOpacity onPress={() => setIsImageModel2Open(true)}>
             <ImageViewer style={styles.image} imagePath={imagePath2} />
             <CameraModel
               isVisible={isImageModel2Open}
               disabled={true}
-              onClosePressed={() => {
-                setIsImageModel2Open(false);
-              }}
+              onClosePressed={() => setIsImageModel2Open(false)}
               defaultImage={imagePath2}
             />
           </TouchableOpacity>
         )}
         {imagePath3 && (
-          <TouchableOpacity
-            activeOpacity={0.4}
-            onPress={() => {
-              setIsImageModel3Open(true);
-            }}>
+          <TouchableOpacity onPress={() => setIsImageModel3Open(true)}>
             <ImageViewer style={styles.image} imagePath={imagePath3} />
             <CameraModel
               isVisible={isImageModel3Open}
               disabled={true}
-              onClosePressed={() => {
-                setIsImageModel3Open(false);
-              }}
+              onClosePressed={() => setIsImageModel3Open(false)}
               defaultImage={imagePath3}
             />
           </TouchableOpacity>
         )}
       </View>
+
+      {/* PDFs */}
+      {pdfAttachments.length > 0 && (
+        <View style={{marginTop: 10}}>
+          {pdfAttachments.map((pdf, index) => {
+            const fileName = pdf.attachmentFilePath.split('/').pop();
+            const pdfUrl = `${Environment.Backend_URL_IMAGE}${pdf.attachmentFilePath}`;
+
+            return (
+              <TouchableOpacity
+                key={index}
+                style={styles.pdfContainer}
+                onPress={() => Linking.openURL(pdfUrl)}>
+                <Image
+                  // source={require('../../assets/pdf-icon.png')}
+                  style={styles.pdfIcon}
+                />
+                <Text style={styles.pdfText}>📄 {fileName}</Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+      )}
     </View>
   );
 }
@@ -191,5 +197,24 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     borderColor: GlobalStyle.Colors.Accent,
     borderWidth: 1,
+  },
+  pdfContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 6,
+    backgroundColor: '#f3f3f3',
+    borderRadius: 4,
+    marginBottom: 6,
+  },
+  pdfIcon: {
+    width: 20,
+    height: 20,
+    marginRight: 8,
+    tintColor: colors.pri,
+  },
+  pdfText: {
+    color: colors.pri,
+    fontWeight: '600',
+    textDecorationLine: 'underline',
   },
 });

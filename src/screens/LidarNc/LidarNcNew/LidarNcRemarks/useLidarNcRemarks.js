@@ -96,7 +96,7 @@ export default function useLidarNcRemarks(route, navigation) {
       setIsDataLoading(true);
       // const ncRequestResult = await getHistoricData(ncData.OnlineDataId);
       const ncRequestResult = await LidarNcServices.downloadHistoricalLidarNc(
-        ncData.liderDataId,
+        ncData.liderNcId,
       );
 
       setIsDataLoading(false);
@@ -188,7 +188,7 @@ export default function useLidarNcRemarks(route, navigation) {
 
   const onApproveRejectPress = async status => {
     // Validate rejection reason unless status is APPROVE
-    console.log(status);
+    // console.log(status);
     const rejectionReason = formValues?.RejectionReason?.value;
     const isRejectionValid = status == 3 || rejectionReason.length > 1;
 
@@ -220,9 +220,11 @@ export default function useLidarNcRemarks(route, navigation) {
 
       // Success: navigate
       handleSuccess('Success', `Lidar Nc submitted successfully !`);
-      navigation.navigate(RouteName.LidarNcList, type);
+      navigation.navigate(RouteName.LidarNcList, {
+        type: Enums.LIDAR_NC_LIST_TYPE.PENDING_VERIFICATION_PMC,
+      });
     } catch (error) {
-      console.log(error);
+      // console.log(error);
       handleError('Error', error.message || 'Something went wrong.');
     } finally {
       setBtnLoading(false);
@@ -298,7 +300,9 @@ export default function useLidarNcRemarks(route, navigation) {
       );
       if (resData.success) {
         setBtnLoading(false);
-        navigation.navigate(RouteName.LidarNcList, type);
+        navigation.navigate(RouteName.LidarNcList, {
+          type: Enums.LIDAR_NC_LIST_TYPE.PENDING_CONTRACTOR,
+        });
       } else {
         handleError('Error', resData.errorMessage);
       }
